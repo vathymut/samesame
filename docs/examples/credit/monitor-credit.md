@@ -5,7 +5,7 @@ A score shift alone does not tell you whether outcomes got worse. Picture a lend
 ## The dataset
 
 HELOC means **home equity line of credit**: a revolving credit line secured by
-the borrower's home. This FICO Explainable AI Challenge data set holds
+the borrower's home. This FICO Explainable AI Challenge dataset holds
 anonymized credit-bureau features. It also records whether an account went
 90 days past due, or worse, in its first 24 months.
 

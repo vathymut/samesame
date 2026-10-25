@@ -47,8 +47,8 @@ print(f"Harm  p-value: {harm.pvalue:.4f}")   # → 0.0001
 ```
 
 Both p-values are small. Target moved up, and up is the direction you marked
-harmful before testing — so the shift test flags movement, and the harm test
-flags movement toward harm.
+harmful before testing — so the shift test flags rank separation, and the harm test
+flags separation toward harm.
 
 > Pick the score from its meaning, not from p-values. If a fitted model
 > produced it, score each row out of sample.

@@ -15,8 +15,8 @@ scores shift?* and *did target move toward the tail you marked harmful?*
 
 ### 1. Create source and target
 
-Draw a reference sample (`source`) and a sample from the population you are
-checking (`target`). The reference is often training data or a past
+Draw a reference sample (`source`) and a sample from the group under
+review (`target`). The reference is often training data or a past
 deployment.
 
 ```python

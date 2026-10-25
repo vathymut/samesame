@@ -1,7 +1,7 @@
 # Weight for common support
 
-This tutorial builds on [Monitor a credit model](monitor-credit.md). Its
-unweighted harm test found movement toward higher predicted risk.
+This tutorial builds on [Monitor a credit model](monitor-credit.md). The
+unweighted harm test there found movement toward higher predicted risk.
 Every observation counted the same, including rows in regions with
 little overlap.
 

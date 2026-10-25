@@ -25,8 +25,8 @@ It does not test whether source and target score distributions are identical
 the test is not a clinical noninferiority test. It assumes no score
 distribution and sets no prespecified harm margin.
 
-Define worse with one score — risk, error, confidence, or outlier score —
-and a `worse` direction declared before testing. Higher risk is
+Pick one score — risk, error, confidence, or outlier score — and declare
+which direction is worse before testing. Higher risk is
 `worse="higher"`. Lower confidence is `worse="lower"`. Choose that
 direction from the score's meaning, never from the p-values.
 
@@ -49,7 +49,7 @@ separately: a detectable shift is not automatically harmful.
 ## How the two tests fit
 
 - Use `test_shift` as a two-sided screen for rank-based separation.
-- Use `test_harm` with a pre-declared `worse` when only movement toward
+- Use `test_harm` with a `worse` direction declared before testing when only movement toward
   the harmful tail warrants action.
 - Both hold scores fixed and permute group labels. A small p-value means the
   observed statistic would be unusual if source and target labels were

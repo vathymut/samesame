@@ -79,4 +79,4 @@ detect small harms.
 
 - **Declare direction in advance.** Here `worse="lower"` because lower relief is worse. Choosing a direction after seeing p-values turns the pre-specified test into a search.
 
-Same two tests on a model score: [Get started](../tutorials/get-started.md).
+To see the same two tests on a model score, work through [Get started](../tutorials/get-started.md).

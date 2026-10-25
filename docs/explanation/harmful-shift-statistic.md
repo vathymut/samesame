@@ -14,7 +14,7 @@ not from the p-values.
 
 ## Tail-focused separation
 
-Fix a threshold `t`. `FPR` is the share of source scores above `t`; `TPR` is
+Fix a threshold `t`. `FPR` (false positive rate) is the share of source scores above `t`; `TPR` (true positive rate) is
 the share of target scores above `t`. Sweep `t` from high to low to trace the
 ROC curve. Formally, for the recoded score `S`:
 
