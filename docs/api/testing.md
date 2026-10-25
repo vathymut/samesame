@@ -6,8 +6,9 @@ screen for rank-based separation — do target scores tend to rank above or
 below source scores? `test_harm` is a focused one-sided test for movement
 toward the score tail you declare harmful with `worse` before testing.
 
-Start unweighted. For guidance on which test to use, see
-[Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md). For the
+Start unweighted. Reach for weights only when poor overlap is a real
+concern — see [Weighting](weighting.md). For guidance on which test to use,
+see [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md). For the
 weighted-AUC statistic, see
 [How the harm test works](../explanation/harmful-shift-statistic.md).
 

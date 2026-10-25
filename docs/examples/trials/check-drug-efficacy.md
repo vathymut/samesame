@@ -13,7 +13,7 @@ for why the question matters.
 Consider **Bowl**, a cheaper treatment, against **Armanaleg**, the established
 standard, in this [SAS case study](https://support.sas.com/resources/papers/proceedings15/SAS1911-2015.pdf).
 Patients report relief on a 4-to-16 scale; higher scores are better. Bowl's
-mean sits below Armanaleg's (9.4 versus 10.1), but a mean gap alone does not show
+mean sits below Armanaleg's (9.4 versus 10.1), but a mean gap alone cannot show
 whether more patients landed at relief levels the standard rarely produces. With
 one score per patient and no model, the harm test asks that tail-focused
 question. Set `worse` from the score's meaning before looking at results.
@@ -75,8 +75,13 @@ and ROC intuition.
 
 The harm-test result (p=0.13) does not establish safety, equivalence, or
 noninferiority. With 28 versus 42 patients, the test may have limited power to
-detect small harms.
+detect small harms — absence of evidence is not evidence of absence.
 
-- **Declare direction in advance.** Here `worse="lower"` because lower relief is worse. Choosing a direction after seeing p-values turns the pre-specified test into a search.
+- **Declare the direction in advance.** Here `worse="lower"` because lower
+  relief is worse. Choosing a direction after seeing p-values turns the
+  pre-specified test into a search.
+- **Read the two tests together.** A quiet shift test plus a quiet harm test
+  still leaves small harms on the table at this sample size; a larger trial
+  could tell them apart.
 
 To see the same two tests on a model score, work through [Get started](../tutorials/get-started.md).

@@ -81,12 +81,12 @@ the score tested for harmful movement.
 
 ## Compare the three weighting methods
 
-Start from the unweighted result in the credit example. Compare all three
-weighting methods for both probability models, with `worse` and the random seed
-fixed. The code uses `shrinkage=0.5`, which blends raw importance weights
-(density ratios) toward uniform weights. `0` keeps the raw density ratio; `1`
-gives uniform weights, so no correction. Check effective sample size
-before lowering shrinkage.
+Start from the unweighted result in the credit example and compare all three
+weighting methods under both probability models, with `worse` and the random
+seed fixed. The code uses `shrinkage=0.5`, which blends raw importance weights
+(density ratios) halfway toward uniform weights. `0` keeps the raw density
+ratio; `1` is uniform weights, so no correction. Check effective sample size
+before lowering shrinkage toward `0`.
 
 ```python
 unweighted = ss.test_harm(
@@ -195,20 +195,20 @@ The HELOC split sets a low-risk source against a higher-risk target. Neither
 group is the natural reference for an overlap-adjusted comparison.
 The all-feature domain model uses the split variable directly, so it draws
 an extremely narrow common-support region. Excluding that feature still
-separates the groups but yields less concentrated weights. Report both
-settings to show sensitivity to the split variable. To keep weights
-independent of the split rule, prefer the model without it.
+separates the groups but yields less concentrated weights. Reporting both
+settings shows how sensitive the answer is to the split variable. To keep
+weights independent of the split rule, prefer the model without it.
 
 ## Interpret the comparison
 
-- After weighting, a changed p-value does not tell you whether thin-overlap
-  rows drove the unweighted result. Weight concentration
-  also changes precision; compare score distributions and ESS.
-- If harmful movement stays detectable under both domain-model
-  settings, the evidence persists across these two weighted
-  comparisons.
+- After weighting, a changed p-value alone does not tell you whether
+  thin-overlap rows drove the unweighted result. Weighting also changes
+  precision, so read score distributions and ESS alongside it.
+- When harmful movement stays detectable under both domain-model
+  settings, the evidence persists across these two weighted comparisons.
 - A low ESS means a few rows carry most of the weight. It does not
-  automatically invalidate the permutation p-value, but it calls for caution.
+  automatically invalidate the permutation p-value, but it calls for caution:
+  report ESS with each result.
 
 For the weighting API, see [Importance weights](../../api/weighting.md). For
 the statistic being tested, see [How the harm test works](../../explanation/harmful-shift-statistic.md).

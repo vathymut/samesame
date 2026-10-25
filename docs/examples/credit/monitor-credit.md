@@ -74,7 +74,7 @@ import samesame as ss
     [`LogitGap`](https://openreview.net/forum?id=FLdLPUqnsP) (Liang et al., 2025)
     measures how clearly the model favors one class over the other. A large gap
     means high confidence; a small gap means the model is undecided. Lower
-    confidence is harmful here, so we use `worse="lower"`.
+    confidence is the harmful direction here, so this tab uses `worse="lower"`.
 
     ```python
     --8<-- "examples/credit/_code/monitor_model_confidence_example.py:imports"
@@ -104,9 +104,9 @@ import samesame as ss
 
 === "Prediction error, labels needed"
 
-    Once labels arrive, prediction error (Brier) gives a post-outcome check. It
-    uses the same split and source-trained model as the other scores. Now that
-    labels are available, we can measure each prediction's error.
+    Once labels arrive, prediction error (Brier) gives the post-outcome check.
+    It uses the same split and source-trained model as the other scores. Now
+    that labels are available, each prediction's error can be measured directly.
 
     ```python
     y_deployment_binary = y_deployment.map({"Good": 0, "Bad": 1}).astype(int).values
@@ -129,8 +129,8 @@ import samesame as ss
 
 Predicted risk runs higher in target, while these tests find no evidence of
 lower confidence or higher prediction error. The split builds a riskier
-target group on purpose; it cannot show why risk differs or prove that model
-quality is unchanged.
+target group on purpose: it shows how the scores respond, not why risk
+differs, and it cannot prove model quality is unchanged.
 
 If the comparison is driven by applications in regions where the groups barely
 overlap, see [Weight for common support](weight-for-common-support.md).

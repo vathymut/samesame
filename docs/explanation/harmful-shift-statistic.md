@@ -14,9 +14,9 @@ not from the p-values.
 
 ## Tail-focused separation
 
-Fix a threshold `t`. `FPR` (false positive rate) is the share of source scores above `t`; `TPR` (true positive rate) is
-the share of target scores above `t`. Sweep `t` from high to low to trace the
-ROC curve. Formally, for the recoded score `S`:
+Fix a threshold `t`. `FPR` (false positive rate) is the share of source scores
+above `t`. `TPR` (true positive rate) is the share of target scores above `t`.
+Sweep `t` from high to low to trace the ROC curve. Formally, for the recoded score `S`:
 
 \[
 \operatorname{FPR}(t) = P(S > t \mid \text{source}),
@@ -40,8 +40,9 @@ the share of source scores at or below the threshold, the weight is largest
 where few source scores clear it. Target scores that enter this rare
 tail move `T` more than changes among values the source often produces.
 
-Compare `T` with its permutation null — the distribution from shuffling group
-labels — not with `0.5`, because the weights change the scale.
+Read `T` against its permutation null — the distribution from shuffling
+group labels — not against `0.5`. The weights change the scale, so `0.5`
+is no longer the chance baseline.
 
 ## Same samples, different question
 

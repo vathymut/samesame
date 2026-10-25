@@ -10,7 +10,7 @@ reveals.
 
 Tests of equal score distributions ask whether source and target match; they
 do not ask whether a difference matters. With enough observations,
-even a small, harmless difference yields a small p-value. If every
+even a small, harmless difference yields a small p-value. When every
 such alarm triggers retraining, teams spend effort without improving
 outcomes. Polyzotis et al. (2019) put it directly: distribution tests at
 ML scale are "too sensitive and also uninformative." The harm test takes a
@@ -36,9 +36,9 @@ prove that target is fine.
 
 ## What that focus costs
 
-`test_shift` uses ROC AUC to test whether a randomly chosen target score tends
-to rank above a randomly chosen source score more or less often than
-chance. It is not an omnibus test: distributions can differ in shape while
+`test_shift` uses ROC AUC: it tests whether a randomly chosen target score
+tends to rank above a randomly chosen source score more or less often than
+chance. It is not an omnibus test — distributions can differ in shape while
 their AUC stays at chance (`0.5`).
 `test_harm` gives more weight to thresholds the source rarely exceeds. The
 ROC form is in [How the harm test works](harmful-shift-statistic.md). That
@@ -57,11 +57,11 @@ separately: a detectable shift is not automatically harmful.
   of business impact.
 
 See [How the harm test works](harmful-shift-statistic.md) for the ROC
-derivation, [Get started](../examples/tutorials/get-started.md) for the
-two-test workflow, [Is the new drug good enough?](../examples/trials/check-drug-efficacy.md)
-for the same question with no model, and
-[Monitor a credit model](../examples/credit/monitor-credit.md) for risk,
-confidence, and error side by side.
+derivation. For the two-test workflow, see
+[Get started](../examples/tutorials/get-started.md); for the same question
+with no model, see [Is the new drug good enough?](../examples/trials/check-drug-efficacy.md);
+for risk, confidence, and error side by side, see
+[Monitor a credit model](../examples/credit/monitor-credit.md).
 
 ## References
 

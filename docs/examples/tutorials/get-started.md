@@ -80,10 +80,11 @@ first-feature shift built into the example.
 
 ### 4. Did it get worse?
 
-Here the domain score measures group membership, not outcome quality:
-higher means a row looks more like target. Use `worse="higher"` only if
-target-like rows count as harm in your setting. This example shows how
-the test works; domain probability is not a general harm score.
+This step shows the mechanics of `test_harm` on the domain score from step 2.
+Here that score measures group membership, not outcome quality: higher means
+a row looks more like target. So `worse="higher"` marks target-like rows as
+the tail of interest for this demonstration only — it does not make domain
+probability a general harm score.
 
 ```python
 harm = ss.test_harm(
@@ -96,7 +97,7 @@ print(f"Harm p-value: {harm.pvalue:.4f}")  # → 0.0002
 ```
 
 The small p-value is evidence that target scores crowd the high tail more
-than source scores do. It signals a membership shift, not worse outcomes on its own.
+than source scores do. It signals a membership shift — not worse outcomes.
 
 ### 5. Use a score tied to your outcome
 
@@ -130,9 +131,9 @@ harmful direction.
 
 ## Recap
 
-Use `test_shift` to test for rank-based separation in either direction. Use
-`test_harm` to test movement toward the harmful tail declared before testing.
-Rank-based separation alone is not evidence of harm.
+Use `test_shift` to screen for rank-based separation in either direction. Use
+`test_harm` to test movement toward the harmful tail you declared before testing.
+Separation alone is not evidence of harm.
 
 Next:
 

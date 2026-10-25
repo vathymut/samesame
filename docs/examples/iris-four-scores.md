@@ -45,5 +45,5 @@ misses them.
 `test_shift` detects rank-based score separation, not harm.
 The random-split flag and the quiet density test on hard inliers show why no
 single score sees the whole shift. Choose a score tied to the harm you care
-about and declare `worse` before testing. Then run `test_shift` for rank
+about, declare `worse` before testing, then run `test_shift` for rank
 separation separately from `test_harm` for movement toward the harmful tail.
