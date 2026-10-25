@@ -1,6 +1,6 @@
 # How the harm test works
 
-## Why a separate test
+## Why a separate harm test
 
 An observed score shift may be harmless. This page explains `test_harm`, which
 compares a reference group (`source`) with a group under review (`target`). See
@@ -38,7 +38,7 @@ T = \int \operatorname{TPR}(t)\,[1-\operatorname{FPR}(t)]^2\,
 `T` is the weighted AUC reported by `test_harm`. Since `1 - FPR(t)` is
 the share of source scores at or below the threshold, the weight is largest
 where few source scores clear it. Target scores that enter this rare
-tail move `T` more than changes among values the source often produces.
+tail move `T` more than shifts where source scores are common.
 
 Read `T` against its permutation null — the distribution from shuffling
 group labels — not against `0.5`. The weights change the scale, so `0.5`

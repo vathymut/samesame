@@ -75,7 +75,7 @@ print(f"Shift p-value: {shift.pvalue:.4f}")  # → 0.0002
 ```
 
 A small p-value means the observed separation would be unusual if source and
-target labels were unrelated to the pooled scores. Here it reflects the
+target labels were interchangeable. Here it reflects the
 first-feature shift built into the example.
 
 ### 4. Did it get worse?

@@ -75,7 +75,7 @@ extreme probabilities. Excluding it gives more overlap and lifts the
 target effective sample size. The classifier still separates the groups
 well.
 
-Keep these domain probabilities apart from `train_risk` and
+Keep these domain probabilities separate from `train_risk` and
 `deployment_risk`. Use them to build the weights. Predicted risk stays
 the score tested for harmful movement.
 

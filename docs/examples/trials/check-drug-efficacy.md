@@ -5,8 +5,8 @@ or better-tolerated treatment need not beat the standard — but it should not
 leave patients markedly worse off.
 
 `test_harm` asks a related question: is there evidence of adverse shift? It is
-not a clinical noninferiority test. It sets no prespecified harm margin and
-assumes no score distribution (Kamulete, 2022). See [Are you OK?
+not a clinical noninferiority test. It makes no assumption about the score's
+distribution and sets no prespecified harm margin (Kamulete, 2022). See [Are you OK?
 Test for harmful (adverse) shift](https://vathymut.org/posts/2023-01-03-are-you-ok/)
 for why the question matters.
 

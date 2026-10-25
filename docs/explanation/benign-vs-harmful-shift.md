@@ -22,8 +22,8 @@ narrower view: it tests movement toward a tail you declared harmful before testi
 target has not moved farther into the harmful tail.
 It does not test whether source and target score distributions are identical
 (Kamulete, 2022). The question recalls clinical noninferiority, but
-the test is not a clinical noninferiority test. It assumes no score
-distribution and sets no prespecified harm margin.
+the test is not a clinical noninferiority test. It makes no assumption
+about the score's distribution and sets no prespecified harm margin.
 
 Pick one score — risk, error, confidence, or outlier score — and declare
 which direction is worse before testing. Higher risk is
@@ -42,7 +42,7 @@ chance. It is not an omnibus test — distributions can differ in shape while
 their AUC stays at chance (`0.5`).
 `test_harm` gives more weight to thresholds the source rarely exceeds. The
 ROC form is in [How the harm test works](harmful-shift-statistic.md). That
-focus is the point — and the trade-off. A tail test can miss a shift outside
+focus is the trade-off. A tail test can miss a shift outside
 the harmful tail, including one you still care about. Run the two tests
 separately: a detectable shift is not automatically harmful.
 
@@ -53,7 +53,7 @@ separately: a detectable shift is not automatically harmful.
   the harmful tail warrants action.
 - Both hold scores fixed and permute group labels. A small p-value means the
   observed statistic would be unusual if source and target labels were
-  interchangeable — that is, unrelated to the pooled scores. It is not a measure
+  interchangeable. It is not a measure
   of business impact.
 
 See [How the harm test works](harmful-shift-statistic.md) for the ROC
