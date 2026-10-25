@@ -8,28 +8,28 @@ and **target** (current deployment). The raw feature space is often too
 large to interpret and labels can arrive late; a single score gives each
 row one number to monitor.
 
-Two questions, two tests. :mod:`samesame.shift` separates them so they are
-not conflated:
+Two questions, two tests. :mod:`samesame.shift` keeps them separate so they are not
+conflated:
 
 * ``test_shift`` — two-sided ROC AUC test for rank-based separation between
-  groups (``0.5`` is chance); it does not detect every distribution change.
+  groups (``0.5`` is chance); it does not catch every shape change.
 * ``test_harm(..., worse=...)`` — focused, one-sided test for
   movement toward the tail you declare harmful (weighted AUC
   ``∫ TPR·(1−FPR)² dFPR``).
 
 When poor feature overlap is a real concern, :mod:`samesame.weights`
-reframes the comparison around common support — the regions represented by
+reframes the comparison around common support — the regions shared by
 both groups — via :func:`samesame.weights.domain_weights` or an explicit
 :class:`samesame.weights.ImportanceWeights`. Weighting changes which
 observations count more; it does not create information where groups do not
 overlap.
 
-Workflow: (1) choose one score per observation, using out-of-sample scores
+Workflow: (1) choose one score per observation, scoring out of sample
 if it comes from a fitted model; (2) test for rank-based separation with
 ``test_shift``; (3) test movement toward the declared harmful tail with
 ``test_harm`` and ``worse``; (4) reweight only if poor overlap is a real
 concern. A small p-value is evidence against label
-exchangeability — not business impact, causality, or the probability the null
+exchangeability — not business impact, causality, or the chance the null
 is true.
 
 Public surface is :mod:`samesame.shift` and :mod:`samesame.weights`; start

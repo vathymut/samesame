@@ -3,10 +3,10 @@ Common support, not just common samples — importance weights for overlap.
 
 Compare one interpretable score per observation between **source**
 (reference) and **target** (current deployment). An unweighted comparison
-describes the full samples, including regions seen by only one group.
-That is right when those regions belong in the question you are asking.
-When the groups barely overlap, a few observations from the fringes can
-dominate the statistic even though the data say little about the other
+covers the full samples, including regions seen by only one group.
+Keep that scope when those regions belong in the question you ask.
+When the groups barely overlap, a few fringe rows can dominate
+the statistic even though the data say little about the other
 group's behaviour there.
 
 Weighting reframes the question to **common support** — the regions of

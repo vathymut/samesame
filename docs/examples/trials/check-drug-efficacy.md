@@ -1,26 +1,26 @@
 # Is the new drug good enough?
 
-In a clinical trial, “good enough” often means noninferior. A cheaper, faster,
-or better-tolerated treatment need not beat the standard, but it should not
-leave patients meaningfully worse off.
+In a clinical trial, "good enough" often means noninferior. A cheaper, faster,
+or better-tolerated treatment need not beat the standard — but it should not
+leave patients markedly worse off.
 
 `test_harm` asks a related question: is there evidence of adverse shift? It is
 not a clinical noninferiority test. It sets no prespecified harm margin and
-assumes no particular score distribution (Kamulete, 2022). See [Are you OK?
+assumes no score distribution (Kamulete, 2022). See [Are you OK?
 Test for harmful (adverse) shift](https://vathymut.org/posts/2023-01-03-are-you-ok/)
-for the motivation behind the question.
+for why the question matters.
 
 Consider **Bowl**, a cheaper treatment, against **Armanaleg**, the established
 standard, in this [SAS case study](https://support.sas.com/resources/papers/proceedings15/SAS1911-2015.pdf).
 Patients report relief on a 4-to-16 scale; higher scores are better. Bowl's
-mean is lower than Armanaleg's (9.4 versus 10.1), but that alone does not show
-whether more patients had relief levels the standard rarely produces. With
+mean sits below Armanaleg's (9.4 versus 10.1), but a mean gap alone does not show
+whether more patients landed at relief levels the standard rarely produces. With
 one score per patient and no model, the harm test asks that tail-focused
 question. Set `worse` from the score's meaning before looking at results.
 
 ## The data
 
-Load the 70 patient-level relief scores and split them into the reference (`source`) and challenger (`target`) samples. The first 28 observations are Armanaleg; the remaining 42 are Bowl.
+Load the 70 patient-level relief scores and split them into the reference (`source`) and challenger (`target`) samples. The first 28 scores are Armanaleg; the remaining 42 are Bowl.
 
 ```python
 import numpy as np
@@ -54,20 +54,20 @@ print(f"Harm p-value:   {harm.pvalue:.4f}")     # → 0.1319
 
 The two tests answer different questions:
 
-- `test_shift` (p=0.25) tests for rank-based separation between the source
+- `test_shift` (p=0.25) tests for rank-based separation of the source
   and target scores.
 - `test_harm` (p=0.13) tests for movement toward the harmful, low-relief tail.
 
 Neither result gives strong evidence against its null. For `test_shift`, the
-null is that source and target labels are unrelated to the scores; for
-`test_harm`, it is no adverse shift in the declared direction.
+null says source and target labels are unrelated to the scores; for
+`test_harm`, it says no adverse shift in the declared direction.
 
-The result is consistent with the case study’s parametric conclusion (“not
-appreciably worse”). This nonparametric test uses only 70 patients; non-rejection
+The outcome matches the case study's parametric conclusion ("not
+appreciably worse"). This nonparametric check uses only 70 patients; not rejecting
 does not establish noninferiority.
 
-The statistic gives more weight to thresholds that Armanaleg rarely crosses,
-so differences in territory common to both groups count less. See [How the
+The statistic gives more weight to thresholds Armanaleg rarely crosses,
+so differences in regions both groups share count for less. See [How the
 harm test works](../../explanation/harmful-shift-statistic.md) for the formula
 and ROC intuition.
 

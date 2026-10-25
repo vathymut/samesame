@@ -10,16 +10,16 @@
 Choose **one score you care about** for each observation: risk, error,
 confidence, an outlier score, or the outcome itself. Compare **source**, the
 reference sample (often training data or a past deployment), with **target**,
-the sample under review (often a current deployment). Use a model score while
-labels are delayed. When the outcome is available, use it as the score.
+the sample under review (often the current deployment). Score with a model
+while labels are delayed. Once outcomes arrive, score with the outcome itself.
 
 Two questions, two tests:
 
-- **Do scores separate the groups?** `ss.test_shift` — a two-sided ROC AUC test
-  of whether target scores tend to be higher or lower than source scores. It can
-  miss changes in distribution shape that do not affect this ranking.
-- **Got worse?** `ss.test_harm(..., worse="higher")` — focused one-sided test
-  toward the tail you declare harmful *in advance*.
+- **Did the scores shift?** `ss.test_shift` — a two-sided ROC AUC test
+  of whether target scores tend to rank above or below source scores. It is
+  not an omnibus test: some shape changes leave this ranking pattern unchanged.
+- **Did it get worse?** `ss.test_harm(..., worse="higher")` — a focused
+  one-sided test toward the tail you declare harmful *before testing*.
 
 ## Installation
 
@@ -46,9 +46,12 @@ print(f"Shift p-value: {shift.pvalue:.4f}")  # → 0.0002
 print(f"Harm  p-value: {harm.pvalue:.4f}")   # → 0.0001
 ```
 
-Both p-values are small. In this draw the target moved up, which is the direction marked harmful.
+Both p-values are small. Target moved up, and up is the direction you marked
+harmful before testing — so the shift test flags movement, and the harm test
+flags movement toward harm.
 
-> Pick the score from meaning, not p-values. If it comes from a fitted model, generate it out of sample.
+> Pick the score from its meaning, not from p-values. If a fitted model
+> produced it, score each row out of sample.
 
 ## Where next
 

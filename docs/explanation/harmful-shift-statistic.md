@@ -7,16 +7,16 @@ compares a reference group (`source`) with a group under review (`target`). See
 [Benign vs harmful shift](benign-vs-harmful-shift.md) for the null of no adverse
 shift and guidance on which test to use.
 
-For this derivation, recode the score so larger values mean more harm. If
+First recode the score so larger values mean more harm. If
 lower values are worse, pass `worse="lower"`; the test flips the sign before
 applying the same statistic. Choose the direction from the score's meaning,
-not from the p-value.
+not from the p-values.
 
 ## Tail-focused separation
 
-For the recoded score `S` and threshold `t`, define the false-positive rate
-(`FPR`, the share of source scores above `t`) and true-positive rate (`TPR`,
-the share of target scores above `t`):
+Fix a threshold `t`. `FPR` is the share of source scores above `t`; `TPR` is
+the share of target scores above `t`. Sweep `t` from high to low to trace the
+ROC curve. Formally, for the recoded score `S`:
 
 \[
 \operatorname{FPR}(t) = P(S > t \mid \text{source}),
@@ -37,11 +37,11 @@ T = \int \operatorname{TPR}(t)\,[1-\operatorname{FPR}(t)]^2\,
 
 `T` is the weighted AUC reported by `test_harm`. Since `1 - FPR(t)` is
 the share of source scores at or below the threshold, the weight is largest
-where few source observations exceed it. Target scores that enter this rare
-tail affect `T` more than changes among values the source often produces.
+where few source scores clear it. Target scores that enter this rare
+tail move `T` more than changes among values the source often produces.
 
-Compare `T` with its permutation null—the distribution from shuffling group
-labels—not with `0.5`, because the weights change the scale.
+Compare `T` with its permutation null — the distribution from shuffling group
+labels — not with `0.5`, because the weights change the scale.
 
 ## Same samples, different question
 

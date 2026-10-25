@@ -1,16 +1,16 @@
 # Monitor a credit model
 
-A score shift does not, by itself, tell you whether outcomes worsened. Imagine a lender whose model was trained on low-risk applicants. A new partner channel or a changing market brings in riskier applicants. The model keeps scoring applications. A rise in predicted risk could mean the pool is riskier, the model performs worse on it, or both.
+A score shift alone does not tell you whether outcomes got worse. Picture a lender whose model learned on low-risk applicants. A new partner channel or a changing market brings in riskier applicants. The model keeps scoring. Predicted risk rises — but is the pool riskier, the model less accurate on it, or both?
 
 ## The dataset
 
 HELOC means **home equity line of credit**: a revolving credit line secured by
-the borrower's home. This FICO Explainable AI Challenge dataset contains
+the borrower's home. This FICO Explainable AI Challenge data set holds
 anonymized credit-bureau features. It also records whether an account went
 90 days past due, or worse, in its first 24 months.
 
-The model estimates each applicant's probability of that outcome (**default
-probability**). A group's mean predicted probability is its **model-implied
+The model estimates each applicant's chance of that outcome (**default
+probability**). A group's mean predicted chance is its **model-implied
 bad rate**.
 The example loads 9,871 applications from [OpenML](https://openml.org/search?type=data&sort=runs&id=45554&status=active)
 (`data_id=45554`) with `fetch_openml`.
@@ -18,8 +18,8 @@ The example loads 9,871 applications from [OpenML](https://openml.org/search?typ
 ## The split
 
 We split applications at **63** on `ExternalRiskEstimate`, following Gardner
-et al. (2023). Higher values indicate safer applicants. Here, `source` is the
-lower-risk reference group used to train the model; `target` is a simulated
+et al. (2023). Higher values mark safer applicants. Here `source` is the
+lower-risk reference group the model trained on; `target` is a simulated
 deployment of higher-risk applicants:
 
 - **Source:** 7,683 applications above 63, the low-risk book, with a 43.5% observed bad rate.
@@ -33,9 +33,8 @@ The code below creates these source and target samples:
 
 ## Scores
 
-With source and target defined, compare three scores. They are not
-interchangeable: each answers a different question and becomes available at a
-different time.
+With source and target set, compare three scores. They answer different
+questions and arrive at different times — they are not interchangeable.
 
 | Score | Requires labels? | Harmful direction | `worse` | When it helps |
 |--------|-------------------|-------------------|---------|---------------|
@@ -56,7 +55,7 @@ import samesame as ss
 
 === "Risk, no labels needed"
 
-    Start with predicted risk when the model output already represents harm. `P(default)` is directly tied to the outcome: larger means more harm, so use `worse="higher"`.
+    Start with predicted risk when the model output already represents harm. `P(default)` is tied to the outcome directly: larger means more harm, so use `worse="higher"`.
 
     ```python
     harm = ss.test_harm(
@@ -100,8 +99,8 @@ import samesame as ss
     "How risky does the model think this applicant is?" `LogitGap` asks, "How
     sure is the model?" Target predictions are both riskier and more confident.
     The test finds no evidence of a harmful confidence drop. Higher confidence
-    alone does not mean the model is safer; confidence adds a separate dimension
-    to risk.
+    alone does not mean the model is safer; confidence adds a separate view
+    on risk.
 
 === "Prediction error, labels needed"
 
@@ -128,9 +127,9 @@ import samesame as ss
 
 ## Wrap up
 
-Predicted risk is higher in target, while these tests find no evidence of
-lower confidence or higher prediction error. The split deliberately selects
-a riskier target group; it cannot show why risk differs or prove that model
+Predicted risk runs higher in target, while these tests find no evidence of
+lower confidence or higher prediction error. The split builds a riskier
+target group on purpose; it cannot show why risk differs or prove that model
 quality is unchanged.
 
 If the comparison is driven by applications in regions where the groups barely

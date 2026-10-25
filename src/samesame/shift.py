@@ -8,20 +8,20 @@ deployment). The raw feature space is often too large to interpret and
 labels can arrive late; a single score gives each row one number to
 monitor.
 
-Both tests keep scores — and any importance weights — fixed and shuffle
+Both tests hold scores — and any importance weights — fixed and shuffle
 group labels. A small p-value is evidence against label exchangeability
-— not business impact, causality, or the probability the null is true.
+— not business impact, causality, or the chance the null is true.
 
 Two questions, two tests — use them separately so they are not
 conflated:
 
 * :func:`test_shift` — two-sided ROC AUC test for rank-based separation.
-  Do scores tend to rank one group above the other? ``0.5`` is chance; this
-  is not a test for every possible difference in distribution shape.
+  Do target scores tend to rank above or below source scores? ``0.5`` is
+  chance; this is not a test for every shape change.
 * :func:`test_harm` — focused, one-sided tail test. After
   orienting the score so larger means worse, does target put more mass
   beyond thresholds that source rarely exceeds? Reports the weighted AUC
-  ``∫ TPR·(1−FPR)² dFPR`` of Kamulete (2022) that emphasizes that
+  ``∫ TPR·(1−FPR)² dFPR`` of Kamulete (2022) that leans on that
   harmful tail.
 
 Start unweighted. Reach for :mod:`samesame.weights` only when poor

@@ -1,13 +1,12 @@
 # Get started
 
-This tutorial uses one score per observation to ask two questions: *do the
-groups separate by score?* and *does target move toward the tail you marked
-harmful?*
+This tutorial uses one score per observation to ask two questions: *did the
+scores shift?* and *did target move toward the tail you marked harmful?*
 
 ## Prerequisites
 
 - Python 3.12+ with `numpy`, `scipy`, `scikit-learn`, and `samesame` installed.
-- Basic familiarity with p-values. You do not need to know classifiers; the
+- Basic familiarity with p-values. No classifier background needed; the
   tutorial explains why each row must be scored out of sample.
 
 --8<-- "snippets/source-target.txt"
@@ -17,7 +16,7 @@ harmful?*
 ### 1. Create source and target
 
 Draw a reference sample (`source`) and a sample from the population you are
-checking (`target`). The reference is usually training data or a past
+checking (`target`). The reference is often training data or a past
 deployment.
 
 ```python
@@ -34,11 +33,11 @@ gives the classifier one clear signal to detect.
 
 ### 2. Score out of sample
 
-Score each row out of sample: the model must not have been fit on that row.
-In-sample predictions can exaggerate source-target separation.
+Score each row out of sample: the model must not have seen that row during
+fitting. In-sample scores can exaggerate source-target separation.
 
-Here, a domain classifier estimates `P(target|x)`, the probability that a row
-belongs to target. Its probabilities show how target-like each row appears.
+Here, a domain classifier estimates `P(target|x)`, the chance a row
+belongs to target. Its output shows how target-like each row looks.
 For background on classifier-based two-sample tests, see
 [In gentle praise of classifier tests](https://vathymut.org/posts/2022-01-22-in-gentle-praise-of-modern-tests/).
 
@@ -62,10 +61,10 @@ domain_prob = cross_val_predict(
     finer p-value resolution, especially below `0.001`. See
     [Shift testing](../../api/testing.md) for details.
 
-### 3. Do the scores separate?
+### 3. Did the scores shift?
 
-Test whether the domain score separates source from target. Because we
-introduced a difference in the first feature, expect clear separation:
+Test whether the domain score separates source from target. Because the
+first feature shifts between groups, expect clear separation:
 
 ```python
 import samesame as ss
@@ -76,14 +75,14 @@ print(f"Shift p-value: {shift.pvalue:.4f}")  # → 0.0002
 ```
 
 A small p-value means the observed separation would be unusual if source and
-target labels were unrelated to the pooled scores. Here, it reflects the
-first-feature difference we built in.
+target labels were unrelated to the pooled scores. Here it reflects the
+first-feature shift built into the example.
 
 ### 4. Did it get worse?
 
-Here, the domain probability measures group membership, not outcome quality:
-higher values mean a row looks more like target. Use `worse="higher"` only if
-target-like observations are harmful in your setting. This example shows how
+Here the domain score measures group membership, not outcome quality:
+higher means a row looks more like target. Use `worse="higher"` only if
+target-like rows count as harm in your setting. This example shows how
 the test works; domain probability is not a general harm score.
 
 ```python
@@ -96,12 +95,12 @@ harm = ss.test_harm(
 print(f"Harm p-value: {harm.pvalue:.4f}")  # → 0.0002
 ```
 
-The small p-value is evidence that target scores appear more often in the high
-tail. It signals a membership shift, not worse outcomes on its own.
+The small p-value is evidence that target scores crowd the high tail more
+than source scores do. It signals a membership shift, not worse outcomes on its own.
 
 ### 5. Use a score tied to your outcome
 
-For a real harm analysis, choose a score tied to your outcome—such as risk,
+For a real harm analysis, choose a score tied to your outcome — such as risk,
 error, confidence, or quality. Use the table to match that score to its
 harmful direction.
 
@@ -133,7 +132,7 @@ harmful direction.
 
 Use `test_shift` to test for rank-based separation in either direction. Use
 `test_harm` to test movement toward the harmful tail declared before testing.
-Rank-based separation is not, by itself, evidence of harm.
+Rank-based separation alone is not evidence of harm.
 
 Next:
 

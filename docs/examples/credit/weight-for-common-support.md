@@ -1,22 +1,22 @@
 # Weight for common support
 
-This tutorial continues [Monitor a credit model](monitor-credit.md). Its
-unweighted harm test found evidence of movement toward higher predicted risk.
-It gives every application equal weight, including observations in regions
-with little overlap.
+This tutorial builds on [Monitor a credit model](monitor-credit.md). Its
+unweighted harm test found movement toward higher predicted risk.
+Every observation counted the same, including rows in regions with
+little overlap.
 
-**Common support** is the part of feature space—the combinations of feature
-values—where both groups have observations.
-Here we ask whether the harmful shift remains when we give less weight to
-observations in regions poorly represented by the other group.
+**Common support** is the part of feature space — the combinations of feature
+values — where both groups have observations.
+Here we ask whether the harmful shift persists when rows in thinly shared
+regions count for less.
 
 The three methods change who gets down-weighted:
 
 | Method | What it changes | When to use it |
 |--------|-----------------|----------------|
-| **Source-weighted** | Reweights source toward target; target stays unchanged. | Source has observations in regions with little target overlap. |
-| **Target-weighted** | Reweights target toward source; source stays unchanged. | Target has observations in regions with little source overlap. |
-| **Common-support** | Reweights both groups toward their mutual support. | Both groups have observations in regions with little overlap. |
+| **Source-weighted** | Reweights source toward target; target stays as is. | Source holds rows in regions with little target overlap. |
+| **Target-weighted** | Reweights target toward source; source stays as is. | Target holds rows in regions with little source overlap. |
+| **Common-support** | Reweights both groups toward their shared ground. | Both groups hold rows in thinly shared regions. |
 
 ## Prerequisites
 
@@ -33,11 +33,11 @@ The complete standalone script is
 
 ## Estimate domain probabilities
 
-First, estimate each application's probability of belonging to the target
-group with a domain classifier. `CalibratedClassifierCV` calibrates the random
-forest's probabilities so they better match observed frequencies. The call to
-`cross_val_predict` gives each row a probability from a model that did not
-train on that row.
+First, estimate each applicant's chance of belonging to the target
+group with a domain classifier. `CalibratedClassifierCV` adjusts the random
+forest's probabilities so they track observed frequencies. The
+`cross_val_predict` call scores each row with a model that did not
+see that row.
 
 Because `ExternalRiskEstimate` defines the split, compare domain probabilities
 with that feature included and excluded. With it, the domain model can use the
@@ -58,7 +58,7 @@ The table compares the two domain models. ROC AUC (area under the receiver
 operating characteristic curve) shows how well each separates source from
 target: `0.5` is chance; values farther from `0.5` mean stronger separation.
 Effective sample size (ESS) summarizes weight concentration. Compare it with
-the group's sample size: a lower `ESS/n` means a few observations carry more
+the group size: a low `ESS/n` means a few rows carry most of the
 weight.
 
 | Metric | All features | Excluding split feature |
@@ -70,22 +70,22 @@ weight.
 | Common-support target ESS | 23 | 856 |
 | Common-support p-value | 0.0019 | 0.0001 |
 
-Including the split feature produces almost perfect domain separation and very
-extreme probabilities. Excluding it produces more overlap and raises the
-target's effective sample size. The classifier still separates the groups
+Including the split feature yields near-perfect domain separation and very
+extreme probabilities. Excluding it gives more overlap and lifts the
+target effective sample size. The classifier still separates the groups
 well.
 
-Keep these domain probabilities separate from `train_risk` and
-`deployment_risk`. Use them to build the weights. Predicted risk remains
+Keep these domain probabilities apart from `train_risk` and
+`deployment_risk`. Use them to build the weights. Predicted risk stays
 the score tested for harmful movement.
 
 ## Compare the three weighting methods
 
-Start with the unweighted result from the credit example. Compare all three
+Start from the unweighted result in the credit example. Compare all three
 weighting methods for both probability models, with `worse` and the random seed
 fixed. The code uses `shrinkage=0.5`, which blends raw importance weights
-(density ratios) toward uniform weights. `0` uses the raw density ratio; `1`
-gives uniform weights, so there is no correction. Check effective sample size
+(density ratios) toward uniform weights. `0` keeps the raw density ratio; `1`
+gives uniform weights, so no correction. Check effective sample size
 before lowering shrinkage.
 
 ```python
@@ -138,11 +138,11 @@ Target-weighted: p-value 0.0001
 Common-support: p-value 0.0001
 ```
 
-The harmful shift remains detectable under all three methods and both
-domain-model specifications. With all features, common-support weighting gives
+The harmful shift stays detectable under all three methods and both
+domain-model settings. With all features, common-support weighting gives
 a less extreme p-value and highly concentrated target weights. Excluding the
 split feature raises target ESS and lowers the p-value. The smaller p-value
-does not, by itself, mean the shift is larger.
+alone does not mean the shift is larger.
 
 ## Check effective sample size
 
@@ -185,29 +185,29 @@ common-support: ESS source 2988/7683, target 856/2188
 ```
 
 Source-weighting leaves target ESS at `n`; target-weighting leaves source ESS
-at `n`; common-support weighting reduces ESS in both groups. The target ESS is
-`23/2188` with the split feature and `856/2188` without it, showing how strongly
-the feature concentrates target weights. Report ESS alongside each result.
+at `n`; common-support weighting lowers ESS in both groups. Target ESS is
+`23/2188` with the split feature and `856/2188` without it, showing how
+strongly the feature concentrates target weights. Report ESS with each result.
 
 ## Choose the method for this comparison
 
-The HELOC split creates a low-risk source and a higher-risk target. Neither
-group is automatically the right reference for an overlap-adjusted comparison.
-The all-feature domain model uses the split variable directly, so it estimates
+The HELOC split sets a low-risk source against a higher-risk target. Neither
+group is the natural reference for an overlap-adjusted comparison.
+The all-feature domain model uses the split variable directly, so it draws
 an extremely narrow common-support region. Excluding that feature still
-separates the groups but produces less concentrated weights. Report both
-specifications to show sensitivity to the split variable. If you want weights
-independent of the split rule, prefer the excluded-feature model.
+separates the groups but yields less concentrated weights. Report both
+settings to show sensitivity to the split variable. To keep weights
+independent of the split rule, prefer the model without it.
 
 ## Interpret the comparison
 
-- After weighting, a different p-value does not tell you whether some
-  low-overlap observations drove the unweighted result. Weight concentration
+- After weighting, a changed p-value does not tell you whether thin-overlap
+  rows drove the unweighted result. Weight concentration
   also changes precision; compare score distributions and ESS.
-- If harmful movement remains detectable under both domain-model
-  specifications, there is evidence it persists across these two weighted
+- If harmful movement stays detectable under both domain-model
+  settings, the evidence persists across these two weighted
   comparisons.
-- A low ESS means a few observations carry much of the weight. It does not
+- A low ESS means a few rows carry most of the weight. It does not
   automatically invalidate the permutation p-value, but it calls for caution.
 
 For the weighting API, see [Importance weights](../../api/weighting.md). For
