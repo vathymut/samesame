@@ -17,8 +17,8 @@ itself.
 Two questions, two tests:
 
 - **Did the scores shift?** `ss.test_shift` — a two-sided ROC AUC test
-  of whether target scores tend to rank above or below source scores. It is
-  not an omnibus test: some shape changes leave this ranking pattern unchanged.
+  of whether target scores tend to rank above or below source scores. It
+  checks ranking only: some shape changes leave this pattern unchanged.
 - **Did it get worse?** `ss.test_harm(..., worse="higher")` — a focused
   one-sided test toward the tail you declare harmful *before testing*.
 
@@ -48,7 +48,7 @@ print(f"Harm  p-value: {harm.pvalue:.4f}")   # → 0.0001
 ```
 
 Both p-values are small. Target moved up, and up is the direction you marked
-harmful before testing — so the shift test flags rank separation, and the
+harmful before testing — the shift test flags rank separation, and the
 harm test flags movement toward that harmful tail.
 
 > Pick the score from its meaning, not from p-values. If a fitted model

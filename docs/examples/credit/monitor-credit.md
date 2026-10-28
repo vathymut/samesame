@@ -35,6 +35,7 @@ The code below creates these source and target samples:
 
 With source and target set, compare three scores. They answer different
 questions and arrive at different times — they are not interchangeable.
+`train_risk` below is the source score and `deployment_risk` is the target score.
 
 | Score | Requires labels? | Harmful direction | `worse` | When it helps |
 |--------|-------------------|-------------------|---------|---------------|

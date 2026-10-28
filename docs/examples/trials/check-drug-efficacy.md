@@ -14,7 +14,7 @@ Consider **Bowl**, a cheaper treatment, against **Armanaleg**, the established
 standard, in this [SAS case study](https://support.sas.com/resources/papers/proceedings15/SAS1911-2015.pdf).
 Patients report relief on a 4-to-16 scale; higher scores are better. Bowl's
 mean sits below Armanaleg's (9.4 versus 10.1), but a mean gap alone cannot show
-whether more patients landed at relief levels the standard rarely produces. With
+whether more Bowl patients landed at low relief levels Armanaleg rarely shows. With
 one score per patient and no model, the harm test asks that tail-focused
 question. Set `worse` from the score's meaning before looking at results.
 
@@ -59,23 +59,23 @@ The two tests answer different questions:
 - `test_harm` (p=0.13) tests for movement toward the harmful, low-relief tail.
 
 Neither result gives strong evidence against its null. For `test_shift`, the
-null says source and target labels are unrelated to the scores; for
+null says source and target labels are interchangeable; for
 `test_harm`, it says no adverse shift in the declared direction.
 
 The outcome matches the case study's parametric conclusion ("not
-appreciably worse"). This nonparametric check uses only 70 patients; not rejecting
-does not establish noninferiority.
+appreciably worse"). This nonparametric check uses only 70 patients; a quiet
+result does not prove noninferiority.
 
 The statistic gives more weight to thresholds Armanaleg rarely crosses,
 so differences in regions both groups share count for less. See [How the
 harm test works](../../explanation/harmful-shift-statistic.md) for the formula
 and ROC intuition.
 
-## What the non-rejection means
+## What a quiet result means
 
-The harm-test result (p=0.13) does not establish safety, equivalence, or
-noninferiority. With 28 versus 42 patients, the test may have limited power to
-detect small harms — absence of evidence is not evidence of absence.
+The harm-test result (p=0.13) does not show safety, equivalence, or
+noninferiority. With 28 versus 42 patients, the test may miss small
+harms — absence of evidence is not evidence of absence.
 
 - **Declare the direction in advance.** Here `worse="lower"` because lower
   relief is worse. Choosing a direction after seeing p-values turns the

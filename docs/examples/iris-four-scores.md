@@ -4,8 +4,8 @@
 > shifts* (UAI). Plots, splits, and score definitions are in the R vignette
 > [A 10-minute Crash Course](https://vathymut.github.io/dsos/articles/motivation.html).
 
-Two source-target splits, read through four scores. All four scores
-point higher-is-worse; for domain probability that means "more
+Two source-target splits, judged through four scores. All four scores
+use higher-is-worse; for domain probability that means "more
 target-like," not harmful on its own.
 
 ## The setup

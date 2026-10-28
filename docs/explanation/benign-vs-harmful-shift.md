@@ -3,8 +3,9 @@
 A difference between the score distributions of the reference group (`source`)
 and the group under review (`target`) can be detectable without being harmful.
 Monitoring often needs a narrower question: did a score tied to the outcome
-move in the direction you marked harmful? One score can miss a change another
-reveals.
+move in the direction you marked harmful? No single score sees the whole
+shift — one score can miss a change another catches (see [Four scores,
+two splits](../examples/iris-four-scores.md)).
 
 ## Why equality tests can raise unhelpful alarms
 
@@ -21,9 +22,9 @@ narrower view: it tests movement toward a tail you declared harmful before testi
 `test_harm` tests the null of no adverse shift in the direction you declared:
 target has not moved farther into the harmful tail.
 It does not test whether source and target score distributions are identical
-(Kamulete, 2022). The question recalls clinical noninferiority, but
-the test is not a clinical noninferiority test. It makes no assumption
-about the score's distribution and sets no prespecified harm margin.
+(Kamulete, 2022). The question recalls clinical noninferiority, but it is not
+that test: it makes no assumption about the score's distribution and sets no
+prespecified harm margin.
 
 Pick one score — risk, error, confidence, or outlier score — and declare
 which direction is worse before testing. Higher risk is
@@ -49,8 +50,8 @@ separately: a detectable shift is not automatically harmful.
 ## How the two tests fit
 
 - Use `test_shift` as a two-sided screen for rank-based separation.
-- Use `test_harm` with a `worse` direction declared before testing when only movement toward
-  the harmful tail warrants action.
+- Use `test_harm` when only movement toward the harmful tail warrants action.
+  Declare the `worse` direction before testing.
 - Both hold scores fixed and permute group labels. A small p-value means the
   observed statistic would be unusual if source and target labels were
   interchangeable. It is not a measure

@@ -37,8 +37,9 @@ T = \int \operatorname{TPR}(t)\,[1-\operatorname{FPR}(t)]^2\,
 
 `T` is the weighted AUC reported by `test_harm`. Since `1 - FPR(t)` is
 the share of source scores at or below the threshold, the weight is largest
-where few source scores clear it. Target scores that enter this rare
-tail move `T` more than shifts where source scores are common.
+where few source scores clear it — it is `1` where no source score clears
+the threshold and falls to `0` where all do. Target scores that enter this
+rare tail move `T` more than shifts where source scores are common.
 
 Read `T` against its permutation null — the distribution from shuffling
 group labels — not against `0.5`. The weights change the scale, so `0.5`
@@ -51,7 +52,7 @@ Both tests hold scores fixed and permute the source and target labels.
 separation. `test_harm` uses the tail-focused threshold weights above and a
 one-sided alternative.
 
-Signatures are in [Shift testing](../api/testing.md). A complete workflow
+Full signatures are in [Shift testing](../api/testing.md). A complete workflow
 is in [Get started](../examples/tutorials/get-started.md).
 
 ## Reference

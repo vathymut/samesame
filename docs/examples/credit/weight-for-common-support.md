@@ -6,9 +6,8 @@ Every observation counted the same, including rows in regions with
 little overlap.
 
 **Common support** is the part of feature space — the combinations of feature
-values — where both groups have observations.
-Here we ask whether the harmful shift persists when rows in thinly shared
-regions count for less.
+values — where both groups have observations. Here we ask whether the
+harmful shift persists when rows in thinly shared regions count for less.
 
 The three methods change who gets down-weighted:
 
@@ -192,12 +191,12 @@ strongly the feature concentrates target weights. Report ESS with each result.
 ## Choose the method for this comparison
 
 The HELOC split sets a low-risk source against a higher-risk target. Neither
-group is the natural reference for an overlap-adjusted comparison.
+group is the natural baseline for an overlap-adjusted comparison.
 The all-feature domain model uses the split variable directly, so it draws
-an extremely narrow common-support region. Excluding that feature still
-separates the groups but yields less concentrated weights. Reporting both
-settings shows how sensitive the answer is to the split variable. To keep
-weights independent of the split rule, prefer the model without it.
+a very narrow shared region. Excluding that feature still separates the groups
+but gives less concentrated weights. Reporting both settings shows how
+sensitive the answer is to the split variable. To keep weights independent
+of the split rule, prefer the model without it.
 
 ## Interpret the comparison
 

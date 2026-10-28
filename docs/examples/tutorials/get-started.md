@@ -16,8 +16,7 @@ scores shift?* and *did target move toward the tail you marked harmful?*
 ### 1. Create source and target
 
 Draw a reference sample (`source`) and a sample from the group under
-review (`target`). The reference is often training data or a past
-deployment.
+review (`target`).
 
 ```python
 import numpy as np
@@ -63,8 +62,8 @@ domain_prob = cross_val_predict(
 
 ### 3. Did the scores shift?
 
-Test whether the domain score separates source from target. Because the
-first feature shifts between groups, expect clear separation:
+Test whether the domain score separates source from target. The first
+feature shifts between groups, so expect clear separation:
 
 ```python
 import samesame as ss
@@ -81,9 +80,9 @@ first-feature shift built into the example.
 ### 4. Did it get worse?
 
 This step shows the mechanics of `test_harm` on the domain score from step 2.
-Here that score measures group membership, not outcome quality: higher means
-a row looks more like target. So `worse="higher"` marks target-like rows as
-the tail of interest for this demonstration only — it does not make domain
+Here that score measures membership, not outcome quality: higher means
+a row looks more like target. So `worse="higher"` marks target-like rows
+as the tail of interest for this demonstration only — it does not make domain
 probability a general harm score.
 
 ```python
