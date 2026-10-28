@@ -7,12 +7,7 @@
 
 > *Same, same but different...* — did it change, and did it get worse?
 
-Choose **one score you care about** for each observation: risk, error,
-confidence, an outlier score, or the outcome itself. Compare **source**, the
-reference sample (often training data or a past deployment), with **target**,
-the sample under review (often the current deployment). While labels are
-delayed, score with a model. Once outcomes arrive, score with the outcome
-itself.
+Pick **one score per observation** — risk, error, confidence, an outlier score, or the outcome itself. Compare **source**, the reference sample (often training data or a past deployment), with **target**, the sample under review (often the current deployment). While labels are delayed, score with a model. Once outcomes arrive, score with the outcome itself.
 
 Two questions, two tests:
 
@@ -47,9 +42,7 @@ print(f"Shift p-value: {shift.pvalue:.4f}")  # → 0.0002
 print(f"Harm  p-value: {harm.pvalue:.4f}")   # → 0.0001
 ```
 
-Both p-values are small. Target moved up, and up is the direction you marked
-harmful before testing — the shift test flags rank separation, and the
-harm test flags movement toward that harmful tail.
+Both p-values are small. You declared "up" harmful before testing: the shift test flags rank separation, the harm test flags movement toward that tail.
 
 > Pick the score from its meaning, not from p-values. If a fitted model
 > produced it, score each row out of sample.

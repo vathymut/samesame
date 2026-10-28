@@ -139,7 +139,7 @@ Common-support: p-value 0.0001
 
 The harmful shift stays detectable under all three methods and both
 domain-model settings. With all features, common-support weighting gives
-a less extreme p-value and highly concentrated target weights. Excluding the
+a larger p-value with highly concentrated target weights. Excluding the
 split feature raises target ESS and lowers the p-value. The smaller p-value
 alone does not mean the shift is larger.
 
@@ -204,7 +204,7 @@ of the split rule, prefer the model without it.
   thin-overlap rows drove the unweighted result. Weighting also changes
   precision, so read score distributions and ESS alongside it.
 - When harmful movement stays detectable under both domain-model
-  settings, the evidence persists across these two weighted comparisons.
+  settings, the finding holds under either overlap adjustment.
 - A low ESS means a few rows carry most of the weight. It does not
   automatically invalidate the permutation p-value, but it calls for caution:
   report ESS with each result.

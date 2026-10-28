@@ -43,8 +43,8 @@ chance. It is not an omnibus test — distributions can differ in shape while
 their AUC stays at chance (`0.5`).
 `test_harm` gives more weight to thresholds the source rarely exceeds. The
 ROC form is in [How the harm test works](harmful-shift-statistic.md). That
-focus is the trade-off. A tail test can miss a shift outside
-the harmful tail, including one you still care about. Run the two tests
+focus is the trade-off: a tail test can miss shifts elsewhere, including ones
+you still care about. Run the two tests
 separately: a detectable shift is not automatically harmful.
 
 ## How the two tests fit
@@ -54,8 +54,7 @@ separately: a detectable shift is not automatically harmful.
   Declare the `worse` direction before testing.
 - Both hold scores fixed and permute group labels. A small p-value means the
   observed statistic would be unusual if source and target labels were
-  interchangeable. It is not a measure
-  of business impact.
+  interchangeable — not a measure of business impact.
 
 See [How the harm test works](harmful-shift-statistic.md) for the ROC
 derivation. For the two-test workflow, see

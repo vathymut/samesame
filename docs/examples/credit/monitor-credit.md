@@ -43,8 +43,6 @@ questions and arrive at different times — they are not interchangeable.
 | Confidence (`LogitGap`) | No | Lower certainty | `lower` | Early warning before labels arrive |
 | Prediction error (Brier) | Yes | Larger error | `higher` | Post-outcome accuracy check |
 
-Use predicted risk when the model output already represents harm, confidence for an early warning while labels are delayed, and prediction error for the clearest post-outcome check.
-
 The score examples build on the same model and out-of-sample predictions:
 
 ```python
@@ -67,7 +65,7 @@ import samesame as ss
     ```
 
     The test finds evidence of movement toward higher risk. Mean predicted
-    risk—the model-implied bad rate—rises from about 44% in source to 73% in
+    risk (the model-implied bad rate) rises from about 44% in source to 73% in
     target.
 
 === "Confidence score, no labels needed"
@@ -99,9 +97,8 @@ import samesame as ss
     Default probability and confidence answer different questions. The first asks,
     "How risky does the model think this applicant is?" `LogitGap` asks, "How
     sure is the model?" Target predictions are both riskier and more confident.
-    The test finds no evidence of a harmful confidence drop. Higher confidence
-    alone does not mean the model is safer; confidence adds a separate view
-    on risk.
+    The test finds no evidence of a harmful confidence drop: higher confidence
+    alone does not mean safer predictions.
 
 === "Prediction error, labels needed"
 
@@ -122,16 +119,15 @@ import samesame as ss
     ```
 
     Brier score asks whether those probabilities were accurate once outcomes
-    arrived. With `p=1.0000`, we do not reject the null of no harmful increase
-    in prediction error. Risk rises on this split, but the test finds no
-    evidence of a harmful error increase.
+    arrived. With `p=1.0000`, there is no evidence of a harmful error
+    increase: predicted risk runs higher on this split, but errors do not.
 
 ## Wrap up
 
 Predicted risk runs higher in target, while these tests find no evidence of
-lower confidence or higher prediction error. The split builds a riskier
-target group on purpose: it shows how the scores respond, not why risk
-differs, and it cannot prove model quality is unchanged.
+lower confidence or higher prediction error. The split is riskier on purpose:
+it shows how each score responds, not why risk differs, and it cannot certify
+model quality.
 
 If the comparison is driven by applications in regions where the groups barely
 overlap, see [Weight for common support](weight-for-common-support.md).

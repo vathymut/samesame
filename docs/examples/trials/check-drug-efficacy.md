@@ -81,7 +81,7 @@ harms — absence of evidence is not evidence of absence.
   relief is worse. Choosing a direction after seeing p-values turns the
   pre-specified test into a search.
 - **Read the two tests together.** A quiet shift test plus a quiet harm test
-  still leaves small harms on the table at this sample size; a larger trial
+  can still miss small harms at this sample size; a larger trial
   could tell them apart.
 
 To see the same two tests on a model score, work through [Get started](../tutorials/get-started.md).

@@ -1,7 +1,7 @@
 # Get started
 
 This tutorial uses one score per observation to ask two questions: *did the
-scores shift?* and *did target move toward the tail you marked harmful?*
+scores shift?* and *did target move toward the harmful tail?*
 
 ## Prerequisites
 
@@ -33,7 +33,7 @@ gives the classifier one clear signal to detect.
 ### 2. Score out of sample
 
 Score each row out of sample: the model must not have seen that row during
-fitting. In-sample scores can exaggerate source-target separation.
+fitting. In-sample scores can exaggerate separation.
 
 Here, a domain classifier estimates `P(target|x)`, the chance a row
 belongs to target. Its output shows how target-like each row looks.
@@ -73,17 +73,16 @@ shift = ss.test_shift(source=source_scores, target=target_scores, rng=rng)
 print(f"Shift p-value: {shift.pvalue:.4f}")  # → 0.0002
 ```
 
-A small p-value means the observed separation would be unusual if source and
+A small p-value means the observed rank separation would be unusual if source and
 target labels were interchangeable. Here it reflects the
 first-feature shift built into the example.
 
 ### 4. Did it get worse?
 
-This step shows the mechanics of `test_harm` on the domain score from step 2.
-Here that score measures membership, not outcome quality: higher means
-a row looks more like target. So `worse="higher"` marks target-like rows
-as the tail of interest for this demonstration only — it does not make domain
-probability a general harm score.
+This step uses the domain score from step 2 to show the mechanics. Here that
+score measures membership — higher means a row looks more target-like — so
+`worse="higher"` marks the target-like tail for this demonstration only. It
+does not make domain probability a general harm score.
 
 ```python
 harm = ss.test_harm(
@@ -101,7 +100,7 @@ than source scores do. It signals a membership shift — not worse outcomes.
 ### 5. Use a score tied to your outcome
 
 For a real harm analysis, choose a score tied to your outcome — such as risk,
-error, confidence, or quality. Use the table to match that score to its
+error, confidence, or outlier score. Use the table to match that score to its
 harmful direction.
 
 --8<-- "snippets/worse-declaration.txt"

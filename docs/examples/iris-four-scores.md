@@ -4,9 +4,9 @@
 > shifts* (UAI). Plots, splits, and score definitions are in the R vignette
 > [A 10-minute Crash Course](https://vathymut.github.io/dsos/articles/motivation.html).
 
-Two source-target splits, judged through four scores. All four scores
-use higher-is-worse; for domain probability that means "more
-target-like," not harmful on its own.
+Two source-target splits, compared through four scores — all read as
+higher-is-worse. For the domain score that means "more target-like,"
+not harmful on its own.
 
 ## The setup
 
@@ -43,7 +43,7 @@ misses them.
 ## Takeaway for `samesame`
 
 `test_shift` detects rank-based score separation, not harm.
-The random-split flag and the quiet density test on hard inliers show why no
+The random-split flag and the quiet density test on the dense split show why no
 single score sees the whole shift. Choose a score tied to the harm you care
 about, declare `worse` before testing, then run `test_shift` for rank
 separation separately from `test_harm` for movement toward the harmful tail.
