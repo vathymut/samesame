@@ -149,10 +149,8 @@ samesame.model_selection.test_model_lift(
 ) -> SubgroupResult
 ```
 
-**Returns** a `SubgroupResult`:
+**Returns** a `TestResult`:
 - `.pvalue` — between 0 and 1. If < 0.05, strong evidence the estimator predicts treatment benefit better than the reference.
-- `.statistic` — the aggregate test statistic value before p-value conversion.
-- `.null_distribution` — split-wise statistics before aggregation (for researchers).
 
 ---
 
@@ -174,15 +172,7 @@ samesame.model_selection.test_model_lift(
 
 ### Result Type
 
-`SubgroupResult` (extends `TestResult`):
-
-```python
-@dataclass(frozen=True)
-class SubgroupResult(TestResult):
-    null_distribution: NDArray[np.float64]
-```
-
-`TestResult` provides `.statistic: float` and `.pvalue: float`. `SubgroupResult` is shared with `samesame.subgroup`, but its final home should be chosen only once both modules exist as real callers.
+Reuses `TestResult` (`TestResult(pvalue: float)`) from `samesame.shift`.
 
 ---
 

@@ -33,7 +33,7 @@ gives the classifier one clear signal to detect.
 ### 2. Score out of sample
 
 Score each row out of sample: the model must not have seen that row during
-fitting. In-sample scores can exaggerate separation.
+fitting. In-sample scores can exaggerate discrimination.
 
 Here, a domain classifier estimates `P(target|x)`, the chance a row
 belongs to target. Its output shows how target-like each row looks.
@@ -50,62 +50,42 @@ domain_prob = cross_val_predict(
 )[:, 1]
 ```
 
-??? note "Honest and reproducible scores"
-    `samesame` only sees the scores you pass in.
-
-    --8<-- "snippets/honest-scores.txt"
-
-    Pass `rng=np.random.default_rng(12345)` for reproducible p-values. The
-    default is `n_resamples=9999`; use `999` while exploring and `19999` for
-    finer p-value resolution, especially below `0.001`. See
-    [Shift testing](../../api/testing.md) for details.
+??? note "Honest scores"
+    --8<-- "snippets/out-of-sample-warning.txt"
 
 ### 3. Did the scores shift?
 
-Test whether the domain score separates source from target. The first
-feature shifts between groups, so expect clear separation:
+Test whether the domain score discriminates between source and target. The first
+feature shifts between groups, so expect clear discrimination:
 
 ```python
 import samesame as ss
 source_scores = domain_prob[labels == 0]
 target_scores = domain_prob[labels == 1]
-shift = ss.test_shift(source=source_scores, target=target_scores, rng=rng)
-print(f"Shift p-value: {shift.pvalue:.4f}")  # → 0.0002
+shift = ss.shift_pvalue(source=source_scores, target=target_scores, rng=rng)
+print(f"Shift p-value: {shift:.4f}")  # → 0.0002
 ```
 
-A small p-value means the observed rank separation would be unusual if source and
+A small p-value means the observed rank differences would be unusual if source and
 target labels were interchangeable. Here it reflects the
 first-feature shift built into the example.
 
 ### 4. Did it get worse?
 
-This step uses the domain score from step 2 to show the mechanics. Here that
-score measures membership — higher means a row looks more target-like — so
-`worse="higher"` marks the target-like tail for this demonstration only. It
-does not make domain probability a general harm score.
+The domain score `P(target|x)` only tells us the groups differ — not whether
+outcomes got worse. To test for harm, pass a score tied to your outcome — such
+as risk, error, confidence, or an outlier score — to `harm_pvalue`.
 
-```python
-harm = ss.test_harm(
-    source=source_scores,
-    target=target_scores,
-    worse="higher",
-    rng=rng,
-)
-print(f"Harm p-value: {harm.pvalue:.4f}")  # → 0.0002
-```
+`harm_pvalue` tests one-sided movement toward higher scores, so orient the
+score from its meaning before testing (negating when lower values mean worse
+outcomes):
 
-The small p-value is evidence that target scores crowd the high tail more
-than source scores do. It signals a membership shift — not worse outcomes.
-
-### 5. Use a score tied to your outcome
-
-For a real harm analysis, choose a score tied to your outcome — such as risk,
-error, confidence, or outlier score. Use the table to match that score to its
-harmful direction.
-
---8<-- "snippets/worse-declaration.txt"
-
---8<-- "snippets/worse-table.txt"
+| Score | Requires labels? | Harmful direction | Pass to `harm_pvalue` | When it helps |
+|-------|------------------|-------------------|-----------------------|---------------|
+| Predicted risk | No | Higher risk | `score` | The output itself represents harm |
+| Confidence (`LogitGap`) | No | Lower certainty | `-score` | Early warning before labels arrive |
+| Outlier score (atypicality) | No | Higher atypicality | `score` | Flag unfamiliar inputs relative to source |
+| Prediction error (Brier, log loss) | Yes | Larger error | `score` | Post-outcome accuracy check |
 
 === "Higher is worse (risk, error)"
 
@@ -113,8 +93,8 @@ harmful direction.
     rng = np.random.default_rng(12345)
     source_risk = rng.normal(loc=0.20, scale=0.07, size=400)
     target_risk = rng.normal(loc=0.28, scale=0.07, size=400)  # shift up: harmful
-    harm = ss.test_harm(source=source_risk, target=target_risk, worse="higher", rng=rng)
-    print(f"Harm p={harm.pvalue:.4f}")  # → 0.0001
+    harm = ss.harm_pvalue(source=source_risk, target=target_risk, rng=rng)
+    print(f"Harm p={harm:.4f}")  # → 0.0001
     ```
 
 === "Lower is worse (confidence)"
@@ -123,15 +103,15 @@ harmful direction.
     rng = np.random.default_rng(12345)
     source_quality = rng.normal(loc=0.80, scale=0.07, size=400)
     target_quality = rng.normal(loc=0.72, scale=0.07, size=400)  # shift down: harmful
-    harm = ss.test_harm(source=source_quality, target=target_quality, worse="lower", rng=rng)
-    print(f"Harm p={harm.pvalue:.4f}")  # → 0.0001
+    harm = ss.harm_pvalue(source=-source_quality, target=-target_quality, rng=rng)
+    print(f"Harm p={harm:.4f}")  # → 0.0001
     ```
 
 ## Recap
 
-Use `test_shift` to screen for rank-based separation in either direction. Use
-`test_harm` to test movement toward the harmful tail you declared before testing.
-Separation alone is not evidence of harm.
+Use `shift_pvalue` to screen for rank-based discrimination in either direction. Use
+`harm_pvalue` to test movement toward the harmful tail you oriented before
+testing. Discrimination alone is not evidence of harm.
 
 Next:
 

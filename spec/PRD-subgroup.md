@@ -146,10 +146,8 @@ samesame.subgroup.test_subgroup_effect(
 ) -> SubgroupResult
 ```
 
-**Returns** a `SubgroupResult`:
+**Returns** a `TestResult`:
 - `.pvalue` — between 0 and 1. If < 0.05, strong evidence of real crossover subgroups.
-- `.statistic` — the aggregate test statistic value before p-value conversion.
-- `.null_distribution` — split-wise statistics before aggregation (for researchers).
 
 ---
 
@@ -170,15 +168,7 @@ samesame.subgroup.test_subgroup_effect(
 
 ### Result Type
 
-`SubgroupResult` (extends `TestResult`):
-
-```python
-@dataclass(frozen=True)
-class SubgroupResult(TestResult):
-    null_distribution: NDArray[np.float64]
-```
-
-`TestResult` provides `.statistic: float` and `.pvalue: float`. `SubgroupResult` is shared with `samesame.model_selection`, but its final home should be chosen only once both modules exist as real callers.
+Reuses `TestResult` (`TestResult(pvalue: float)`) from `samesame.shift`.
 
 ---
 

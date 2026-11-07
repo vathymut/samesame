@@ -1,325 +1,173 @@
 from __future__ import annotations
 
 import inspect
-from dataclasses import FrozenInstanceError
+from typing import cast
 
 import numpy as np
 import pytest
 
 import samesame as ss
-from samesame import shift
-from samesame.shift import HarmfulShiftResult, ShiftResult
-from samesame.weights import ImportanceWeights, domain_weights
 
 
-def test_root_exports() -> None:
-    assert ss.test_shift is shift.test_shift
-    assert ss.test_harm is shift.test_harm
-    assert ss.domain_weights is domain_weights
-    assert ss.ImportanceWeights is ImportanceWeights
-    assert ss.shift is shift
-    assert ss.weights is ss.weights
+def test_public_api_and_signatures() -> None:
     assert set(ss.__all__) == {
-        "EffectiveSampleSize",
-        "ImportanceWeights",
-        "ReweightMode",
-        "Worse",
-        "test_harm",
-        "test_shift",
         "domain_weights",
-        "shift",
-        "weights",
+        "ess",
+        "harm_pvalue",
+        "shift_pvalue",
     }
+    kw = inspect.Parameter.KEYWORD_ONLY
+    pos = inspect.Parameter.POSITIONAL_OR_KEYWORD
+    for fn in (ss.shift_pvalue, ss.harm_pvalue):
+        assert [
+            (p.name, p.kind) for p in inspect.signature(fn).parameters.values()
+        ] == [
+            ("source", pos),
+            ("target", pos),
+            ("n_resamples", kw),
+            ("rng", kw),
+            ("weights", kw),
+        ]
+    assert [
+        (p.name, p.kind)
+        for p in inspect.signature(ss.domain_weights).parameters.values()
+    ] == [
+        ("source", pos),
+        ("target", pos),
+        ("reweight", kw),
+        ("shrinkage", kw),
+    ]
+    assert [
+        (p.name, p.kind) for p in inspect.signature(ss.ess).parameters.values()
+    ] == [("weights", pos)]
 
 
-def test_detect_shift_signature_is_minimal() -> None:
-    params = set(inspect.signature(shift.test_shift).parameters)
-    assert params == {"source", "target", "n_resamples", "rng", "weights"}
+def test_shift_and_harm_behavior_and_weights() -> None:
+    rng = np.random.default_rng(321_654)
+    source = rng.normal(0.0, 1.0, size=300)
+    target = rng.normal(0.35, 1.0, size=300)
+    for fn in (ss.shift_pvalue, ss.harm_pvalue):
+        p = fn(source, target, rng=42, n_resamples=16)
+        assert isinstance(p, float) and 0.0 < p <= 1.0
+        assert p == fn(source, target, rng=np.random.default_rng(42), n_resamples=16)
 
+    conf_src = rng.normal(0.8, 0.08, size=250)
+    conf_tgt = rng.normal(0.55, 0.08, size=250)
+    assert ss.harm_pvalue(-conf_src, -conf_tgt, n_resamples=64, rng=42) < 0.05
+    assert ss.harm_pvalue(conf_src, conf_tgt, n_resamples=64, rng=42) == 1.0
+    assert ss.harm_pvalue(-conf_tgt, -conf_src, n_resamples=16, rng=42) == 1.0
 
-def test_detect_harm_signature_is_minimal() -> None:
-    params = set(inspect.signature(shift.test_harm).parameters)
-    assert params == {
-        "source",
-        "target",
-        "worse",
-        "n_resamples",
-        "rng",
-        "weights",
-    }
+    # Exact enumeration over all 6 permutations of 2 source vs 2 target scores
+    sep_src, sep_tgt = np.array([0.1, 0.2]), np.array([0.8, 0.9])
+    assert ss.shift_pvalue(sep_src, sep_tgt, n_resamples=100) == pytest.approx(2 / 6)
+    assert ss.harm_pvalue(sep_src, sep_tgt, n_resamples=100) == pytest.approx(1 / 6)
 
-
-def test_flat_harm_detection_matches_namespace(
-    confidence_samples: dict[str, np.ndarray],
-) -> None:
-    flat = ss.test_harm(
-        **confidence_samples,
-        worse="lower",
-        n_resamples=64,
+    overlap_src, overlap_tgt = np.array([0.1, 0.7]), np.array([0.3, 0.9])
+    interior_weights = (np.array([0.2, 1.8]), np.array([1.8, 0.2]))
+    assert ss.harm_pvalue(overlap_src, overlap_tgt, n_resamples=100) == pytest.approx(
+        3 / 6
     )
-    namespaced = shift.test_harm(
-        **confidence_samples,
-        worse="lower",
-        n_resamples=64,
+    assert ss.harm_pvalue(
+        overlap_src, overlap_tgt, n_resamples=100, weights=interior_weights
+    ) == pytest.approx(5 / 6)
+
+    s_grid = np.linspace(0.0, 1.0, 30)
+    t_grid = np.linspace(0.15, 1.15, 30)
+    uniform = (np.ones(30), np.ones(30))
+    skewed = ss.domain_weights(
+        np.linspace(0.05, 0.95, 30),
+        np.linspace(0.05, 0.95, 30),
+        shrinkage=0.0,
     )
-    assert flat.statistic == namespaced.statistic
-    assert flat.pvalue == namespaced.pvalue
-
-
-def test_signatures_take_positional_source_target() -> None:
-    shift_sig = inspect.signature(shift.test_shift)
-    harm_sig = inspect.signature(shift.test_harm)
-    assert (
-        shift_sig.parameters["source"].kind is inspect.Parameter.POSITIONAL_OR_KEYWORD
+    base_shift = ss.shift_pvalue(s_grid, t_grid, n_resamples=64, rng=42)
+    assert base_shift == ss.shift_pvalue(
+        s_grid, t_grid, n_resamples=64, rng=42, weights=uniform
     )
-    assert harm_sig.parameters["source"].kind is inspect.Parameter.POSITIONAL_OR_KEYWORD
-
-
-def test_detect_shift_returns_shift_result(
-    shift_samples: dict[str, np.ndarray],
-) -> None:
-    result = shift.test_shift(**shift_samples, n_resamples=64)
-    assert isinstance(result, ShiftResult)
-    assert isinstance(result.statistic, float)
-    assert 0.0 <= result.pvalue <= 1.0
-    assert result.null_distribution.shape == (64,)
-
-
-def test_detect_shift_accepts_positional_source_target(
-    shift_samples: dict[str, np.ndarray],
-) -> None:
-    result = shift.test_shift(shift_samples["source"], shift_samples["target"])
-    assert isinstance(result, ShiftResult)
-
-
-def test_results_are_frozen(shift_samples: dict[str, np.ndarray]) -> None:
-    result = shift.test_shift(**shift_samples, n_resamples=64)
-    with pytest.raises(FrozenInstanceError):
-        result.pvalue = 0.0  # type: ignore[misc]
-
-
-def test_detect_harmful_shift_requires_higher_is_worse(
-    confidence_samples: dict[str, np.ndarray],
-) -> None:
-    with pytest.raises(TypeError):
-        shift.test_harm(**confidence_samples)
-
-
-def test_detect_harmful_shift_accepts_higher_is_worse(
-    confidence_samples: dict[str, np.ndarray],
-) -> None:
-    result = shift.test_harm(
-        **confidence_samples,
-        worse="lower",
-        n_resamples=64,
+    assert base_shift != ss.shift_pvalue(
+        s_grid, t_grid, n_resamples=64, rng=42, weights=skewed
     )
-    assert isinstance(result, HarmfulShiftResult)
-    assert isinstance(result, ShiftResult)
-    assert result.worse == "lower"
 
-
-def test_detect_harm_rejects_non_bool_higher_is_worse(
-    confidence_samples: dict[str, np.ndarray],
-) -> None:
-    with pytest.raises(ValueError, match="worse must be"):
-        shift.test_harm(
-            **confidence_samples,
-            worse="sideways",  # type: ignore[arg-type]
-        )
-
-
-def test_detect_harm_handles_higher_is_better(
-    confidence_samples: dict[str, np.ndarray],
-) -> None:
-    primary = shift.test_harm(
-        **confidence_samples,
-        worse="lower",
-        n_resamples=64,
+    base_harm = ss.harm_pvalue(s_grid, t_grid, n_resamples=64, rng=42)
+    assert base_harm == ss.harm_pvalue(
+        s_grid, t_grid, n_resamples=64, rng=42, weights=uniform
     )
-    mirrored = shift.test_harm(
-        source=-confidence_samples["source"],
-        target=-confidence_samples["target"],
-        worse="higher",
-        n_resamples=64,
+    assert base_harm < ss.harm_pvalue(
+        s_grid, t_grid, n_resamples=64, rng=42, weights=skewed
     )
-    assert isinstance(primary, HarmfulShiftResult)
-    assert primary.worse == "lower"
-    assert np.isclose(primary.statistic, mirrored.statistic)
-    assert np.isclose(primary.pvalue, mirrored.pvalue)
 
 
-def test_shift_null_distribution_matches_n_resamples(
-    shift_samples: dict[str, np.ndarray],
-) -> None:
-    result = shift.test_shift(**shift_samples, n_resamples=99)
-    assert result.null_distribution.shape == (99,)
+def test_domain_weights_and_ess() -> None:
+    probs = (np.array([0.25, 0.4]), np.array([0.6, 0.75]))
+    w_src, w_tgt = ss.domain_weights(*probs, reweight="source")
+    assert np.allclose(w_src, [10 / 13, 16 / 13]) and np.allclose(w_tgt, [1.0, 1.0])
 
+    w_src, w_tgt = ss.domain_weights(*probs, reweight="target")
+    assert np.allclose(w_src, [1.0, 1.0]) and np.allclose(w_tgt, [16 / 13, 10 / 13])
 
-def test_shift_supports_explicit_weights(
-    shift_samples: dict[str, np.ndarray],
-) -> None:
-    source, target = shift_samples["source"], shift_samples["target"]
-    sample_weight = ImportanceWeights(
-        source=np.linspace(1.0, 3.0, len(source)),
-        target=np.linspace(1.0, 3.0, len(target)),
+    w_src, w_tgt = ss.domain_weights(*probs)
+    assert np.allclose(w_src, [10 / 13, 16 / 13])
+    assert np.allclose(w_tgt, [16 / 13, 10 / 13])
+    assert np.allclose([ss.ess(w_src), ss.ess(w_tgt)], (1.8989, 1.8989), atol=1e-4)
+
+    assert np.allclose(ss.domain_weights(*probs, shrinkage=1.0)[0], [1.0, 1.0])
+    assert np.allclose(ss.domain_weights(*probs, shrinkage=0.0)[0], [2 / 3, 4 / 3])
+
+    unequal_src, unequal_tgt = ss.domain_weights(
+        np.array([0.4, 0.5, 0.6]),
+        np.array([0.7]),
+        reweight="source",
+        shrinkage=0.0,
     )
-    base = shift.test_shift(**shift_samples, n_resamples=64)
-    weighted = shift.test_shift(**shift_samples, n_resamples=64, weights=sample_weight)
-    assert isinstance(weighted, ShiftResult)
-    assert base.statistic != weighted.statistic
+    assert np.allclose(unequal_src, np.array([2.0, 3.0, 4.5]) * (3 / 9.5))
+    assert np.isclose(unequal_tgt[0], 1.0)
+
+    bounded = ss.domain_weights(np.array([0.0, 0.5]), np.array([0.5, 1.0]))
+    assert np.allclose([ss.ess(w) for w in bounded], (1.0, 1.0), atol=1e-4)
+    assert ss.ess(np.array([2.0, 2.0])) == pytest.approx(2.0)
 
 
-def test_shift_rejects_wrong_length_importance_weights(
-    shift_samples: dict[str, np.ndarray],
-) -> None:
-    source, target = shift_samples["source"], shift_samples["target"]
-    sample_weight = ImportanceWeights(
-        source=np.ones(len(source) - 1),
-        target=np.ones(len(target)),
-    )
-    with pytest.raises(ValueError, match="weights.source has wrong length"):
-        shift.test_shift(**shift_samples, weights=sample_weight)
+def test_invalid_inputs() -> None:
+    source, target = np.array([0.1, 0.2, 0.3]), np.array([0.4, 0.5])
+    for fn in (ss.shift_pvalue, ss.harm_pvalue):
+        for w in (
+            (np.ones(2), np.ones(2)),
+            (np.ones(3), np.ones(1)),
+            (np.zeros(3), np.ones(2)),
+            (np.array([-1.0, 1.0, 1.0]), np.ones(2)),
+            (np.array([np.nan, 1.0, 1.0]), np.ones(2)),
+        ):
+            with pytest.raises(ValueError, match="weights"):
+                fn(source, target, weights=w)
+        for bad_n in (0, -1, 99.5):
+            with pytest.raises(ValueError, match="n_resamples"):
+                fn(source, target, n_resamples=cast(int, bad_n))
+        for bad_source in (np.array([0.1, np.nan, 0.3]), np.array([]), np.ones((2, 1))):
+            with pytest.raises(ValueError, match="non-empty finite 1-D arrays"):
+                fn(source=bad_source, target=target)
 
+    for bad_w in (
+        np.array([]),
+        np.zeros(2),
+        np.array([-1.0, 2.0]),
+        np.array([np.nan, 1.0]),
+        np.ones((2, 1)),
+    ):
+        with pytest.raises(ValueError, match="weights"):
+            ss.ess(bad_w)
 
-def test_shift_rejects_invalid_importance_weight_values(
-    shift_samples: dict[str, np.ndarray],
-) -> None:
-    source, target = shift_samples["source"], shift_samples["target"]
-    with pytest.raises(ValueError, match="weights.target must contain only finite"):
-        sample_weight = ImportanceWeights(
-            source=np.ones(len(source)),
-            target=np.full(len(target), np.inf),
-        )
-        shift.test_shift(**shift_samples, weights=sample_weight)
-
-
-def test_shift_rejects_non_finite_scores() -> None:
-    with pytest.raises(ValueError, match="source must contain only finite"):
-        shift.test_shift(
-            source=np.array([0.1, np.nan, 0.3]),
-            target=np.array([0.4, 0.5, 0.6]),
-        )
-
-
-def test_shift_supports_contextual_weights(
-    shift_samples: dict[str, np.ndarray],
-) -> None:
-    rng = np.random.default_rng(42)
-    source, target = shift_samples["source"], shift_samples["target"]
-    source_prob = rng.uniform(0.2, 0.5, size=len(source))
-    target_prob = rng.uniform(0.5, 0.8, size=len(target))
-    weights = domain_weights(source=source_prob, target=target_prob, reweight="source")
-    base = shift.test_shift(**shift_samples, n_resamples=64)
-    contextual = shift.test_shift(**shift_samples, n_resamples=64, weights=weights)
-    assert isinstance(contextual, ShiftResult)
-    assert base.statistic != contextual.statistic
-
-
-def test_detect_harm_has_no_posterior_fields(
-    confidence_samples: dict[str, np.ndarray],
-) -> None:
-    result = shift.test_harm(
-        **confidence_samples,
-        worse="lower",
-        n_resamples=64,
-        rng=np.random.default_rng(0),
-    )
-    assert isinstance(result, HarmfulShiftResult)
-    assert not hasattr(result, "posterior")
-    assert not hasattr(result, "bayes_factor")
-
-
-def test_harm_detection_supports_importance_weights(
-    confidence_samples: dict[str, np.ndarray],
-) -> None:
-    rng = np.random.default_rng(99)
-    source, target = confidence_samples["source"], confidence_samples["target"]
-    source_prob = rng.uniform(0.2, 0.5, size=len(source))
-    target_prob = rng.uniform(0.5, 0.8, size=len(target))
-    weights = domain_weights(source=source_prob, target=target_prob, reweight="target")
-    base = shift.test_harm(**confidence_samples, worse="lower", n_resamples=64)
-    contextual = shift.test_harm(
-        **confidence_samples,
-        worse="lower",
-        n_resamples=64,
-        weights=weights,
-    )
-    assert isinstance(contextual, HarmfulShiftResult)
-    assert base.statistic != contextual.statistic
-
-
-def test_shift_result_repr_omits_null_distribution(
-    shift_samples: dict[str, np.ndarray],
-) -> None:
-    result = shift.test_shift(**shift_samples, n_resamples=64)
-    rendered = repr(result)
-    assert "null_distribution" not in rendered
-    assert "ShiftResult(" in rendered
-    assert "statistic=" in rendered
-    assert "pvalue=" in rendered
-
-
-def test_harm_result_repr_includes_higher_is_worse(
-    confidence_samples: dict[str, np.ndarray],
-) -> None:
-    result = shift.test_harm(
-        **confidence_samples,
-        worse="higher",
-        n_resamples=64,
-    )
-    assert "worse='higher'" in repr(result)
-
-
-def test_rng_accepts_integer_seed(shift_samples: dict[str, np.ndarray]) -> None:
-    # int seeds are a delightful UX — they must be accepted and reproducible
-    r1 = shift.test_shift(**shift_samples, rng=42, n_resamples=64)
-    r2 = shift.test_shift(**shift_samples, rng=42, n_resamples=64)
-    assert r1.statistic == r2.statistic
-    assert r1.pvalue == r2.pvalue
-    assert np.array_equal(r1.null_distribution, r2.null_distribution)
-
-
-def test_rng_rejects_invalid_type(shift_samples: dict[str, np.ndarray]) -> None:
-    with pytest.raises(TypeError, match="rng must be"):
-        shift.test_shift(**shift_samples, rng="bad")  # type: ignore[arg-type]
-
-
-def test_results_do_not_expose_significant_method(
-    shift_samples: dict[str, np.ndarray],
-) -> None:
-    result = shift.test_shift(**shift_samples, n_resamples=64)
-    assert not hasattr(result, "significant")
-
-
-def test_shift_rejects_non_positive_n_resamples(
-    shift_samples: dict[str, np.ndarray],
-) -> None:
-    with pytest.raises(ValueError, match="n_resamples must be"):
-        shift.test_shift(**shift_samples, n_resamples=0)
-    with pytest.raises(ValueError, match="n_resamples must be"):
-        shift.test_harm(**shift_samples, worse="higher", n_resamples=-1)
-
-
-def test_shift_rejects_empty_scores() -> None:
-    with pytest.raises(ValueError, match="source must not be empty"):
-        shift.test_shift(source=np.array([]), target=np.array([0.5]))
-
-
-def test_shift_rejects_non_numeric_scores() -> None:
-    with pytest.raises(ValueError, match="source must be a one-dimensional numeric"):
-        shift.test_shift(source=np.array(["a", "b"]), target=np.array([0.5, 0.6]))
-
-
-def test_importance_weights_repr_truncates_long_arrays() -> None:
-    weights = ImportanceWeights(source=np.ones(300), target=np.ones(300))
-    rendered = repr(weights)
-    assert "ImportanceWeights(" in rendered
-    assert "..." in rendered
-    assert len(rendered) < 200
-
-
-def test_importance_weights_repr_shows_short_arrays_fully() -> None:
-    weights = ImportanceWeights(source=np.array([1.0, 2.0]), target=np.array([1.0]))
-    rendered = repr(weights)
-    assert "[0.66666667 1.33333333]" in rendered
-    assert "[1.]" in rendered
+    valid = np.array([0.5, 0.5])
+    for bad_prob in (
+        np.array([-0.1, 0.5]),
+        np.array([0.5, 1.1]),
+        np.array([0.5, np.nan]),
+        np.array([0.5, np.inf]),
+        np.ones((2, 2)) * 0.5,
+        np.array([]),
+    ):
+        with pytest.raises(ValueError, match="non-empty 1-D arrays in"):
+            ss.domain_weights(bad_prob, valid)
+    for bad_shrinkage in (-0.1, 1.1, np.nan, np.inf):
+        with pytest.raises(ValueError, match="shrinkage in"):
+            ss.domain_weights(valid, valid, shrinkage=bad_shrinkage)
+    with pytest.raises(ValueError, match="reweight in"):
+        ss.domain_weights(valid, valid, reweight="not-a-mode")  # type: ignore

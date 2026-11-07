@@ -4,7 +4,7 @@ In a clinical trial, "good enough" often means noninferior. A cheaper, faster,
 or better-tolerated treatment need not beat the standard — but it should not
 leave patients markedly worse off.
 
-`test_harm` asks a related question: is there evidence of adverse shift? It is
+`harm_pvalue` asks a related question: is there evidence of adverse shift? It is
 not a clinical noninferiority test. It makes no assumption about the score's
 distribution and sets no prespecified harm margin (Kamulete, 2022). See [Are you OK?
 Test for harmful (adverse) shift](https://vathymut.org/posts/2023-01-03-are-you-ok/)
@@ -16,7 +16,7 @@ Patients report relief on a 4-to-16 scale; higher scores are better. Bowl's
 mean sits below Armanaleg's (9.4 versus 10.1), but a mean gap alone cannot show
 whether more Bowl patients landed at low relief levels Armanaleg rarely shows. With
 one score per patient and no model, the harm test asks that tail-focused
-question. Set `worse` from the score's meaning before looking at results.
+question. Orient the score from its meaning before looking at results.
 
 ## The data
 
@@ -36,7 +36,7 @@ relief = np.array([float(s) for s in datalines])
 armanaleg, bowl = relief[:28], relief[28:]  # source: standard, target: challenger
 ```
 
-Higher relief is better, so lower scores are harmful. Use `worse="lower"`.
+Higher relief is better, so lower scores are harmful. Negate the scores (`-armanaleg`, `-bowl`) before calling `harm_pvalue` so larger values represent more harm.
 
 ## Run the two tests
 
@@ -44,44 +44,28 @@ Higher relief is better, so lower scores are harmful. Use `worse="lower"`.
 import samesame as ss
 
 rng = np.random.default_rng(12345)
-shift = ss.test_shift(source=armanaleg, target=bowl, rng=rng)
-print(f"Shift p-value:  {shift.pvalue:.4f}")    # → 0.2548
+shift = ss.shift_pvalue(source=armanaleg, target=bowl, rng=rng)
+print(f"Shift p-value:  {shift:.4f}")    # → 0.2548
 
 rng = np.random.default_rng(12345)
-harm = ss.test_harm(source=armanaleg, target=bowl, worse="lower", rng=rng)
-print(f"Harm p-value:   {harm.pvalue:.4f}")     # → 0.1319
+harm = ss.harm_pvalue(source=-armanaleg, target=-bowl, rng=rng)
+print(f"Harm p-value:   {harm:.4f}")     # → 0.1441
 ```
 
-The two tests answer different questions:
+The two tests answer different questions under the same permutation null
+(that `armanaleg` and `bowl` labels are interchangeable):
 
-- `test_shift` (p=0.25) tests for rank-based separation of the source
-  and target scores.
-- `test_harm` (p=0.13) tests for movement toward the harmful, low-relief tail.
+- `shift_pvalue` (`p = 0.25`) checks for two-sided rank discrimination across
+  the full relief scale.
+- `harm_pvalue` (`p = 0.14`) checks for one-sided movement into the low-relief
+  tail, weighting thresholds that Armanaleg rarely falls below more heavily
+  (see [How the harm test works](../../explanation/harmful-shift-statistic.md)).
 
-Neither result gives strong evidence against its null. For `test_shift`, the
-null says source and target labels are interchangeable; for
-`test_harm`, it says no adverse shift in the declared direction.
+Neither test gives strong evidence against the null, matching the SAS case
+study's parametric conclusion that relief under Bowl is *"not appreciably
+worse than that of Armanaleg."* Still, failing to reject on 28 versus 42
+patients is not proof of equivalence or safety — at this sample size, the
+tests have limited power against modest harms.
 
-The outcome matches the case study's parametric conclusion ("not
-appreciably worse"). This nonparametric check uses only 70 patients; a quiet
-result does not prove noninferiority.
-
-The statistic gives more weight to thresholds Armanaleg rarely crosses,
-so differences in regions both groups share count for less. See [How the
-harm test works](../../explanation/harmful-shift-statistic.md) for the formula
-and ROC intuition.
-
-## What a quiet result means
-
-The harm-test result (p=0.13) does not show safety, equivalence, or
-noninferiority. With 28 versus 42 patients, the test may miss small
-harms — absence of evidence is not evidence of absence.
-
-- **Declare the direction in advance.** Here `worse="lower"` because lower
-  relief is worse. Choosing a direction after seeing p-values turns the
-  pre-specified test into a search.
-- **Read the two tests together.** A quiet shift test plus a quiet harm test
-  can still miss small harms at this sample size; a larger trial
-  could tell them apart.
-
-To see the same two tests on a model score, work through [Get started](../tutorials/get-started.md).
+To see the same two tests on a model score, work through
+[Get started](../tutorials/get-started.md).

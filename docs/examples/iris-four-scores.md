@@ -14,12 +14,12 @@ The iris data split two ways: by random sampling, and by keeping only the
 densest region as an in-distribution test set. Each split is judged with
 four scores:
 
-- domain-classifier probability, for source-target separation;
+- domain-classifier probability, for source-target discrimination;
 - density-based outlier score from an isolation forest;
 - residual error from out-of-bag random-forest predictions; and
 - prediction uncertainty, the standard error of the mean prediction.
 
-The domain score tracks group separation. The other three track
+The domain score tracks group discrimination. The other three track
 possible harm. Results use `s = −log2(p)`. An `s` of `k` means `p = 2⁻ᵏ` —
 like `k` heads in a row from a fair coin.
 
@@ -42,8 +42,9 @@ misses them.
 
 ## Takeaway for `samesame`
 
-`test_shift` detects rank-based score separation, not harm.
+`shift_pvalue` detects rank-based score discrimination, not harm.
 The random-split flag and the quiet density test on the dense split show why no
 single score sees the whole shift. Choose a score tied to the harm you care
-about, declare `worse` before testing, then run `test_shift` for rank
-separation separately from `test_harm` for movement toward the harmful tail.
+about, orient it before testing, then run `shift_pvalue` for rank
+discrimination separately from `harm_pvalue` for movement toward the harmful
+tail.

@@ -1,55 +1,60 @@
 <!-- markdownlint-disable MD041 MD033 -->
 # samesame
 
+[![PyPI](https://img.shields.io/pypi/v/samesame.svg)](https://pypi.org/project/samesame/)
 [![Python](https://img.shields.io/badge/python-3.12+-blue.svg)](https://pypi.org/project/samesame/)
 [![Downloads](https://static.pepy.tech/badge/samesame)](https://pepy.tech/project/samesame)
 [![UAI 2022](https://img.shields.io/badge/paper-UAI%202022-yellow)](https://arxiv.org/abs/2107.02990)
 
 > *Same, same but different...* — did it change, and did it get worse?
 
-Pick **one score per observation** — risk, error, confidence, an outlier score, or the outcome itself. Compare **source**, the reference sample (often training data or a past deployment), with **target**, the sample under review (often the current deployment). While labels are delayed, score with a model. Once outcomes arrive, score with the outcome itself.
+A small p-value alone is not a reason to retrain. With large samples, even
+trivial score differences can produce small p-values, leading to false alarms.
+`samesame` separates two questions: did the scores shift, and did the target
+move toward values you defined in advance as harmful?
 
-Two questions, two tests:
-
-- **Did the scores shift?** `ss.test_shift` — a two-sided ROC AUC test
-  of whether target scores tend to rank above or below source scores. It
-  checks ranking only: some shape changes leave this pattern unchanged.
-- **Did it get worse?** `ss.test_harm(..., worse="higher")` — a focused
-  one-sided test toward the tail you declare harmful *before testing*.
+Choose one score per observation — risk, error, confidence, an outlier score,
+or the outcome itself. Compare `source`, the reference sample (often training
+data or an earlier deployment), with `target`, the sample under review (often
+the current deployment).
 
 ## Installation
 
 ```bash
-python -m pip install samesame
+pip install samesame
+# or with uv:
+uv add samesame
 ```
 
 Requires Python 3.12+, `numpy`, `scipy`, `scikit-learn`.
 
-## Quickstart in 30s
+## Try it
+
+Compare a reference `source_risk` distribution (higher values = worse risk)
+against two deployment scenarios — a benign shift where risk drops, and a
+harmful shift where risk rises:
 
 ```python
 import numpy as np
 import samesame as ss
 
 rng = np.random.default_rng(12345)
-source_scores = rng.normal(loc=0.0, scale=1.0, size=600)
-target_scores = rng.normal(loc=0.6, scale=1.0, size=600)
+source_risk = rng.normal(loc=0.25, scale=0.07, size=400)
+benign_target = rng.normal(loc=0.20, scale=0.07, size=400)   # risk decreased
+harmful_target = rng.normal(loc=0.30, scale=0.07, size=400)  # risk increased
 
-shift = ss.test_shift(source=source_scores, target=target_scores, rng=rng)
-harm = ss.test_harm(source=source_scores, target=target_scores, worse="higher", rng=rng)
+# Benign shift: scores shifted, but did not move into the high-risk tail
+print(f"Benign  shift p: {ss.shift_pvalue(source=source_risk, target=benign_target, rng=rng):.4f}")  # → 0.0002
+print(f"Benign  harm  p: {ss.harm_pvalue(source=source_risk, target=benign_target, rng=rng):.4f}")   # → 1.0000
 
-print(f"Shift p-value: {shift.pvalue:.4f}")  # → 0.0002
-print(f"Harm  p-value: {harm.pvalue:.4f}")   # → 0.0001
+# Harmful shift: scores shifted and moved toward higher risk
+print(f"Harmful shift p: {ss.shift_pvalue(source=source_risk, target=harmful_target, rng=rng):.4f}")  # → 0.0002
+print(f"Harmful harm  p: {ss.harm_pvalue(source=source_risk, target=harmful_target, rng=rng):.4f}")   # → 0.0001
 ```
-
-Both p-values are small. You declared "up" harmful before testing: the shift test flags rank separation, the harm test flags movement toward that tail.
-
-> Pick the score from its meaning, not from p-values. If a fitted model
-> produced it, score each row out of sample.
 
 ## Where next
 
 - [Get started in 5 min](https://vathymut.github.io/samesame/examples/tutorials/get-started/)
 - [Is the new drug good enough?](https://vathymut.github.io/samesame/examples/trials/check-drug-efficacy/) — harm test, no model, n=70
 - [Monitor a credit model](https://vathymut.github.io/samesame/examples/credit/monitor-credit/) + [common-support weighting](https://vathymut.github.io/samesame/examples/credit/weight-for-common-support/)
-- [Benign vs harmful shift](https://vathymut.github.io/samesame/explanation/benign-vs-harmful-shift/) · [How the harm test works](https://vathymut.github.io/samesame/explanation/harmful-shift-statistic/) · [API reference](https://vathymut.github.io/samesame/api/testing/)
+- [Four scores, two splits (the iris lesson)](https://vathymut.github.io/samesame/examples/iris-four-scores/) · [Benign vs harmful shift](https://vathymut.github.io/samesame/explanation/benign-vs-harmful-shift/) · [How the harm test works](https://vathymut.github.io/samesame/explanation/harmful-shift-statistic/) · [API reference](https://vathymut.github.io/samesame/api/testing/)

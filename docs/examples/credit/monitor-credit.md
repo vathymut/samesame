@@ -28,40 +28,34 @@ deployment of higher-risk applicants:
 The code below creates these source and target samples:
 
 ```python
---8<-- "snippets/heloc-split.py:heloc-split"
+--8<-- "examples/credit/common_support_heloc.py:heloc-split"
 ```
 
 ## Scores
 
-With source and target set, compare three scores. They answer different
-questions and arrive at different times — they are not interchangeable.
-`train_risk` below is the source score and `deployment_risk` is the target score.
-
-| Score | Requires labels? | Harmful direction | `worse` | When it helps |
-|--------|-------------------|-------------------|---------|---------------|
-| Predicted risk | No | Higher risk | `higher` | The output itself represents harm |
-| Confidence (`LogitGap`) | No | Lower certainty | `lower` | Early warning before labels arrive |
-| Prediction error (Brier) | Yes | Larger error | `higher` | Post-outcome accuracy check |
-
-The score examples build on the same model and out-of-sample predictions:
+With source and target set, compare three scores: predicted risk, model
+confidence (`LogitGap`), and prediction error (Brier). They answer different
+questions and arrive at different times — see the
+[score table in Get started](../tutorials/get-started.md#4-did-it-get-worse).
+`source_risk` below is the out-of-bag source score and `target_risk` is the
+out-of-sample target score, both from the same source-trained model:
 
 ```python
-import numpy as np
 import samesame as ss
 
---8<-- "snippets/heloc-split.py:heloc-risk-model"
+--8<-- "examples/credit/common_support_heloc.py:heloc-risk-model"
 ```
 
 === "Risk, no labels needed"
 
-    Start with predicted risk when the model output already represents harm. `P(default)` is tied to the outcome directly: larger means more harm, so use `worse="higher"`.
+    Start with predicted risk when the model output already represents harm. `P(default)` is tied to the outcome directly: larger means more harm.
 
     ```python
-    harm = ss.test_harm(
-        source=train_risk, target=deployment_risk,
-        worse="higher", rng=np.random.default_rng(12345),
+    harm = ss.harm_pvalue(
+        source=source_risk, target=target_risk,
+        rng=np.random.default_rng(12345),
     )
-    print(f"Harm  p-value: {harm.pvalue:.4f}")   # → 0.0001
+    print(f"Harm  p-value: {harm:.4f}")   # → 0.0001
     ```
 
     The test finds evidence of movement toward higher risk. Mean predicted
@@ -73,25 +67,27 @@ import samesame as ss
     [`LogitGap`](https://openreview.net/forum?id=FLdLPUqnsP) (Liang et al., 2025)
     measures how clearly the model favors one class over the other. A large gap
     means high confidence; a small gap means the model is undecided. Lower
-    confidence is the harmful direction here, so this tab uses `worse="lower"`.
+    confidence is the harmful direction here, so negate the confidence scores
+    before calling `harm_pvalue`.
 
     ```python
-    --8<-- "examples/credit/_code/monitor_model_confidence_example.py:imports"
-    --8<-- "examples/credit/_code/monitor_model_confidence_example.py:logit-gap"
-    --8<-- "examples/credit/_code/monitor_model_confidence_example.py:confidence-scores"
-    train_conf = confidence_scores_from_probabilities(
-        rf_bad.oob_decision_function_
-    )
-    deploy_conf = confidence_scores_from_probabilities(
-        rf_bad.predict_proba(X_deployment)
-    )
+    from scipy.special import logit
 
-    harm = ss.test_harm(
-        source=train_conf, target=deploy_conf,
-        worse="lower",  # lower confidence = harm
+
+    def logit_gap(probabilities: np.ndarray) -> np.ndarray:
+        logits = logit(np.clip(probabilities, 1e-6, 1.0 - 1e-6))
+        top = logits.max(axis=1)
+        return top - (logits.sum(axis=1) - top) / (logits.shape[1] - 1)
+
+
+    source_conf = logit_gap(rf_bad.oob_decision_function_)
+    target_conf = logit_gap(rf_bad.predict_proba(X_target))
+
+    harm = ss.harm_pvalue(
+        source=-source_conf, target=-target_conf,  # lower confidence = harm
         rng=np.random.default_rng(12345),
     )
-    print(f"Harm  p-value: {harm.pvalue:.4f}")  # → 1.0000
+    print(f"Harm  p-value: {harm:.4f}")  # → 1.0000
     ```
 
     Default probability and confidence answer different questions. The first asks,
@@ -107,15 +103,14 @@ import samesame as ss
     that labels are available, each prediction's error can be measured directly.
 
     ```python
-    y_deployment_binary = y_deployment.map({"Good": 0, "Bad": 1}).astype(int).values
-    brier_source = (y_train_binary - train_risk) ** 2
-    brier_target = (y_deployment_binary - deployment_risk) ** 2
+    brier_source = (y_source - source_risk) ** 2
+    brier_target = (y_target - target_risk) ** 2
 
-    harm = ss.test_harm(
+    harm = ss.harm_pvalue(
         source=brier_source, target=brier_target,
-        worse="higher", rng=np.random.default_rng(12345),
+        rng=np.random.default_rng(12345),
     )
-    print(f"Brier p-value: {harm.pvalue:.4f}")  # → 1.0000
+    print(f"Brier p-value: {harm:.4f}")  # → 1.0000
     ```
 
     Brier score asks whether those probabilities were accurate once outcomes
@@ -129,5 +124,6 @@ lower confidence or higher prediction error. The split is riskier on purpose:
 it shows how each score responds, not why risk differs, and it cannot certify
 model quality.
 
-If the comparison is driven by applications in regions where the groups barely
-overlap, see [Weight for common support](weight-for-common-support.md).
+To test whether that predicted-risk jump is driven only by applications outside
+the shared region of feature space, continue to
+[Weight for common support](weight-for-common-support.md).

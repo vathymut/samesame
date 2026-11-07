@@ -22,7 +22,7 @@ Use `uv sync` to create a project virtual environment, if needed, and sync the p
 ```bash
 git clone https://github.com/vathymut/samesame
 cd samesame
-uv sync --all-extras
+uv sync
 ```
 
 #### Use a specific Python version (optional)
@@ -31,7 +31,7 @@ If you need a specific Python version, create a virtual environment for it and r
 
 ```bash
 uv venv --python 3.12
-uv sync --all-extras
+uv sync
 ```
 
 More detailed options are described on the [Using Python environments](https://docs.astral.sh/uv/pip/environments/) documentation.
@@ -70,28 +70,23 @@ uv run mkdocs serve
 
 The server will be available at [http://localhost:8000](http://localhost:8000).
 
-The README and `docs/index.md` cover the same ground for different audiences
-(PyPI visitors and documentation readers). When you change one, check the other
-in the same commit: badges, the two-test summary, the workflow list, and the
-installation scope line. Two shared sentences must stay byte-identical across
-files, because they have drifted apart before:
+`README.md` is a symlink to `docs/index.md` — one source for GitHub and the docs
+site. Edit `docs/index.md`; PyPI picks up the change when the package is next
+built and published. Its Where-next links use published docs URLs so they work
+in the root-level README as well as on the docs site. In a local `mkdocs serve`
+preview, those links open the published site rather than the local server.
 
-**Exchangeability caveat** (byte-identical in `docs/index.md`, `README.md`,
-`docs/examples/tutorials/get-started.md`; each file may add its own lead-in):
+Shared caveats are single-sourced in `docs/snippets/` — edit the canonical
+snippet, not each page:
 
-> A small p-value is evidence against label exchangeability (the assumption
-> that source and target labels can be swapped). It is not evidence of
-> business impact, causality, effect size, or the probability that the null
-> is true. A shift is not the same as harm.
+- `snippets/out-of-sample-warning.txt` — produce model scores and weights out of
+  sample or out of fold; in-sample predictions on the tested observations
+  undermine the permutation test.
+- `snippets/source-target.txt` — terminology for the source and target samples.
 
-**Out-of-sample warning** (byte-identical in `README.md`,
-`docs/examples/tutorials/get-started.md`, `docs/api/testing.md`; `docs/index.md`
-keeps a one-line version in its workflow list):
-
-> When a fitted model produces the scores, generate them out of sample with
-> `cross_val_predict`, `oob_decision_function_`, or a held-out set. In-sample
-> predictions use information the model has already seen; they can make source
-> and target look more separable than they are and invalidate the test.
+Docs follow Diátaxis: `examples/tutorials/` + `examples/trials/` + `examples/credit/`
+are Tutorials/Examples (plus `examples/iris-four-scores.md`), `explanation/` is
+understanding, and `api/` is Reference (curated lead + mkdocstrings).
 
 ### Push documentation to GitHub Pages
 
@@ -107,13 +102,14 @@ uv run mkdocs gh-deploy
 uv version --bump   # or: uv version --bump patch|minor|major  |  uv version 0.5.0
 ```
 
-This updates `pyproject.toml:3` (`version`) and `uv.lock`. Keep `mkdocs.yml:83`
-(`extra.version`) in sync — bump it to the same `<new>` version in the same commit.
+This updates the version in `pyproject.toml` and `uv.lock`. Keep
+`mkdocs.yml`'s `extra.version` in sync by setting it to the same `<new>` version
+in the same commit.
 
 ```bash
 # example: bump to 0.4.1 and sync docs version
 uv version --bump patch
-# then edit mkdocs.yml: extra.version: 0.4.1
+# then set mkdocs.yml's extra.version to 0.4.1
 git add pyproject.toml uv.lock mkdocs.yml
 git commit -m "chore(release): 0.4.1"
 git push origin main  # or: origin develop -> merge to main before tagging
@@ -122,8 +118,11 @@ git push origin main  # or: origin develop -> merge to main before tagging
 Verify locally before tagging:
 
 ```bash
+uv lock --check   # uv.lock is in sync with pyproject.toml
+uv pip check      # installed deps have compatible versions
 uv run pytest
 uv run ruff check .
+uv run ty check
 ```
 
 ### Create a GitHub release
@@ -146,7 +145,7 @@ gh release create v<new> --title v<new> --target main --generate-notes
 # Highlights:
 # - ...
 # - Bumps version from <old> (<sha>) to <new> (<sha>).
-# - Site version explicit (mkdocs.yml:83 extra.version: <new>).
+# - Site version explicit (mkdocs.yml extra.version: <new>).
 #
 # PyPI: https://pypi.org/project/samesame/<new>/
 # Docs: https://vathymut.github.io/samesame/
@@ -176,9 +175,7 @@ username: __token__
 password: 
 ```
 
-The latter assumes that the requisite credentials have been generated and
-potentially, saved in a config file (e.g. see `.pypirc` file). Only then, we
-publish the new version of the package using:
+Once you have generated a PyPI API token, publish the package with:
 
 ```bash
 uv publish --username __token__
@@ -213,7 +210,7 @@ See <https://docs.pypi.org/project-management/yanking/> (PEP 592).
 3. Set reason (shown in `pip` warnings and JSON/Simple APIs):
 
    ```
-   Retired: yanked in favor of newer releases, please upgrade to samesame>=0.3.0
+   Retired: yanked in favor of newer releases, please upgrade to samesame>=0.4.0
    ```
 
 4. Confirm. Repeat for remaining old versions. Only **Owners** can yank

@@ -15,33 +15,36 @@ even a small, harmless difference yields a small p-value. When every
 such alarm triggers retraining, teams spend effort without improving
 outcomes. Polyzotis et al. (2019) put it directly: distribution tests at
 ML scale are "too sensitive and also uninformative." The harm test takes a
-narrower view: it tests movement toward a tail you declared harmful before testing.
+narrower view: it tests movement toward a tail you oriented as harmful before
+testing.
 
 ## A test for no adverse shift
 
-`test_harm` tests the null of no adverse shift in the direction you declared:
+`harm_pvalue` tests the null of no adverse shift toward higher scores:
 target has not moved farther into the harmful tail.
 It does not test whether source and target score distributions are identical
 (Kamulete, 2022). The question recalls clinical noninferiority, but it is not
 that test: it makes no assumption about the score's distribution and sets no
 prespecified harm margin.
 
-Pick one score — risk, error, confidence, or outlier score — and declare
-which direction is worse before testing. Higher risk is
-`worse="higher"`. Lower confidence is `worse="lower"`. Choose that
-direction from the score's meaning, never from the p-values.
+Pick one score — risk, error, confidence, or outlier score — and orient it so
+higher values mean worse outcomes before testing. Higher risk is passed as
+`score`; lower confidence is passed as `-score`. Choose that orientation from
+the score's meaning, never from the p-values.
+
+--8<-- "snippets/out-of-sample-warning.txt"
 
 A small p-value is evidence against the no-adverse-shift null in the
-direction you declared. A large p-value does not establish equivalence or
+oriented direction. A large p-value does not establish equivalence or
 prove that target is fine.
 
 ## What that focus costs
 
-`test_shift` uses ROC AUC: it tests whether a randomly chosen target score
+`shift_pvalue` uses ROC AUC: it tests whether a randomly chosen target score
 tends to rank above a randomly chosen source score more or less often than
 chance. It is not an omnibus test — distributions can differ in shape while
 their AUC stays at chance (`0.5`).
-`test_harm` gives more weight to thresholds the source rarely exceeds. The
+`harm_pvalue` gives more weight to thresholds the source rarely exceeds. The
 ROC form is in [How the harm test works](harmful-shift-statistic.md). That
 focus is the trade-off: a tail test can miss shifts elsewhere, including ones
 you still care about. Run the two tests
@@ -49,9 +52,9 @@ separately: a detectable shift is not automatically harmful.
 
 ## How the two tests fit
 
-- Use `test_shift` as a two-sided screen for rank-based separation.
-- Use `test_harm` when only movement toward the harmful tail warrants action.
-  Declare the `worse` direction before testing.
+- Use `shift_pvalue` as a two-sided screen for rank-based discrimination.
+- Use `harm_pvalue` when only movement toward the harmful tail warrants action
+  (negating lower-is-worse scores before testing).
 - Both hold scores fixed and permute group labels. A small p-value means the
   observed statistic would be unusual if source and target labels were
   interchangeable — not a measure of business impact.

@@ -1,0 +1,1 @@
+When a fitted model produces scores or weights, evaluate each observation out of sample or out of fold — with `cross_val_predict`, `oob_decision_function_`, or a held-out set. In-sample predictions use information the model has already seen; they can exaggerate source-target discrimination and undermine the test.

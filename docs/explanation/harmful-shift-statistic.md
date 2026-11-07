@@ -2,21 +2,21 @@
 
 ## Why a separate harm test
 
-An observed score shift may be harmless. This page explains `test_harm`, which
+An observed score shift may be harmless. This page explains `harm_pvalue`, which
 compares a reference group (`source`) with a group under review (`target`). See
 [Benign vs harmful shift](benign-vs-harmful-shift.md) for the null of no adverse
 shift and guidance on which test to use.
 
-First recode the score so larger values mean more harm. If
-lower values are worse, pass `worse="lower"`; the test flips the sign before
-applying the same statistic. Choose the direction from the score's meaning,
+First orient the score so larger values mean more harm. If
+lower values are worse, negate the score (`-score`) before calling
+`harm_pvalue`. Choose the direction from the score's meaning,
 not from the p-values.
 
-## Tail-focused separation
+## Tail-focused discrimination
 
 Fix a threshold `t`. `FPR` (false positive rate) is the share of source scores
 above `t`. `TPR` (true positive rate) is the share of target scores above `t`.
-Sweep `t` from high to low to trace the ROC curve. Formally, for the recoded score `S`:
+Sweep `t` from high to low to trace the ROC curve. Formally, for the oriented score `S`:
 
 \[
 \operatorname{FPR}(t) = P(S > t \mid \text{source}),
@@ -35,7 +35,7 @@ T = \int \operatorname{TPR}(t)\,[1-\operatorname{FPR}(t)]^2\,
     d\operatorname{FPR}(t).
 \]
 
-`T` is the weighted AUC reported by `test_harm`. Since `1 - FPR(t)` is
+`T` is the weighted AUC used by `harm_pvalue`. Since `1 - FPR(t)` is
 the share of source scores at or below the threshold, the weight is largest
 where few source scores clear it — it is `1` where no source score clears
 the threshold and falls to `0` where all do. Target scores that enter this
@@ -48,11 +48,11 @@ is no longer the chance baseline.
 ## Same samples, different question
 
 Both tests hold scores fixed and permute the source and target labels.
-`test_shift` uses a two-sided ROC AUC statistic to test for rank-based
-separation. `test_harm` uses the tail-focused threshold weights above and a
-one-sided alternative.
+`shift_pvalue` uses a two-sided ROC AUC statistic to test for rank-based
+discrimination. `harm_pvalue` uses the tail-focused threshold weights above and
+a one-sided alternative.
 
-Full signatures are in [Shift testing](../api/testing.md). A complete workflow
+Full signatures are in [Testing API](../api/testing.md). A complete workflow
 is in [Get started](../examples/tutorials/get-started.md).
 
 ## Reference
