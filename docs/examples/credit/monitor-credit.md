@@ -126,4 +126,6 @@ model quality.
 
 To test whether that predicted-risk jump is driven only by applications outside
 the shared region of feature space, continue to
-[Weight for common support](weight-for-common-support.md).
+[Weight for common support](weight-for-common-support.md). The concepts
+behind the weighting are in
+[Common-support weighting](../../explanation/common-support-weighting.md).
