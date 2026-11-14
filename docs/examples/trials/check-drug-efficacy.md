@@ -5,10 +5,10 @@ or better-tolerated treatment need not beat the standard — but it should not
 leave patients markedly worse off.
 
 `harm_pvalue` asks a related question: is there evidence of adverse shift? It is
-not a clinical noninferiority test. It makes no assumption about the score's
-distribution and sets no prespecified harm margin (Kamulete, 2022). See [Are you OK?
-Test for harmful (adverse) shift](https://vathymut.org/posts/2023-01-03-are-you-ok/)
-for why the question matters.
+not a clinical noninferiority test (see
+[Benign vs harmful shift](../../explanation/benign-vs-harmful-shift.md) for how
+the question differs). For why the question matters, see
+[Are you OK? Test for harmful (adverse) shift](https://vathymut.org/posts/2023-01-03-are-you-ok/).
 
 Consider **Bowl**, a cheaper treatment, against **Armanaleg**, the established
 standard, in this [SAS case study](https://support.sas.com/resources/papers/proceedings15/SAS1911-2015.pdf).
@@ -36,7 +36,8 @@ relief = np.array([float(s) for s in datalines])
 armanaleg, bowl = relief[:28], relief[28:]  # source: standard, target: challenger
 ```
 
-Higher relief is better, so lower scores are harmful. Negate the scores (`-armanaleg`, `-bowl`) before calling `harm_pvalue` so larger values represent more harm.
+Higher relief is better, so lower scores mean more harm. Negate the scores
+(`-armanaleg`, `-bowl`) before calling `harm_pvalue`.
 
 ## Run the two tests
 

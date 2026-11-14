@@ -14,6 +14,6 @@ Pointers over duplication: commands and tool configuration are canonical in
   out-of-sample or out-of-fold predictions on the tested `source` and `target`
   observations (`docs/snippets/out-of-sample-warning.txt` is the canonical
   caveat). `harm_pvalue` is one-sided toward higher scores — negate scores when
-  lower means more harm (`docs/examples/tutorials/get-started.md`).
+  lower values mean more harm (`docs/examples/tutorials/get-started.md`).
 - **Determinism**: route all randomness through caller-provided `rng`
   seeds/generators; use small `n_resamples` in tests.

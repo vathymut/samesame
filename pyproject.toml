@@ -1,7 +1,7 @@
 [project]
 name = "samesame"
 version = "0.4.2"
-description = "Two-sample permutation tests for shift and adverse shift on scores."
+description = "Two-sample permutation tests for distribution shift and adverse shift on scores."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = ["numpy >= 1.26", "scipy >= 1.15", "scikit-learn >= 1.4"]

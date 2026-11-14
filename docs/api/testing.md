@@ -4,13 +4,12 @@ Each test compares one score per observation across two samples: a reference
 (`source`) and a sample under review (`target`). `shift_pvalue` is a two-sided
 screen for rank-based discrimination — do target scores tend to rank above or
 below source scores? `harm_pvalue` is a focused one-sided test for movement
-toward the high-score (harmful) tail; negate scores first when lower values
-mean worse outcomes.
+toward the harmful tail; negate scores when lower values mean more harm.
 
 | Function | Question / Role | Statistic / Output |
 |---|---|---|
 | [`ss.shift_pvalue(source, target, ...)`](#samesame.shift_pvalue) | Do the scores discriminate between groups in either direction? | Two-sided ROC AUC p-value |
-| [`ss.harm_pvalue(source, target, ...)`](#samesame.harm_pvalue) | Did target move toward the high-score (harmful) tail? | One-sided weighted-AUC p-value |
+| [`ss.harm_pvalue(source, target, ...)`](#samesame.harm_pvalue) | Did target move toward the harmful tail? | One-sided weighted-AUC p-value |
 | [`ss.domain_weights(source, target, ...)`](weighting.md#samesame.domain_weights) | Reweight calibrated `P(target\|x)` toward common support | `(w_source, w_target)` arrays |
 | [`ss.ess(weights)`](weighting.md#samesame.ess) | How many effective observations remain after weighting? | Kish's ESS `(sum w)² / sum w²` |
 

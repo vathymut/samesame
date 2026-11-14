@@ -55,8 +55,8 @@ domain_prob = cross_val_predict(
 
 ### 3. Did the scores shift?
 
-Test whether the domain score discriminates between source and target. The first
-feature shifts between groups, so expect clear discrimination:
+Test whether the domain-classifier probability discriminates between source and
+target. The first feature shifts between groups, so expect clear discrimination:
 
 ```python
 import samesame as ss
@@ -72,20 +72,21 @@ first-feature shift built into the example.
 
 ### 4. Did it get worse?
 
-The domain score `P(target|x)` only tells us the groups differ — not whether
-outcomes got worse. To test for harm, pass a score tied to your outcome — such
-as risk, error, confidence, or an outlier score — to `harm_pvalue`.
+The domain-classifier probability `P(target|x)` only tells us the groups
+differ — not whether outcomes got worse. To test for harm, pass a score tied to
+your outcome — such as risk, error, confidence, or an outlier score — to
+`harm_pvalue`.
 
 `harm_pvalue` tests one-sided movement toward higher scores, so orient the
-score from its meaning before testing (negating when lower values mean worse
-outcomes):
+score from its meaning before testing (negate scores when lower values mean
+more harm):
 
 | Score | Requires labels? | Harmful direction | Pass to `harm_pvalue` | When it helps |
 |-------|------------------|-------------------|-----------------------|---------------|
-| Predicted risk | No | Higher risk | `score` | The output itself represents harm |
-| Confidence (`LogitGap`) | No | Lower certainty | `-score` | Early warning before labels arrive |
-| Outlier score (atypicality) | No | Higher atypicality | `score` | Flag unfamiliar inputs relative to source |
-| Prediction error (Brier, log loss) | Yes | Larger error | `score` | Post-outcome accuracy check |
+| Predicted risk | No | Higher risk | as-is | The output itself represents harm |
+| Confidence (`LogitGap`) | No | Lower certainty | negate (`-score`) | Early warning before labels arrive |
+| Outlier score (atypicality) | No | Higher atypicality | as-is | Flag unfamiliar inputs relative to source |
+| Prediction error (Brier, log loss) | Yes | Larger error | as-is | Post-outcome accuracy check |
 
 === "Higher is worse (risk, error)"
 
@@ -109,9 +110,11 @@ outcomes):
 
 ## Recap
 
-Use `shift_pvalue` to screen for rank-based discrimination in either direction. Use
-`harm_pvalue` to test movement toward the harmful tail you oriented before
-testing. Discrimination alone is not evidence of harm.
+Run the two tests separately: `shift_pvalue` screens for rank-based
+discrimination, `harm_pvalue` tests movement toward the harmful tail you
+oriented before testing. Discrimination alone is not evidence of harm; see
+[Benign vs harmful shift](../../explanation/benign-vs-harmful-shift.md) for how
+the tests fit.
 
 Next:
 

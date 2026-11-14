@@ -1,10 +1,10 @@
 # Benign vs harmful shift
 
-A difference between the score distributions of the reference group (`source`)
-and the group under review (`target`) can be detectable without being harmful.
-Monitoring often needs a narrower question: did a score tied to the outcome
-move in the direction you marked harmful? No single score sees the whole
-shift — one score can miss a change another catches (see [Four scores,
+A difference between the score distributions of the reference sample
+(`source`) and the sample under review (`target`) can be detectable without
+being harmful. Monitoring often needs a narrower question: did a score tied to
+the outcome move in the direction you marked harmful? No single score sees the
+whole shift — one score can miss a change another catches (see [Four scores,
 two splits](../examples/iris-four-scores.md)).
 
 ## Why equality tests can raise unhelpful alarms
@@ -24,13 +24,13 @@ testing.
 target has not moved farther into the harmful tail.
 It does not test whether source and target score distributions are identical
 (Kamulete, 2022). The question recalls clinical noninferiority, but it is not
-that test: it makes no assumption about the score's distribution and sets no
+that test: it makes no assumption about the score distribution and sets no
 prespecified harm margin.
 
 Pick one score — risk, error, confidence, or outlier score — and orient it so
-higher values mean worse outcomes before testing. Higher risk is passed as
-`score`; lower confidence is passed as `-score`. Choose that orientation from
-the score's meaning, never from the p-values.
+higher values mean more harm. Negate scores when lower values mean more harm:
+for example, pass higher risk as-is and lower confidence as `-score`. Choose
+that orientation from the score's meaning, never from the p-values.
 
 --8<-- "snippets/out-of-sample-warning.txt"
 
@@ -42,7 +42,7 @@ prove that target is fine.
 
 `shift_pvalue` uses ROC AUC: it tests whether a randomly chosen target score
 tends to rank above a randomly chosen source score more or less often than
-chance. It is not an omnibus test — distributions can differ in shape while
+chance. It is not an omnibus test: distributions can differ in shape while
 their AUC stays at chance (`0.5`).
 `harm_pvalue` gives more weight to thresholds the source rarely exceeds. The
 ROC form is in [How the harm test works](harmful-shift-statistic.md). That
@@ -53,11 +53,11 @@ separately: a detectable shift is not automatically harmful.
 ## How the two tests fit
 
 - Use `shift_pvalue` as a two-sided screen for rank-based discrimination.
-- Use `harm_pvalue` when only movement toward the harmful tail warrants action
-  (negating lower-is-worse scores before testing).
+- Use `harm_pvalue` when only movement toward the harmful tail warrants
+  action; negate scores when lower values mean more harm.
 - Both hold scores fixed and permute group labels. A small p-value means the
   observed statistic would be unusual if source and target labels were
-  interchangeable — not a measure of business impact.
+  interchangeable, not a measure of business impact.
 
 See [How the harm test works](harmful-shift-statistic.md) for the ROC
 derivation. For the two-test workflow, see

@@ -1,7 +1,7 @@
 # Weight for common support
 
 [Monitor a credit model](monitor-credit.md) found predicted risk rising from
-about 44% in `source` to 73% in `target` (`harm_pvalue` = `0.0001`). That
+about 44% in `source` to 73% in `target` (harm p-value `0.0001`). That
 unweighted
 test counts every application equally. A skeptic asks: *is the alarm driven
 only by extreme `target` applications with no counterparts in `source`, or do
@@ -74,7 +74,7 @@ for why the split feature must stay out and how the target prior is handled.
 
 ## 2. Gate on effective sample size
 
-Never read a weighted p-value without checking [`ess`][samesame.ess], the
+Never read a weighted p-value without checking [`ess`][samesame.ess], Kish's
 effective sample size (ESS), first.
 Pass the out-of-fold domain probabilities to
 [`domain_weights`][samesame.domain_weights] with `shrinkage=0.5` under all
@@ -99,9 +99,10 @@ Common-support: ESS source 2990/7683, target 856/2188
 ```
 
 - **All features:** `target` ESS collapses to `22/2,188` under
-  target-weighted and common-support weighting — the surviving weight
-  concentrates on the ~22 most `source`-like `target` applications, those
-  nearest the `ExternalRiskEstimate = 63` cutoff.
+  target-weighted and common-support weighting — the weights concentrate on
+  the handful of most `source`-like `target` applications, those nearest the
+  `ExternalRiskEstimate = 63` cutoff, leaving the reweighted sample worth
+  about 22 observations out of 2,188.
 - **Excluding split feature:** `target` ESS recovers to `856/2,188` against
   `2,990/7,683` in `source`. Hundreds of applications sit in common support
   across the other 22 features.
@@ -137,16 +138,16 @@ Common-support: p-value 0.0001
   effective `source` applications against `856` effective `target`
   applications, the alarm survives. Comparable applicants on the 22
   non-split features also score higher — the risk jump is not driven
-  only by profiles outside `source` support, consistent with the risk model
-  using `ExternalRiskEstimate`, lower in `target` by construction of the split.
+  only by profiles outside `source` support. The model does use
+  `ExternalRiskEstimate`, lower in `target` by construction of the split, so
+  the surviving alarm reflects the other 22 features too.
 
 ## Wrap up
 
 - Use `reweight="both"` when neither group covers the full population; here
   it compares the low-risk and higher-risk books where their profiles overlap.
-- Read every weighted p-value beside its `ESS/n`: a softened p-value at a
-  collapsed ESS is lost precision, and a surviving alarm at healthy ESS rules
-  out composition on the weighted features alone.
+- Interpret every weighted p-value beside its `ESS/n` — see
+  [Common-support weighting](../../explanation/common-support-weighting.md).
 
 For concepts, signatures, and the tested statistic, see
 [Common-support weighting](../../explanation/common-support-weighting.md),

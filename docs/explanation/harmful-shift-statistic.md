@@ -3,7 +3,8 @@
 ## Why a separate harm test
 
 An observed score shift may be harmless. This page explains `harm_pvalue`, which
-compares a reference group (`source`) with a group under review (`target`). See
+compares a reference sample (`source`) with a sample under review (`target`).
+See
 [Benign vs harmful shift](benign-vs-harmful-shift.md) for the null of no adverse
 shift and guidance on which test to use.
 

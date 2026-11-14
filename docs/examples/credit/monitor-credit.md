@@ -19,11 +19,11 @@ The example loads 9,871 applications from [OpenML](https://openml.org/search?typ
 
 We split applications at **63** on `ExternalRiskEstimate`, following Gardner
 et al. (2023). Higher values mark safer applicants. Here `source` is the
-lower-risk reference group the model trained on; `target` is a simulated
+lower-risk reference sample the model trained on; `target` is a simulated
 deployment of higher-risk applicants:
 
 - **Source:** 7,683 applications above 63, the low-risk book, with a 43.5% observed bad rate.
-- **Target:** 2,188 applications at or below 63, the riskier book, with an 81.9% observed bad rate.
+- **Target:** 2,188 applications not above 63 — including 10 with a missing `ExternalRiskEstimate` — the riskier book, with an 81.9% observed bad rate.
 
 The code below creates these source and target samples:
 
@@ -55,7 +55,7 @@ import samesame as ss
         source=source_risk, target=target_risk,
         rng=np.random.default_rng(12345),
     )
-    print(f"Harm  p-value: {harm:.4f}")   # → 0.0001
+    print(f"Harm p-value: {harm:.4f}")   # → 0.0001
     ```
 
     The test finds evidence of movement toward higher risk. Mean predicted
@@ -87,7 +87,7 @@ import samesame as ss
         source=-source_conf, target=-target_conf,  # lower confidence = harm
         rng=np.random.default_rng(12345),
     )
-    print(f"Harm  p-value: {harm:.4f}")  # → 1.0000
+    print(f"Harm p-value: {harm:.4f}")  # → 1.0000
     ```
 
     Default probability and confidence answer different questions. The first asks,
@@ -110,7 +110,7 @@ import samesame as ss
         source=brier_source, target=brier_target,
         rng=np.random.default_rng(12345),
     )
-    print(f"Brier p-value: {harm:.4f}")  # → 1.0000
+    print(f"Harm p-value: {harm:.4f}")  # → 1.0000
     ```
 
     Brier score asks whether those probabilities were accurate once outcomes

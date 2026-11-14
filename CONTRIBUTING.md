@@ -81,7 +81,7 @@ snippet, not each page:
 
 - `snippets/out-of-sample-warning.txt` — produce model scores and weights out of
   sample or out of fold; in-sample predictions on the tested observations
-  undermine the permutation test.
+  invalidate the permutation test.
 - `snippets/source-target.txt` — terminology for the source and target samples.
 
 Docs follow Diátaxis: `examples/tutorials/` + `examples/trials/` + `examples/credit/`
@@ -99,7 +99,7 @@ uv run mkdocs gh-deploy
 ### Update the package version
 
 ```bash
-uv version --bump   # or: uv version --bump patch|minor|major  |  uv version 0.5.0
+uv version --bump patch  # or: uv version --bump minor|major  |  uv version 0.5.0
 ```
 
 This updates the version in `pyproject.toml` and `uv.lock`. Keep

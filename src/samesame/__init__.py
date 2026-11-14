@@ -5,7 +5,7 @@ Reduce each observation to one interpretable score and compare its
 distribution between **source** (reference sample) and **target** (sample under
 review). Use [`shift_pvalue`][samesame.shift_pvalue] to screen for rank-based
 discrimination in either direction, or [`harm_pvalue`][samesame.harm_pvalue] to test
-one-sided movement toward higher scores. Negate scores first when lower values
+one-sided movement toward higher scores. Negate scores when lower values
 mean more harm. When feature overlap between groups is thin,
 [`domain_weights`][samesame.domain_weights] computes overlap weights from
 calibrated ``P(target|x)`` estimates and [`ess`][samesame.ess] computes Kish's
@@ -102,12 +102,14 @@ def shift_pvalue(
         1-D array of scores for the sample under review, on the same scale as
         ``source``.
     n_resamples : int, optional
-        Number of label permutations (default ``9999``).
+        Maximum number of label permutations (default ``9999``); SciPy
+        enumerates all permutations when feasible.
     rng : np.random.Generator | int | None, optional
         Random number generator or seed; omit for a fresh generator.
     weights : tuple[NDArray[np.float64], NDArray[np.float64]] | None, optional
         Per-observation ``(w_source, w_target)`` importance weights, such as
-        those from [`domain_weights`][samesame.domain_weights].
+        those from [`domain_weights`][samesame.domain_weights]; each array must
+        match the corresponding sample's shape.
 
     Returns
     -------
@@ -130,7 +132,7 @@ def shift_pvalue(
     >>> rng = np.random.default_rng(12345)
     >>> source = rng.normal(0, 1, size=300)
     >>> target = rng.normal(0.6, 1, size=300)
-    >>> ss.shift_pvalue(source, target, rng=np.random.default_rng(12345)) < 0.01
+    >>> ss.shift_pvalue(source, target, rng=rng) < 0.01
     True
     """
     return _permutation_pvalue(
@@ -157,7 +159,7 @@ def harm_pvalue(
     Integrates ``TPR(t) * (1 - FPR(t))²`` with respect to ``FPR(t)`` over the
     empirical ROC curve (``source`` labeled ``0``, ``target`` labeled ``1``),
     giving largest weight to high thresholds that ``source`` rarely exceeds.
-    Negate scores before calling when lower values represent more harm. The
+    Negate scores when lower values mean more harm. The
     test permutes group labels while holding scores and ``weights`` fixed;
     produce any model-based scores or weights out of sample or out of fold.
 
@@ -170,12 +172,14 @@ def harm_pvalue(
         1-D array of scores for the sample under review, on the same scale as
         ``source``.
     n_resamples : int, optional
-        Number of label permutations (default ``9999``).
+        Maximum number of label permutations (default ``9999``); SciPy
+        enumerates all permutations when feasible.
     rng : np.random.Generator | int | None, optional
         Random number generator or seed; omit for a fresh generator.
     weights : tuple[NDArray[np.float64], NDArray[np.float64]] | None, optional
         Per-observation ``(w_source, w_target)`` importance weights, such as
-        those from [`domain_weights`][samesame.domain_weights].
+        those from [`domain_weights`][samesame.domain_weights]; each array must
+        match the corresponding sample's shape.
 
     Returns
     -------
@@ -198,7 +202,7 @@ def harm_pvalue(
     >>> rng = np.random.default_rng(12345)
     >>> source = rng.normal(0.20, 0.07, size=300)
     >>> target = rng.normal(0.28, 0.07, size=300)
-    >>> ss.harm_pvalue(source, target, rng=np.random.default_rng(12345)) < 0.05
+    >>> ss.harm_pvalue(source, target, rng=rng) < 0.05
     True
     """
     return _permutation_pvalue(

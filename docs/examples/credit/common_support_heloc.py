@@ -1,4 +1,4 @@
-"""Runnable standalone script for the common-support tutorial."""
+"""Runnable standalone script for the common-support weighting example."""
 
 # ruff: noqa: I001
 

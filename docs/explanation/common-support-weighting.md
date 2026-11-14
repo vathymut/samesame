@@ -13,13 +13,14 @@ for the worked credit example.
 
 The **common support** is the region of feature space where both `source` and
 `target` have observations. A calibrated domain classifier estimates each
-observation's domain probability `P(target|x)`; [`domain_weights`][samesame.domain_weights]
+observation's domain-classifier probability `P(target|x)`;
+[`domain_weights`][samesame.domain_weights]
 converts those estimates into overlap weights, down-weighting observations in
 regions the other group rarely reaches. The `reweight` mode selects which
 population defines the comparison — `source`, `target`, or `both` (`"both"`
 is the symmetric common-support choice). Modes, weight formulas, and
 `shrinkage` values are documented in the
-[Weighting API](../api/weighting.md); [`ess`][samesame.ess], the effective
+[Weighting API](../api/weighting.md); [`ess`][samesame.ess], Kish's effective
 sample size (ESS), reports how many observations the reweighted sample is
 worth.
 
@@ -36,9 +37,9 @@ rules apply:
   reports zero overlap where the real question is how much overlap remains on
   the other features. Fit the domain classifier on features that do not
   define the split.
-- **Calibrate out of sample or out of fold.** Use `CalibratedClassifierCV`
-  wrapped in `cross_val_predict`, so no row's probability sees its own group
-  label.
+- **Calibrate out of sample or out of fold**, so no row's probability sees its
+  own group label. One way to do this is `CalibratedClassifierCV` wrapped in
+  `cross_val_predict`, as in the worked example.
   `domain_weights` treats the probabilities as calibrated under the target
   prior `n_t / (n_s + n_t)` implied by the array sizes; adjust the posterior
   odds first if they were calibrated under a different prior.

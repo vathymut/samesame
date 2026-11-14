@@ -9,11 +9,13 @@ All notable changes to `samesame` are documented here.
 - `ess(weights: NDArray[np.float64]) -> float` for Kish's effective sample size
   `(sum w)² / sum w²`, raising `ValueError` on non-1-D, empty, non-finite,
   negative, or all-zero weights.
-- How-to guides for interpreting p-values (`docs/how-to/interpret-pvalues.md`)
-  and deciding when to reweight (`docs/how-to/when-to-weight.md`), plus
-  explanations on benign versus harmful shift
-  (`docs/explanation/benign-vs-harmful-shift.md`) and score selection
-  (`docs/explanation/iris-four-scores.md`).
+- Tutorial, examples, and explanations: `docs/examples/tutorials/get-started.md`,
+  `docs/examples/trials/check-drug-efficacy.md`, `docs/examples/credit/monitor-credit.md`,
+  `docs/examples/credit/weight-for-common-support.md`, and
+  `docs/examples/iris-four-scores.md`; explanations on benign versus harmful
+  shift (`docs/explanation/benign-vs-harmful-shift.md`),
+  common-support weighting (`docs/explanation/common-support-weighting.md`),
+  and how the harm test works (`docs/explanation/harmful-shift-statistic.md`).
 
 ### Changed
 

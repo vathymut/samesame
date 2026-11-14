@@ -16,7 +16,9 @@ move toward values you defined in advance as harmful?
 Choose one score per observation — risk, error, confidence, an outlier score,
 or the outcome itself. Compare `source`, the reference sample (often training
 data or an earlier deployment), with `target`, the sample under review (often
-the current deployment).
+the current deployment). Both are permutation tests: they shuffle group labels
+while holding scores fixed, so produce any model-based scores out of sample or
+out of fold.
 
 ## Installation
 
@@ -52,9 +54,13 @@ print(f"Harmful shift p: {ss.shift_pvalue(source=source_risk, target=harmful_tar
 print(f"Harmful harm  p: {ss.harm_pvalue(source=source_risk, target=harmful_target, rng=rng):.4f}")   # → 0.0001
 ```
 
+Every score above treats higher values as worse. When lower values mean more
+harm — confidence, for instance — negate the scores before calling
+`harm_pvalue`.
+
 ## Where next
 
 - [Get started in 5 min](https://vathymut.github.io/samesame/examples/tutorials/get-started/)
 - [Is the new drug good enough?](https://vathymut.github.io/samesame/examples/trials/check-drug-efficacy/) — harm test, no model, n=70
 - [Monitor a credit model](https://vathymut.github.io/samesame/examples/credit/monitor-credit/) + [common-support weighting](https://vathymut.github.io/samesame/examples/credit/weight-for-common-support/)
-- [Four scores, two splits (the iris lesson)](https://vathymut.github.io/samesame/examples/iris-four-scores/) · [Benign vs harmful shift](https://vathymut.github.io/samesame/explanation/benign-vs-harmful-shift/) · [Common-support weighting](https://vathymut.github.io/samesame/explanation/common-support-weighting/) · [How the harm test works](https://vathymut.github.io/samesame/explanation/harmful-shift-statistic/) · [API reference](https://vathymut.github.io/samesame/api/testing/)
+- [Four scores, two splits (the iris lesson)](https://vathymut.github.io/samesame/examples/iris-four-scores/) · [Benign vs harmful shift](https://vathymut.github.io/samesame/explanation/benign-vs-harmful-shift/) · [Common-support weighting](https://vathymut.github.io/samesame/explanation/common-support-weighting/) · [How the harm test works](https://vathymut.github.io/samesame/explanation/harmful-shift-statistic/) · [API reference: testing](https://vathymut.github.io/samesame/api/testing/) and [weighting](https://vathymut.github.io/samesame/api/weighting/)
