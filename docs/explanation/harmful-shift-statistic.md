@@ -1,64 +1,62 @@
 # How the harm test works
 
-## Why a separate harm test
+**Purpose:** explain the statistic behind `Dsos`.
+**Read this when:** you need intuition for tail focus or the formal definition.
+**Prerequisites:** read Benign vs harmful shift first. It defines the question and orientation.
 
-An observed score shift may be harmless. This page explains `harm_pvalue`, which
-compares a reference sample (`source`) with a sample under review (`target`).
-See
-[Benign vs harmful shift](benign-vs-harmful-shift.md) for the null of no adverse
-shift and guidance on which test to use.
+## 1. Intuition: why a separate statistic?
 
-First orient the score so larger values mean more harm. If
-lower values are worse, negate the score (`-score`) before calling
-`harm_pvalue`. Choose the direction from the score's meaning,
-not from the p-values.
+A shift alone does not prove harm. Read [Benign vs harmful shift](benign-vs-harmful-shift.md) for the split. Plain AUROC weights each part of the ranking equally. It serves as a shift screen. It does not target harm.
 
-## Tail-focused discrimination
+Harm monitoring targets `target` movement into regions that `source` rarely reaches. Those regions form the harmful high-score tail. `Dsos` upweights that tail.
 
-Fix a threshold `t`. `FPR` (false positive rate) is the share of source scores
-above `t`. `TPR` (true positive rate) is the share of target scores above `t`.
-Sweep `t` from high to low to trace the ROC curve. Formally, for the oriented score `S`:
+`Dsos` uses a tail-weighted AUC. It upweights thresholds with low `source` FPR. Mass in the low-FPR tail moves the statistic more than mass in high-FPR regions.
 
-\[
-\operatorname{FPR}(t) = P(S > t \mid \text{source}),
-\qquad
-\operatorname{TPR}(t) = P(S > t \mid \text{target}).
-\]
+## 2. From ROC intuition to the weighted statistic
 
-The ordinary shift statistic is ROC AUC, the area under the receiver operating
-characteristic curve. Each part of the `FPR` range contributes equally. The harm
-statistic gives more weight to thresholds the source rarely exceeds:
+Fix a threshold `t` on the oriented score $S$:
 
-\[
-\operatorname{AUC} = \int \operatorname{TPR}(t)\,d\operatorname{FPR}(t),
-\qquad
-T = \int \operatorname{TPR}(t)\,[1-\operatorname{FPR}(t)]^2\,
-    d\operatorname{FPR}(t).
-\]
+- $\operatorname{FPR}(t) = P(S > t \mid \text{source})$ is the share of `source` above `t`.
+- $\operatorname{TPR}(t) = P(S > t \mid \text{target})$ is the share of `target` above `t`.
 
-`T` is the weighted AUC used by `harm_pvalue`. Since `1 - FPR(t)` is
-the share of source scores at or below the threshold, the weight is largest
-where few source scores clear it — it is `1` where no source score clears
-the threshold and falls to `0` where all do. Target scores that enter this
-rare tail move `T` more than shifts where source scores are common.
+Sweeping $t$ traces the ROC curve.
 
-Read `T` against its permutation null — the distribution from shuffling
-group labels — not against `0.5`. The weights change the scale, so `0.5`
-is no longer the chance baseline.
+Plain AUROC weights the curve uniformly:
 
-## Same samples, different question
+$$
+\operatorname{AUROC} = \int \operatorname{TPR}(t)\, d\operatorname{FPR}(t).
+$$
 
-Both tests hold scores fixed and permute the source and target labels.
-`shift_pvalue` uses a two-sided ROC AUC statistic to test for rank-based
-discrimination. `harm_pvalue` uses the tail-focused threshold weights above and
-a one-sided alternative.
+The harm statistic $T$ upweights thresholds that are rare in `source`:
 
-Full signatures are in [Testing API](../api/testing.md). A complete workflow
-is in [Get started](../examples/tutorials/get-started.md).
+$$
+T = \int \operatorname{TPR}(t)\,\left[1-\operatorname{FPR}(t)\right]^2\, d\operatorname{FPR}(t).
+$$
+
+The term $1-\operatorname{FPR}(t)$ is the share of `source` at or below $t$. The weight peaks when `source` FPR approaches zero. The weight falls to zero when all `source` scores exceed it. `target` mass in the low-FPR tail raises $T$.
+
+`Dsos` computes $T$. It compares $T$ against a permutation null. The null shuffles `source` and `target` labels. Scores stay fixed. Overlap weights stay fixed. The p-value uses the one-sided `greater` alternative. Higher scores mark more harm.
+
+## 3. Same permutation idea, different question
+
+| | `MannWhitneyU` | `Dsos` |
+|---|---|---|
+| Question | Is target-over-source AUROC different from 0.5? | Did `target` move into the harmful high-score tail? |
+| Permutation null | Labels are interchangeable, scores stay fixed | Labels are interchangeable, scores stay fixed |
+| Statistic | Two-sided AUROC | One-sided tail-weighted AUC $T$ |
+| Use when | You need a general shift screen | Tail movement warrants action |
+| Blind spots | It misses shape changes near AUROC 0.5. It is not harm-specific | It targets the tail. It misses other shifts |
+
+1. Hold scores fixed in both tests.
+2. Shuffle labels in both tests.
+3. Run the tests as separate questions.
+
+## Next steps
+
+1. Run [Compare outcomes](../get-started/check-drug-efficacy.md).
+2. Run [Monitor model scores](../get-started/monitor-credit.md).
+3. Read [Benign vs harmful shift](benign-vs-harmful-shift.md).
 
 ## Reference
 
-Kamulete, V. M. (2022). *Test for non-negligible adverse shifts* (D-SOS).
-Proceedings of UAI, PMLR 180:959-968.
-[PMLR](https://proceedings.mlr.press/v180/kamulete22a.html) and
-[arXiv:2107.02990](https://arxiv.org/abs/2107.02990).
+Kamulete, V. M. (2022). *Test for non-negligible adverse shifts* (D-SOS). Proceedings of UAI, PMLR 180:959–968.

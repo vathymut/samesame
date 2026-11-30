@@ -65,46 +65,34 @@ target_risk = rf_bad.predict_proba(X_target)[:, 1].ravel()
 
 # --8<-- [start:heloc-weights]
 weight_sets = {}
+two = ss.Dsos(source_risk, target_risk)
 for label, domain_prob in domain_probabilities.items():
     source_prob = domain_prob[labels == 0]
     target_prob = domain_prob[labels == 1]
-    weight_sets[label] = {}
+    weighted = two.overlap(
+        source_prob,
+        target_prob,
+        shrinkage=0.5,
+    )
+    weight_sets[label] = {"Common-support": weighted}
     print(f"\n{label}")
-    for method, reweight in (
-        ("Source-weighted", "source"),
-        ("Target-weighted", "target"),
-        ("Common-support", "both"),
-    ):
-        weights = ss.domain_weights(
-            source=source_prob,
-            target=target_prob,
-            reweight=reweight,
-            shrinkage=0.5,
-        )
-        weight_sets[label][method] = weights
-        ess_source, ess_target = map(ss.ess, weights)
-        print(
-            f"{method}: ESS source {ess_source:.0f}/{len(source_prob)}, "
-            f"target {ess_target:.0f}/{len(target_prob)}"
-        )
+    ess_source, ess_target = weighted.ess or (float("nan"), float("nan"))
+    print(
+        f"Common-support: ESS source {ess_source:.0f}/{len(source_prob)}, "
+        f"target {ess_target:.0f}/{len(target_prob)}"
+    )
 # --8<-- [end:heloc-weights]
 
 # --8<-- [start:heloc-test]
-unweighted = ss.harm_pvalue(
-    source=source_risk,
-    target=target_risk,
-    rng=np.random.default_rng(12345),
-)
-print(f"Unweighted p-value: {unweighted:.4f}")
+test = ss.Dsos(source_risk, target_risk)
+test = test.set_permutation(seed=np.random.default_rng(12345))
+result = test()
+print(f"Unweighted p-value: {result.pvalue:.4f}")
 
 for label, methods in weight_sets.items():
     print(f"\n{label}")
-    for method, weights in methods.items():
-        pvalue = ss.harm_pvalue(
-            source=source_risk,
-            target=target_risk,
-            weights=weights,
-            rng=np.random.default_rng(12345),
-        )
-        print(f"{method}: p-value {pvalue:.4f}")
+    for method, weighted in methods.items():
+        weighted = weighted.set_permutation(seed=np.random.default_rng(12345))
+        result = weighted()
+        print(f"{method}: p-value {result.pvalue:.4f}")
 # --8<-- [end:heloc-test]

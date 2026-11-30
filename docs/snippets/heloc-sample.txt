@@ -1,0 +1,1 @@
+The tutorial uses HELOC applications from the FICO Challenge. The source is OpenML 45554. The set holds 9,871 rows. The label marks 90+ days past due. The split uses 63 on `ExternalRiskEstimate`. `source` holds 7,683 applications above 63 with 43.5% bad rate. `target` holds 2,188 applications at or below 63 with 81.9% bad rate.

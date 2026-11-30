@@ -1,74 +1,40 @@
 # Benign vs harmful shift
 
-A difference between the score distributions of the reference sample
-(`source`) and the sample under review (`target`) can be detectable without
-being harmful. Monitoring often needs a narrower question: did a score tied to
-the outcome move in the direction you marked harmful? No single score sees the
-whole shift — one score can miss a change another catches (see [Four scores,
-two splits](../examples/iris-four-scores.md)).
+**Purpose:** explain why shift does not equal harm, and how to select a score for `Dsos`.
+**Read this when:** you receive a shift alarm and need the next question.
+**Prerequisites:** read [Before you test](../get-started/before-you-test.md) first. It defines score choice and orientation.
 
-## Why equality tests can raise unhelpful alarms
+A detectable difference between `source` and `target` is not automatically harm. A shift alarm asks for the next question. The monitoring question is narrower. It tests whether an outcome-tied score moves toward the harmful direction.
 
-Tests of equal score distributions ask whether source and target match; they
-do not ask whether a difference matters. With enough observations,
-even a small, harmless difference yields a small p-value. When every
-such alarm triggers retraining, teams spend effort without improving
-outcomes. Polyzotis et al. (2019) put it directly: distribution tests at
-ML scale are "too sensitive and also uninformative." The harm test takes a
-narrower view: it tests movement toward a tail you oriented as harmful before
-testing.
+## 1. Why shift tests alarm without harm
 
-## A test for no adverse shift
+The p-value shrinks as the sample grows. A harmless difference then produces a small p-value. Equal-distribution tests compare `source` with `target`. They do not test whether a difference matters.
 
-`harm_pvalue` tests the null of no adverse shift toward higher scores:
-target has not moved farther into the harmful tail.
-It does not test whether source and target score distributions are identical
-(Kamulete, 2022). The question recalls clinical noninferiority, but it is not
-that test: it makes no assumption about the score distribution and sets no
-prespecified harm margin.
+`MannWhitneyU` is a two-sided permutation test. It uses AUROC. AUROC rescales the Mann-Whitney U statistic to [0,1]. `MannWhitneyU` tests whether target-over-source AUROC differs from 0.5. It serves as a rank-based shift screen. It is not an omnibus test. It is not a harm test. It returns plain AUROC as `statistic`.
 
-Pick one score — risk, error, confidence, or outlier score — and orient it so
-higher values mean more harm. Negate scores when lower values mean more harm:
-for example, pass higher risk as-is and lower confidence as `-score`. Choose
-that orientation from the score's meaning, never from the p-values.
+`Dsos` tests a narrower question. It tests the null of no adverse shift toward higher scores. It does not test distribution identity. It returns a one-sided tail-weighted AUC. It is not AUROC. Call `Dsos` only for a score with a defined harm direction. The separate call records that decision.
 
---8<-- "snippets/out-of-sample-warning.txt"
+## 2. Common score choices
 
-A small p-value is evidence against the no-adverse-shift null in the
-oriented direction. A large p-value does not establish equivalence or
-prove that target is fine.
+1. Define harm first.
+2. Select a score tied to that harm.
+3. Orient the score before you test.
+4. See [Before you test](../get-started/before-you-test.md) for the full checklist.
 
-## What that focus costs
+| Score | Labels needed? | Harmful direction | Pass to `Dsos` | When it helps |
+|---|---:|---|---|---|
+| Predicted risk | No | Higher risk | as-is | Output marks harm |
+| Confidence (e.g. `LogitGap`) | No | Lower certainty | negate (`-score`) | Early warning before labels |
+| Outlier / atypicality | No | Higher atypicality | as-is | Flag unfamiliar inputs |
+| Prediction error (Brier, log loss) | Yes | Larger error | as-is | Post-outcome accuracy check |
+| Outcome of interest (higher is better) | No | Lower outcome | negate (`-score`) | Compare cohorts or batches |
 
-`shift_pvalue` uses ROC AUC: it tests whether a randomly chosen target score
-tends to rank above a randomly chosen source score more or less often than
-chance. It is not an omnibus test: distributions can differ in shape while
-their AUC stays at chance (`0.5`).
-`harm_pvalue` gives more weight to thresholds the source rarely exceeds. The
-ROC form is in [How the harm test works](harmful-shift-statistic.md). That
-focus is the trade-off: a tail test can miss shifts elsewhere, including ones
-you still care about. Run the two tests
-separately: a detectable shift is not automatically harmful.
+## Next steps
 
-## How the two tests fit
-
-- Use `shift_pvalue` as a two-sided screen for rank-based discrimination.
-- Use `harm_pvalue` when only movement toward the harmful tail warrants
-  action; negate scores when lower values mean more harm.
-- Both hold scores fixed and permute group labels. A small p-value means the
-  observed statistic would be unusual if source and target labels were
-  interchangeable, not a measure of business impact.
-
-See [How the harm test works](harmful-shift-statistic.md) for the ROC
-derivation. For the two-test workflow, see
-[Get started](../examples/tutorials/get-started.md); for the same question
-with no model, see [Is the new drug good enough?](../examples/trials/check-drug-efficacy.md);
-for risk, confidence, and error side by side, see
-[Monitor a credit model](../examples/credit/monitor-credit.md).
+1. Run [Compare outcomes](../get-started/check-drug-efficacy.md).
+2. Run [Monitor model scores](../get-started/monitor-credit.md).
+3. Read [How the harm test works](harmful-shift-statistic.md).
 
 ## References
 
-Kamulete, V. M. (2022). *Test for non-negligible adverse shifts.*
-Proceedings of UAI, PMLR 180:959-968.
-Polyzotis, N. et al. (2019). *Data validation for machine learning.*
-Proc. MLSys 1:334-347.
+- Polyzotis, N. et al. (2019). *Data validation for machine learning.* Proc. MLSys 1:334–347.

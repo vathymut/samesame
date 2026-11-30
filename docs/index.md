@@ -1,66 +1,85 @@
 <!-- markdownlint-disable MD041 MD033 -->
 # samesame
 
-[![PyPI](https://img.shields.io/pypi/v/samesame.svg)](https://pypi.org/project/samesame/)
-[![Python](https://img.shields.io/badge/python-3.12+-blue.svg)](https://pypi.org/project/samesame/)
-[![Downloads](https://static.pepy.tech/badge/samesame)](https://pepy.tech/project/samesame)
-[![UAI 2022](https://img.shields.io/badge/paper-UAI%202022-yellow)](https://arxiv.org/abs/2107.02990)
+<p align="center">
+  <a href="https://pypi.org/project/samesame/"><img src="https://img.shields.io/pypi/v/samesame.svg" alt="PyPI version"></a>
+  <a href="https://pypi.org/project/samesame/"><img src="https://img.shields.io/badge/python-3.12%2B-blue.svg" alt="Python 3.12 and newer"></a>
+  <a href="https://github.com/vathymut/samesame/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a>
+  <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Ruff"></a>
+  <a href="https://github.com/astral-sh/ty"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ty/main/assets/badge/v0.json" alt="ty"></a>
+  <a href="https://arxiv.org/abs/2107.02990"><img src="https://img.shields.io/badge/paper-UAI%202022-yellow" alt="UAI 2022 paper"></a>
+</p>
 
-> *Same, same but different...* — did it change, and did it get worse?
+> **Scores change. A change is not always bad.**
+>
+> `samesame` tests the scores of a model and flags harmful changes.
+> It tells benign shift apart from harmful shift.
 
-A small p-value alone is not a reason to retrain. With large samples, even
-trivial score differences can produce small p-values, leading to false alarms.
-`samesame` separates two questions: did the scores shift, and did the target
-move toward values you defined in advance as harmful?
+A score is one number for each item. `source` holds reference scores. `target` holds scores under review.
 
-Choose one score per observation — risk, error, confidence, an outlier score,
-or the outcome itself. Compare `source`, the reference sample (often training
-data or an earlier deployment), with `target`, the sample under review (often
-the current deployment). Both are permutation tests: they shuffle group labels
-while holding scores fixed, so produce any model-based scores out of sample or
-out of fold.
+If you monitor a model, start with [Before you test](https://vathymut.github.io/samesame/get-started/before-you-test/). It defines orientation and the four holder steps. If you build on the API, see [API: Testing](https://vathymut.github.io/samesame/api/testing/) for contracts.
 
-## Installation
+## What do you want to know?
+
+| | Question | Test |
+|---|---|---|
+| 🔍 | Did the scores change? | `MannWhitneyU` |
+| 🚨 | Did the scores move in a harmful direction? | `Dsos` |
+| 🏆 | Is one model better than the other? | `DeLong` |
+| 📊 | Do the two models differ at any point? | `Venkatraman` |
+
+`DeLong` compares two AUROC values. `Venkatraman` compares two full ROC curves. Use `DeLong` to name the better scorer. Use `Venkatraman` to flag any shape difference.
+Each test is a callable holder. Each call returns a frozen result with a p-value between 0 and 1.
+
+## Install
+
+You need Python 3.12 or a later version.
 
 ```bash
-pip install samesame
-# or with uv:
+python -m pip install samesame
+# or
 uv add samesame
 ```
 
-Requires Python 3.12+, `numpy`, `scipy`, `scikit-learn`.
-
 ## Try it
 
-Compare a reference `source_risk` distribution (higher values = worse risk)
-against two deployment scenarios — a benign shift where risk drops, and a
-harmful shift where risk rises:
+A model assigns a risk score to each item. A high score means high risk.
+
+1. Make holder with data.
+2. Configure holder.
+3. Call holder.
+4. Read `pvalue`.
 
 ```python
 import numpy as np
 import samesame as ss
 
-rng = np.random.default_rng(12345)
-source_risk = rng.normal(loc=0.25, scale=0.07, size=400)
-benign_target = rng.normal(loc=0.20, scale=0.07, size=400)   # risk decreased
-harmful_target = rng.normal(loc=0.30, scale=0.07, size=400)  # risk increased
+source = np.array([0.10, 0.22, 0.28, 0.35])
+target = np.array([0.30, 0.42, 0.55, 0.61])
 
-# Benign shift: scores shifted, but did not move into the high-risk tail
-print(f"Benign  shift p: {ss.shift_pvalue(source=source_risk, target=benign_target, rng=rng):.4f}")  # → 0.0002
-print(f"Benign  harm  p: {ss.harm_pvalue(source=source_risk, target=benign_target, rng=rng):.4f}")   # → 1.0000
-
-# Harmful shift: scores shifted and moved toward higher risk
-print(f"Harmful shift p: {ss.shift_pvalue(source=source_risk, target=harmful_target, rng=rng):.4f}")  # → 0.0002
-print(f"Harmful harm  p: {ss.harm_pvalue(source=source_risk, target=harmful_target, rng=rng):.4f}")   # → 0.0001
+test = ss.MannWhitneyU(source, target)
+test = test.set_permutation(seed=np.random.default_rng(12345))
+shift = test()
+print(shift.pvalue, shift.statistic)
 ```
 
-Every score above treats higher values as worse. When lower values mean more
-harm — confidence, for instance — negate the scores before calling
-`harm_pvalue`.
+Configuration returns a new holder. It keeps the old holder unchanged. Read [Before you test](https://vathymut.github.io/samesame/get-started/before-you-test/) for orientation and test choice.
 
-## Where next
+## Cautions
 
-- [Get started in 5 min](https://vathymut.github.io/samesame/examples/tutorials/get-started/)
-- [Is the new drug good enough?](https://vathymut.github.io/samesame/examples/trials/check-drug-efficacy/) — harm test, no model, n=70
-- [Monitor a credit model](https://vathymut.github.io/samesame/examples/credit/monitor-credit/) + [common-support weighting](https://vathymut.github.io/samesame/examples/credit/weight-for-common-support/)
-- [Four scores, two splits (the iris lesson)](https://vathymut.github.io/samesame/examples/iris-four-scores/) · [Benign vs harmful shift](https://vathymut.github.io/samesame/explanation/benign-vs-harmful-shift/) · [Common-support weighting](https://vathymut.github.io/samesame/explanation/common-support-weighting/) · [How the harm test works](https://vathymut.github.io/samesame/explanation/harmful-shift-statistic/) · [API reference: testing](https://vathymut.github.io/samesame/api/testing/) and [weighting](https://vathymut.github.io/samesame/api/weighting/)
+- **Define the harmful direction first.** `Dsos` tests movement toward higher scores. Negate each score when lower values mark worse outcomes.
+- **Use out-of-sample scores.** Derive each model score outside its training data. In-sample scores invalidate the p-value.
+- **Read the p-value with caution.** A small p-value signals a change. A large p-value does not prove safety.
+- **Check `.ess` for weighted results.** A small `.ess` reduces precision of the weighted p-value. Report `ESS/n` with each weighted p-value.
+
+## Next steps
+
+| Your task | Start here |
+|---|---|
+| Compare two groups of items | [Compare outcomes](https://vathymut.github.io/samesame/get-started/check-drug-efficacy/) |
+| Watch the scores of a model in use | [Monitor model scores](https://vathymut.github.io/samesame/get-started/monitor-credit/) |
+| Compare two scorers on shared labels | [Compare scorers](https://vathymut.github.io/samesame/get-started/compare-scorers/) |
+| Compare groups with partial overlap | [Weight for common support](https://vathymut.github.io/samesame/examples/weight-for-common-support/) |
+| See all tests and their inputs | [API: Testing](https://vathymut.github.io/samesame/api/testing/) · [API: Weighting](https://vathymut.github.io/samesame/api/weighting/) |
+
+> **Why "samesame"?** In Southeast Asia, people say: *"same, same… but different."* Two groups of scores produce similar values and still differ. These tests locate that difference.

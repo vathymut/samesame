@@ -1,70 +1,49 @@
 # Common-support weighting
 
-When `source` and `target` differ in composition, not just in scores, an
-unweighted comparison answers a question no one asked: it counts every
-observation equally, including `target` observations with no counterparts in
-`source`. That invites a skeptical follow-up: *is the alarm driven by the
-region both groups share, or by observations the other group never sees?*
-Common-support weighting turns that follow-up into a test — see
-[Weight for common support](../examples/credit/weight-for-common-support.md)
-for the worked credit example.
+**Purpose:** explain when to restrict a comparison to overlap, and how to read weighted results.
+**Read this when:** groups differ in composition.
+**Prerequisites:** read [Before you test](../get-started/before-you-test.md) first. It defines scores and overlap checks.
 
-## What common support is
+An unweighted comparison mixes risk differences with composition differences. One group holds observations without counterparts in the other group. The question is whether the alarm persists on shared profiles or comes from non-overlap.
 
-The **common support** is the region of feature space where both `source` and
-`target` have observations. A calibrated domain classifier estimates each
-observation's domain-classifier probability `P(target|x)`;
-[`domain_weights`][samesame.domain_weights]
-converts those estimates into overlap weights, down-weighting observations in
-regions the other group rarely reaches. The `reweight` mode selects which
-population defines the comparison — `source`, `target`, or `both` (`"both"`
-is the symmetric common-support choice). Modes, weight formulas, and
-`shrinkage` values are documented in the
-[Weighting API](../api/weighting.md); [`ess`][samesame.ess], Kish's effective
-sample size (ESS), reports how many observations the reweighted sample is
-worth.
+--8<-- "snippets/source-target.txt"
 
-## Overlap must be estimated, not assumed
+## 1. What common support and weights do
 
-The weights are only as good as the domain probabilities behind them, so two
-rules apply:
+- **Common support:** the feature region with observations from `source` and `target`.
+- **Domain probability:** an estimate of $P(\text{target}\mid x)$. It measures target similarity from features.
+- **`.overlap()` on a sample test:** it converts probabilities into overlap weights. It down-weights regions with low density in the other group. It returns a weighted copy of the same test class. Call the copy to run the test. Weights do not create missing overlap.
+- **ESS:** Kish effective sample size, $(\sum w)^2 / \sum w^2$. It measures the precision of the weighted sample. Check `.ess` on the weighted test. No free-standing ESS helper exists.
 
-- **Exclude features that define the comparison.** A hard cutoff used to form
-  the groups (a risk threshold, say) puts them on disjoint supports by
-  construction. A domain classifier fit on that feature recovers the rule
-  perfectly — domain AUC `1.000`, probabilities pushed to the extremes of
-  `0` and `1` — and
-  reports zero overlap where the real question is how much overlap remains on
-  the other features. Fit the domain classifier on features that do not
-  define the split.
-- **Calibrate out of sample or out of fold**, so no row's probability sees its
-  own group label. One way to do this is `CalibratedClassifierCV` wrapped in
-  `cross_val_predict`, as in the worked example.
-  `domain_weights` treats the probabilities as calibrated under the target
-  prior `n_t / (n_s + n_t)` implied by the array sizes; adjust the posterior
-  odds first if they were calibrated under a different prior.
+## 2. Estimate overlap probabilities correctly
 
-Domain probabilities build the weights; the scores being tested stay separate.
+Errors in domain probabilities propagate into weights. A hard cutoff enables a classifier to reproduce the split. Reproducing the split inflates AUROC. Inflated AUROC falsely indicates no overlap.
+
+1. Exclude features that define the comparison.
+2. Fit on other features.
+3. Calibrate out of sample or out of fold.
+4. Calibrate each row outside its own fold.
+5. Use `CalibratedClassifierCV` with `cross_val_predict`.
+6. Match the target prior. `.overlap()` uses the prior `n_t/(n_s+n_t)` from array sizes.
+7. Adjust posterior odds first when calibration used another prior.
+8. Keep roles separate. Weights derive from domain probabilities. The tested score stays separate.
 
 --8<-- "snippets/out-of-sample-warning.txt"
 
-## Weighting trades bias for variance
+## 3. Read results with the ESS gate
 
-Down-weighting removes observations outside shared regions, which removes
-composition bias from the comparison — but it also discards information.
-When ESS collapses far below `n`, the weighted p-value grows because of
-lost precision, not because the groups agree. A larger weighted p-value
-alongside a collapsed ESS is an artifact, not reassurance. Report `ESS/n`
-next to every weighted p-value; a surviving small p-value at a healthy ESS is
-the strong result.
+Weighting reduces composition bias. Weighting discards information. Use this rule:
 
-## How it fits
+- **Healthy ESS, alarm persists:** the signal persists on comparable observations.
+- **Healthy ESS, alarm fades:** non-overlap drives the signal.
+- **Collapsed ESS, larger p-value:** see the ESS gate in [API Weighting](../api/weighting.md). Report `ESS/n` with each weighted p-value.
 
-`domain_weights` does not change the testing procedure: `harm_pvalue` still
-holds scores fixed and permutes group labels, with the weights applied inside
-the statistic (see [How the harm test works](harmful-shift-statistic.md)).
-Weighting
-answers *where* the shift lives: a surviving alarm rules out differences in
-feature composition on the weighted features alone, while a softened alarm
-points to the unmatched region. Both are informative; interpret neither
-without the ESS check.
+## 4. How weighting fits with the tests
+
+`.overlap()` does not change the permutation logic. The call still holds scores fixed. It still shuffles labels. Weights act inside the statistic. Weights shift influence toward shared profiles. The weighted test shows whether the alarm persists on overlap.
+
+## Next steps
+
+1. Run [Weight for common support](../examples/weight-for-common-support.md).
+2. Read [API Weighting](../api/weighting.md).
+3. Run [Monitor model scores](../get-started/monitor-credit.md).
