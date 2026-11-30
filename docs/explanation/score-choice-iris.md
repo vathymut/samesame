@@ -4,7 +4,9 @@
 **Read this when:** you choose a score and need failure examples.
 **Prerequisites:** read [Benign vs harmful shift](benign-vs-harmful-shift.md) first. It defines shift and harm.
 
-This page summarizes the iris example from Kamulete (2022). Plots and split definitions appear in the R vignette. No code runs here. The patterns below guide score choice.
+One score misses some harms and one split misses others. Real harms hide in blind spots. The right score finds them.
+
+The iris example comes from Kamulete (2022). Plots and split definitions appear in the [R vignette](https://cran.r-project.org/web/packages/dsos/vignettes/motivation.html). See the [paper](https://openreview.net/forum?id=S5UG2BLi9xc) for full details. No code runs here. The patterns below guide score choice.
 
 ## The setup: two splits, four scores
 
@@ -24,6 +26,17 @@ Each split uses four scores. Higher scores mean more concern for harm-tied score
 
 Results use `s = −log2(p)`. `s = k` means `p = 2⁻ᵏ`.
 
+Map the vignette to Python:
+
+| R vignette idea | Python equivalent |
+|---|---|
+| Score with higher = worse (domain probability, isolation forest, out-of-bag error, SE of mean prediction) | One score array per observation; negate when lower marks harm |
+| Random split versus dense-region split | `source` versus `target` arrays |
+| `s = −log2(p)` | `s = -np.log2(result.pvalue)` next to `pvalue` |
+| Four scores on two splits | One `Dsos` call per score |
+
+Report `s` next to the p-value when you compare with the vignette plots.
+
 ## Finding 1: a detected shift without harm
 
 **Random split:** the domain probability score rejects (`s ≈ 8`). Residual, density, and uncertainty scores stay compatible with the null.
@@ -42,8 +55,12 @@ Results use `s = −log2(p)`. `s = k` means `p = 2⁻ᵏ`.
 - **Separate the questions.** Use `MannWhitneyU` as a rank-based shift screen. Call `Dsos` on a harm-oriented score when tail movement warrants action.
 - **Choose deliberately.** Define harm first. Select the score next. Orient the score before testing. Read results with context and ESS.
 
+One split never proves safety. Match the score to the harm you fear.
+
 ## Next steps
 
 - Read [Benign vs harmful shift](benign-vs-harmful-shift.md).
-- Run [Monitor model scores](../get-started/monitor-credit.md).
-- Read [Before you test](../get-started/before-you-test.md).
+- Run [Monitor model scores](../tutorials/monitor-credit.md).
+- Read [Before you test](../tutorials/before-you-test.md).
+
+--8<-- "snippets/abbreviations.txt"

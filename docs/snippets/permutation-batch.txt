@@ -1,0 +1,5 @@
+Use `batch` when `n > 5000` or `n_permutations >= 9999`. Use `batch=100` as a starting value. The result stays the same. Only memory use changes.
+
+```python
+test = test.set_permutation(seed=np.random.default_rng(12345), n_permutations=9999, batch=100)
+```

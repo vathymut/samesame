@@ -308,20 +308,33 @@ class DeLong(_PairedScorersBase):
     --------
     >>> import numpy as np
     >>> import samesame as ss
-    >>> test = ss.DeLong(
-    ...     np.array([0, 0, 0, 1, 1, 1]),
-    ...     np.array([0.1, 0.2, 0.3, 0.7, 0.8, 0.9]),
-    ...     np.array([0.4, 0.5, 0.6, 0.5, 0.6, 0.7]),
-    ... )
-    >>> test().test_name
+    >>> y_true = np.array([0, 0, 0, 1, 1, 1])
+    >>> candidate = np.array([0.1, 0.2, 0.3, 0.7, 0.8, 0.9])
+    >>> reference = np.array([0.4, 0.5, 0.6, 0.5, 0.6, 0.7])
+    >>> test = ss.DeLong(y_true, candidate, reference)
+    >>> result = test(alternative="greater")
+    >>> result.test_name
     'DeLong (asymptotic)'
-    >>> ss.DeLong(
-    ...     np.array([0, 0, 0, 1, 1, 1]),
-    ...     np.array([0.1, 0.2, 0.3, 0.7, 0.8, 0.9]),
-    ...     np.array([0.4, 0.5, 0.6, 0.5, 0.6, 0.7]),
-    ...     inference="permutation",
-    ... ).set_permutation(seed=42, n_permutations=64)().test_name
+    >>> round(float(result.statistic), 3)
+    0.222
+    >>> round(float(result.pvalue), 3)
+    0.143
+    >>> round(float(result.extra["auroc"]["candidate"]), 3)
+    1.0
+    >>> round(float(result.extra["auroc"]["reference"]), 3)
+    0.778
+    >>> perm = ss.DeLong(
+    ...     y_true, candidate, reference, inference="permutation"
+    ... ).set_permutation(seed=42, n_permutations=64)
+    >>> presult = perm(alternative="greater")
+    >>> presult.test_name
     'DeLong (permutation)'
+    >>> round(float(presult.statistic), 3)
+    0.222
+    >>> round(float(presult.pvalue), 3)
+    0.062
+    >>> presult.alternative
+    'greater'
     """
 
     def __init__(
@@ -476,12 +489,21 @@ class Venkatraman(_PairedScorersBase):
     --------
     >>> import numpy as np
     >>> import samesame as ss
-    >>> ss.Venkatraman(
-    ...     np.array([0, 0, 0, 1, 1, 1]),
-    ...     np.array([0.1, 0.2, 0.3, 0.7, 0.8, 0.9]),
-    ...     np.array([0.1, 0.2, 0.3, 0.7, 0.8, 0.9]),
-    ... ).set_permutation(seed=42, n_permutations=32)().test_name
+    >>> y_true = np.array([0, 0, 0, 1, 1, 1])
+    >>> candidate = np.array([0.1, 0.2, 0.3, 0.7, 0.8, 0.9])
+    >>> reference = np.array([0.4, 0.5, 0.6, 0.5, 0.6, 0.7])
+    >>> test = ss.Venkatraman(
+    ...     y_true, candidate, reference
+    ... ).set_permutation(seed=42, n_permutations=32)
+    >>> result = test()
+    >>> result.test_name
     'Venkatraman (permutation)'
+    >>> round(float(result.statistic), 3)
+    4.0
+    >>> round(float(result.pvalue), 3)
+    0.333
+    >>> round(float(result.extra["auroc"]["candidate"]), 3)
+    1.0
     """
 
     def __init__(

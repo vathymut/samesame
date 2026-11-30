@@ -8,23 +8,32 @@ copyright: Copyright &copy; Vathy M. Kamulete
 
 nav:
   - Home: index.md
-  - Get started:
-    - Before you test: get-started/before-you-test.md
-    - Compare outcomes: get-started/check-drug-efficacy.md
-    - Monitor model scores: get-started/monitor-credit.md
-    - Compare scorers: get-started/compare-scorers.md
-  - Examples:
-    - Weight for common support: examples/weight-for-common-support.md
-  - Concepts:
+  - Tutorials:
+    - Quickstart: tutorials/quickstart.md
+    - Before you test: tutorials/before-you-test.md
+    - Test synthetic shift: tutorials/synthetic-shift.md
+    - Compare outcomes: tutorials/check-drug-efficacy.md
+    - Monitor model scores: tutorials/monitor-credit.md
+    - Compare models: tutorials/compare-scorers.md
+  - How-to guides:
+    - Weight for common support: how-to/weight-for-common-support.md
+    - Fix common mistakes: how-to/fix-common-mistakes.md
+    - Report a result: how-to/report-a-result.md
+  - Explanation:
+    - Choose a test: explanation/test-choice.md
     - Benign vs harmful shift: explanation/benign-vs-harmful-shift.md
     - How the harm test works: explanation/harmful-shift-statistic.md
     - Paired AUROC versus shape: explanation/paired-auroc-vs-shape.md
     - Common-support weighting: explanation/common-support-weighting.md
     - Why one score or split is not enough: explanation/score-choice-iris.md
-  - API reference:
-    - "API: Testing": api/testing.md
-    - "API: Weighting": api/weighting.md
-  - Glossary: reference/glossary.md
+  - Reference:
+    - "API: Testing": reference/testing.md
+    - "MannWhitneyU": reference/mann-whitney-u.md
+    - "Dsos": reference/dsos.md
+    - "DeLong": reference/delong.md
+    - "Venkatraman": reference/venkatraman.md
+    - "API: Weighting": reference/weighting.md
+    - Glossary: reference/glossary.md
 plugins:
   - search
   - autorefs
@@ -73,6 +82,7 @@ theme:
         name: Switch to light mode
 markdown_extensions:
   - attr_list
+  - abbr
   - toc:
       permalink: true
   - pymdownx.arithmatex:

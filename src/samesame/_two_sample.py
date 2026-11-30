@@ -397,8 +397,10 @@ class MannWhitneyU(_TwoSampleBase):
     --------
     >>> import numpy as np
     >>> import samesame as ss
-    >>> ss.MannWhitneyU(np.array([0.1, 0.2]), np.array([0.4, 0.5]))(
-    ... ).test_name
+    >>> test = ss.MannWhitneyU(np.array([0.1, 0.2]), np.array([0.4, 0.5]))
+    >>> test = test.set_permutation(seed=np.random.default_rng(12345))
+    >>> result = test()
+    >>> result.test_name
     'Mann-Whitney U (permutation)'
     """
 
@@ -468,7 +470,10 @@ class Dsos(_TwoSampleBase):
     --------
     >>> import numpy as np
     >>> import samesame as ss
-    >>> ss.Dsos(np.array([0.1, 0.2]), np.array([0.4, 0.5]))().test_name
+    >>> test = ss.Dsos(np.array([0.1, 0.2]), np.array([0.4, 0.5]))
+    >>> test = test.set_permutation(seed=np.random.default_rng(12345))
+    >>> result = test()
+    >>> result.test_name
     'D-SOS (permutation)'
     """
 

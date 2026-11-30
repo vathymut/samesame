@@ -1,21 +1,16 @@
 # Paired AUROC versus shape
 
 **Purpose:** explain why AUROC gap and shape gap need separate tests.
-**Read this when:** you compare two scorers on shared labels.
-**Prerequisites:** read [Before you test](../get-started/before-you-test.md) first. It defines paired inputs and `seed`.
+**Read this when:** you compare two models on shared labels.
+**Prerequisites:** read [Before you test](../tutorials/before-you-test.md) first. It defines paired inputs and `seed`.
 
-A higher AUROC means better ranking on average.
-The same AUROC does not mean the same curve.
-One scorer can win at low false positive rate.
-The other scorer can win at high false positive rate.
-Average performance then ties. Shapes still differ.
-Test the gap you care about.
+A higher AUROC means better ranking on average. The same AUROC does not mean the same curve. One model can win low while the other wins high, so averages tie while shapes differ. Test the gap you would act on.
 
 ## 1. What each paired test targets
 
 `DeLong` compares two AUROC values.
 `Venkatraman` compares two full ROC curves.
-Use `DeLong` to name the better scorer.
+Use `DeLong` to name the better model.
 Use `Venkatraman` to flag any shape difference.
 
 | | `DeLong` | `Venkatraman` |
@@ -24,41 +19,37 @@ Use `Venkatraman` to flag any shape difference.
 | `statistic` | `AUROC(candidate) - AUROC(reference)` | Non-negative summed curve gap |
 | Direction | Caller selects `greater`, `less`, or `two-sided` | Always `two-sided` |
 | Use when | Higher AUROC warrants action | Any shape change warrants review |
-| Blind spot | It misses crossing curves with equal AUROC | It does not name the better scorer |
+| Blind spot | It misses crossing curves with equal AUROC | It does not name the better model |
 
-Equal AUROC values do not indicate identical curves.
-Do not read a small `Venkatraman` p-value as higher AUROC.
-Compare AUROC values with `DeLong`.
+Equal AUROC values do not mean identical curves. Do not read a small `Venkatraman` p-value as higher AUROC. Compare AUROC values with `DeLong`. Compare shapes with `Venkatraman`.
+
+![Two crossing ROC curves with tied AUROC but different shapes.](../assets/crossing-rocs.svg)
+
+Candidate wins at low FPR while reference wins high. Similar averages hide the shape split.
 
 ## 2. Same swap idea, different question
 
-Paired tests share one null structure.
-Labels stay fixed.
-Unordered score pairs stay fixed.
-The null swaps candidate and reference within each observation.
+Paired tests share one null structure. Labels stay fixed. Unordered score pairs stay fixed. The null swaps candidate and reference within each observation. Only the question changes.
 
 1. Hold labels fixed in both tests.
 2. Hold unordered pairs fixed in both tests.
-3. Swap scorers within each observation.
+3. Swap models within each observation.
 4. Run the tests as separate questions.
 
-`DeLong` uses normal theory by default.
-It stores per-scorer AUROC values in `extra["auroc"]`.
-It stores `se` and `z` in `extra`.
-`Venkatraman` uses permutation by default.
-It stores the read-only null in `extra["null"]`.
-It stores per-scorer AUROC values in `extra["auroc"]`.
-Fix `seed` and `n_permutations` for each permutation test.
-Report both with the result.
+`DeLong` uses normal theory by default. `Venkatraman` uses permutation by default. See [API Testing](../reference/testing.md) for `extra` fields and [Report a result](../how-to/report-a-result.md) for `seed` and `n_permutations`.
+
+Tie on rank can still hide a shape gap. Test the gap you would act on.
 
 ## Next steps
 
-1. Run [Compare scorers](../get-started/compare-scorers.md).
-2. Run [Monitor model scores](../get-started/monitor-credit.md).
-3. Read [API Testing](../api/testing.md).
+1. Run [Compare models](../tutorials/compare-scorers.md).
+2. Run [Monitor model scores](../tutorials/monitor-credit.md).
+3. Read [API Testing](../reference/testing.md).
 
 ## References
 
 - DeLong, DeLong, and Clarke-Pearson, “Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach,” *Biometrics*, 1988.
 - Sun and Xu, “Fast Implementation of DeLong’s Algorithm for Comparing the Areas Under Correlated Receiver Operating Characteristic Curves,” *IEEE Signal Processing Letters*, 2014.
 - Venkatraman and Begg, “A Distribution-Free Procedure for Comparing Receiver Operating Characteristic Curves from a Paired Experiment,” *Biometrika*, 1996. This package uses average midranks without jitter.
+
+--8<-- "snippets/abbreviations.txt"

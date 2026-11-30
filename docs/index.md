@@ -10,26 +10,23 @@
   <a href="https://arxiv.org/abs/2107.02990"><img src="https://img.shields.io/badge/paper-UAI%202022-yellow" alt="UAI 2022 paper"></a>
 </p>
 
-> **Scores change. A change is not always bad.**
+> **Scores shift in production. Most shifts are harmless.**
 >
-> `samesame` tests the scores of a model and flags harmful changes.
-> It tells benign shift apart from harmful shift.
+> Did it shift? Did it get worse?
+>
+> `samesame` separates harmful shifts from benign ones.
 
-A score is one number for each item. `source` holds reference scores. `target` holds scores under review.
+A score is one number for each item. Think of `source` as your reference sample (often training data or a past deployment) and `target` as the sample under review (often the current deployment). You ask two questions: did it shift, and did it get worse?
 
-If you monitor a model, start with [Before you test](https://vathymut.github.io/samesame/get-started/before-you-test/). It defines orientation and the four holder steps. If you build on the API, see [API: Testing](https://vathymut.github.io/samesame/api/testing/) for contracts.
+Large samples turn trivial shifts into small p-values. `samesame` separates the shift screen from the harm test so you act only when harm shows.
+
+If you watch a model in production, start with [Before you test](https://vathymut.github.io/samesame/tutorials/before-you-test/). It defines orientation and the four holder steps. If you hold a score and need the right null, read [Choose a test](https://vathymut.github.io/samesame/explanation/test-choice/).
 
 ## What do you want to know?
 
-| | Question | Test |
-|---|---|---|
-| 🔍 | Did the scores change? | `MannWhitneyU` |
-| 🚨 | Did the scores move in a harmful direction? | `Dsos` |
-| 🏆 | Is one model better than the other? | `DeLong` |
-| 📊 | Do the two models differ at any point? | `Venkatraman` |
+--8<-- "snippets/test-choice-table.txt"
 
-`DeLong` compares two AUROC values. `Venkatraman` compares two full ROC curves. Use `DeLong` to name the better scorer. Use `Venkatraman` to flag any shape difference.
-Each test is a callable holder. Each call returns a frozen result with a p-value between 0 and 1.
+`DeLong` compares two models by rank. `Venkatraman` compares two full ROC curves. Each test is a callable holder that returns a frozen result. Match your question to the right guide.
 
 ## Install
 
@@ -43,12 +40,7 @@ uv add samesame
 
 ## Try it
 
-A model assigns a risk score to each item. A high score means high risk.
-
-1. Make holder with data.
-2. Configure holder.
-3. Call holder.
-4. Read `pvalue`.
+Here higher means riskier. Walk four steps: make, configure, call, read `pvalue`. Record the seed so a reviewer can rerun your test. See [Report a result](https://vathymut.github.io/samesame/how-to/report-a-result/) for fields and [Before you test](https://vathymut.github.io/samesame/tutorials/before-you-test/) for orientation and out-of-sample rules.
 
 ```python
 import numpy as np
@@ -63,23 +55,16 @@ shift = test()
 print(shift.pvalue, shift.statistic)
 ```
 
-Configuration returns a new holder. It keeps the old holder unchanged. Read [Before you test](https://vathymut.github.io/samesame/get-started/before-you-test/) for orientation and test choice.
-
-## Cautions
-
-- **Define the harmful direction first.** `Dsos` tests movement toward higher scores. Negate each score when lower values mark worse outcomes.
-- **Use out-of-sample scores.** Derive each model score outside its training data. In-sample scores invalidate the p-value.
-- **Read the p-value with caution.** A small p-value signals a change. A large p-value does not prove safety.
-- **Check `.ess` for weighted results.** A small `.ess` reduces precision of the weighted p-value. Report `ESS/n` with each weighted p-value.
+Two arrays, four steps, one p-value you can defend.
 
 ## Next steps
 
 | Your task | Start here |
 |---|---|
-| Compare two groups of items | [Compare outcomes](https://vathymut.github.io/samesame/get-started/check-drug-efficacy/) |
-| Watch the scores of a model in use | [Monitor model scores](https://vathymut.github.io/samesame/get-started/monitor-credit/) |
-| Compare two scorers on shared labels | [Compare scorers](https://vathymut.github.io/samesame/get-started/compare-scorers/) |
-| Compare groups with partial overlap | [Weight for common support](https://vathymut.github.io/samesame/examples/weight-for-common-support/) |
-| See all tests and their inputs | [API: Testing](https://vathymut.github.io/samesame/api/testing/) · [API: Weighting](https://vathymut.github.io/samesame/api/weighting/) |
+| Compare two groups of items | [Compare outcomes](https://vathymut.github.io/samesame/tutorials/check-drug-efficacy/) |
+| Watch the scores of a model in use | [Monitor model scores](https://vathymut.github.io/samesame/tutorials/monitor-credit/) |
+| Compare two models on shared labels | [Compare models](https://vathymut.github.io/samesame/tutorials/compare-scorers/) |
+| Compare groups with partial overlap | [Weight for common support](https://vathymut.github.io/samesame/how-to/weight-for-common-support/) |
+| See all tests and their inputs | [API: Testing](https://vathymut.github.io/samesame/reference/testing/) · [API: Weighting](https://vathymut.github.io/samesame/reference/weighting/) |
 
-> **Why "samesame"?** In Southeast Asia, people say: *"same, same… but different."* Two groups of scores produce similar values and still differ. These tests locate that difference.
+--8<-- "snippets/abbreviations.txt"

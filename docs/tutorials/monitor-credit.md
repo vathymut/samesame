@@ -5,7 +5,7 @@
 **You learn:** select scores for separate questions, and separate shift from harm.
 **Prerequisites:** read [Before you test](before-you-test.md) first. It defines orientation, out-of-sample scoring, and `seed`.
 
-A shift alone does not prove harm. Read [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) for the split. A lender trains a model on lower-risk applicants. A new channel brings riskier applicants. Predicted risk rises. Accuracy on the new channel is unknown. The tutorial separates those questions.
+Picture a lender whose model learned on low-risk applicants. A new channel brings riskier applicants. Predicted risk rises — but is the pool riskier, the model less accurate on it, or both? Separate those questions so one alarm does not mislead you. See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) for the split.
 
 ## 1. Load data and create the split
 
@@ -17,8 +17,16 @@ A shift alone does not prove harm. Read [Benign vs harmful shift](../explanation
 4. Assign the rest to `target`.
 
 ```python
---8<-- "examples/credit/common_support_heloc.py:heloc-split"
+--8<-- "code/credit/common_support_heloc.py:heloc-split"
 ```
+
+Run the full script. The first run downloads HELOC 45554 into `~/scikit_learn_data`; reruns use the cache.
+
+```bash
+uv run python docs/code/credit/common_support_heloc.py
+```
+
+Expect 7,683 `source` and 2,188 `target` rows. The 500-tree forests take a few minutes. For an offline run, see [Test synthetic shift](synthetic-shift.md). It uses `numpy` only.
 
 ## 2. Produce out-of-sample risk scores
 
@@ -30,14 +38,14 @@ A shift alone does not prove harm. Read [Benign vs harmful shift](../explanation
 import numpy as np
 import samesame as ss
 
---8<-- "examples/credit/common_support_heloc.py:heloc-risk-model"
+--8<-- "code/credit/common_support_heloc.py:heloc-risk-model"
 ```
 
-`source_risk` is out-of-bag. `target_risk` is out-of-sample from the same source-trained model.
+Both stay out of sample. `source_risk` uses out-of-bag predictions. `target_risk` uses held-out predictions from the same source-trained model. Now ask each score its own question.
 
 ## 3. Test scores
 
-Each score answers a separate question. Test each score separately. Follow the four holder steps in [Before you test](before-you-test.md).
+Each score answers a separate question. They are not interchangeable: each arrives at a different time. Follow the four holder steps in [Before you test](before-you-test.md).
 
 === "Predicted risk (no labels)"
 
@@ -73,7 +81,7 @@ Each score answers a separate question. Test each score separately. Follow the f
     harm = test()
     ```
 
-    The result supplies no evidence of a confidence drop. `target` predictions are riskier and more confident. Higher confidence does not mean safer predictions.
+    Risk asks, "How risky does the model think this applicant is?" Confidence asks, "How sure is the model?" `target` predictions are riskier and more confident. The result supplies no evidence of a confidence drop.
 
 === "Prediction error / Brier (labels required)"
 
@@ -90,12 +98,15 @@ Each score answers a separate question. Test each score separately. Follow the f
 
     The result supplies no evidence of higher error on this split. Predicted risk rises without a matching error rise.
 
-Predicted risk remains higher in `target`. Confidence and error show no harm signal for the selected scores.
+So risk runs higher in `target`. Confidence and error show no harm signal. Read risk as harm, and the rest as reassurance.
 
-**Recap:** you tested three scores as three questions. Risk moved. Confidence and error did not.
+**Recap:** you tested three scores as three questions. Risk moved. Confidence and error did not. One alarm never proves harm.
 
 ## Next steps
 
-1. Run [Compare scorers](compare-scorers.md).
-2. Run [Weight for common support](../examples/weight-for-common-support.md).
+1. Run [Compare models](compare-scorers.md).
+2. Run [Weight for common support](../how-to/weight-for-common-support.md).
 3. Read [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md).
+4. Read [Report a result](../how-to/report-a-result.md). It records seed and counts.
+
+--8<-- "snippets/abbreviations.txt"
