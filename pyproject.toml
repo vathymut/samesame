@@ -1,14 +1,14 @@
 [project]
 name = "samesame"
 version = "0.4.2"
-description = "Two-sample permutation tests for distribution shift and adverse shift on scores."
+description = "Flag harmful shift in model scores with AUROC tests."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = ["numpy >= 1.26", "scipy >= 1.15", "scikit-learn >= 1.4"]
 authors = [{ name = "Vathy M. Kamulete", email = "vathymut@gmail.com" }]
 maintainers = [{ name = "Vathy M. Kamulete", email = "vathymut@gmail.com" }]
-license = "LGPL-3.0-or-later"
-license-files = ["LICENSE.txt", "LICENSE.GPL"]
+license = "MIT"
+license-files = ["LICENSE"]
 keywords = [
   "drift detection",
   "data monitoring",
@@ -48,6 +48,7 @@ docs = ["mkdocs-material", "mkdocstrings-python"]
 dev = [
   { include-group = "test" },
   { include-group = "docs" },
+  "prek",
   "ruff",
   "ty>=0.0.93",
 ]
@@ -80,3 +81,6 @@ extend-select = [
 
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"
+
+[tool.ty.src]
+exclude = ["tests"]
