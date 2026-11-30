@@ -1,1 +1,1 @@
-Use **source** for the reference sample (often training data or a past deployment) and **target** for the sample under review (often a current deployment).
+`source` is the reference sample. `target` is the sample under review. A domain probability `P(target|x)` estimates target similarity from features. The probability supports shift screening. The probability also builds overlap weights.
