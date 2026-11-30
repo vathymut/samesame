@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-30
+
 ### Added
 
 - Callable tests: construct with data, call to run. `MannWhitneyU(source, target, inference="permutation")` and `Dsos(source, target, inference="permutation")` compare one score between two samples; `DeLong(y_true, candidate, reference, inference="asymptotic")` and `Venkatraman(y_true, candidate, reference, inference="permutation")` compare two scorers on the same labeled observations. Every permutation test uses `.set_permutation(seed, n_permutations, batch)` plus a nullary call; only `DeLong` takes `alternative` in `__call__`.
