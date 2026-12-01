@@ -57,7 +57,7 @@ test = ss.DeLong(y_ext, risk_ext, ref_ext)
 win_auc = test(alternative="greater")
 ```
 
-`DeLong` compares the models' AUROC values, which summarize how well each model ranks cases with and without the outcome. By default, it uses an approximation that runs directly. Set `alternative` to say whether you expect the candidate to do better, worse, or differ in either direction. To use the slower permutation version, configure the test before calling it.
+`DeLong` compares the models' AUROC values: the probability that a randomly chosen case with the outcome receives a higher score than a case without it, counting ties as half. By default, it uses DeLong's asymptotic normal test with a paired covariance estimate. Set `alternative="greater"` to test for a higher candidate AUROC, `"less"` for a lower one, or `"two-sided"` for a difference in either direction. To use the permutation version, configure the test before calling it.
 
 ```python
 test = ss.Venkatraman(y_ext, risk_ext, ref_ext)
@@ -65,7 +65,7 @@ test = test.set_permutation(seed=np.random.default_rng(12345))
 win_shape = test()
 ```
 
-The full model ranks the cases better: its AUROC is 0.65, compared with 0.54 for the single feature (`DeLong`, `p < 0.0001`). The models' full ROC curves also differ (`Venkatraman`, `p = 0.0002`). The curve test shows a difference; it does not by itself say which model is better.
+The full model has the higher AUROC on these cases: 0.65 versus 0.54 for the single feature (`DeLong`, `p < 0.0001`). The paired permutation test gives `p = 0.0002` against the null that model labels are interchangeable within each case. The observed ROC curves differ, but this does not identify which model is better at every cutoff.
 
 ## 4. Compare the full model with the model that omits the split feature
 
@@ -84,7 +84,7 @@ test = test.set_permutation(seed=np.random.default_rng(12345))
 tie_shape = test()
 ```
 
-The tests find no clear difference for these cases. `DeLong` reports AUROC 0.65 for each model (`p = 0.64`), and `Venkatraman` reports `p = 0.87`. This does not prove the models are equal; it means these data did not show a clear difference.
+The tests do not reject their respective null hypotheses for these cases. `DeLong` reports AUROC 0.65 for each model (`p = 0.64`), and `Venkatraman` reports `p = 0.87`. This does not prove equivalence; these data do not provide clear evidence of a difference.
 
 **Recap:** compare models on the same cases. Use `DeLong` to ask whether one ranks outcomes better; use `Venkatraman` to ask whether their full trade-offs differ.
 

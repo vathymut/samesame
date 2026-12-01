@@ -24,17 +24,19 @@ test = test.set_permutation(
 shift = test()
 ```
 
-Configuration returns a new test object and leaves the original unchanged. Set both the random seed and the number of permutations so another reader can repeat the run.
+Configuration returns a new test object and leaves the original unchanged. Set both the random seed and `n_permutations` so another reader can reproduce the permutation test.
 
 ## 2. Record the details a reviewer needs
 
 For every result, record:
 
-1. The test name and the direction you asked it to check (`test_name`, `alternative`).
-2. The p-value and the measured result (`pvalue`, `statistic`).
-3. The random seed and number of rearrangements for each permutation test.
-4. The effective sample size relative to the original sample size (`ESS/n`) for each weighted test.
-5. Each model's AUROC for a paired model comparison.
+1. The practical question, how you defined the score, and the null hypothesis and alternative.
+2. The group definitions (`source` and `target`) or the paired cases and known outcomes.
+3. The test name and the direction you asked it to check (`test_name`, `alternative`).
+4. The p-value and observed statistic or contrast (`pvalue`, `statistic`).
+5. The random seed (if sampling permutations) and requested `n_permutations`.
+6. The effective sample size relative to the original sample size (`ESS/n`) for each weighted test.
+7. Each model's AUROC for a paired model comparison.
 
 ```python
 print(shift.test_name, shift.alternative)

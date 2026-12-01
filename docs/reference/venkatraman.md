@@ -25,17 +25,17 @@ print(shape.pvalue, shape.statistic)
 print(shape.extra["auroc"])
 ```
 
-Expected output: a non-negative curve gap. A small p-value is evidence that the curves differ, not that one model has a higher AUROC.
+Expected output: a non-negative curve gap. A small p-value is evidence against the within-case exchangeability null, consistent with different ROC curves; it does not show that one model has a higher AUROC.
 
 ## Null and statistic
 
-The test holds the known outcomes fixed. It keeps each case's pair of predictions together and repeatedly swaps which prediction belongs to which model.
+The test holds the known outcomes fixed. It keeps each case's pair of predictions together and repeatedly swaps which prediction belongs to which model. This paired permutation procedure uses a within-case exchangeability null: candidate and reference labels are interchangeable within each pair.
 
-`statistic` is non-negative and is `0.0` for identical curves. The test asks whether the models' curves match; it does not say which model is better. Use `DeLong` to compare AUROC values.
+`statistic` is the non-negative sum of absolute gaps between the empirical ROC curves at rank thresholds; it is `0.0` for identical curves. The two-sided test asks whether the curves differ; it does not say which model is better. Use `DeLong` to compare AUROC values.
 
 ## Edge cases
 
-- Tied predictions receive average ranks. The test does not add random jitter.
+- Tied predictions receive midranks (the average rank of the tied observations). The test does not add random jitter.
 - The curve gap cannot be negative. The implementation uses `alternative="greater"` with SciPy, but the result reports `alternative="two-sided"` because a difference in either direction matters.
 - `extra` holds read-only `"null"` with shape `(n_permutations,)`.
 - `extra` holds `"n_permutations"` and per-model `"auroc"`.

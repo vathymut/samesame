@@ -4,14 +4,14 @@
 **Read this when:** you want to understand the test's reasoning or its formula.
 **Prerequisites:** read [Benign vs harmful shift](benign-vs-harmful-shift.md) first to choose what counts as harm.
 
-An average can stay nearly the same while a small number of cases move into a worrying range. `Dsos` gives more attention to that high-value tail. Before using it, make sure higher values really do mean more harm.
+The group mean can stay nearly the same while a small number of cases move into a worrying range. `Dsos` gives more attention to that high-value tail. Before using it, make sure higher values really do mean more harm.
 
 ```mermaid
 graph TD
   A[Values in both groups] --> B[Make higher values mean more harm]
   B --> C[Check cases flagged at different cutoffs]
   C --> D[Focus on rare high values in the reference group]
-  D --> E[Rearrange group labels; keep values fixed]
+  D --> E[Permute group labels; keep values fixed]
   E --> F[Read the p-value for movement toward harm]
 ```
 
@@ -31,8 +31,8 @@ The statistic $T$ increases when more of the group under review falls in ranges 
 
 Choose a threshold `t` on the score after you have set its direction so higher values mean more harm:
 
-- $\operatorname{FPR}(t) = P(S > t \mid \text{source})$ is the share of the reference group above `t`.
-- $\operatorname{TPR}(t) = P(S > t \mid \text{target})$ is the share of the group under review above `t`.
+- $\operatorname{FPR}(t) = P(S > t \mid \text{source})$ is the false positive rate: the share of the reference group above `t`.
+- $\operatorname{TPR}(t) = P(S > t \mid \text{target})$ is the true positive rate: the share of the group under review above `t`.
 
 Changing `t` traces the ROC curve. At each cutoff, the curve compares how many cases in each group would be flagged.
 
@@ -54,20 +54,20 @@ AUROC gives equal weight across thresholds. The squared weight in $T$ gives more
 
 The term $1-\operatorname{FPR}(t)$ is the share of the reference group at or below `t`. The weight is largest when very few reference cases are above the cutoff.
 
-`Dsos` computes $T$, then compares it with values from repeatedly shuffling the group labels while keeping scores and weights fixed. A one-sided test checks whether $T$ is unusually high. Higher values must mark more harm.
+`Dsos` computes $T$, then compares it with the permutation distribution formed by permuting group labels while keeping scores and weights fixed. The one-sided alternative is `greater`: it tests whether $T$ is unusually high under the label-exchangeability null (equal score distributions). Higher values must mark more harm. A small p-value is evidence against that null, not proof of harm in the real world.
 
 ## 3. Same permutation idea, different question
 
 | | `MannWhitneyU` | `Dsos` |
 |---|---|---|
 | Question | Do values tend to rank higher in one group? | Did the group under review move into the high-value range linked to harm? |
-| What is rearranged? | Group labels; scores stay fixed | Group labels; scores stay fixed |
+| What is permuted? | Group labels; scores stay fixed | Group labels; scores stay fixed |
 | Statistic | Two-sided AUROC | One-sided tail-weighted AUC $T$ |
 | Use when | You want a broad check for a change in ranking | You have a specific concern about movement into the high-value tail |
 | What it may miss | It is not harm-specific and can miss changes that do not alter ranking | It focuses on the tail and can miss other kinds of change |
 
 1. Keep the scores fixed in both tests.
-2. Shuffle the group labels in both tests.
+2. Permute the group labels in both tests.
 3. Treat each test as a separate question.
 
 Use `MannWhitneyU` to check for a broad change in ranking. Use `Dsos` when you have a defined concern about the high-value tail. Neither result alone tells you what happened to real-world outcomes.

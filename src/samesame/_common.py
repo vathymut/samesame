@@ -81,10 +81,12 @@ class TestResult:
     Attributes
     ----------
     pvalue :
-        P-value in ``[0, 1]``. It measures how unusual the result is under
-        the scenario tested. Sample tests and permutation paired tests
-        use rearrangements; asymptotic ``DeLong`` uses a normal
-        approximation.
+        P-value in ``[0, 1]``. Under the test's null hypothesis, it is the
+        probability of a statistic at least as extreme as the observed
+        statistic, using the specified alternative. It is not the
+        probability that the null is true or that harm occurred. Two-sample
+        tests and paired permutation tests use permutation distributions;
+        asymptotic ``DeLong`` uses a normal approximation.
     statistic :
         Observed measure. ``MannWhitneyU`` reports AUROC. ``Dsos``
         reports tail-weighted AUC. ``DeLong`` reports the difference
@@ -93,7 +95,7 @@ class TestResult:
     test_name :
         Test that produced the result.
     alternative :
-        Direction the test checked.
+        Tail or direction used to assess the statistic.
     extra :
         Per-test payload, excluded from equality. Permutation tests carry
         ``"null"`` (read-only null with shape ``(n_permutations,)``) and

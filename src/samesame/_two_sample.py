@@ -122,12 +122,12 @@ class _TwoSampleBase:
         Parameters
         ----------
         seed :
-            Random state used to rearrange group labels: ``None``, ``int``,
+            Random state used to permute group labels: ``None``, ``int``,
             ``numpy.random.Generator``, or ``numpy.random.SeedSequence``.
         n_permutations :
-            Number of label rearrangements.
+            Number of label permutations.
         batch :
-            Number of rearrangements to process in each batch. ``None``
+            Number of permutations to process in each batch. ``None``
             processes all resamples at once. Passed to
             ``scipy.stats.permutation_test`` unchanged.
 
@@ -372,10 +372,13 @@ def _dsos_null(
 
 
 class MannWhitneyU(_TwoSampleBase):
-    """Check whether values rank differently between two groups.
+    """Test for rank separation between two groups.
 
-    The test compares the overall ordering of values. It can flag a change
-    in ranking, but it does not say whether anyone is worse off.
+    Its statistic is the probabilistic index: the probability that a
+    ``target`` value exceeds a ``source`` value, with ties counting as
+    half. The two-sided test checks whether this index differs from ``0.5``.
+    It can detect rank separation, but it does not test every possible
+    distributional difference or say whether anyone is worse off.
 
     Parameters
     ----------
@@ -384,21 +387,24 @@ class MannWhitneyU(_TwoSampleBase):
     target :
         Scores under review with shape ``(n_target,)``.
     inference :
-        ``"permutation"`` shuffles labels with scores and weights fixed.
+        ``"permutation"`` permutes labels with scores and weights fixed.
         It is the default. ``"asymptotic"`` is not implemented. A call
         with it raises and points to ``scipy.stats.mannwhitneyu``.
         Configure permutation randomness with :meth:`set_permutation`.
 
     Notes
     -----
-    The test labels ``source`` as ``0`` and ``target`` as ``1``. It
-    checks whether AUROC differs from ``0.5``. The statistic is empirical
-    AUROC, including the weighted form when `.overlap()` weights exist.
+    The test labels ``source`` as ``0`` and ``target`` as ``1``. Its
+    statistic is empirical AUROC, equivalent to the Mann–Whitney rank
+    statistic scaled to ``[0, 1]``. The permutation null assumes group
+    labels are exchangeable for the pooled scores. The test checks whether
+    the probabilistic index differs from ``0.5``, including the weighted
+    form when `.overlap()` weights exist.
 
     See Also
     --------
-    Dsos : One-sided tail-weighted alternative.
-    DeLong : Paired comparison of two scorers.
+    Dsos : One-sided tail-weighted test in a defined harm direction.
+    DeLong : Paired comparison of two models' AUROCs.
 
     Examples
     --------
@@ -446,10 +452,11 @@ class MannWhitneyU(_TwoSampleBase):
 
 
 class Dsos(_TwoSampleBase):
-    """Check for movement into a high-value range linked to harm.
+    """Test for movement into a high-value range linked to harm.
 
     Higher values must mean more harm. Reverse the sign when lower values
-    mark worse outcomes.
+    mark worse outcomes. The one-sided ``greater`` alternative tests for
+    a larger tail-weighted AUC.
 
     Parameters
     ----------
@@ -458,7 +465,7 @@ class Dsos(_TwoSampleBase):
     target :
         Scores under review with shape ``(n_target,)``.
     inference :
-        ``"permutation"`` shuffles labels with scores and weights fixed.
+        ``"permutation"`` permutes labels with scores and weights fixed.
         It is the default. ``"asymptotic"`` is not implemented. A call
         with it raises. Configure permutation randomness with
         :meth:`set_permutation`.
@@ -467,13 +474,15 @@ class Dsos(_TwoSampleBase):
     -----
     The statistic integrates ``TPR * (1 - FPR)^2`` over the empirical
     ROC curve. It labels ``source`` as ``0`` and ``target`` as ``1``.
-    It gives more weight to separation at high scores. The test shuffles
-    labels while keeping scores and weights fixed.
+    It gives more weight to separation at high scores. The permutation
+    distribution permutes labels while keeping scores and weights fixed;
+    its null assumes label exchangeability. A small p-value is evidence
+    against that null, not proof of real-world harm.
 
     See Also
     --------
-    MannWhitneyU : Two-sided test of shift.
-    DeLong : Paired comparison of two scorers.
+    MannWhitneyU : Two-sided permutation test of rank separation.
+    DeLong : Paired comparison of two models' AUROCs.
 
     Examples
     --------

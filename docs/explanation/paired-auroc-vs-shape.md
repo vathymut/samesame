@@ -8,9 +8,9 @@ Two models can rank cases equally well overall but behave differently at the cut
 
 ## 1. What each test compares
 
-`DeLong` compares the models' AUROC values. AUROC summarizes how often the model ranks a case with the outcome above a case without it.
+`DeLong` compares the models' AUROC values. AUROC is the probability that a randomly chosen case with the outcome receives a higher score than a case without it, with ties counting as half.
 
-`Venkatraman` compares the full ROC curves. Each point on a curve shows the trade-off between catching cases with the outcome and falsely flagging cases without it as you change the cutoff.
+`Venkatraman` compares the paired empirical ROC curves. Each operating point shows the trade-off between sensitivity (the true positive rate) and the false positive rate as the score cutoff changes.
 
 | | `DeLong` | `Venkatraman` |
 |---|---|---|
@@ -28,14 +28,14 @@ The candidate does better at some cutoffs, while the reference does better at ot
 
 ## 2. How the paired comparison works
 
-Both tests keep the known outcomes fixed. For the permutation version, they also keep each observation's pair of predictions together, then swap which prediction belongs to which model. This checks whether the observed difference is larger than expected if the model labels did not matter.
+Both tests keep the known outcomes fixed. For the permutation version, they also keep each observation's pair of predictions together, then swap which prediction belongs to which model. This uses a within-case exchangeability null: under the null, the candidate and reference labels are interchangeable within each pair. The permutation p-value measures how extreme the observed statistic is under those swaps.
 
 1. Keep the outcomes fixed.
 2. Keep each case's pair of predictions together.
 3. Swap the model labels within each pair.
 4. Compare the observed result with the results from these swaps.
 
-`DeLong` uses a fast approximation by default. `Venkatraman` uses permutations by default. See [API: Testing](../reference/testing.md) for result fields and [Report a result](../how-to/report-a-result.md) for the settings to record.
+`DeLong` uses an asymptotic normal test with a paired covariance estimate by default. `Venkatraman` uses permutations by default. See [API: Testing](../reference/testing.md) for result fields and [Report a result](../how-to/report-a-result.md) for the settings to record.
 
 Choose the comparison that matches the decision: overall ranking or trade-offs at different cutoffs.
 

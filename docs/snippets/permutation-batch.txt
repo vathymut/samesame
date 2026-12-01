@@ -1,4 +1,4 @@
-Use `batch` when the sample is large (`n > 5000`) or you run many permutations (`n_permutations >= 9999`). Try `batch=100` as a starting point. Batching keeps the result the same and reduces peak memory use.
+Use `batch` when the sample is large (`n > 5000`) or you run many permutations (`n_permutations >= 9999`). Try `batch=100` as a starting point. It processes permutations in chunks to limit peak memory. Keep the same seed, permutation count, and batch size when reproducing a sampled result.
 
 ```python
 test = test.set_permutation(seed=np.random.default_rng(12345), n_permutations=9999, batch=100)

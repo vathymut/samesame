@@ -5,11 +5,11 @@
 **You learn:** compare the groups and check separately for movement toward worse outcomes.
 **Prerequisites:** none. The example uses a relief scale where lower values are worse.
 
-When a new treatment is introduced, you may want to know whether outcomes changed and whether more people had poor outcomes. This example compares two groups on a patient-reported relief scale. The tests answer separate questions; neither one proves that the treatments are equally effective.
+When a new treatment is introduced, you may want to know whether outcomes changed and whether more people had poor outcomes. This example compares two groups on a patient-reported relief scale. The tests answer separate questions; neither is an equivalence test or, by itself, an estimate of a causal treatment effect.
 
 ## Scenario
 
-The data come from a published SAS case study. Patients reported relief on a scale from 4 to 16. Higher scores mean better relief. Bowl's average is lower than Armanaleg's, but an average alone does not tell us how many patients had very low relief.
+The data come from a published SAS case study. Patients reported relief on a scale from 4 to 16. Higher scores mean better relief. Bowl's mean relief score is lower than Armanaleg's, but a difference in means alone does not tell us how many patients had very low relief.
 
 ## 1. Load the data
 
@@ -50,12 +50,12 @@ harm = test()
 
 ## 3. Read the results
 
-The tests compare the observed results with results from repeatedly reassigning people to the two groups. Their questions stay separate:
+For the permutation reference distribution, the tests permute group labels while keeping the observed relief scores fixed. Under their null, the score distributions are equal, so group labels are exchangeable. This is a statistical reference, not a simulation of treatment assignment. The questions stay separate:
 
-- **`MannWhitneyU` (`p = 0.25`)** compares the groups across the full range. The result does not provide strong evidence of a difference. Its `statistic` is an AUROC: a summary of how often values from one group rank above values from the other.
-- **`Dsos` (`p = 0.15`)** focuses on movement into the low-relief end. The result does not provide strong evidence of that harmful movement.
+- **`MannWhitneyU` (`p = 0.25`)** tests whether the groups' rank probability differs from `0.5`. Its `statistic` is an AUROC: the probability that a value from `target` ranks above one from `source`, counting ties as half.
+- **`Dsos` (`p = 0.15`)** uses a one-sided alternative to check for movement into the low-relief end. The result does not provide clear evidence against its permutation null.
 
-These results do not show that the treatments are equal. The groups are small—28 and 42 patients—so the tests may miss real differences. Read the results with that limitation in mind.
+These results do not show that the treatments are equivalent. The groups are small—28 and 42 patients—so the tests may have low power to detect differences. Read the results with that limitation in mind.
 
 **Recap:** you compared the overall outcomes and checked separately for movement toward worse outcomes. The direction of the measure matters: lower relief meant more concern here.
 

@@ -34,7 +34,7 @@ def _average_ranks(x: NDArray[np.float64]) -> NDArray[np.float64]:
 def _auroc_from_ranks(
     pos: NDArray[np.bool_], scores: NDArray[np.float64], m: int, n: int
 ) -> float:
-    """Return AUROC from average ranks."""
+    """Return AUROC from midranks."""
     ranks = _average_ranks(scores)
     return float((ranks[pos].sum() - m * (m + 1.0) / 2.0) / m / n)
 
@@ -274,8 +274,10 @@ class _PairedScorersBase:
 class DeLong(_PairedScorersBase):
     """Compare how well two models rank cases with a known outcome.
 
-    Use this test when overall ranking matters. It compares AUROC values;
-    it does not compare the models' full trade-offs across cutoffs.
+    Use this paired test when overall ranking matters. It compares AUROC
+    values, the probability of ranking a case with the outcome above one
+    without it (ties count as half). It does not compare the models' full
+    trade-offs across cutoffs.
 
     Parameters
     ----------
@@ -297,15 +299,17 @@ class DeLong(_PairedScorersBase):
 
     Notes
     -----
-    Order is positional. ``alternative="greater"`` means the candidate
-    is better. This test answers a separate question from sample
-    monitoring. It tests whether one AUROC is higher at fixed labels.
-    Construction validates inputs.
+    Order is positional. ``alternative="greater"`` tests whether the
+    candidate AUROC is higher than the reference AUROC;
+    ``"less"`` tests whether it is lower. The default asymptotic method
+    uses a paired covariance estimate and a normal reference distribution.
+    The permutation method swaps candidate and reference predictions
+    within each case; its null is within-case exchangeability.
 
     See Also
     --------
-    MannWhitneyU : Two-sample test of equal distributions.
-    Dsos : One-sided test for harm.
+    MannWhitneyU : Two-sample permutation test of rank separation.
+    Dsos : One-sided tail-weighted test in a defined harm direction.
 
     Examples
     --------
@@ -475,19 +479,19 @@ class Venkatraman(_PairedScorersBase):
 
     Notes
     -----
-    The test compares the full ROC curves, not only their AUROC values.
-    Equal AUROC values do not mean identical curves. The statistic is the
-    summed absolute gap between the curves. It is non-negative and
-    symmetric, and equals ``0.0`` for identical scorers. The test checks
-    for a difference in either direction. Its permutation null swaps
-    candidate and reference within each observation. A small p-value
-    means the curves differ; it does not mean one model has higher AUROC.
-    Compare AUROC values with `DeLong`.
+    The test compares paired empirical ROC curves, not only their AUROC
+    values. Equal AUROC values do not mean identical curves. The statistic
+    is the summed absolute gap between the curves at rank thresholds. It
+    is non-negative and symmetric, and equals ``0.0`` for identical
+    scorers. The permutation null swaps candidate and reference within
+    each observation. A small p-value is evidence against within-case
+    exchangeability; it does not mean one model has higher AUROC. Compare
+    AUROC values with `DeLong`.
 
     See Also
     --------
     DeLong : Paired comparison of AUROC values.
-    Dsos : One-sided test for harm.
+    Dsos : One-sided tail-weighted test in a defined harm direction.
 
     Examples
     --------

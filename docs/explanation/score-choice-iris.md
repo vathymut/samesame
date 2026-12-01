@@ -24,7 +24,7 @@ Each split is checked with four measures. For measures tied to harm, higher valu
 | Prediction error (out-of-bag random forest) | How far predictions are from known outcomes | The model may be less accurate |
 | Prediction uncertainty (standard error of the mean prediction) | How uncertain the model is | The prediction may be less reliable |
 
-The paper reports `s = −log2(p)` to make p-values easier to compare on a plot. For example, `s = 8` corresponds to a p-value of `2⁻⁸`.
+The paper reports `s = −log2(p)` to display p-values on a plot. For example, `s = 8` corresponds to a p-value of `2⁻⁸`. This transform is not an effect size: it changes the scale of the p-value, not the size or practical importance of a difference.
 
 Here is how the example's terms map to this package:
 

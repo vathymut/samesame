@@ -8,7 +8,7 @@ Check these three things before you interpret a result. They help prevent a misl
 
 ## 1. Make sure higher values mean more harm
 
-`Dsos` checks for movement toward higher values. If lower values mean worse outcomes, reverse the sign before you run the test. Decide what “worse” means first; otherwise the result has no clear interpretation. See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) for examples.
+`Dsos` uses a one-sided `greater` alternative to test for a larger tail-weighted AUC. Orient the score so higher values mean more harm; if lower values mean worse outcomes, reverse the sign before testing. Decide what “worse” means first; otherwise the result has no clear interpretation. See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) for examples.
 
 ## 2. Use predictions the model did not train on
 
@@ -16,7 +16,7 @@ If a model produced the values, use predictions for cases it did not train on. T
 
 ## 3. Check how much information weighting leaves
 
-Weighting can give a few observations much more influence than the rest. The effective sample size (`ESS`) estimates how much information remains after weighting. Check `.ess` before reading a weighted p-value. If ESS is low, the result is less precise—not reassuring. See [API: Weighting](../reference/weighting.md).
+Weighting can give a few observations much more influence than the rest. Kish's effective sample size (`ESS`) summarizes that weight concentration as an equivalent equally weighted sample size. Check `.ess` before reading a weighted p-value. If ESS is low, the result is less precise—not reassuring. See [API: Weighting](../reference/weighting.md).
 
 ## What a sound setup looks like
 

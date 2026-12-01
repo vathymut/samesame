@@ -29,9 +29,9 @@ Choose the direction before testing: higher values must mean more harm. If lower
 
 ## Null and statistic
 
-The test compares the observed tail-weighted AUC with values from repeatedly rearranging the group labels while keeping scores and weights fixed. It checks for movement in the harmful direction.
+The test compares the observed tail-weighted AUC with its permutation distribution. It permutes group labels while keeping scores and weights fixed; the null is label exchangeability (equal score distributions). The one-sided `greater` alternative checks whether the observed statistic is unusually large in the direction you defined as harmful.
 
-`statistic` is between 0 and 1. It is not AUROC. Higher values mean more of `target` falls into the high-value range while fewer reference cases do. Because the test focuses on the tail, it may miss other kinds of change.
+`statistic` is between 0 and 1. It is not AUROC. Higher values mean stronger separation in the high-value tail: more of `target` falls above cutoffs that flag few `source` cases. Because the test focuses on the tail, it may miss other kinds of change. A small p-value is evidence against the permutation null, not proof of real-world harm.
 
 ## Edge cases
 

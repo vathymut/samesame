@@ -1,6 +1,6 @@
 | Test | Use it to ask |
 |---|---|
-| `MannWhitneyU` | Does the group under review tend to have higher or lower values than the reference group? |
-| `Dsos` | Has a measure tied to harm moved into the range you consider harmful? |
-| `DeLong` | On the same cases, does the new model more or less often give higher scores to cases with the outcome than the current model? |
-| `Venkatraman` | As you change the cutoff for flagging a case, do the models make different trade-offs between missed cases and false alarms? |
+| `MannWhitneyU` | Does the probability that a value from the group under review outranks one from the reference group differ from `0.5`? |
+| `Dsos` | Has a harm-linked measure moved into its defined high-value tail in the group under review? |
+| `DeLong` | On the same cases, is the candidate model's AUROC higher or lower than the current model's? |
+| `Venkatraman` | Across cutoffs, do the paired ROC curves show different trade-offs between missed cases and false alarms? |

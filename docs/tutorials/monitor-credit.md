@@ -54,7 +54,7 @@ Each output is a separate warning sign. Check them one at a time, and decide wha
     harm = test()
     ```
 
-    Mean predicted risk rises from 44% in the reference group to 73% in the group under review. This is a risk warning, not proof that the model is less accurate.
+    The sample mean predicted risk rises from 44% in the reference group to 73% in the group under review. This is a risk warning, not proof that the model is less accurate.
 
 === "Confidence / LogitGap (no labels)"
 

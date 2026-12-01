@@ -5,7 +5,7 @@
 **You learn:** create two groups of sample values and check them in two ways.
 **Prerequisites:** none. [Quickstart](quickstart.md) explains the basic test setup.
 
-This example uses generated data, so it needs no download and runs quickly. The new group has higher values on average. You will check whether the groups differ, then whether values moved into the range linked to harm.
+This example uses generated data, so it needs no download and runs quickly. The target distribution has a higher population mean. You will test rank separation, then whether scores moved into the tail linked to harm.
 
 ## 1. Create sample data
 
@@ -19,7 +19,7 @@ source = rng.normal(0.0, 1.0, 500)
 target = rng.normal(0.5, 1.0, 500)
 ```
 
-`source` contains 500 reference values. `target` contains 500 values under review. The new group's average is higher by 0.5.
+`source` contains 500 reference values. `target` contains 500 values under review. Their population means differ by 0.5.
 
 ## 2. Check whether the groups differ
 
@@ -34,7 +34,7 @@ shift = test()
 print(shift.pvalue, shift.statistic)
 ```
 
-Expected output: p-value `0.0002` and AUROC `0.65`. The values differ between groups. This result alone does not say whether the change is harmful.
+Expected output: p-value `0.0002` and AUROC `0.65`. The AUROC estimates the probability that a randomly chosen target value ranks above a source value (ties count as half). The permutation result is evidence against the null of equal score distributions (exchangeable group labels), but does not by itself establish harm.
 
 ## 3. Check movement toward harm
 
@@ -51,7 +51,7 @@ Expected output: p-value `0.0001`. The new group has more values in the high end
 
 ## 4. What the results tell you
 
-- **Group comparison:** `MannWhitneyU` checks whether values in one group tend to rank above values in the other.
+- **Group comparison:** `MannWhitneyU` tests whether the rank probability differs from `0.5`.
 - **Harm check:** `Dsos` checks for movement into the high-value range you defined as harmful.
 - **No outcome labels needed:** both checks use the values alone. You can run them before outcomes are available.
 

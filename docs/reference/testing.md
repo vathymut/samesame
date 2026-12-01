@@ -16,6 +16,8 @@ See [Choose a test](../explanation/test-choice.md) for help matching a test to a
 
 The holder keeps your data and settings together. Configuration returns a new holder and leaves the original unchanged.
 
+For two-group tests, `source` is the reference group and `target` is the group under review. For paired model tests, `candidate` is the model being considered and `reference` is the baseline.
+
 ```python
 import numpy as np
 import samesame as ss
@@ -28,15 +30,15 @@ test = test.set_permutation(seed=np.random.default_rng(12345))
 shift = test()
 ```
 
-`DeLong` uses an approximation by default and needs no permutation settings. To use its permutation version, call `.set_permutation(...)` before running the test.
+`DeLong` uses an asymptotic normal test by default and needs no permutation settings. To use its permutation version, call `.set_permutation(...)` before running the test.
 
 ## Set batch for large runs
 
-The defaults are `seed=None`, `n_permutations=9999`, and `batch=None`. Set a seed when you need repeatable permutation results.
+The defaults are `seed=None`, `n_permutations=9999`, and `batch=None`. Set a seed to make sampled permutation results repeatable.
 
 --8<-- "snippets/permutation-batch.txt"
 
-Batching keeps the p-value the same while reducing peak memory use. Without `batch`, the vectorized calculation can hold `B * n` values at once. With `batch=100`, it processes 100 rearrangements at a time.
+Batching limits peak memory by processing permutations in chunks. Without `batch`, the vectorized calculation can hold `B * n` values at once. With `batch=100`, it processes 100 permutations at a time. Keep the seed, permutation count, and batch size fixed when reproducing a sampled result.
 
 | Case | n | B | `batch` | sec |
 |---|---|---:|:---:|---:|
@@ -48,11 +50,11 @@ Batching keeps the p-value the same while reducing peak memory use. Without `bat
 | `DeLong` permutation | 600 | 999 | `None` | 0.06 |
 | `DeLong` permutation | 600 | 999 | `100` | 0.07 |
 
-These timings come from one laptop and will vary. Rerun them with `uv run python docs/code/bench/permutation_bench.py`. For routine ranking comparisons, use the default `DeLong` approximation. Consider the permutation version for small samples, AUROC values near 0 or 1, or when you need the same kind of comparison as the other permutation tests.
+These timings come from one laptop and will vary. Rerun them with `uv run python docs/code/bench/permutation_bench.py`. For routine ranking comparisons, use the default `DeLong` asymptotic normal test. Consider the permutation version for small samples, AUROC values near 0 or 1, or when you need the same kind of comparison as the other permutation tests.
 
 ## Results
 
-Each call returns a frozen [`TestResult`](#samesame.TestResult). It holds the p-value (`pvalue`), the observed measure (`statistic`), the test name, the direction tested, and additional details in `extra`. The meaning of `statistic` depends on the test:
+Each call returns a frozen [`TestResult`](#samesame.TestResult). It holds the p-value (`pvalue`), the observed measure (`statistic`), the test name, the direction tested, and additional details in `extra`. A p-value is calculated under the test's null hypothesis: it is the probability of a statistic at least as extreme as the observed one, according to the selected alternative. It is not the probability that the null is true, an effect size, or a measure of harm. The meaning of `statistic` depends on the test:
 
 | Test | `statistic` | `test_name` | `alternative` |
 |---|---|---|---|
@@ -61,7 +63,7 @@ Each call returns a frozen [`TestResult`](#samesame.TestResult). It holds the p-
 | `DeLong` | `AUROC(candidate) - AUROC(reference)` | `DeLong (asymptotic)` or `DeLong (permutation)` | caller selects |
 | `Venkatraman` | Non-negative summed gap between paired ROC curves | `Venkatraman (permutation)` | `two-sided` |
 
-Permutation tests compare the observed result with results from rearranged labels or paired model predictions. The p-value uses the plus-one rule `(count + 1) / (n_permutations + 1)`, so it is never exactly zero. A two-sided test checks for a difference in either direction.
+Permutation tests compare the observed result with a permutation distribution. The two-sample tests permute group labels while keeping scores and weights fixed; paired tests swap candidate and reference predictions within each case. The observed configuration contributes to the tail count, so permutation p-values are not zero. A two-sided test checks for a difference in either direction.
 
 ## Contracts and pitfalls
 

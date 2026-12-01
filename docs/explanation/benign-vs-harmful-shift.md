@@ -8,11 +8,11 @@ A system can behave differently without causing worse outcomes. `source` is the 
 
 ## 1. Why an alert is not a verdict
 
-With enough observations, even a small difference can produce a small p-value. That tells you the data are hard to explain as no difference; it does not tell you whether the difference matters. Retraining after every alert can waste effort.
+With enough observations, a small difference can produce a small p-value. A p-value is calculated under a null hypothesis: it is the probability of getting a statistic at least as extreme as the observed one if that null were true. It is not the probability that the null is true, an effect-size measure, or a measure of harm. Retraining after every alert can waste effort.
 
-`MannWhitneyU` compares the ordering of values in the two groups. Its `statistic` is an AUROC: a value of 0.5 means values from the groups are equally likely to rank above one another. The test asks whether the AUROC differs from 0.5. It can flag a change in ordering, but it does not check every possible distribution change or decide whether the change is harmful.
+`MannWhitneyU` compares the ordering of values in the two groups. Its `statistic` is an AUROC, or probabilistic index: the probability that a randomly chosen `target` value ranks above a randomly chosen `source` value, with ties counting as half. A value of `0.5` means neither group tends to rank higher. The two-sided permutation test asks whether this index differs from `0.5`; its null assumes group labels are exchangeable for the pooled scores. It can flag a rank difference, but it is not an omnibus test of every distributional difference and does not decide whether the change is harmful.
 
-`Dsos` checks a more specific concern: whether the group under review has moved into the high end of a measure you have linked to harm. Its statistic gives more attention to that tail. It is not the same as AUROC. Use it only after deciding what higher values mean for the outcome you care about.
+`Dsos` checks a more specific concern: whether the group under review has moved into the high end of a measure you have linked to harm. Its tail-weighted AUC gives more weight to cutoffs that flag few `source` observations. Its one-sided alternative looks for a larger statistic in the harmful direction. It is not the same as AUROC. Use it only after deciding what higher values mean for the outcome you care about.
 
 ## 2. Choose a measure that reflects the concern
 

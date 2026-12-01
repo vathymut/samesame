@@ -1,4 +1,4 @@
-"""Compare groups, check a measure tied to harm, and compare models.
+"""Compare groups, test a defined harm direction, and compare models.
 
 Use one of these tests when you need to compare groups or models. Each test
 object keeps the data and settings together. Use four steps:
@@ -8,8 +8,8 @@ object keeps the data and settings together. Use four steps:
 3. Call the holder to run the test.
 4. Read `pvalue`.
 
-- `MannWhitneyU` checks whether values rank differently between groups.
-- `Dsos` checks movement toward higher values linked to harm.
+- `MannWhitneyU` tests whether the rank probability differs from ``0.5``.
+- `Dsos` tests for a larger tail-weighted AUC in a defined harm direction.
 - `DeLong` compares how well two models rank known outcomes.
 - `Venkatraman` checks whether two models make different trade-offs.
 

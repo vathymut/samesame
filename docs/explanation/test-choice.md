@@ -32,9 +32,9 @@ For two models, use `DeLong` to compare how well they rank cases with a known ou
 
 ## 3. Better ranking is not the same as different trade-offs
 
-`DeLong` compares the models' AUROC values, a summary of how well each model ranks cases with and without the outcome. Set `alternative` to ask whether the candidate model ranks better, worse, or differently in either direction.
+`DeLong` compares the models' AUROC values, a summary of how well each model ranks cases with and without the outcome. Set `alternative="greater"` to test whether the candidate AUROC is higher, `"less"` to test whether it is lower, or `"two-sided"` to test for a difference in either direction.
 
-`Venkatraman` compares the models' full ROC curves, which show their trade-offs at different cutoffs. Two models can have the same AUROC but different curves. A small p-value from `Venkatraman` means the curves differ; it does not say which model is better. See [DeLong](../reference/delong.md) for its available calculation methods.
+`Venkatraman` compares the models' full ROC curves, which show their trade-offs at different cutoffs. Two models can have the same AUROC but different curves. A small p-value is evidence against the within-case exchangeability null (the model labels are interchangeable within each case), consistent with different curves; it does not say which model is better. See [DeLong](../reference/delong.md) for its available calculation methods.
 
 ## Next steps
 
