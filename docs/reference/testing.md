@@ -12,6 +12,10 @@ See [Choose a test](../explanation/test-choice.md) to match a task to a test. Ex
 
 The holder keeps your data and settings together. Configuration returns a new holder and leaves the original unchanged.
 
+## Design note
+
+The holder pattern takes inspiration from [R `infer`](https://infer.netlify.app/) for separating test steps and [Julia `HypothesisTests.jl`](https://juliastats.org/HypothesisTests.jl/stable/) for holder objects and frozen results.
+
 For two-group tests, `source` is the reference group and `target` is the group under review. For paired model tests, `candidate` is the model being considered and `reference` is the baseline.
 
 ```python
