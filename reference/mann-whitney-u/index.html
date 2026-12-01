@@ -429,10 +429,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -495,62 +491,6 @@
     
   
     Quickstart
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorials/before-you-test/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Before you test
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorials/synthetic-shift/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Test synthetic shift
   
 
     
@@ -666,10 +606,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -745,62 +681,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how-to/fix-common-mistakes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Fix common mistakes
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how-to/report-a-result/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Report a result
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -816,12 +696,6 @@
   
     
     
-      
-        
-      
-        
-      
-        
       
         
       
@@ -939,34 +813,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../explanation/harmful-shift-statistic/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How the harm test works
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../explanation/paired-auroc-vs-shape/" class="md-nav__link">
         
   
@@ -975,62 +821,6 @@
     
   
     Paired AUROC versus shape
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../explanation/common-support-weighting/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Common-support weighting
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../explanation/score-choice-iris/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Why one score or split is not enough
   
 
     
@@ -1061,8 +851,6 @@
   
     
     
-      
-        
       
         
       
@@ -1406,34 +1194,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../glossary/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Glossary
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1518,7 +1278,7 @@
 
 
 <h1 id="mannwhitneyu"><code>MannWhitneyU</code><a class="headerlink" href="#mannwhitneyu" title="Permanent link">&para;</a></h1>
-<p>Shift screen for one score between two samples. Start here when you need a fast answer to one question: did the ranking move? It screens first; harm testing comes next.</p>
+<p>Use <code>MannWhitneyU</code> for a two-sided permutation test of rank separation between two groups. Its statistic is the area under the receiver operating characteristic curve (AUROC): how often a <code>target</code> value ranks above a <code>source</code> value, with ties counting as half. It does not say whether anyone is worse off.</p>
 <table>
 <thead>
 <tr>
@@ -1529,19 +1289,19 @@
 <tbody>
 <tr>
 <td>Question</td>
-<td>Is target-over-source <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> different from 0.5?</td>
+<td>Does the <code>target</code>-versus-<code>source</code> rank probability differ from <code>0.5</code>?</td>
 </tr>
 <tr>
 <td>Inputs</td>
-<td><code>source</code>, <code>target</code></td>
+<td><code>source</code> reference values; <code>target</code> values under review</td>
 </tr>
 <tr>
 <td>Run</td>
-<td><code>()</code>; set resampling with <code>.set_permutation(...)</code></td>
+<td>Call <code>()</code>; optionally set permutation settings with <code>.set_permutation(...)</code></td>
 </tr>
 <tr>
 <td><code>statistic</code></td>
-<td><abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> with <code>source = 0</code> and <code>target = 1</code></td>
+<td>AUROC, with <code>source</code> labeled 0 and <code>target</code> labeled 1</td>
 </tr>
 <tr>
 <td><code>alternative</code></td>
@@ -1560,19 +1320,15 @@
 <span class="n">shift</span> <span class="o">=</span> <span class="n">test</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">shift</span><span class="o">.</span><span class="n">pvalue</span><span class="p">,</span> <span class="n">shift</span><span class="o">.</span><span class="n">statistic</span><span class="p">)</span>
 </code></pre></div>
-<p>Expected output: p-value <code>0.056</code> and <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> <code>0.94</code>. The result supplies weak evidence of shift. It does not prove harm.</p>
+<p>Expected output: p-value <code>0.056</code> and AUROC <code>0.94</code>. Target values usually rank higher in these eight observations; the result does not show that outcomes got worse.</p>
 <h2 id="null-and-statistic">Null and statistic<a class="headerlink" href="#null-and-statistic" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Hold scores fixed.</li>
-<li>Shuffle group labels with <code>permutation_type="pairings"</code>.</li>
-<li>Read two-sided <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr>.</li>
-</ol>
-<p><code>statistic</code> above 0.5 means <code>target</code> ranks higher. <code>statistic</code> below 0.5 means <code>source</code> ranks higher. The test detects rank-based shift. It does not detect each distribution change. It does not test harm.</p>
+<p>The test labels <code>source</code> as 0 and <code>target</code> as 1. Its statistic is the empirical AUROC. It shuffles group labels while keeping values and any supplied weights fixed. An AUROC above <code>0.5</code> means target values tend to rank higher; below <code>0.5</code> means source values tend to rank higher.</p>
+<p>The test checks rank separation, not every possible difference between distributions, and it does not test harm.</p>
 <h2 id="edge-cases">Edge cases<a class="headerlink" href="#edge-cases" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Ties use tie-group masses with 0.5 weight. No jitter is needed.</li>
-<li><code>extra</code> holds read-only <code>"null"</code> with shape <code>(n_permutations,)</code>.</li>
-<li><code>extra</code> holds <code>"n_permutations"</code>.</li>
+<li><code>extra["null"]</code> is a read-only array of evaluated statistics. It can be shorter than the requested <code>n_permutations</code> when SciPy enumerates all possible arrangements.</li>
+<li><code>extra["n_permutations"]</code> holds the requested count.</li>
 <li>The package does not implement <code>inference="asymptotic"</code>. The call raises <code>NotImplementedError</code>. Use <code>scipy.stats.mannwhitneyu(..., method="asymptotic")</code> for that null.</li>
 </ul>
 <h2 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h2>
@@ -1595,7 +1351,12 @@
 
 
 
-        <p>Two-sided test of equal distributions.</p>
+        <p>Test for rank separation between two groups.</p>
+<p>Its statistic is the probabilistic index: the probability that a
+<code>target</code> value exceeds a <code>source</code> value, with ties counting as
+half. The two-sided test checks whether this index differs from <code>0.5</code>.
+It can detect rank separation, but it does not test every possible
+distributional difference or say whether anyone is worse off.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -1650,7 +1411,7 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p><code>"permutation"</code> shuffles labels with scores and weights fixed.
+                <p><code>"permutation"</code> permutes labels with scores and weights fixed.
 It is the default. <code>"asymptotic"</code> is not implemented. A call
 with it raises and points to <code>scipy.stats.mannwhitneyu</code>.
 Configure permutation randomness with :meth:<code>set_permutation</code>.</p>
@@ -1666,15 +1427,18 @@ Configure permutation randomness with :meth:<code>set_permutation</code>.</p>
 
 <details class="note" open>
   <summary>Notes</summary>
-  <p>The test labels <code>source</code> as <code>0</code> and <code>target</code> as <code>1</code>. It
-tests <code>AUROC != 0.5</code>. The statistic is empirical AUROC. It includes
-the weighted form when <code>.overlap()</code> weights exist.</p>
+  <p>The test labels <code>source</code> as <code>0</code> and <code>target</code> as <code>1</code>. Its
+statistic is empirical AUROC, equivalent to the Mann–Whitney rank
+statistic scaled to <code>[0, 1]</code>. The permutation null assumes group
+labels are exchangeable for the pooled scores. The test checks whether
+the probabilistic index differs from <code>0.5</code>, including the weighted
+form when <code>.overlap()</code> weights exist.</p>
 </details>
 
 <details class="see-also" open>
   <summary>See Also</summary>
-  <p>Dsos : One-sided tail-weighted alternative.
-DeLong : Paired comparison of two scorers.</p>
+  <p>Dsos : One-sided tail-weighted test in a defined harm direction.
+DeLong : Paired comparison of two models' AUROCs.</p>
 </details>
 
 <p><span class="doc-section-title">Examples:</span></p>
@@ -1696,12 +1460,7 @@ DeLong : Paired comparison of two scorers.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/samesame/_two_sample.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">370</span>
-<span class="normal">371</span>
-<span class="normal">372</span>
-<span class="normal">373</span>
-<span class="normal">374</span>
-<span class="normal">375</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">375</span>
 <span class="normal">376</span>
 <span class="normal">377</span>
 <span class="normal">378</span>
@@ -1764,8 +1523,28 @@ DeLong : Paired comparison of two scorers.</p>
 <span class="normal">435</span>
 <span class="normal">436</span>
 <span class="normal">437</span>
-<span class="normal">438</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MannWhitneyU</span><span class="p">(</span><span class="n">_TwoSampleBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Two-sided test of equal distributions.</span>
+<span class="normal">438</span>
+<span class="normal">439</span>
+<span class="normal">440</span>
+<span class="normal">441</span>
+<span class="normal">442</span>
+<span class="normal">443</span>
+<span class="normal">444</span>
+<span class="normal">445</span>
+<span class="normal">446</span>
+<span class="normal">447</span>
+<span class="normal">448</span>
+<span class="normal">449</span>
+<span class="normal">450</span>
+<span class="normal">451</span>
+<span class="normal">452</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MannWhitneyU</span><span class="p">(</span><span class="n">_TwoSampleBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Test for rank separation between two groups.</span>
+
+<span class="sd">    Its statistic is the probabilistic index: the probability that a</span>
+<span class="sd">    ``target`` value exceeds a ``source`` value, with ties counting as</span>
+<span class="sd">    half. The two-sided test checks whether this index differs from ``0.5``.</span>
+<span class="sd">    It can detect rank separation, but it does not test every possible</span>
+<span class="sd">    distributional difference or say whether anyone is worse off.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -1774,21 +1553,24 @@ DeLong : Paired comparison of two scorers.</p>
 <span class="sd">    target :</span>
 <span class="sd">        Scores under review with shape ``(n_target,)``.</span>
 <span class="sd">    inference :</span>
-<span class="sd">        ``"permutation"`` shuffles labels with scores and weights fixed.</span>
+<span class="sd">        ``"permutation"`` permutes labels with scores and weights fixed.</span>
 <span class="sd">        It is the default. ``"asymptotic"`` is not implemented. A call</span>
 <span class="sd">        with it raises and points to ``scipy.stats.mannwhitneyu``.</span>
 <span class="sd">        Configure permutation randomness with :meth:`set_permutation`.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    The test labels ``source`` as ``0`` and ``target`` as ``1``. It</span>
-<span class="sd">    tests ``AUROC != 0.5``. The statistic is empirical AUROC. It includes</span>
-<span class="sd">    the weighted form when `.overlap()` weights exist.</span>
+<span class="sd">    The test labels ``source`` as ``0`` and ``target`` as ``1``. Its</span>
+<span class="sd">    statistic is empirical AUROC, equivalent to the Mann–Whitney rank</span>
+<span class="sd">    statistic scaled to ``[0, 1]``. The permutation null assumes group</span>
+<span class="sd">    labels are exchangeable for the pooled scores. The test checks whether</span>
+<span class="sd">    the probabilistic index differs from ``0.5``, including the weighted</span>
+<span class="sd">    form when `.overlap()` weights exist.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    Dsos : One-sided tail-weighted alternative.</span>
-<span class="sd">    DeLong : Paired comparison of two scorers.</span>
+<span class="sd">    Dsos : One-sided tail-weighted test in a defined harm direction.</span>
+<span class="sd">    DeLong : Paired comparison of two models' AUROCs.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -1922,21 +1704,7 @@ instead. This package implements only the permutation null.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/samesame/_two_sample.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">412</span>
-<span class="normal">413</span>
-<span class="normal">414</span>
-<span class="normal">415</span>
-<span class="normal">416</span>
-<span class="normal">417</span>
-<span class="normal">418</span>
-<span class="normal">419</span>
-<span class="normal">420</span>
-<span class="normal">421</span>
-<span class="normal">422</span>
-<span class="normal">423</span>
-<span class="normal">424</span>
-<span class="normal">425</span>
-<span class="normal">426</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">426</span>
 <span class="normal">427</span>
 <span class="normal">428</span>
 <span class="normal">429</span>
@@ -1948,7 +1716,21 @@ instead. This package implements only the permutation null.</p>
 <span class="normal">435</span>
 <span class="normal">436</span>
 <span class="normal">437</span>
-<span class="normal">438</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
+<span class="normal">438</span>
+<span class="normal">439</span>
+<span class="normal">440</span>
+<span class="normal">441</span>
+<span class="normal">442</span>
+<span class="normal">443</span>
+<span class="normal">444</span>
+<span class="normal">445</span>
+<span class="normal">446</span>
+<span class="normal">447</span>
+<span class="normal">448</span>
+<span class="normal">449</span>
+<span class="normal">450</span>
+<span class="normal">451</span>
+<span class="normal">452</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Run the test for the selected ``inference``.</span>
 
 <span class="sd">    Returns</span>

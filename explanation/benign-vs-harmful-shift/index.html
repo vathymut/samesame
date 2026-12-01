@@ -18,7 +18,7 @@
         <link rel="prev" href="../test-choice/">
       
       
-        <link rel="next" href="../harmful-shift-statistic/">
+        <link rel="next" href="../paired-auroc-vs-shape/">
       
       
         
@@ -429,10 +429,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -495,62 +491,6 @@
     
   
     Quickstart
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorials/before-you-test/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Before you test
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorials/synthetic-shift/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Test synthetic shift
   
 
     
@@ -666,10 +606,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -745,62 +681,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how-to/fix-common-mistakes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Fix common mistakes
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how-to/report-a-result/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Report a result
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -818,12 +698,6 @@
   
     
     
-      
-        
-      
-        
-      
-        
       
         
       
@@ -974,21 +848,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-why-shift-tests-alarm-without-harm" class="md-nav__link">
+  <a href="#choose-a-score-linked-to-the-concern" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Why shift tests alarm without harm
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-common-score-choices" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Common score choices
+        Choose a score linked to the concern
       
     </span>
   </a>
@@ -1033,34 +896,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../harmful-shift-statistic/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How the harm test works
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../paired-auroc-vs-shape/" class="md-nav__link">
         
   
@@ -1069,62 +904,6 @@
     
   
     Paired AUROC versus shape
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../common-support-weighting/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Common-support weighting
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../score-choice-iris/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Why one score or split is not enough
   
 
     
@@ -1153,8 +932,6 @@
   
     
     
-      
-        
       
         
       
@@ -1383,34 +1160,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/glossary/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Glossary
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1495,21 +1244,9 @@
 
 
 <h1 id="benign-vs-harmful-shift">Benign vs harmful shift<a class="headerlink" href="#benign-vs-harmful-shift" title="Permanent link">&para;</a></h1>
-<p><strong>Purpose:</strong> explain why shift does not equal harm, and how to select a score for <code>Dsos</code>.
-<strong>Read this when:</strong> you receive a shift alarm and need the next question.
-<strong>Prerequisites:</strong> read <a href="../../tutorials/before-you-test/">Before you test</a> first for orientation, then <a href="../test-choice/">Choose a test</a> for score choice.</p>
-<p>A detectable difference between <code>source</code> and <code>target</code> is not automatically harm. No single score sees the whole shift — one score can miss a change another catches.</p>
-<h2 id="1-why-shift-tests-alarm-without-harm">1. Why shift tests alarm without harm<a class="headerlink" href="#1-why-shift-tests-alarm-without-harm" title="Permanent link">&para;</a></h2>
-<p>Large samples turn trivial shifts into small p-values. Equal-distribution tests compare <code>source</code> with <code>target</code>. They do not test whether a difference matters. When each alarm triggers retraining, teams spend effort with no gain.</p>
-<p><code>MannWhitneyU</code> is a two-sided permutation test. It uses Area Under the Receiver Operating Characteristic curve (<abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr>). <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> rescales the Mann-Whitney U statistic to [0,1]. <code>MannWhitneyU</code> tests whether target-over-source <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> differs from 0.5. It works as a rank-based shift screen. It is neither an omnibus test nor a harm test. It returns plain <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> as <code>statistic</code>. Distribution tests at ML scale are "too sensitive and also uninformative" (Polyzotis et al. 2019). The harm test takes a narrower view.</p>
-<p><code>Dsos</code> tests a narrower question. It tests the null of no adverse shift toward higher scores. It does not test distribution identity. It returns a one-sided tail-weighted AUC. It is not <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr>. Call <code>Dsos</code> only for a score with a defined harm direction. That separate call records your choice.</p>
-<h2 id="2-common-score-choices">2. Common score choices<a class="headerlink" href="#2-common-score-choices" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Define harm first.</li>
-<li>Select a score tied to that harm.</li>
-<li>Orient the score before you test.</li>
-<li>See <a href="../../tutorials/before-you-test/">Before you test</a> for the full checklist.</li>
-</ol>
+<p>A system can behave differently without causing worse outcomes. <code>source</code> is the reference group; <code>target</code> is the group under review. Choose a score that reflects the problem you want to catch: no single score can reveal every kind of problem.</p>
+<h2 id="choose-a-score-linked-to-the-concern">Choose a score linked to the concern<a class="headerlink" href="#choose-a-score-linked-to-the-concern" title="Permanent link">&para;</a></h2>
+<p><code>MannWhitneyU</code> checks whether scores tend to rank higher in one group. <code>Dsos</code> checks the high end of a score you linked to harm. For <code>Dsos</code>, higher values must mean worse outcomes; reverse the sign if lower values are worse.</p>
 <table>
 <thead>
 <tr>
@@ -1526,45 +1263,41 @@
 <td style="text-align: right;">No</td>
 <td>Higher risk</td>
 <td>as-is</td>
-<td>Output marks harm</td>
+<td>Flag a group that the model estimates to be riskier</td>
 </tr>
 <tr>
 <td>Confidence (e.g. <code>LogitGap</code>)</td>
 <td style="text-align: right;">No</td>
 <td>Lower certainty</td>
 <td>negate (<code>-score</code>)</td>
-<td>Early warning before labels</td>
+<td>Watch for less certain predictions before outcomes arrive</td>
 </tr>
 <tr>
 <td>Outlier / atypicality</td>
 <td style="text-align: right;">No</td>
-<td>Higher atypicality</td>
+<td>More unusual inputs</td>
 <td>as-is</td>
-<td>Flag unfamiliar inputs</td>
+<td>Find cases unlike those seen before</td>
 </tr>
 <tr>
 <td>Prediction error (Brier, log loss)</td>
 <td style="text-align: right;">Yes</td>
 <td>Larger error</td>
 <td>as-is</td>
-<td>Post-outcome accuracy check</td>
+<td>Check accuracy after outcomes arrive</td>
 </tr>
 <tr>
 <td>Outcome of interest (higher is better)</td>
 <td style="text-align: right;">No</td>
 <td>Lower outcome</td>
 <td>negate (<code>-score</code>)</td>
-<td>Compare cohorts or batches</td>
+<td>Compare groups or batches on a real outcome</td>
 </tr>
 </tbody>
 </table>
-<p>Name the harm first. Test it second. A score without a harm direction cannot show harm.</p>
+<p>The same measure can mean different things in different settings. A score change is not automatically a change in the real outcome.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Run <a href="../../tutorials/check-drug-efficacy/">Compare outcomes</a>.</li>
-<li>Run <a href="../../tutorials/monitor-credit/">Monitor model scores</a>.</li>
-<li>Read <a href="../harmful-shift-statistic/">How the harm test works</a>.</li>
-</ol>
+<p>See <a href="../../tutorials/check-drug-efficacy/">Compare outcomes</a> for a real measure and <a href="../../tutorials/monitor-credit/">Monitor model scores</a> for model predictions.</p>
 <h2 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Polyzotis, N. et al. (2019). <em>Data validation for machine learning.</em> Proc. MLSys 1:334–347.</li>
@@ -1623,13 +1356,13 @@
         
         
           
-          <a href="../harmful-shift-statistic/" class="md-footer__link md-footer__link--next" aria-label="Next: How the harm test works">
+          <a href="../paired-auroc-vs-shape/" class="md-footer__link md-footer__link--next" aria-label="Next: Paired AUROC versus shape">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                How the harm test works
+                Paired AUROC versus shape
               </div>
             </div>
             <div class="md-footer__button md-icon">

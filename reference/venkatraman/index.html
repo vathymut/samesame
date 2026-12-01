@@ -429,10 +429,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -495,62 +491,6 @@
     
   
     Quickstart
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorials/before-you-test/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Before you test
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorials/synthetic-shift/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Test synthetic shift
   
 
     
@@ -666,10 +606,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -745,62 +681,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how-to/fix-common-mistakes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Fix common mistakes
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how-to/report-a-result/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Report a result
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -816,12 +696,6 @@
   
     
     
-      
-        
-      
-        
-      
-        
       
         
       
@@ -939,34 +813,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../explanation/harmful-shift-statistic/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How the harm test works
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../explanation/paired-auroc-vs-shape/" class="md-nav__link">
         
   
@@ -975,62 +821,6 @@
     
   
     Paired AUROC versus shape
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../explanation/common-support-weighting/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Common-support weighting
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../explanation/score-choice-iris/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Why one score or split is not enough
   
 
     
@@ -1061,8 +851,6 @@
   
     
     
-      
-        
       
         
       
@@ -1406,34 +1194,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../glossary/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Glossary
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1518,7 +1278,7 @@
 
 
 <h1 id="venkatraman"><code>Venkatraman</code><a class="headerlink" href="#venkatraman" title="Permanent link">&para;</a></h1>
-<p>Shape test for two paired <abbr title="Receiver Operating Characteristic">ROC</abbr> curves. Use it when equal <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> values can still hide a shape change. It catches what averages miss.</p>
+<p>Use <code>Venkatraman</code> to compare two models' receiver operating characteristic (ROC) curves on the same cases. It can find different trade-offs across cutoffs even when the models have the same AUROC.</p>
 <table>
 <thead>
 <tr>
@@ -1529,19 +1289,19 @@
 <tbody>
 <tr>
 <td>Question</td>
-<td>Do the paired <abbr title="Receiver Operating Characteristic">ROC</abbr> curves differ in shape?</td>
+<td>Do the models make different trade-offs across cutoffs?</td>
 </tr>
 <tr>
 <td>Inputs</td>
-<td><code>y_true</code>, <code>candidate</code>, <code>reference</code></td>
+<td><code>y_true</code> known outcomes; predictions from <code>candidate</code> and <code>reference</code> for the same cases</td>
 </tr>
 <tr>
 <td>Run</td>
-<td><code>()</code>; set resampling with <code>.set_permutation(...)</code></td>
+<td>Call <code>()</code>; optionally set permutation settings with <code>.set_permutation(...)</code></td>
 </tr>
 <tr>
 <td><code>statistic</code></td>
-<td>Non-negative summed gap between paired <abbr title="Receiver Operating Characteristic">ROC</abbr> curves</td>
+<td>Non-negative sum of the gaps between the two curves</td>
 </tr>
 <tr>
 <td><code>alternative</code></td>
@@ -1562,21 +1322,16 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">shape</span><span class="o">.</span><span class="n">pvalue</span><span class="p">,</span> <span class="n">shape</span><span class="o">.</span><span class="n">statistic</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">shape</span><span class="o">.</span><span class="n">extra</span><span class="p">[</span><span class="s2">"auroc"</span><span class="p">])</span>
 </code></pre></div>
-<p>Expected output: a non-negative shape gap. Read a small p-value as curve difference, not higher <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr>.</p>
+<p>Expected output: a non-negative curve gap. A small p-value suggests that the curves differ; it does not show that one model has a higher AUROC.</p>
 <h2 id="null-and-statistic">Null and statistic<a class="headerlink" href="#null-and-statistic" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Hold labels fixed.</li>
-<li>Hold unordered score pairs fixed.</li>
-<li>Swap candidate and reference within each observation with <code>permutation_type="samples"</code>.</li>
-<li>Read two-sided shape gap.</li>
-</ol>
-<p><code>statistic</code> is non-negative and symmetric, <code>0.0</code> for identical models. The test checks curve equality. It does not test superiority. Do not read a small p-value as higher <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr>. Compare <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> values with <code>DeLong</code>.</p>
+<p>The test holds the outcomes fixed and swaps the two predictions within each case.</p>
+<p><code>statistic</code> is the non-negative sum of absolute gaps between the empirical ROC curves at rank thresholds; it is <code>0.0</code> for identical curves. The two-sided test asks whether the curves differ; it does not say which model is better. Use <code>DeLong</code> to compare AUROC values.</p>
 <h2 id="edge-cases">Edge cases<a class="headerlink" href="#edge-cases" title="Permanent link">&para;</a></h2>
 <ul>
-<li>The test uses average midranks without jitter.</li>
-<li>The null gap is non-negative. The code passes <code>alternative="greater"</code> to <code>scipy</code> and reports <code>alternative="two-sided"</code>.</li>
-<li><code>extra</code> holds read-only <code>"null"</code> with shape <code>(n_permutations,)</code>.</li>
-<li><code>extra</code> holds <code>"n_permutations"</code> and per-model <code>"auroc"</code>.</li>
+<li>Tied predictions receive midranks (the average rank of the tied observations). The test does not add random jitter.</li>
+<li>The curve gap cannot be negative. The result reports <code>alternative="two-sided"</code> because a difference in either direction matters.</li>
+<li><code>extra["null"]</code> is a read-only array of evaluated statistics. It can be shorter than the requested <code>n_permutations</code> when SciPy enumerates all possible arrangements.</li>
+<li><code>extra["n_permutations"]</code> holds the requested count; <code>extra["auroc"]</code> holds each model's AUROC.</li>
 <li>The package does not implement <code>Venkatraman(inference="asymptotic")</code>. The call raises <code>NotImplementedError</code>.</li>
 </ul>
 <h2 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h2>
@@ -1599,7 +1354,9 @@
 
 
 
-        <p>Paired permutation test for identical ROC curves.</p>
+        <p>Check whether two models have different ROC curves.</p>
+<p>Use this test to compare the models' trade-offs across cutoffs on the
+same cases with known outcomes. It does not say which model is better.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -1689,22 +1446,20 @@ Configure permutation randomness with :meth:<code>set_permutation</code>.</p>
 
 <details class="note" open>
   <summary>Notes</summary>
-  <p>The test targets full curve equality, not AUROC equality. Equal
-AUROC values do not indicate identical curves. The statistic is the
-summed absolute operating-point gap. It is non-negative and
-symmetric. It equals <code>0.0</code> for identical scorers. The test is
-two-sided by design. The null swaps candidate and reference within
-each observation with <code>permutation_type="samples"</code>. The null
-statistic is non-negative, so the implementation passes
-<code>alternative="greater"</code> to <code>scipy</code> and reports
-<code>alternative="two-sided"</code>. Do not read a small p-value as higher
-AUROC. Compare AUROC values with <code>DeLong</code>.</p>
+  <p>The test compares paired empirical ROC curves, not only their AUROC
+values. Equal AUROC values do not mean identical curves. The statistic
+is the summed absolute gap between the curves at rank thresholds. It
+is non-negative and symmetric, and equals <code>0.0</code> for identical
+scorers. The permutation null swaps candidate and reference within
+each observation. A small p-value is evidence against within-case
+exchangeability; it does not mean one model has higher AUROC. Compare
+AUROC values with <code>DeLong</code>.</p>
 </details>
 
 <details class="see-also" open>
   <summary>See Also</summary>
   <p>DeLong : Paired comparison of AUROC values.
-Dsos : One-sided test for harm.</p>
+Dsos : One-sided tail-weighted test in a defined harm direction.</p>
 </details>
 
 <p><span class="doc-section-title">Examples:</span></p>
@@ -1736,15 +1491,7 @@ Dsos : One-sided test for harm.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/samesame/_paired.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">450</span>
-<span class="normal">451</span>
-<span class="normal">452</span>
-<span class="normal">453</span>
-<span class="normal">454</span>
-<span class="normal">455</span>
-<span class="normal">456</span>
-<span class="normal">457</span>
-<span class="normal">458</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">458</span>
 <span class="normal">459</span>
 <span class="normal">460</span>
 <span class="normal">461</span>
@@ -1856,8 +1603,20 @@ Dsos : One-sided test for harm.</p>
 <span class="normal">567</span>
 <span class="normal">568</span>
 <span class="normal">569</span>
-<span class="normal">570</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Venkatraman</span><span class="p">(</span><span class="n">_PairedScorersBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Paired permutation test for identical ROC curves.</span>
+<span class="normal">570</span>
+<span class="normal">571</span>
+<span class="normal">572</span>
+<span class="normal">573</span>
+<span class="normal">574</span>
+<span class="normal">575</span>
+<span class="normal">576</span>
+<span class="normal">577</span>
+<span class="normal">578</span>
+<span class="normal">579</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Venkatraman</span><span class="p">(</span><span class="n">_PairedScorersBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Check whether two models have different ROC curves.</span>
+
+<span class="sd">    Use this test to compare the models' trade-offs across cutoffs on the</span>
+<span class="sd">    same cases with known outcomes. It does not say which model is better.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -1878,21 +1637,19 @@ Dsos : One-sided test for harm.</p>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    The test targets full curve equality, not AUROC equality. Equal</span>
-<span class="sd">    AUROC values do not indicate identical curves. The statistic is the</span>
-<span class="sd">    summed absolute operating-point gap. It is non-negative and</span>
-<span class="sd">    symmetric. It equals ``0.0`` for identical scorers. The test is</span>
-<span class="sd">    two-sided by design. The null swaps candidate and reference within</span>
-<span class="sd">    each observation with ``permutation_type="samples"``. The null</span>
-<span class="sd">    statistic is non-negative, so the implementation passes</span>
-<span class="sd">    ``alternative="greater"`` to ``scipy`` and reports</span>
-<span class="sd">    ``alternative="two-sided"``. Do not read a small p-value as higher</span>
-<span class="sd">    AUROC. Compare AUROC values with `DeLong`.</span>
+<span class="sd">    The test compares paired empirical ROC curves, not only their AUROC</span>
+<span class="sd">    values. Equal AUROC values do not mean identical curves. The statistic</span>
+<span class="sd">    is the summed absolute gap between the curves at rank thresholds. It</span>
+<span class="sd">    is non-negative and symmetric, and equals ``0.0`` for identical</span>
+<span class="sd">    scorers. The permutation null swaps candidate and reference within</span>
+<span class="sd">    each observation. A small p-value is evidence against within-case</span>
+<span class="sd">    exchangeability; it does not mean one model has higher AUROC. Compare</span>
+<span class="sd">    AUROC values with `DeLong`.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
 <span class="sd">    DeLong : Paired comparison of AUROC values.</span>
-<span class="sd">    Dsos : One-sided test for harm.</span>
+<span class="sd">    Dsos : One-sided tail-weighted test in a defined harm direction.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -2064,16 +1821,7 @@ the permutation null for <code>Venkatraman</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/samesame/_paired.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">518</span>
-<span class="normal">519</span>
-<span class="normal">520</span>
-<span class="normal">521</span>
-<span class="normal">522</span>
-<span class="normal">523</span>
-<span class="normal">524</span>
-<span class="normal">525</span>
-<span class="normal">526</span>
-<span class="normal">527</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">527</span>
 <span class="normal">528</span>
 <span class="normal">529</span>
 <span class="normal">530</span>
@@ -2116,7 +1864,16 @@ the permutation null for <code>Venkatraman</code>.</p>
 <span class="normal">567</span>
 <span class="normal">568</span>
 <span class="normal">569</span>
-<span class="normal">570</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
+<span class="normal">570</span>
+<span class="normal">571</span>
+<span class="normal">572</span>
+<span class="normal">573</span>
+<span class="normal">574</span>
+<span class="normal">575</span>
+<span class="normal">576</span>
+<span class="normal">577</span>
+<span class="normal">578</span>
+<span class="normal">579</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Run the test for the selected ``inference``.</span>
 
 <span class="sd">    Returns</span>

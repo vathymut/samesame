@@ -429,10 +429,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -495,62 +491,6 @@
     
   
     Quickstart
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorials/before-you-test/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Before you test
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorials/synthetic-shift/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Test synthetic shift
   
 
     
@@ -666,10 +606,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -745,62 +681,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how-to/fix-common-mistakes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Fix common mistakes
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how-to/report-a-result/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Report a result
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -816,12 +696,6 @@
   
     
     
-      
-        
-      
-        
-      
-        
       
         
       
@@ -939,34 +813,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../explanation/harmful-shift-statistic/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How the harm test works
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../explanation/paired-auroc-vs-shape/" class="md-nav__link">
         
   
@@ -975,62 +821,6 @@
     
   
     Paired AUROC versus shape
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../explanation/common-support-weighting/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Common-support weighting
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../explanation/score-choice-iris/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Why one score or split is not enough
   
 
     
@@ -1061,8 +851,6 @@
   
     
     
-      
-        
       
         
       
@@ -1406,34 +1194,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../glossary/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Glossary
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1518,7 +1278,7 @@
 
 
 <h1 id="dsos"><code>Dsos</code><a class="headerlink" href="#dsos" title="Permanent link">&para;</a></h1>
-<p><code>Dsos</code> tests movement into the high-score tail. Use it when higher scores mean more harm and the tail matters most.</p>
+<p>Use <code>Dsos</code> when you have a measure linked to harm and want to check whether the group under review has moved into its high-value range. Higher values must mean more harm.</p>
 <table>
 <thead>
 <tr>
@@ -1529,19 +1289,19 @@
 <tbody>
 <tr>
 <td>Question</td>
-<td>Did <code>target</code> move into the harmful high-score tail?</td>
+<td>Did <code>target</code> move into the high-value range you defined as harmful?</td>
 </tr>
 <tr>
 <td>Inputs</td>
-<td><code>source</code>, <code>target</code></td>
+<td><code>source</code> reference values; <code>target</code> values under review</td>
 </tr>
 <tr>
 <td>Run</td>
-<td><code>()</code>; set resampling with <code>.set_permutation(...)</code></td>
+<td>Call <code>()</code>; optionally set permutation settings with <code>.set_permutation(...)</code></td>
 </tr>
 <tr>
 <td><code>statistic</code></td>
-<td>Tail-weighted AUC; it is not <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr></td>
+<td>Tail-weighted AUC; this is not AUROC</td>
 </tr>
 <tr>
 <td><code>alternative</code></td>
@@ -1560,24 +1320,21 @@
 <span class="n">harm</span> <span class="o">=</span> <span class="n">test</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">harm</span><span class="o">.</span><span class="n">pvalue</span><span class="p">,</span> <span class="n">harm</span><span class="o">.</span><span class="n">statistic</span><span class="p">)</span>
 </code></pre></div>
-<p>Expected output: p-value <code>0.028</code>. Higher scores mark more harm in this example.</p>
-<p>Orient the score before you test. See <a href="../../tutorials/before-you-test/">Before you test</a>.</p>
+<p>Expected output: p-value <code>0.028</code>. In this example, higher scores represent more harm.</p>
+<p>Choose the direction before testing: higher values must mean more harm. If lower values mean worse outcomes, reverse the sign. See <a href="../../explanation/benign-vs-harmful-shift/">Benign vs harmful shift</a> for examples.</p>
 <h2 id="null-and-statistic">Null and statistic<a class="headerlink" href="#null-and-statistic" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Hold scores and weights fixed.</li>
-<li>Shuffle group labels with <code>permutation_type="pairings"</code>.</li>
-<li>Read one-sided tail-weighted AUC.</li>
-</ol>
-<p><code>statistic</code> lies in <code>[0, 1]</code>. It is not <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr>. Higher values mean more <code>target</code> mass in the low-<abbr title="false positive rate">FPR</abbr> tail. The test targets the tail. It misses other shifts.</p>
+<p>The test compares the observed tail-weighted AUC with results from shuffled group labels, while keeping scores and weights fixed. The <code>greater</code> alternative checks for a larger statistic in the harmful direction.</p>
+<p><code>statistic</code> is between 0 and 1. It is not AUROC. Higher values mean stronger separation in the high-value tail: more of <code>target</code> falls above cutoffs that flag few <code>source</code> cases. Because the test focuses on the tail, it may miss other kinds of change. A small p-value is evidence against the permutation null, not proof of real-world harm.</p>
 <h2 id="edge-cases">Edge cases<a class="headerlink" href="#edge-cases" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The curve keeps each distinct threshold with <code>drop_intermediate=False</code>.</li>
 <li>Ties need no jitter.</li>
-<li><code>extra</code> holds read-only <code>"null"</code> with shape <code>(n_permutations,)</code>.</li>
-<li><code>extra</code> holds <code>"n_permutations"</code>.</li>
+<li><code>extra["null"]</code> is a read-only array of evaluated statistics. It can be shorter than the requested <code>n_permutations</code> when SciPy enumerates all possible arrangements.</li>
+<li><code>extra["n_permutations"]</code> holds the requested count.</li>
 <li>The package does not implement <code>inference="asymptotic"</code>. The call raises <code>NotImplementedError</code>.</li>
 </ul>
 <h2 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h2>
+<p>Kamulete, V. M. (2022). <em>Test for non-negligible adverse shifts</em> (D-SOS). Proceedings of UAI, PMLR 180:959–968.</p>
 
 
 <div class="doc doc-object doc-class">
@@ -1597,7 +1354,10 @@
 
 
 
-        <p>One-sided tail-weighted test for harm.</p>
+        <p>Test for movement into a high-value range linked to harm.</p>
+<p>Higher values must mean more harm. Reverse the sign when lower values
+mark worse outcomes. The one-sided <code>greater</code> alternative tests for
+a larger tail-weighted AUC.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -1652,7 +1412,7 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p><code>"permutation"</code> shuffles labels with scores and weights fixed.
+                <p><code>"permutation"</code> permutes labels with scores and weights fixed.
 It is the default. <code>"asymptotic"</code> is not implemented. A call
 with it raises. Configure permutation randomness with
 :meth:<code>set_permutation</code>.</p>
@@ -1670,15 +1430,16 @@ with it raises. Configure permutation randomness with
   <summary>Notes</summary>
   <p>The statistic integrates <code>TPR * (1 - FPR)^2</code> over the empirical
 ROC curve. It labels <code>source</code> as <code>0</code> and <code>target</code> as <code>1</code>.
-It stresses separation at high scores. Higher scores must mark more
-harm. Negate inputs when lower values mark worse outcomes. The null
-shuffles labels with scores and weights fixed.</p>
+It gives more weight to separation at high scores. The permutation
+distribution permutes labels while keeping scores and weights fixed;
+its null assumes label exchangeability. A small p-value is evidence
+against that null, not proof of real-world harm.</p>
 </details>
 
 <details class="see-also" open>
   <summary>See Also</summary>
-  <p>MannWhitneyU : Two-sided test of shift.
-DeLong : Paired comparison of two scorers.</p>
+  <p>MannWhitneyU : Two-sided permutation test of rank separation.
+DeLong : Paired comparison of two models' AUROCs.</p>
 </details>
 
 <p><span class="doc-section-title">Examples:</span></p>
@@ -1700,21 +1461,7 @@ DeLong : Paired comparison of two scorers.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/samesame/_two_sample.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">441</span>
-<span class="normal">442</span>
-<span class="normal">443</span>
-<span class="normal">444</span>
-<span class="normal">445</span>
-<span class="normal">446</span>
-<span class="normal">447</span>
-<span class="normal">448</span>
-<span class="normal">449</span>
-<span class="normal">450</span>
-<span class="normal">451</span>
-<span class="normal">452</span>
-<span class="normal">453</span>
-<span class="normal">454</span>
-<span class="normal">455</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">455</span>
 <span class="normal">456</span>
 <span class="normal">457</span>
 <span class="normal">458</span>
@@ -1769,8 +1516,31 @@ DeLong : Paired comparison of two scorers.</p>
 <span class="normal">507</span>
 <span class="normal">508</span>
 <span class="normal">509</span>
-<span class="normal">510</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Dsos</span><span class="p">(</span><span class="n">_TwoSampleBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""One-sided tail-weighted test for harm.</span>
+<span class="normal">510</span>
+<span class="normal">511</span>
+<span class="normal">512</span>
+<span class="normal">513</span>
+<span class="normal">514</span>
+<span class="normal">515</span>
+<span class="normal">516</span>
+<span class="normal">517</span>
+<span class="normal">518</span>
+<span class="normal">519</span>
+<span class="normal">520</span>
+<span class="normal">521</span>
+<span class="normal">522</span>
+<span class="normal">523</span>
+<span class="normal">524</span>
+<span class="normal">525</span>
+<span class="normal">526</span>
+<span class="normal">527</span>
+<span class="normal">528</span>
+<span class="normal">529</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Dsos</span><span class="p">(</span><span class="n">_TwoSampleBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Test for movement into a high-value range linked to harm.</span>
+
+<span class="sd">    Higher values must mean more harm. Reverse the sign when lower values</span>
+<span class="sd">    mark worse outcomes. The one-sided ``greater`` alternative tests for</span>
+<span class="sd">    a larger tail-weighted AUC.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -1779,7 +1549,7 @@ DeLong : Paired comparison of two scorers.</p>
 <span class="sd">    target :</span>
 <span class="sd">        Scores under review with shape ``(n_target,)``.</span>
 <span class="sd">    inference :</span>
-<span class="sd">        ``"permutation"`` shuffles labels with scores and weights fixed.</span>
+<span class="sd">        ``"permutation"`` permutes labels with scores and weights fixed.</span>
 <span class="sd">        It is the default. ``"asymptotic"`` is not implemented. A call</span>
 <span class="sd">        with it raises. Configure permutation randomness with</span>
 <span class="sd">        :meth:`set_permutation`.</span>
@@ -1788,14 +1558,15 @@ DeLong : Paired comparison of two scorers.</p>
 <span class="sd">    -----</span>
 <span class="sd">    The statistic integrates ``TPR * (1 - FPR)^2`` over the empirical</span>
 <span class="sd">    ROC curve. It labels ``source`` as ``0`` and ``target`` as ``1``.</span>
-<span class="sd">    It stresses separation at high scores. Higher scores must mark more</span>
-<span class="sd">    harm. Negate inputs when lower values mark worse outcomes. The null</span>
-<span class="sd">    shuffles labels with scores and weights fixed.</span>
+<span class="sd">    It gives more weight to separation at high scores. The permutation</span>
+<span class="sd">    distribution permutes labels while keeping scores and weights fixed;</span>
+<span class="sd">    its null assumes label exchangeability. A small p-value is evidence</span>
+<span class="sd">    against that null, not proof of real-world harm.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    MannWhitneyU : Two-sided test of shift.</span>
-<span class="sd">    DeLong : Paired comparison of two scorers.</span>
+<span class="sd">    MannWhitneyU : Two-sided permutation test of rank separation.</span>
+<span class="sd">    DeLong : Paired comparison of two models' AUROCs.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -1927,32 +1698,32 @@ the permutation null for <code>Dsos</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/samesame/_two_sample.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">485</span>
-<span class="normal">486</span>
-<span class="normal">487</span>
-<span class="normal">488</span>
-<span class="normal">489</span>
-<span class="normal">490</span>
-<span class="normal">491</span>
-<span class="normal">492</span>
-<span class="normal">493</span>
-<span class="normal">494</span>
-<span class="normal">495</span>
-<span class="normal">496</span>
-<span class="normal">497</span>
-<span class="normal">498</span>
-<span class="normal">499</span>
-<span class="normal">500</span>
-<span class="normal">501</span>
-<span class="normal">502</span>
-<span class="normal">503</span>
-<span class="normal">504</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">504</span>
 <span class="normal">505</span>
 <span class="normal">506</span>
 <span class="normal">507</span>
 <span class="normal">508</span>
 <span class="normal">509</span>
-<span class="normal">510</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
+<span class="normal">510</span>
+<span class="normal">511</span>
+<span class="normal">512</span>
+<span class="normal">513</span>
+<span class="normal">514</span>
+<span class="normal">515</span>
+<span class="normal">516</span>
+<span class="normal">517</span>
+<span class="normal">518</span>
+<span class="normal">519</span>
+<span class="normal">520</span>
+<span class="normal">521</span>
+<span class="normal">522</span>
+<span class="normal">523</span>
+<span class="normal">524</span>
+<span class="normal">525</span>
+<span class="normal">526</span>
+<span class="normal">527</span>
+<span class="normal">528</span>
+<span class="normal">529</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Run the test for the selected ``inference``.</span>
 
 <span class="sd">    Returns</span>

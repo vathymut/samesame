@@ -1,4 +1,4 @@
-"""Plot crossing ROC curves with similar AUROC as SVG.
+"""Plot crossing ROC curves with the same AUROC as SVG.
 
 Run with ``uv run python docs/code/figures/plot_crossing_rocs.py``.
 Uses only the standard library and ``numpy``.
@@ -22,21 +22,21 @@ def _to_svg(fpr: float, tpr: float) -> str:
 
 
 def _auc(fpr: np.ndarray, tpr: np.ndarray) -> float:
-    return float(np.trapezoid(tpr, fpr))
+    return float(np.sum((tpr[:-1] + tpr[1:]) * np.diff(fpr) / 2.0))
 
 
 def main() -> None:
-    cand_fpr = np.array([0.0, 0.1, 0.3, 0.6, 1.0])
-    cand_tpr = np.array([0.0, 0.55, 0.72, 0.86, 1.0])
-    ref_fpr = np.array([0.0, 0.1, 0.3, 0.6, 1.0])
-    ref_tpr = np.array([0.0, 0.35, 0.72, 0.90, 1.0])
+    cand_fpr = np.array([0.0, 0.25, 0.5, 0.75, 1.0])
+    cand_tpr = np.array([0.0, 0.75, 0.875, 0.875, 1.0])
+    ref_fpr = np.array([0.0, 0.25, 0.5, 0.75, 1.0])
+    ref_tpr = np.array([0.0, 0.625, 0.875, 1.0, 1.0])
     auc_c = _auc(cand_fpr, cand_tpr)
     auc_r = _auc(ref_fpr, ref_tpr)
     cand_pts = " ".join(_to_svg(f, t) for f, t in zip(cand_fpr, cand_tpr, strict=False))
     ref_pts = " ".join(_to_svg(f, t) for f, t in zip(ref_fpr, ref_tpr, strict=False))
-    cross_x, cross_y = _to_svg(0.3, 0.72).split(",")
+    cross_x, cross_y = _to_svg(0.5, 0.875).split(",")
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img">
-<title>Crossing ROC curves with similar AUROC</title>
+<title>Crossing ROC curves with the same AUROC</title>
 <line x1="56" y1="16" x2="56" y2="316" stroke="currentColor" stroke-width="1.5"/>
 <line x1="56" y1="316" x2="624" y2="316" stroke="currentColor" stroke-width="1.5"/>
 <line x1="50" y1="16.0" x2="56" y2="16.0" stroke="currentColor" stroke-width="1.5"/>
@@ -59,7 +59,7 @@ def main() -> None:
 <text x="474" y="45" font-size="13" fill="currentColor">candidate {auc_c:.2f}</text>
 <line x1="440" y1="62" x2="468" y2="62" stroke="#9ca3af" stroke-width="2" stroke-dasharray="7 5"/>
 <text x="474" y="67" font-size="13" fill="currentColor">reference {auc_r:.2f}</text>
-<text x="{cross_x}" y="{float(cross_y) - 12:.1f}" font-size="13" fill="currentColor" text-anchor="middle">cross here: tied average, split shape</text>
+<text x="{cross_x}" y="{float(cross_y) - 12:.1f}" font-size="13" fill="currentColor" text-anchor="middle">curves cross here</text>
 </svg>
 """
     OUT.write_text(svg)

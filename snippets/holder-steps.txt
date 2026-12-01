@@ -1,4 +1,4 @@
-1. Make holder with data.
-2. Configure holder.
-3. Call holder.
+1. Make a holder with your data.
+2. Configure the test.
+3. Call the holder to run it.
 4. Read `pvalue`.

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img">
-<title>Crossing ROC curves with similar AUROC</title>
+<title>Crossing ROC curves with the same AUROC</title>
 <line x1="56" y1="16" x2="56" y2="316" stroke="currentColor" stroke-width="1.5"/>
 <line x1="56" y1="316" x2="624" y2="316" stroke="currentColor" stroke-width="1.5"/>
 <line x1="50" y1="16.0" x2="56" y2="16.0" stroke="currentColor" stroke-width="1.5"/>
@@ -16,11 +16,11 @@
 <text x="624.0" y="338" text-anchor="middle" font-size="13" fill="currentColor">1</text>
 <text x="340.0" y="354" text-anchor="middle" font-size="13" fill="currentColor">FPR</text>
 <text x="10" y="26" font-size="13" fill="currentColor">TPR</text>
-<polyline points="56.0,316.0 112.8,211.0 226.4,100.0 396.8,46.0 624.0,16.0" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="7 5"/>
-<polyline points="56.0,316.0 112.8,151.0 226.4,100.0 396.8,58.0 624.0,16.0" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+<polyline points="56.0,316.0 198.0,128.5 340.0,53.5 482.0,16.0 624.0,16.0" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="7 5"/>
+<polyline points="56.0,316.0 198.0,91.0 340.0,53.5 482.0,53.5 624.0,16.0" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
 <line x1="440" y1="40" x2="468" y2="40" stroke="#3b82f6" stroke-width="2.5"/>
-<text x="474" y="45" font-size="13" fill="currentColor">candidate 0.76</text>
+<text x="474" y="45" font-size="13" fill="currentColor">candidate 0.75</text>
 <line x1="440" y1="62" x2="468" y2="62" stroke="#9ca3af" stroke-width="2" stroke-dasharray="7 5"/>
 <text x="474" y="67" font-size="13" fill="currentColor">reference 0.75</text>
-<text x="226.4" y="88.0" font-size="13" fill="currentColor" text-anchor="middle">cross here: tied average, split shape</text>
+<text x="340.0" y="41.5" font-size="13" fill="currentColor" text-anchor="middle">curves cross here</text>
 </svg>

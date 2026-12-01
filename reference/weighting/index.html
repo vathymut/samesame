@@ -18,8 +18,6 @@
         <link rel="prev" href="../venkatraman/">
       
       
-        <link rel="next" href="../glossary/">
-      
       
         
       
@@ -429,10 +427,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -495,62 +489,6 @@
     
   
     Quickstart
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorials/before-you-test/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Before you test
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorials/synthetic-shift/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Test synthetic shift
   
 
     
@@ -666,10 +604,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -745,62 +679,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how-to/fix-common-mistakes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Fix common mistakes
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how-to/report-a-result/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Report a result
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -816,12 +694,6 @@
   
     
     
-      
-        
-      
-        
-      
-        
       
         
       
@@ -939,34 +811,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../explanation/harmful-shift-statistic/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How the harm test works
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../explanation/paired-auroc-vs-shape/" class="md-nav__link">
         
   
@@ -975,62 +819,6 @@
     
   
     Paired AUROC versus shape
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../explanation/common-support-weighting/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Common-support weighting
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../explanation/score-choice-iris/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Why one score or split is not enough
   
 
     
@@ -1061,8 +849,6 @@
   
     
     
-      
-        
       
         
       
@@ -1352,60 +1138,10 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#contracts-and-pitfalls" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Contracts and pitfalls
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#next-steps" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Next steps
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../glossary/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Glossary
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1495,7 +1231,8 @@
 
 
 <h1 id="api-weighting">API: Weighting<a class="headerlink" href="#api-weighting" title="Permanent link">&para;</a></h1>
-<p>Overlap weighting restricts a sample comparison to common support. Use <code>.overlap()</code> when the groups partly overlap. Weighting tests whether the alarm survives on shared profiles.</p>
+<p>Use overlap weighting when the groups have some feature profiles in common and you want to check whether a result remains among those comparable profiles. <code>.overlap()</code> gives less influence to profiles that are rare in the other group. It cannot create overlap where none exists.</p>
+<p><code>source</code> is the reference group; <code>target</code> is the group under review.</p>
 <h2 id="at-a-glance">At a glance<a class="headerlink" href="#at-a-glance" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1513,14 +1250,8 @@
 </tr>
 </tbody>
 </table>
-<p><code>.overlap()</code> takes domain probabilities (<code>p_source</code>, <code>p_target</code>), not the tested scores. It returns a weighted copy of the same test class. Kish <abbr title="effective sample size">ESS</abbr> equals <code>(sum w)^2 / sum w^2</code>, exposed as <code>.ess</code>.</p>
-<ol>
-<li>Make holder with data.</li>
-<li>Configure holder.</li>
-<li>Call holder.</li>
-<li>Read <code>pvalue</code>.</li>
-</ol>
-<p>Configure weights with <code>.overlap()</code> and permutation settings with <code>.set_permutation()</code>. Each configuration returns a new holder and keeps the old holder unchanged. See <a href="../../how-to/report-a-result/">Report a result</a> for the report fields and <a href="../testing/">API Testing</a> for <code>batch</code>.</p>
+<p><code>.overlap()</code> takes calibrated group-membership probabilities (<code>p_source</code>, <code>p_target</code>), not the scores being tested. It returns a weighted copy of the same test class. Its <code>.ess</code> property reports Kish's effective sample size: <code>(sum w)^2 / sum(w^2)</code>. This summarizes weight concentration as an equivalent equally weighted sample size; it is not a literal number of retained observations.</p>
+<p><code>.overlap()</code> and <code>.set_permutation()</code> each return a new test object and leave the original unchanged. See <a href="../testing/">API: Testing</a> for <code>batch</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
 
@@ -1536,36 +1267,23 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">test</span><span class="o">.</span><span class="n">ess</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">pvalue</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">statistic</span><span class="p">)</span>
 </code></pre></div>
-<p>Use <code>cross_val_predict</code> with <code>CalibratedClassifierCV</code> to estimate domain probabilities out of fold for real data. The arrays above stand in for those estimates. See <a href="../../how-to/weight-for-common-support/">Weight for common support</a> for the full HELOC pattern.</p>
+<p>For real data, estimate group probabilities out of fold with <code>cross_val_predict</code> and <code>CalibratedClassifierCV</code>. See <a href="../../how-to/weight-for-common-support/">Weight for common support</a> for an example.</p>
 <h2 id="formula">Formula<a class="headerlink" href="#formula" title="Permanent link">&para;</a></h2>
-<p>Let <code>p_source</code> and <code>p_target</code> hold the <code>P(target|x)</code> estimates. Let <code>n_s</code> and <code>n_t</code> hold the sample sizes. Clip probabilities to <code>[1e-6, 1 - 1e-6]</code>.</p>
-<p>Define raw density ratios:</p>
+<p>Let <code>p_source</code> and <code>p_target</code> contain the calibrated probability that each profile belongs to the group under review, given its features (<code>P(target|x)</code>). Let <code>n_s</code> and <code>n_t</code> be the group sizes. After adjusting for the group-size prior, the odds give the estimated feature-density ratio between the groups. The implementation clips probabilities to <code>[1e-6, 1 - 1e-6]</code>.</p>
+<p>The method first estimates how much more common each profile is in one group than the other:</p>
 <ul>
 <li><code>r_s = p_source / (1 - p_source) * n_s / n_t</code> for <code>source</code>.</li>
 <li><code>r_t = (1 - p_target) / p_target * n_t / n_s</code> for <code>target</code>.</li>
 </ul>
-<p>For <code>shrinkage</code> <code>s</code>, the unnormalized weight equals <code>1 / (s + (1 - s) / r)</code>. Normalize weights to mean one within each group.</p>
+<p>For <code>shrinkage</code> <code>s</code>, the unnormalized weight equals <code>1 / (s + (1 - s) / r)</code>. The method then scales the weights to have a mean of one within each group.</p>
 <ul>
-<li><code>0.0</code> gives the raw density ratio. Use it only with large overlap. It keeps full correction but raises variance.</li>
-<li><code>0.5</code> gives symmetric overlap weights. Use it as the recommended setting. The signature default is <code>0.0</code>. It balances correction and precision.</li>
-<li><code>1.0</code> gives uniform weights. Use it to recover the unweighted test.</li>
+<li><code>0.0</code> uses the full density ratio. It makes the strongest adjustment but can increase variability. The API default is <code>0.0</code>; use it only when overlap is strong.</li>
+<li><code>0.5</code> gives symmetric overlap weights, which emphasize the region of covariate overlap. This is the recommended starting point because it balances adjustment and precision.</li>
+<li><code>1.0</code> gives every observation equal weight, returning the unweighted test.</li>
 </ul>
-<p>Check <code>.ess</code> before you read the p-value. Stop when <code>ESS/n</code> falls below <code>0.1</code> or when one group collapses. A larger p-value with collapsed <abbr title="effective sample size">ESS</abbr> signals lost precision. It does not signal reassurance.</p>
-<p>Calibrate estimates under the target prior <code>n_t / (n_s + n_t)</code> from the array sizes. Adjust posterior odds first when calibration used another prior.</p>
-<h2 id="contracts-and-pitfalls">Contracts and pitfalls<a class="headerlink" href="#contracts-and-pitfalls" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Start unweighted.</strong> Add weights for a defined overlap question. Do not weight by default.</li>
-<li><strong>Keep domain probabilities out of sample or out of fold.</strong> See <a href="../../tutorials/before-you-test/">Before you test</a>.</li>
-<li><strong>Separate roles.</strong> Weights derive from domain probabilities. The tested score remains separate.</li>
-<li><strong>Gate on <abbr title="effective sample size">ESS</abbr>.</strong> Check <code>.ess</code> from the weighted test. Interpret each weighted p-value beside <abbr title="effective sample size">ESS</abbr>. Report <code>ESS/n</code> with each weighted p-value.</li>
-<li><strong>Respect limits.</strong> Weights do not create overlap absent from the data.</li>
-</ul>
-<h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Run <a href="../../how-to/weight-for-common-support/">Weight for common support</a>.</li>
-<li>Read <a href="../../explanation/common-support-weighting/">Common-support weighting</a>.</li>
-<li>Read <a href="../testing/">API Testing</a>.</li>
-</ul>
+<p>Check <code>.ess</code> before interpreting the p-value. Treat <code>ESS/n</code> below <code>0.1</code>, or a collapse in either group, as a warning that the result has low precision; this is a practical warning threshold, not a universal validity cutoff. A larger p-value after ESS collapses is not reassurance.</p>
+<p>Calibrate probabilities using the target-group share implied by the array sizes, <code>n_t / (n_s + n_t)</code>. If calibration used a different group share, adjust the odds before calling <code>.overlap()</code>.</p>
+<p>Use out-of-fold group probabilities and keep them separate from the scores being tested. Start unweighted; add weights for a defined overlap question. Check <code>.ess</code> before interpreting a weighted p-value. Weights cannot create overlap where none exists.</p>
 
 
 
@@ -1618,22 +1336,6 @@
             </div>
           </a>
         
-        
-          
-          <a href="../glossary/" class="md-footer__link md-footer__link--next" aria-label="Next: Glossary">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Glossary
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-            </div>
-          </a>
         
       </nav>
     

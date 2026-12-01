@@ -450,10 +450,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-do-you-want-to-know" class="md-nav__link">
+  <a href="#choose-the-question" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What do you want to know?
+        Choose the question
       
     </span>
   </a>
@@ -472,10 +472,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#try-it" class="md-nav__link">
+  <a href="#try-a-first-check" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Try it
+        Try a first check
       
     </span>
   </a>
@@ -487,6 +487,17 @@
     <span class="md-ellipsis">
       
         Next steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further reading
       
     </span>
   </a>
@@ -509,10 +520,6 @@
   
     
     
-      
-        
-      
-        
       
         
       
@@ -584,62 +591,6 @@
     
   
     Quickstart
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="tutorials/before-you-test/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Before you test
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="tutorials/synthetic-shift/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Test synthetic shift
   
 
     
@@ -755,10 +706,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -834,62 +781,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="how-to/fix-common-mistakes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Fix common mistakes
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="how-to/report-a-result/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Report a result
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -905,12 +796,6 @@
   
     
     
-      
-        
-      
-        
-      
-        
       
         
       
@@ -1028,34 +913,6 @@
   
   
     <li class="md-nav__item">
-      <a href="explanation/harmful-shift-statistic/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How the harm test works
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="explanation/paired-auroc-vs-shape/" class="md-nav__link">
         
   
@@ -1064,62 +921,6 @@
     
   
     Paired AUROC versus shape
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="explanation/common-support-weighting/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Common-support weighting
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="explanation/score-choice-iris/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Why one score or split is not enough
   
 
     
@@ -1148,8 +949,6 @@
   
     
     
-      
-        
       
         
       
@@ -1378,34 +1177,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="reference/glossary/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Glossary
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1462,58 +1233,46 @@
 
 <blockquote>
 <p><strong>Scores shift in production. Most shifts are harmless.</strong></p>
-<p>Did it shift? Did it get worse?</p>
-<p><code>samesame</code> separates harmful shifts from benign ones.</p>
 </blockquote>
-<p>A score is one number for each item. Think of <code>source</code> as your reference sample (often training data or a past deployment) and <code>target</code> as the sample under review (often the current deployment). You ask two questions: did it shift, and did it get worse?</p>
-<p>Large samples turn trivial shifts into small p-values. <code>samesame</code> separates the shift screen from the harm test so you act only when harm shows.</p>
-<p>If you watch a model in production, start with <a href="https://vathymut.github.io/samesame/tutorials/before-you-test/">Before you test</a>. It defines orientation and the four holder steps. If you hold a score and need the right null, read <a href="https://vathymut.github.io/samesame/explanation/test-choice/">Choose a test</a>.</p>
-<h2 id="what-do-you-want-to-know">What do you want to know?<a class="headerlink" href="#what-do-you-want-to-know" title="Permanent link">&para;</a></h2>
+<p>New users, devices, or conditions can change how a system behaves. That does not, by itself, mean people are worse off. Treat every alert as a failure and you chase normal variation; dismiss every alert and a real decline can go unchecked.</p>
+<p>Use <code>samesame</code> to check a change against a concern you care about, or to compare a candidate model with the one in use on the same cases.</p>
+<h2 id="choose-the-question">Choose the question<a class="headerlink" href="#choose-the-question" title="Permanent link">&para;</a></h2>
+<p>Choose a test by the decision you need to make, not just because an alert fired.</p>
 <table>
 <thead>
 <tr>
 <th>Test</th>
-<th>Inputs</th>
-<th>Question</th>
-<th>Run</th>
+<th>Use it to ask</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>MannWhitneyU</code></td>
-<td><code>source</code>, <code>target</code></td>
-<td>Is target-over-source <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> different from 0.5?</td>
-<td><code>()</code>; set resampling with <code>.set_permutation(...)</code></td>
+<td>Do values in the group under review tend to rank higher or lower than values in the reference group?</td>
 </tr>
 <tr>
 <td><code>Dsos</code></td>
-<td><code>source</code>, <code>target</code></td>
-<td>Did <code>target</code> move into the harmful high-score tail?</td>
-<td><code>()</code>; set resampling with <code>.set_permutation(...)</code></td>
+<td>Did a score move toward the high end you chose as harmful?</td>
 </tr>
 <tr>
 <td><code>DeLong</code></td>
-<td><code>y_true</code>, <code>candidate</code>, <code>reference</code></td>
-<td>Is candidate <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> different from reference <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr>?</td>
-<td><code>(alternative)</code>; asymptotic needs no setup; permutation uses <code>.set_permutation(...)</code></td>
+<td>On the same cases, does the candidate rank outcomes better than the current model?</td>
 </tr>
 <tr>
 <td><code>Venkatraman</code></td>
-<td><code>y_true</code>, <code>candidate</code>, <code>reference</code></td>
-<td>Do the paired <abbr title="Receiver Operating Characteristic">ROC</abbr> curves differ in shape?</td>
-<td><code>()</code>; set resampling with <code>.set_permutation(...)</code></td>
+<td>On the same cases, do the models make different trade-offs between catching cases and false alarms?</td>
 </tr>
 </tbody>
 </table>
-<p><code>DeLong</code> compares two models by rank. <code>Venkatraman</code> compares two full <abbr title="Receiver Operating Characteristic">ROC</abbr> curves. Each test is a callable holder that returns a frozen result. Match your question to the right guide.</p>
+<p>For more guidance on choosing, see <a href="https://vathymut.github.io/samesame/explanation/test-choice/">Choose a test</a>.</p>
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
 <p>You need Python 3.12 or a later version.</p>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>samesame
 <span class="c1"># or</span>
 uv<span class="w"> </span>add<span class="w"> </span>samesame
 </code></pre></div>
-<h2 id="try-it">Try it<a class="headerlink" href="#try-it" title="Permanent link">&para;</a></h2>
-<p>Here higher means riskier. Walk four steps: make, configure, call, read <code>pvalue</code>. Record the seed so a reviewer can rerun your test. See <a href="https://vathymut.github.io/samesame/how-to/report-a-result/">Report a result</a> for fields and <a href="https://vathymut.github.io/samesame/tutorials/before-you-test/">Before you test</a> for orientation and out-of-sample rules.</p>
+<h2 id="try-a-first-check">Try a first check<a class="headerlink" href="#try-a-first-check" title="Permanent link">&para;</a></h2>
+<p>Suppose you want to check whether predicted risk tends to be higher in a new group. Here, <code>source</code> is the reference group and <code>target</code> is the group under review. Give each observation one numeric value—in this case, predicted risk. Higher means riskier. Make a holder, configure it, call it, then read <code>pvalue</code>. For real model scores, use predictions from cases the model did not train on. Record the seed and number of permutations if you need to repeat the run.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
 
@@ -1521,11 +1280,14 @@ uv<span class="w"> </span>add<span class="w"> </span>samesame
 <span class="n">target</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.42</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.61</span><span class="p">])</span>
 
 <span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">MannWhitneyU</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
-<span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">))</span>
+<span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
+    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="n">shift</span> <span class="o">=</span> <span class="n">test</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">shift</span><span class="o">.</span><span class="n">pvalue</span><span class="p">,</span> <span class="n">shift</span><span class="o">.</span><span class="n">statistic</span><span class="p">)</span>
 </code></pre></div>
-<p>Two arrays, four steps, one p-value you can defend.</p>
+<p>Expected output: <code>0.056 0.94</code>. The target scores tend to rank higher than the source scores. This is a score difference, not a result about whether outcomes got worse.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1551,12 +1313,17 @@ uv<span class="w"> </span>add<span class="w"> </span>samesame
 <td>Compare groups with partial overlap</td>
 <td><a href="https://vathymut.github.io/samesame/how-to/weight-for-common-support/">Weight for common support</a></td>
 </tr>
-<tr>
-<td>See all tests and their inputs</td>
-<td><a href="https://vathymut.github.io/samesame/reference/testing/">API: Testing</a> · <a href="https://vathymut.github.io/samesame/reference/weighting/">API: Weighting</a></td>
-</tr>
 </tbody>
 </table>
+<h2 id="further-reading">Further reading<a class="headerlink" href="#further-reading" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://vathymut.org/posts/2023-01-03-are-you-ok">Are you OK? Test for harmful (adverse) shift</a> and <a href="https://vathymut.org/posts/2022-01-22-in-gentle-praise-of-modern-tests">In gentle praise of classifier tests</a> — two posts by the author.</li>
+<li><a href="https://support.sas.com/resources/papers/proceedings15/SAS1911-2015.pdf">Equivalence and Noninferiority Testing Using SAS/STAT Software</a> — the case study behind the treatment example.</li>
+<li>Related R package: <a href="https://cran.r-project.org/web/packages/dsos/"><code>dsos</code></a> and its <a href="https://cran.r-project.org/web/packages/dsos/vignettes/motivation.html">10-minute crash course</a>.</li>
+</ul>
+<blockquote>
+<p><strong>Why “samesame”?</strong> The name comes from the expression “same, same … but different,” used in parts of the world for things that seem alike but are not identical. Score groups can look similar and still differ.</p>
+</blockquote>
 
 
 

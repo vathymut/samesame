@@ -431,10 +431,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -498,62 +494,6 @@
     
   
     Quickstart
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../before-you-test/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Before you test
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../synthetic-shift/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Test synthetic shift
   
 
     
@@ -694,17 +634,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#next-steps" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Next steps
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -757,10 +686,6 @@
   
     
     
-      
-        
-      
-        
       
         
       
@@ -839,62 +764,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how-to/fix-common-mistakes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Fix common mistakes
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how-to/report-a-result/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Report a result
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -910,12 +779,6 @@
   
     
     
-      
-        
-      
-        
-      
-        
       
         
       
@@ -1033,34 +896,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../explanation/harmful-shift-statistic/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How the harm test works
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../explanation/paired-auroc-vs-shape/" class="md-nav__link">
         
   
@@ -1069,62 +904,6 @@
     
   
     Paired AUROC versus shape
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../explanation/common-support-weighting/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Common-support weighting
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../explanation/score-choice-iris/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Why one score or split is not enough
   
 
     
@@ -1153,8 +932,6 @@
   
     
     
-      
-        
       
         
       
@@ -1383,34 +1160,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/glossary/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Glossary
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1495,19 +1244,10 @@
 
 
 <h1 id="tutorial-monitor-model-scores">Tutorial: Monitor model scores<a class="headerlink" href="#tutorial-monitor-model-scores" title="Permanent link">&para;</a></h1>
-<p><strong>Purpose:</strong> monitor a deployed model against a reference sample across risk, confidence, and error scores.
-<strong>You need:</strong> features and labels for <code>source</code> and <code>target</code>, or the demo dataset.
-<strong>You learn:</strong> select scores for separate questions, and separate shift from harm.
-<strong>Prerequisites:</strong> read <a href="../before-you-test/">Before you test</a> first. It defines orientation, out-of-sample scoring, and <code>seed</code>.</p>
-<p>Picture a lender whose model learned on low-risk applicants. A new channel brings riskier applicants. Predicted risk rises — but is the pool riskier, the model less accurate on it, or both? Separate those questions so one alarm does not mislead you. See <a href="../../explanation/benign-vs-harmful-shift/">Benign vs harmful shift</a> for the split.</p>
+<p>Imagine a lender's model starts seeing applicants from a new channel. Their predicted risk is higher. That could mean the applicants are riskier, the model's predictions are less accurate, or both. We check predicted risk and prediction error separately so a change in one is not mistaken for a change in the other.</p>
 <h2 id="1-load-data-and-create-the-split">1. Load data and create the split<a class="headerlink" href="#1-load-data-and-create-the-split" title="Permanent link">&para;</a></h2>
 <p>The tutorial uses HELOC applications from the FICO Challenge. The source is OpenML 45554. The set holds 9,871 rows. The label marks 90+ days past due. Load with <code>sklearn.datasets.fetch_openml(data_id=45554, as_frame=False, parser="liac-arff")</code>. You need <code>scikit-learn &gt;= 1.4</code>, <code>numpy</code>, <code>scipy</code>, and <code>samesame</code>. The split uses 63 on <code>ExternalRiskEstimate</code>. <code>source</code> holds 7,683 applications above 63 with 43.5% bad rate. <code>target</code> holds 2,188 applications at or below 63 with 81.9% bad rate. Expect these counts after the split. Models use 500 trees with <code>random_state=12345</code> and <code>min_samples_leaf=10</code>. Reports use <code>seed=np.random.default_rng(12345)</code>.</p>
-<ol>
-<li>Load the HELOC data.</li>
-<li>Split at 63 on <code>ExternalRiskEstimate</code>.</li>
-<li>Assign applications above 63 to <code>source</code>.</li>
-<li>Assign the rest to <code>target</code>.</li>
-</ol>
+<p>The example uses a public credit-risk dataset. It divides applications at a risk-estimate value of 63: higher values form the reference group (<code>source</code>), and lower values form the group under review (<code>target</code>).</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">fetch_openml</span>
 
@@ -1519,16 +1259,12 @@
 <span class="n">X_source</span><span class="p">,</span> <span class="n">y_source</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">mask_high</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">mask_high</span><span class="p">]</span>
 <span class="n">X_target</span><span class="p">,</span> <span class="n">y_target</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="o">~</span><span class="n">mask_high</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="o">~</span><span class="n">mask_high</span><span class="p">]</span>
 </code></pre></div>
-<p>Run the full script. The first run downloads HELOC 45554 into <code>~/scikit_learn_data</code>; reruns use the cache.</p>
+<p>Run the full script. The first run downloads the dataset; later runs use the cached copy.</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>docs/code/credit/common_support_heloc.py
 </code></pre></div>
-<p>Expect 7,683 <code>source</code> and 2,188 <code>target</code> rows. The 500-tree forests take a few minutes. For an offline run, see <a href="../synthetic-shift/">Test synthetic shift</a>. It uses <code>numpy</code> only.</p>
+<p>The split gives 7,683 reference applications and 2,188 applications under review.</p>
 <h2 id="2-produce-out-of-sample-risk-scores">2. Produce out-of-sample risk scores<a class="headerlink" href="#2-produce-out-of-sample-risk-scores" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Train the risk model on <code>source</code> only.</li>
-<li>Use out-of-bag predictions for <code>source</code>.</li>
-<li>Use held-out predictions for <code>target</code>.</li>
-</ol>
+<p>Fit the model on the reference group. Use out-of-bag predictions for its cases and the fitted model to score the group under review.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
 
@@ -1545,41 +1281,22 @@
 <span class="n">source_risk</span> <span class="o">=</span> <span class="n">rf_bad</span><span class="o">.</span><span class="n">oob_decision_function_</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
 <span class="n">target_risk</span> <span class="o">=</span> <span class="n">rf_bad</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_target</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
 </code></pre></div>
-<p>Both stay out of sample. <code>source_risk</code> uses out-of-bag predictions. <code>target_risk</code> uses held-out predictions from the same source-trained model. Now ask each score its own question.</p>
+<p>Neither group is scored using predictions from a model trained on those same cases. This matters because scores from training cases can look too good. Check each output against the question it can answer.</p>
 <h2 id="3-test-scores">3. Test scores<a class="headerlink" href="#3-test-scores" title="Permanent link">&para;</a></h2>
-<p>Each score answers a separate question. They are not interchangeable: each arrives at a different time. Follow the four holder steps in <a href="../before-you-test/">Before you test</a>.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Predicted risk (no labels)</label><label for="__tabbed_1_2">Confidence / LogitGap (no labels)</label><label for="__tabbed_1_3">Prediction error / Brier (labels required)</label></div>
+<p>Each output is a separate warning sign. Check them one at a time, and decide what would count as worse before running a test.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Predicted risk (no labels)</label><label for="__tabbed_1_2">Prediction error / Brier (labels required)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p><strong>Question:</strong> Is the new portfolio riskier? Higher risk marks more harm. Pass scores as-is.</p>
+<p><strong>Question:</strong> Do the new applications have higher predicted risk? Higher risk is the concern here, so use the values as-is.</p>
 <div class="highlight"><pre><span></span><code><span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Dsos</span><span class="p">(</span><span class="n">source_risk</span><span class="p">,</span> <span class="n">target_risk</span><span class="p">)</span>
 <span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">))</span>
 <span class="n">harm</span> <span class="o">=</span> <span class="n">test</span><span class="p">()</span>
 </code></pre></div>
-<p>The result supplies evidence of movement toward higher risk. Mean predicted risk rises from 44% in <code>source</code> to 73% in <code>target</code>.</p>
+<p>The sample mean predicted risk rises from 44% in the reference group to 73% in the group under review. This is a risk warning, not proof that the model is less accurate.</p>
 </div>
 <div class="tabbed-block">
-<p><strong>Question:</strong> Is the model less confident? Lower confidence marks more harm. Negate the scores.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">logit</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">logit_gap</span><span class="p">(</span><span class="n">probabilities</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-    <span class="n">logits</span> <span class="o">=</span> <span class="n">logit</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">probabilities</span><span class="p">,</span> <span class="mf">1e-6</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="mf">1e-6</span><span class="p">))</span>
-    <span class="n">top</span> <span class="o">=</span> <span class="n">logits</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">top</span> <span class="o">-</span> <span class="p">(</span><span class="n">logits</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">top</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">logits</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
-
-
-<span class="n">source_conf</span> <span class="o">=</span> <span class="n">logit_gap</span><span class="p">(</span><span class="n">rf_bad</span><span class="o">.</span><span class="n">oob_decision_function_</span><span class="p">)</span>
-<span class="n">target_conf</span> <span class="o">=</span> <span class="n">logit_gap</span><span class="p">(</span><span class="n">rf_bad</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_target</span><span class="p">))</span>
-
-<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Dsos</span><span class="p">(</span><span class="o">-</span><span class="n">source_conf</span><span class="p">,</span> <span class="o">-</span><span class="n">target_conf</span><span class="p">)</span>
-<span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">))</span>
-<span class="n">harm</span> <span class="o">=</span> <span class="n">test</span><span class="p">()</span>
-</code></pre></div>
-<p>Risk asks, "How risky does the model think this applicant is?" Confidence asks, "How sure is the model?" <code>target</code> predictions are riskier and more confident. The result supplies no evidence of a confidence drop.</p>
-</div>
-<div class="tabbed-block">
-<p><strong>Question:</strong> Is the model more wrong? Higher error marks more harm. Pass scores as-is.</p>
+<p><strong>Question:</strong> Is the model making larger errors? Higher error is the concern, so use the values as-is.</p>
+<p>The Brier score is the squared difference between a predicted probability and the known outcome. Larger values mean a larger prediction error.</p>
 <div class="highlight"><pre><span></span><code><span class="n">brier_source</span> <span class="o">=</span> <span class="p">(</span><span class="n">y_source</span> <span class="o">-</span> <span class="n">source_risk</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
 <span class="n">brier_target</span> <span class="o">=</span> <span class="p">(</span><span class="n">y_target</span> <span class="o">-</span> <span class="n">target_risk</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
 
@@ -1587,19 +1304,13 @@
 <span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">))</span>
 <span class="n">harm</span> <span class="o">=</span> <span class="n">test</span><span class="p">()</span>
 </code></pre></div>
-<p>The result supplies no evidence of higher error on this split. Predicted risk rises without a matching error rise.</p>
+<p>This test finds no evidence of higher error in this split. Predicted risk rises without a matching rise in prediction error.</p>
 </div>
 </div>
 </div>
-<p>So risk runs higher in <code>target</code>. Confidence and error show no harm signal. Read risk as harm, and the rest as reassurance.</p>
-<p><strong>Recap:</strong> you tested three scores as three questions. Risk moved. Confidence and error did not. One alarm never proves harm.</p>
-<h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Run <a href="../compare-scorers/">Compare models</a>.</li>
-<li>Run <a href="../../how-to/weight-for-common-support/">Weight for common support</a>.</li>
-<li>Read <a href="../../explanation/benign-vs-harmful-shift/">Benign vs harmful shift</a>.</li>
-<li>Read <a href="../../how-to/report-a-result/">Report a result</a>. It records seed and counts.</li>
-</ol>
+<p>Predicted risk is higher in the new group, but the error check does not show the same warning. Higher risk alone does not show that the model has become less accurate.</p>
+<p>The key point: predicted risk and prediction error answer different questions. This example found higher risk estimates, but no matching rise in prediction errors.</p>
+<p>Next, <a href="../compare-scorers/">compare models</a> or <a href="../../how-to/weight-for-common-support/">weight for common support</a> when the groups have different mixes of applicants.</p>
 
 
 

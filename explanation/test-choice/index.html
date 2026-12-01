@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://vathymut.github.io/samesame/explanation/test-choice/">
       
       
-        <link rel="prev" href="../../how-to/report-a-result/">
+        <link rel="prev" href="../../how-to/weight-for-common-support/">
       
       
         <link rel="next" href="../benign-vs-harmful-shift/">
@@ -429,10 +429,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -495,62 +491,6 @@
     
   
     Quickstart
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorials/before-you-test/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Before you test
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorials/synthetic-shift/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Test synthetic shift
   
 
     
@@ -666,10 +606,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -745,62 +681,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how-to/fix-common-mistakes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Fix common mistakes
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how-to/report-a-result/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Report a result
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -818,12 +698,6 @@
   
     
     
-      
-        
-      
-        
-      
-        
       
         
       
@@ -946,32 +820,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-what-each-test-asks" class="md-nav__link">
+  <a href="#a-score-change-does-not-always-mean-harm" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. What each test asks
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-why-shift-screening-differs-from-harm-testing" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Why shift screening differs from harm testing
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-why-auroc-gap-differs-from-shape-gap" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Why AUROC gap differs from shape gap
+        A score change does not always mean harm
       
     </span>
   </a>
@@ -1033,34 +885,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../harmful-shift-statistic/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How the harm test works
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../paired-auroc-vs-shape/" class="md-nav__link">
         
   
@@ -1069,62 +893,6 @@
     
   
     Paired AUROC versus shape
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../common-support-weighting/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Common-support weighting
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../score-choice-iris/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Why one score or split is not enough
   
 
     
@@ -1153,8 +921,6 @@
   
     
     
-      
-        
       
         
       
@@ -1383,34 +1149,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/glossary/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Glossary
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1495,68 +1233,39 @@
 
 
 <h1 id="choose-a-test">Choose a test<a class="headerlink" href="#choose-a-test" title="Permanent link">&para;</a></h1>
-<p><strong>Purpose:</strong> match the test to the question.
-<strong>Read this when:</strong> you hold a score and need the right null.
-<strong>Prerequisites:</strong> read <a href="../../tutorials/before-you-test/">Before you test</a> first. It defines scores and orientation.</p>
-<p>A shift alarm invites the next question. The monitoring question is narrower. It asks whether an outcome-tied score moves toward harm, or whether a new model beats the model you use now. One test never answers both at once. Follow the chart below to the right null.</p>
-<h2 id="1-what-each-test-asks">1. What each test asks<a class="headerlink" href="#1-what-each-test-asks" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>graph TD
-  A[One score or two models?] --&gt;|One score| B[Harm direction defined?]
-  A --&gt;|Two models| C[Rank win or shape?]
-  B --&gt;|Yes| D[Dsos]
-  B --&gt;|No| E[MannWhitneyU]
-  C --&gt;|Rank win| F[DeLong]
-  C --&gt;|Shape| G[Venkatraman]</code></pre>
+<p>Choose the test that matches the decision you need to make.</p>
 <table>
 <thead>
 <tr>
 <th>Test</th>
-<th>Inputs</th>
-<th>Question</th>
-<th>Run</th>
+<th>Use it to ask</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>MannWhitneyU</code></td>
-<td><code>source</code>, <code>target</code></td>
-<td>Is target-over-source <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> different from 0.5?</td>
-<td><code>()</code>; set resampling with <code>.set_permutation(...)</code></td>
+<td>Do values in the group under review tend to rank higher or lower than values in the reference group?</td>
 </tr>
 <tr>
 <td><code>Dsos</code></td>
-<td><code>source</code>, <code>target</code></td>
-<td>Did <code>target</code> move into the harmful high-score tail?</td>
-<td><code>()</code>; set resampling with <code>.set_permutation(...)</code></td>
+<td>Did a score move toward the high end you chose as harmful?</td>
 </tr>
 <tr>
 <td><code>DeLong</code></td>
-<td><code>y_true</code>, <code>candidate</code>, <code>reference</code></td>
-<td>Is candidate <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> different from reference <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr>?</td>
-<td><code>(alternative)</code>; asymptotic needs no setup; permutation uses <code>.set_permutation(...)</code></td>
+<td>On the same cases, does the candidate rank outcomes better than the current model?</td>
 </tr>
 <tr>
 <td><code>Venkatraman</code></td>
-<td><code>y_true</code>, <code>candidate</code>, <code>reference</code></td>
-<td>Do the paired <abbr title="Receiver Operating Characteristic">ROC</abbr> curves differ in shape?</td>
-<td><code>()</code>; set resampling with <code>.set_permutation(...)</code></td>
+<td>On the same cases, do the models make different trade-offs between catching cases and false alarms?</td>
 </tr>
 </tbody>
 </table>
-<p>Sample tests ask about shift or harm for one score. Paired tests ask about rank win or shape change for two models. Read <a href="../paired-auroc-vs-shape/">Paired <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> versus shape</a> for <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> gap and shape gap.</p>
-<h2 id="2-why-shift-screening-differs-from-harm-testing">2. Why shift screening differs from harm testing<a class="headerlink" href="#2-why-shift-screening-differs-from-harm-testing" title="Permanent link">&para;</a></h2>
-<p><code>MannWhitneyU</code> screens for rank-based shift. It asks whether target-over-source <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> differs from 0.5. It does not ask about harm.</p>
-<p><code>Dsos</code> tests one-sided harm. It asks whether the tail moved toward higher scores. Orient the score first, then test. Read <a href="../benign-vs-harmful-shift/">Benign vs harmful shift</a> for the split. Read <a href="../harmful-shift-statistic/">How the harm test works</a> for the statistic.</p>
-<h2 id="3-why-auroc-gap-differs-from-shape-gap">3. Why <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> gap differs from shape gap<a class="headerlink" href="#3-why-auroc-gap-differs-from-shape-gap" title="Permanent link">&para;</a></h2>
-<p><code>DeLong</code> compares two <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> values. It names the better model through <code>alternative</code>. <code>Venkatraman</code> compares two full <abbr title="Receiver Operating Characteristic">ROC</abbr> curves. It flags any shape difference. It does not name the better model.</p>
-<p>Equal <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> values do not mean identical curves. Crossing curves can tie on <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr> and still differ in shape. Do not read a small <code>Venkatraman</code> p-value as higher <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr>. That reading mistakes shape for rank.</p>
-<p>See <a href="../../reference/delong/">DeLong</a> for asymptotic versus permutation. Choose the null first. The p-value follows.</p>
+<p>For group comparisons, use <code>MannWhitneyU</code> to check whether values tend to rank higher in one group. Use <code>Dsos</code> when you have a score linked to a concern; higher values must mean more harm.</p>
+<p>For two models on the same cases, use <code>DeLong</code> to compare overall ranking or <code>Venkatraman</code> to compare trade-offs across cutoffs. See <a href="../paired-auroc-vs-shape/">Paired AUROC versus shape</a> for the difference.</p>
+<h2 id="a-score-change-does-not-always-mean-harm">A score change does not always mean harm<a class="headerlink" href="#a-score-change-does-not-always-mean-harm" title="Permanent link">&para;</a></h2>
+<p>An alert tells you that the scores changed, not whether people were worse off. Use a score that reflects the concern you want to catch. See <a href="../benign-vs-harmful-shift/">Benign vs harmful shift</a> for examples.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Run <a href="../../tutorials/quickstart/">Quickstart</a> for the four holder steps.</li>
-<li>Read <a href="../../reference/testing/">API Testing</a> for contracts.</li>
-<li>Read <a href="../../how-to/fix-common-mistakes/">Fix common mistakes</a> before you publish a result.</li>
-</ol>
+<p>Start with the <a href="../../tutorials/quickstart/">Quickstart</a>, then see <a href="../../reference/testing/">API: Testing</a> for exact inputs and results.</p>
 
 
 
@@ -1594,7 +1303,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../../how-to/report-a-result/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Report a result">
+          <a href="../../how-to/weight-for-common-support/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Weight for common support">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1604,7 +1313,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Report a result
+                Weight for common support
               </div>
             </div>
           </a>

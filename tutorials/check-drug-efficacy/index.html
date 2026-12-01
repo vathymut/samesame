@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://vathymut.github.io/samesame/tutorials/check-drug-efficacy/">
       
       
-        <link rel="prev" href="../synthetic-shift/">
+        <link rel="prev" href="../quickstart/">
       
       
         <link rel="next" href="../monitor-credit/">
@@ -431,10 +431,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -515,62 +511,6 @@
                 
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../before-you-test/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Before you test
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../synthetic-shift/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Test synthetic shift
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
     
   
   
@@ -634,17 +574,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#scenario" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scenario
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#1-load-the-data" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -671,17 +600,6 @@
     <span class="md-ellipsis">
       
         3. Read the results
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#next-steps" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Next steps
       
     </span>
   </a>
@@ -771,10 +689,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -850,62 +764,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how-to/fix-common-mistakes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Fix common mistakes
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how-to/report-a-result/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Report a result
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -921,12 +779,6 @@
   
     
     
-      
-        
-      
-        
-      
-        
       
         
       
@@ -1044,34 +896,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../explanation/harmful-shift-statistic/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How the harm test works
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../explanation/paired-auroc-vs-shape/" class="md-nav__link">
         
   
@@ -1080,62 +904,6 @@
     
   
     Paired AUROC versus shape
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../explanation/common-support-weighting/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Common-support weighting
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../explanation/score-choice-iris/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Why one score or split is not enough
   
 
     
@@ -1164,8 +932,6 @@
   
     
     
-      
-        
       
         
       
@@ -1394,34 +1160,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/glossary/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Glossary
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -1506,21 +1244,9 @@
 
 
 <h1 id="tutorial-compare-outcomes">Tutorial: Compare outcomes<a class="headerlink" href="#tutorial-compare-outcomes" title="Permanent link">&para;</a></h1>
-<p><strong>Purpose:</strong> check whether challenger outcomes are worse than reference outcomes.
-<strong>You need:</strong> one number per person in <code>source</code> and <code>target</code>, plus a harmful direction.
-<strong>You learn:</strong> run <code>MannWhitneyU</code> and <code>Dsos</code>, orient an outcome, read the results.
-<strong>Prerequisites:</strong> read <a href="../before-you-test/">Before you test</a> first. It defines orientation and <code>seed</code>.</p>
-<p>A new treatment must show that patients are not worse off. Imagine two groups and one relief scale: did outcomes move toward harm? <code>Dsos</code> tests movement into worse outcomes without a preset margin.</p>
-<h2 id="scenario">Scenario<a class="headerlink" href="#scenario" title="Permanent link">&para;</a></h2>
-<p>The data compare Bowl against Armanaleg from the SAS case study. Patients report relief on a 4-16 scale. Higher relief means better outcome. Bowl averages lower than Armanaleg, but a mean gap alone does not prove a low-relief tail.</p>
+<p>When two treatments are compared, you may care about more than the typical relief score: did more people report very little relief? This example uses a patient-reported scale from 4 to 16, where higher scores mean better relief. The tests compare the groups; they cannot show that treatment caused a difference.</p>
 <h2 id="1-load-the-data">1. Load the data<a class="headerlink" href="#1-load-the-data" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Copy the 70 scores into an array.</li>
-<li>Assign the first 28 scores to Armanaleg.</li>
-<li>Assign the remaining 42 scores to Bowl.</li>
-<li>Treat Armanaleg as <code>source</code>.</li>
-<li>Treat Bowl as <code>target</code>.</li>
-</ol>
+<p>The array contains 70 relief scores. The first 28 are from Armanaleg and the remaining 42 are from Bowl. We use Armanaleg as the reference group (<code>source</code>) and Bowl as the group under review (<code>target</code>).</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="n">datalines</span> <span class="o">=</span> <span class="p">(</span>
@@ -1533,11 +1259,10 @@
 <span class="n">relief</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">datalines</span><span class="p">])</span>
 <span class="n">armanaleg</span><span class="p">,</span> <span class="n">bowl</span> <span class="o">=</span> <span class="n">relief</span><span class="p">[:</span><span class="mi">28</span><span class="p">],</span> <span class="n">relief</span><span class="p">[</span><span class="mi">28</span><span class="p">:]</span>  <span class="c1"># source: standard, target: challenger</span>
 </code></pre></div>
-<p>Higher relief is better. Lower scores mark more harm. Negate the scores before you call <code>Dsos</code>.</p>
+<p>Higher relief is better, so lower scores point toward worse outcomes. <code>Dsos</code> expects higher numbers to mean more harm. Negate the relief scores before using it.</p>
 <h2 id="2-run-the-tests">2. Run the tests<a class="headerlink" href="#2-run-the-tests" title="Permanent link">&para;</a></h2>
-<p>Follow the four holder steps in <a href="../before-you-test/">Before you test</a>.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
+<p>Run both checks on the same groups. <code>MannWhitneyU</code> compares the overall ordering of the relief scores. <code>Dsos</code> checks whether the group under review has moved toward the low-relief end.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
 
 <span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">MannWhitneyU</span><span class="p">(</span><span class="n">armanaleg</span><span class="p">,</span> <span class="n">bowl</span><span class="p">)</span>
 <span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">))</span>
@@ -1548,20 +1273,13 @@
 <span class="n">harm</span> <span class="o">=</span> <span class="n">test</span><span class="p">()</span>
 </code></pre></div>
 <h2 id="3-read-the-results">3. Read the results<a class="headerlink" href="#3-read-the-results" title="Permanent link">&para;</a></h2>
-<p>Both tests shuffle labels under the null of interchangeability. The two questions stay separate:</p>
+<p>For these comparisons, the tests shuffle which group each relief score belongs to while keeping the scores fixed. This is a way to compare the observed groups, not a simulation of treatment assignment. The questions stay separate:</p>
 <ul>
-<li><strong><code>MannWhitneyU</code> (<code>p = 0.25</code>)</strong> asks about rank-based shift across the full scale. The result supplies no evidence against the null. The <code>statistic</code> holds the target-over-source <abbr title="Area Under the Receiver Operating Characteristic curve">AUROC</abbr>.</li>
-<li><strong><code>Dsos</code> (<code>p = 0.15</code>)</strong> asks about movement into the low-relief tail. The test weights rare thresholds more. The result supplies no evidence of harm.</li>
+<li><strong><code>MannWhitneyU</code> (<code>p = 0.25</code>)</strong> checks whether values in one group tend to rank higher than values in the other. These data give little evidence of a difference.</li>
+<li><strong><code>Dsos</code> (<code>p = 0.15</code>)</strong> checks for movement into the low-relief tail. These data do not provide clear evidence of that harmful movement.</li>
 </ul>
-<p>Neither result supplies evidence against the null. The sample holds 28 against 42 patients, so detection power stays low. Small samples need humble reading.</p>
-<p><strong>Recap:</strong> you oriented the outcome, ran shift and harm tests, and read each p-value in its direction. One score, two questions, no shortcuts.</p>
-<h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Run <a href="../monitor-credit/">Monitor model scores</a>.</li>
-<li>Run <a href="../compare-scorers/">Compare models</a>.</li>
-<li>Read <a href="../../explanation/benign-vs-harmful-shift/">Benign vs harmful shift</a>.</li>
-<li>Read <a href="../../how-to/report-a-result/">Report a result</a>. It records seed and counts.</li>
-</ol>
+<p>The groups are small—28 and 42 patients—so the tests may miss real differences. A lack of clear evidence does not mean the treatments are equal.</p>
+<p>For a model-monitoring example, see <a href="../monitor-credit/">Monitor model scores</a>.</p>
 
 
 
@@ -1599,7 +1317,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../synthetic-shift/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Test synthetic shift">
+          <a href="../quickstart/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Quickstart">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1609,7 +1327,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Test synthetic shift
+                Quickstart
               </div>
             </div>
           </a>
