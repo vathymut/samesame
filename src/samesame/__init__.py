@@ -8,8 +8,10 @@ object keeps the data and settings together. Use four steps:
 3. Call the holder to run the test.
 4. Read `pvalue`.
 
-- `MannWhitneyU` tests whether the rank probability differs from ``0.5``.
-- `Dsos` tests for a larger tail-weighted AUC in a defined harm direction.
+- `MannWhitneyU` checks whether scores in one group tend to rank above
+  those in the other.
+- `Dsos` checks whether target scores move into the high end of a measure
+  linked to harm.
 - `DeLong` compares how well two models rank known outcomes.
 - `Venkatraman` checks whether two models make different trade-offs.
 

@@ -57,7 +57,7 @@ test = ss.DeLong(y_ext, risk_ext, ref_ext)
 win_auc = test(alternative="greater")
 ```
 
-`DeLong` compares the candidate and reference AUROC values: the probability that a randomly chosen case with the outcome receives a higher score than a case without it, counting ties as half. By default, it uses DeLong's asymptotic normal test with a paired covariance estimate. Set `alternative="greater"` to test for a higher candidate AUROC, `"less"` for a lower one, or `"two-sided"` for a difference in either direction. To use the permutation version, configure the test before calling it.
+`DeLong` compares the candidate and reference AUROC values: how often each score ranks a case with the outcome above one without it, with ties counting as half. By default, it uses an asymptotic test. Set `alternative="greater"` to test for a higher candidate AUROC, `"less"` for a lower one, or `"two-sided"` for a difference in either direction. To use the permutation version, construct the test with `inference="permutation"` and configure it with `.set_permutation(...)` before calling it.
 
 ```python
 test = ss.Venkatraman(y_ext, risk_ext, ref_ext)
@@ -84,7 +84,7 @@ test = test.set_permutation(seed=np.random.default_rng(12345))
 tie_shape = test()
 ```
 
-The tests do not reject their respective null hypotheses for these cases. `DeLong` reports AUROC 0.65 for each model (`p = 0.64`), and `Venkatraman` reports `p = 0.87`. This does not prove equivalence; these data do not provide clear evidence of a difference.
+The tests do not show a clear difference between the models on these cases. `DeLong` reports AUROC 0.65 for each model (`p = 0.64`), and `Venkatraman` reports `p = 0.87`. This does not prove that the models are equivalent.
 
 **Recap:** compare models on the same cases. Use `DeLong` to ask whether one ranks outcomes better; use `Venkatraman` to ask whether their full trade-offs differ.
 

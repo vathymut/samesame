@@ -8,11 +8,11 @@ A system can behave differently without causing worse outcomes. `source` is the 
 
 ## 1. Why an alert is not a verdict
 
-With enough observations, a small difference can produce a small p-value. A p-value is calculated under a null hypothesis: it is the probability of getting a statistic at least as extreme as the observed one if that null were true. It is not the probability that the null is true, an effect-size measure, or a measure of harm. Retraining after every alert can waste effort.
+With enough observations, even a small difference can trigger an alert. A p-value does not tell you whether the difference matters or whether people were worse off. Retraining after every alert can waste effort.
 
-`MannWhitneyU` compares the ordering of values in the two groups. Its `statistic` is an AUROC, or probabilistic index: the probability that a randomly chosen `target` value ranks above a randomly chosen `source` value, with ties counting as half. A value of `0.5` means neither group tends to rank higher. The two-sided permutation test asks whether this index differs from `0.5`; its null assumes group labels are exchangeable for the pooled scores. It can flag a rank difference, but it is not an omnibus test of every distributional difference and does not decide whether the change is harmful.
+`MannWhitneyU` checks whether values in one group tend to rank higher than values in the other. It can flag a change in ordering, but it does not catch every way groups can differ or tell you whether anyone is worse off.
 
-`Dsos` checks a more specific concern: whether the group under review has moved into the high end of a measure you have linked to harm. Its tail-weighted AUC gives more weight to cutoffs that flag few `source` observations. Its one-sided alternative looks for a larger statistic in the harmful direction. It is not the same as AUROC. Use it only after deciding what higher values mean for the outcome you care about.
+`Dsos` checks for movement into high values you have linked to harm. Higher values must mean more harm; reverse the sign if lower values mean worse outcomes. See [How the harm test works](harmful-shift-statistic.md) for why it focuses on the high end.
 
 ## 2. Choose a measure that reflects the concern
 

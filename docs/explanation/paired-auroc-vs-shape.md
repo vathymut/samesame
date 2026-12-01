@@ -28,12 +28,11 @@ The candidate does better at some cutoffs, while the reference does better at ot
 
 ## 2. How the paired comparison works
 
-Both tests keep the known outcomes fixed. For the permutation version, they also keep each observation's pair of predictions together, then swap which prediction belongs to which model. This uses a within-case exchangeability null: under the null, the candidate and reference labels are interchangeable within each pair. The permutation p-value measures how extreme the observed statistic is under those swaps.
+For the permutation versions, keep the outcomes fixed and swap the two model predictions within each case. The test compares the observed result with the results from those swaps.
 
 1. Keep the outcomes fixed.
-2. Keep each case's pair of predictions together.
-3. Swap the model labels within each pair.
-4. Compare the observed result with the results from these swaps.
+2. Swap the predictions within each case.
+3. Compare the observed result with the results from these swaps.
 
 `DeLong` uses an asymptotic normal test with a paired covariance estimate by default. `Venkatraman` uses permutations by default. See [API: Testing](../reference/testing.md) for result fields and [Report a result](../how-to/report-a-result.md) for the settings to record.
 

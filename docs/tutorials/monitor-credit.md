@@ -1,11 +1,11 @@
 # Tutorial: Monitor model scores
 
-**Purpose:** investigate why a deployed model's predictions changed.
+**Purpose:** check what changed in a deployed model's scores.
 **You need:** model features and outcomes for two groups, or the demo dataset used here.
 **You learn:** check predicted risk, confidence, and error as separate warning signs.
 **Prerequisites:** none. The tutorial loads a demo dataset and explains how to score cases the model did not train on.
 
-Imagine a lender's model starts seeing applicants from a new channel. Their predicted risk is higher. Does that mean the new applicants are riskier, or is the model making worse predictions? It could be either—or both. We check different model outputs separately so that one alert does not answer the wrong question.
+Imagine a lender's model starts seeing applicants from a new channel. Their predicted risk is higher. That could mean the applicants are riskier, the model's predictions are less accurate, or both. We check risk, confidence, and error separately so a change in one is not mistaken for a change in another.
 
 ## 1. Load data and create the split
 
@@ -99,9 +99,9 @@ Each output is a separate warning sign. Check them one at a time, and decide wha
 
     This test finds no evidence of higher error in this split. Predicted risk rises without a matching rise in prediction error.
 
-Predicted risk is higher in the new group, but the confidence and error checks do not show the same warning. Higher risk may reflect a riskier group rather than a model that has become less accurate.
+Predicted risk is higher in the new group, but the confidence and error checks do not show the same warning. Higher risk alone does not show that the model has become less accurate.
 
-**Recap:** higher predicted risk, lower confidence, and larger prediction errors are different warning signs. This example found higher risk estimates, but no matching rise in error.
+**Recap:** risk, confidence, and prediction error are different warning signs. This example found higher risk estimates, but no matching rise in prediction errors.
 
 ## Next steps
 

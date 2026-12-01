@@ -54,7 +54,7 @@ AUROC gives equal weight across thresholds. The squared weight in $T$ gives more
 
 The term $1-\operatorname{FPR}(t)$ is the share of the reference group at or below `t`. The weight is largest when very few reference cases are above the cutoff.
 
-`Dsos` computes $T$, then compares it with the permutation distribution formed by permuting group labels while keeping scores and weights fixed. The one-sided alternative is `greater`: it tests whether $T$ is unusually high under the label-exchangeability null (equal score distributions). Higher values must mark more harm. A small p-value is evidence against that null, not proof of harm in the real world.
+`Dsos` computes $T$, then shuffles group labels while keeping scores and weights fixed. Higher values must mark more harm. A small p-value means the observed statistic is unusual among those shuffled results; it is not proof of harm in the real world.
 
 ## 3. Same permutation idea, different question
 

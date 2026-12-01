@@ -50,9 +50,9 @@ harm = test()
 
 ## 3. Read the results
 
-For the permutation reference distribution, the tests permute group labels while keeping the observed relief scores fixed. Under their null, the score distributions are equal, so group labels are exchangeable. This is a statistical reference, not a simulation of treatment assignment. The questions stay separate:
+For these comparisons, the tests shuffle which group each relief score belongs to while keeping the scores fixed. This is a way to compare the observed groups, not a simulation of treatment assignment. The questions stay separate:
 
-- **`MannWhitneyU` (`p = 0.25`)** checks whether values in one group tend to rank higher than values in the other. Its `statistic` is an AUROC: the probability that a value from `target` ranks above one from `source`, counting ties as half. These data give little evidence of a difference.
+- **`MannWhitneyU` (`p = 0.25`)** checks whether values in one group tend to rank higher than values in the other. These data give little evidence of a difference.
 - **`Dsos` (`p = 0.15`)** checks for movement into the low-relief tail. These data do not provide clear evidence of that harmful movement.
 
 The groups are small—28 and 42 patients—so the tests may miss real differences. A lack of clear evidence does not mean the treatments are equal.
