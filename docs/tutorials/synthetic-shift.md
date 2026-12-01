@@ -1,15 +1,15 @@
 # Tutorial: Test synthetic shift
 
-**Purpose:** run a fast offline check without HELOC data.
+**Purpose:** try the tests without downloading a dataset.
 **You need:** Python 3.12 or later, `numpy`, and `samesame`.
-**You learn:** generate `source` and `target`, run shift and harm tests, read p-values.
-**Prerequisites:** run [Quickstart](quickstart.md) first to learn the four holder steps.
+**You learn:** create two groups of sample values and check them in two ways.
+**Prerequisites:** none. [Quickstart](quickstart.md) explains the basic test setup.
 
-No HELOC data? No problem. This check uses `numpy` only and runs in under one second. No download, no waiting.
+This example uses generated data, so it needs no download and runs quickly. The new group has higher values on average. You will check whether the groups differ, then whether values moved into the range linked to harm.
 
-## 1. Generate data
+## 1. Create sample data
 
-Higher values mark more harm here.
+Here, higher values represent more harm.
 
 ```python
 import numpy as np
@@ -19,11 +19,11 @@ source = rng.normal(0.0, 1.0, 500)
 target = rng.normal(0.5, 1.0, 500)
 ```
 
-`source` holds 500 reference scores and `target` holds 500 scores under review. The mean shifts by 0.5. That shift is large enough to see, small enough to need a test.
+`source` contains 500 reference values. `target` contains 500 values under review. The new group's average is higher by 0.5.
 
-## 2. Screen for shift
+## 2. Check whether the groups differ
 
-Make holder, configure holder, call holder, read `pvalue`. The words change. The rhythm stays.
+First compare the overall ordering of values in the two groups:
 
 ```python
 import samesame as ss
@@ -34,11 +34,11 @@ shift = test()
 print(shift.pvalue, shift.statistic)
 ```
 
-Expected output: p-value `0.0002` and AUROC `0.65`. The result supplies strong evidence of shift, not proof of harm.
+Expected output: p-value `0.0002` and AUROC `0.65`. The values differ between groups. This result alone does not say whether the change is harmful.
 
-## 3. Test for harm
+## 3. Check movement toward harm
 
-Higher scores mark more harm. Pass scores as-is.
+The values already increase with harm, so pass them as-is:
 
 ```python
 test = ss.Dsos(source, target)
@@ -47,21 +47,20 @@ harm = test()
 print(harm.pvalue, harm.statistic)
 ```
 
-Expected output: p-value `0.0001`. The shift moves toward the harmful tail. That pattern is what `Dsos` catches.
+Expected output: p-value `0.0001`. The new group has more values in the high end of the range. `Dsos` focuses on that part of the values.
 
-## 4. Read the results
+## 4. What the results tell you
 
-- **Shift screen:** `MannWhitneyU` asks whether target-over-source AUROC differs from 0.5.
-- **Harm test:** `Dsos` asks whether `target` moved into the high-score tail.
-- **No labels needed:** both tests use scores only. You can run them before labels arrive.
+- **Group comparison:** `MannWhitneyU` checks whether values in one group tend to rank above values in the other.
+- **Harm check:** `Dsos` checks for movement into the high-value range you defined as harmful.
+- **No outcome labels needed:** both checks use the values alone. You can run them before outcomes are available.
 
-**Recap:** you generated synthetic scores and ran shift and harm tests with the same four holder steps. You validated the workflow offline. Real data is next.
+**Recap:** the same data can answer different questions. First check whether the groups differ; then check whether the change points toward a concern you defined.
 
 ## Next steps
 
-1. Read [Choose a test](../explanation/test-choice.md). It matches the test to the question.
-2. Run [Compare outcomes](check-drug-efficacy.md) for outcomes without models.
-3. Run [Monitor model scores](monitor-credit.md) for deployed models.
-4. Read [Report a result](../how-to/report-a-result.md). It records seed and counts.
+1. See [Choose a test](../explanation/test-choice.md) to pick a check for your question.
+2. Follow [Compare outcomes](check-drug-efficacy.md) for a real outcome example.
+3. Use [Report a result](../how-to/report-a-result.md) to record a repeatable run.
 
 --8<-- "snippets/abbreviations.txt"

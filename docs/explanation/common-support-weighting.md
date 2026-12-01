@@ -1,56 +1,55 @@
 # Common-support weighting
 
-**Purpose:** explain when to restrict a comparison to overlap, and how to read weighted results.
-**Read this when:** groups differ in composition.
-**Prerequisites:** source and target groups with different feature mixes. Use common-support weighting to check whether a result persists among comparable observations.
+**Purpose:** explain how to compare groups with different mixes of people or items.
+**Read this when:** a group difference might reflect who is in each group, not only the values you are comparing.
+**Prerequisites:** you have a reference group and a group under review, and their features overlap at least in part.
 
-An unweighted comparison mixes risk differences with composition differences. Some observations have no counterpart in the other group. The question is whether the alarm persists on shared profiles.
+Suppose the group under review has higher predicted risk. That could reflect higher risk among similar people, or simply a different mix of people. Common-support weighting gives more influence to observations with comparable profiles in both groups. It cannot create comparisons where the data have no overlap.
 
 --8<-- "snippets/source-target.txt"
 
 ```mermaid
 graph TD
-  A[Features X] --> B[Estimate P target given X out of fold]
-  B --> C[Call overlap to build weights]
-  C --> D[Check ESS gate]
-  D -->|Healthy ESS| E[Read weighted p-value]
-  D -->|Collapsed ESS| F[Stop precision is lost]
+  A[Features for each observation] --> B[Estimate group membership out of fold]
+  B --> C[Calculate overlap weights]
+  C --> D[Check effective sample size]
+  D -->|Enough information| E[Read weighted result]
+  D -->|Too little information| F[Stop: result has low precision]
 ```
 
 ## 1. What common support and weights do
 
-- **Common support:** the feature region with observations from `source` and `target`.
-- **Domain probability:** an estimate of $P(\text{target}\mid x)$. It measures target similarity from features.
-- **`.overlap()` on a sample test:** it converts probabilities into overlap weights, down-weighting regions with low density in the other group. It returns a weighted copy of the same test class. Call the copy to run the test. Weights do not create missing overlap.
-- **ESS:** Kish effective sample size, $(\sum w)^2 / \sum w^2$. It measures the precision of the weighted sample. Check `.ess` on the weighted test. No free-standing ESS helper exists.
+- **Common support:** the range of feature profiles that appears in both groups.
+- **Group probability:** an estimate of $P(\text{target}\mid x)$, or how likely a profile is to come from the group under review.
+- **`.overlap()`:** turns these group probabilities into weights. It gives less influence to profiles that are rare in the other group and returns a weighted copy of the test. Call that copy to run the test.
+- **ESS:** effective sample size. It estimates how much information remains after weighting. Check `.ess` on the weighted test before interpreting its p-value.
 
-## 2. Estimate overlap probabilities correctly
+## 2. Estimate group probabilities carefully
 
-Errors in domain probabilities propagate into weights. A hard cutoff enables a classifier to reproduce the split. Reproducing the split inflates AUROC. Inflated AUROC falsely indicates no overlap.
+If group probabilities are wrong, the weights will also be wrong. A feature that directly defines the split can let the classifier identify group membership too easily. That can make the groups look less comparable than they are.
 
-1. Exclude features that define the comparison.
-2. Fit on other features.
-3. Calibrate out of sample or out of fold.
-4. Calibrate each row outside its own fold.
-5. Use `CalibratedClassifierCV` with `cross_val_predict`.
-6. Match the target prior. `.overlap()` uses the prior `n_t/(n_s+n_t)` from array sizes.
-7. Adjust posterior odds first when calibration used another prior.
-8. Keep roles separate. Weights derive from domain probabilities. The tested score stays separate.
+1. Leave out features that directly define the comparison.
+2. Fit the group classifier on the remaining features.
+3. Calibrate its probabilities out of sample or out of fold, so each case is left out when its probability is estimated.
+4. Use `CalibratedClassifierCV` with `cross_val_predict` for this workflow.
+5. Match the probabilities to the target-group share expected by `.overlap()`. By default, it uses the group sizes in the arrays.
+6. If calibration used a different group share, adjust the odds before calling `.overlap()`.
+7. Use the probabilities to create weights; keep the measure being tested separate.
 
-Use out-of-sample or out-of-fold probabilities so each row is excluded from fitting and calibrating its own domain probability. The [weighting guide](../how-to/weight-for-common-support.md) works through this process.
+The [weighting guide](../how-to/weight-for-common-support.md) walks through these steps with a real dataset.
 
-## 3. Read results with the ESS gate
+## 3. Check how much information remains
 
-Weighting reduces composition bias but discards information. That trade needs the ESS gate. See the ESS gate in [API Weighting](../reference/weighting.md).
+Weighting can make the groups more comparable, but it can also leave only a small amount of useful information. Check `.ess` before reading the p-value. Low ESS means less precision, not evidence that the groups are similar. See [API: Weighting](../reference/weighting.md) for the details.
 
-## 4. How weighting fits with the tests
+## 4. What the weighted test tells you
 
-`.overlap()` does not change the permutation logic. The call still holds scores fixed and shuffles labels. Weights act inside the statistic, shifting influence toward shared profiles. The weighted test asks whether the alarm persists on overlap. No overlap means no verdict.
+`.overlap()` does not change how the test creates its permutation comparison. It still keeps values fixed and shuffles group labels. The weights change how much each observation contributes, giving more influence to shared profiles. The result asks whether the difference remains in the part of the groups that can be compared.
 
 ## Next steps
 
-1. Run [Weight for common support](../how-to/weight-for-common-support.md).
-2. Read [API Weighting](../reference/weighting.md).
-3. Run [Monitor model scores](../tutorials/monitor-credit.md).
+1. Follow [Weight for common support](../how-to/weight-for-common-support.md) to run the analysis.
+2. See [API: Weighting](../reference/weighting.md) for formulas and settings.
+3. Revisit [Monitor model scores](../tutorials/monitor-credit.md) for the original group comparison.
 
 --8<-- "snippets/abbreviations.txt"

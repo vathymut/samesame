@@ -1,11 +1,11 @@
 # How to report a result
 
-**Task:** record a reproducible result for review.
-**You need:** a `TestResult` from a holder call.
+**Task:** record enough detail for someone else to repeat your analysis.
+**You need:** a `TestResult` from a completed test.
 
-Write down enough detail so a reviewer can rerun your test and reach the same p-value. Think of this as a handoff to a tired colleague.
+Treat the report as a handoff to someone who has not seen your analysis. Include the question, data setup, test choices, and settings—not only the p-value.
 
-## 1. Run the holder in four steps
+## 1. Run the test
 
 --8<-- "snippets/holder-steps.txt"
 
@@ -24,17 +24,17 @@ test = test.set_permutation(
 shift = test()
 ```
 
-Configuration returns a new holder. It keeps the old holder unchanged. Fix both the seed and number of permutations so another reader can repeat the run.
+Configuration returns a new test object and leaves the original unchanged. Set both the random seed and the number of permutations so another reader can repeat the run.
 
-## 2. Report the required fields
+## 2. Record the details a reviewer needs
 
-Record these fields with each result:
+For every result, record:
 
-1. Report `test_name` and `alternative`.
-2. Report `pvalue` and `statistic`.
-3. Report `seed` and `n_permutations` for each permutation test.
-4. Report `ESS/n` for each weighted test.
-5. Report per-model AUROC values for each paired test.
+1. The test name and the direction you asked it to check (`test_name`, `alternative`).
+2. The p-value and the measured result (`pvalue`, `statistic`).
+3. The random seed and number of rearrangements for each permutation test.
+4. The effective sample size relative to the original sample size (`ESS/n`) for each weighted test.
+5. Each model's AUROC for a paired model comparison.
 
 ```python
 print(shift.test_name, shift.alternative)
@@ -42,7 +42,7 @@ print(shift.pvalue, shift.statistic)
 print(shift.extra["n_permutations"])
 ```
 
-For paired tests, report the AUROC pair:
+For a paired model comparison, include each model's AUROC. This shows the size and direction of the difference:
 
 ```python
 y_true = np.array([0, 0, 0, 1, 1, 1])
@@ -55,7 +55,7 @@ print(win.pvalue, win.statistic)
 print(win.extra["auroc"])
 ```
 
-For weighted tests, gate on ESS before you read the p-value. Reuse `source` and `target` from above:
+For a weighted test, check ESS before interpreting the p-value. Reuse `source` and `target` from above:
 
 ```python
 two = ss.MannWhitneyU(source, target)
@@ -70,21 +70,20 @@ result = weighted()
 print(result.pvalue, result.statistic)
 ```
 
-See the ESS gate in [API Weighting](../reference/weighting.md).
+See [API: Weighting](../reference/weighting.md) for the ESS check.
 
-## Expected outcome and troubleshooting
+## Check the report before sharing it
 
-- **Complete report:** another reader can rerun the holder and reach the same p-value.
-- **Missing `seed`:** the permutation p-value is not reproducible. Fix `seed` and rerun.
-- **Missing `n_permutations`:** the precision is unknown. Report `extra["n_permutations"]`.
-- **Collapsed ESS:** the weighted p-value loses precision. Do not read it as reassurance.
+- **Missing seed:** another run may produce a different permutation result. Set a seed and rerun.
+- **Missing permutation count:** the run's resolution is unclear. Record `extra["n_permutations"]`.
+- **Low ESS:** weighting left little information. Report ESS beside the p-value and do not treat a larger p-value as reassurance.
+- **Missing model AUROCs:** the reader cannot tell which model scored higher.
 
-**Recap:** you ran the four holder steps and recorded the result. A complete report lets a reviewer rerun the holder and match your p-value. Good reports prevent repeat work.
+**Recap:** record what you tested, what result you got, and the settings needed to repeat the run.
 
 ## Next steps
 
-1. Run [Quickstart](../tutorials/quickstart.md).
-2. Read [Choose a test](../explanation/test-choice.md).
-3. Read [Fix common mistakes](fix-common-mistakes.md) before you publish a result.
+1. See [Quickstart](../tutorials/quickstart.md) for the basic test setup.
+2. Check [Fix common mistakes](fix-common-mistakes.md) before sharing the result.
 
 --8<-- "snippets/abbreviations.txt"

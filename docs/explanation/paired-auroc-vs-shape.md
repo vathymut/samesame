@@ -1,50 +1,49 @@
 # Paired AUROC versus shape
 
-**Purpose:** explain why AUROC gap and shape gap need separate tests.
-**Read this when:** you compare two models on shared labels.
-**Prerequisites:** both models must score the same labeled observations. [Compare models](../tutorials/compare-scorers.md) walks through that setup.
+**Purpose:** explain why comparing overall ranking and comparing full trade-offs are different questions.
+**Read this when:** you are comparing two models on the same cases with known outcomes.
+**Prerequisites:** both models must score the same cases, and the outcomes must be known. [Compare models](../tutorials/compare-scorers.md) walks through the setup.
 
-A higher AUROC means better ranking on average. The same AUROC does not mean the same curve. One model can win low while the other wins high, so averages tie while shapes differ. Test the gap you would act on.
+Two models can rank cases equally well overall but behave differently at the cutoffs where you use them. For example, one model may catch more positive cases only when it also flags more negative cases. Choose the comparison based on what you would act on: overall ranking or the models' trade-offs across cutoffs.
 
-## 1. What each paired test targets
+## 1. What each test compares
 
-`DeLong` compares two AUROC values.
-`Venkatraman` compares two full ROC curves.
-Use `DeLong` to name the better model.
-Use `Venkatraman` to flag any shape difference.
+`DeLong` compares the models' AUROC values. AUROC summarizes how often the model ranks a case with the outcome above a case without it.
+
+`Venkatraman` compares the full ROC curves. Each point on a curve shows the trade-off between catching cases with the outcome and falsely flagging cases without it as you change the cutoff.
 
 | | `DeLong` | `Venkatraman` |
 |---|---|---|
-| Question | Is candidate AUROC different from reference AUROC? | Do the paired curves differ in shape? |
-| `statistic` | `AUROC(candidate) - AUROC(reference)` | Non-negative summed curve gap |
-| Direction | Caller selects `greater`, `less`, or `two-sided` | Always `two-sided` |
-| Use when | Higher AUROC warrants action | Any shape change warrants review |
-| Blind spot | It misses crossing curves with equal AUROC | It does not name the better model |
+| Question | Does one model rank cases better overall? | Do the models make different trade-offs across cutoffs? |
+| `statistic` | `AUROC(candidate) - AUROC(reference)` | Non-negative summed gap between the curves |
+| Direction | Choose `greater`, `less`, or `two-sided` | Always `two-sided` |
+| Use when | The overall ranking matters to your decision | Different error trade-offs matter to your decision |
+| What it may miss | Curves that cross but have the same AUROC | Which model has the higher AUROC |
 
-Equal AUROC values do not mean identical curves. Do not read a small `Venkatraman` p-value as higher AUROC. Compare AUROC values with `DeLong`. Compare shapes with `Venkatraman`.
+The models can have the same AUROC and different curves. Do not read a small `Venkatraman` p-value as evidence that one model has a higher AUROC. Use `DeLong` to compare overall ranking and `Venkatraman` to compare trade-offs.
 
 ![Two crossing ROC curves with tied AUROC but different shapes.](../assets/crossing-rocs.svg)
 
-Candidate wins at low FPR while reference wins high. Similar averages hide the shape split.
+The candidate does better at some cutoffs, while the reference does better at others. Their overall AUROCs can still be similar.
 
-## 2. Same swap idea, different question
+## 2. How the paired comparison works
 
-Paired tests share one null structure. Labels stay fixed. Unordered score pairs stay fixed. The null swaps candidate and reference within each observation. Only the question changes.
+Both tests keep the known outcomes fixed. For the permutation version, they also keep each observation's pair of predictions together, then swap which prediction belongs to which model. This checks whether the observed difference is larger than expected if the model labels did not matter.
 
-1. Hold labels fixed in both tests.
-2. Hold unordered pairs fixed in both tests.
-3. Swap models within each observation.
-4. Run the tests as separate questions.
+1. Keep the outcomes fixed.
+2. Keep each case's pair of predictions together.
+3. Swap the model labels within each pair.
+4. Compare the observed result with the results from these swaps.
 
-`DeLong` uses normal theory by default. `Venkatraman` uses permutation by default. See [API Testing](../reference/testing.md) for `extra` fields and [Report a result](../how-to/report-a-result.md) for `seed` and `n_permutations`.
+`DeLong` uses a fast approximation by default. `Venkatraman` uses permutations by default. See [API: Testing](../reference/testing.md) for result fields and [Report a result](../how-to/report-a-result.md) for the settings to record.
 
-Tie on rank can still hide a shape gap. Test the gap you would act on.
+Choose the comparison that matches the decision: overall ranking or trade-offs at different cutoffs.
 
 ## Next steps
 
-1. Run [Compare models](../tutorials/compare-scorers.md).
-2. Run [Monitor model scores](../tutorials/monitor-credit.md).
-3. Read [API Testing](../reference/testing.md).
+1. Follow [Compare models](../tutorials/compare-scorers.md) to run both comparisons.
+2. See [Monitor model scores](../tutorials/monitor-credit.md) for a different kind of model check.
+3. See [API: Testing](../reference/testing.md) for exact inputs and outputs.
 
 ## References
 

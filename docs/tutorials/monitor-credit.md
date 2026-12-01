@@ -1,20 +1,17 @@
 # Tutorial: Monitor model scores
 
-**Purpose:** monitor a deployed model against a reference sample across risk, confidence, and error scores.
-**You need:** features and labels for `source` and `target`, or the demo dataset.
-**You learn:** select scores for separate questions, and separate shift from harm.
-**Prerequisites:** none. This tutorial loads a demo dataset and shows how to keep each model score out of sample.
+**Purpose:** investigate why a deployed model's predictions changed.
+**You need:** model features and outcomes for two groups, or the demo dataset used here.
+**You learn:** check predicted risk, confidence, and error as separate warning signs.
+**Prerequisites:** none. The tutorial loads a demo dataset and explains how to score cases the model did not train on.
 
-Picture a lender whose model learned on low-risk applicants. A new channel brings riskier applicants. Predicted risk rises — but is the pool riskier, the model less accurate on it, or both? Separate those questions so one alarm does not mislead you. See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) for the split.
+Imagine a lender's model starts seeing applicants from a new channel. Their predicted risk is higher. Does that mean the new applicants are riskier, or is the model making worse predictions? It could be either—or both. We check different model outputs separately so that one alert does not answer the wrong question.
 
 ## 1. Load data and create the split
 
 --8<-- "snippets/heloc-sample.txt"
 
-1. Load the HELOC data.
-2. Split at 63 on `ExternalRiskEstimate`.
-3. Assign applications above 63 to `source`.
-4. Assign the rest to `target`.
+The example uses a public credit-risk dataset. It divides applications at a risk-estimate value of 63: higher values form the reference group (`source`), and lower values form the group under review (`target`).
 
 ```python
 --8<-- "code/credit/common_support_heloc.py:heloc-split"
@@ -26,13 +23,13 @@ Run the full script. The first run downloads HELOC 45554 into `~/scikit_learn_da
 uv run python docs/code/credit/common_support_heloc.py
 ```
 
-Expect 7,683 `source` and 2,188 `target` rows. The 500-tree forests take a few minutes. For an offline run, see [Test synthetic shift](synthetic-shift.md). It uses `numpy` only.
+Expect 7,683 reference applications and 2,188 applications under review. The two 500-tree models take a few minutes to fit. For a quick run without a download, see [Test synthetic shift](synthetic-shift.md).
 
 ## 2. Produce out-of-sample risk scores
 
-1. Train the risk model on `source` only.
-2. Use out-of-bag predictions for `source`.
-3. Use held-out predictions for `target`.
+1. Train the risk model using only the reference group.
+2. For that group, use each tree's predictions for cases it left out of training.
+3. For the group under review, use predictions from the model trained on the reference group.
 
 ```python
 import numpy as np
@@ -41,15 +38,15 @@ import samesame as ss
 --8<-- "code/credit/common_support_heloc.py:heloc-risk-model"
 ```
 
-Both stay out of sample. `source_risk` uses out-of-bag predictions. `target_risk` uses held-out predictions from the same source-trained model. Now ask each score its own question.
+Neither group is scored using predictions from a model trained on those same cases. This matters because a model can look more accurate on cases it has already seen. Now check each output against the question it can answer.
 
 ## 3. Test scores
 
-Each score answers a separate question, so test each one on its own. The scoring steps above keep predictions out of sample. In each tab, use the score's meaning to decide its harmful direction before building the holder.
+Each output is a separate warning sign. Check them one at a time, and decide what would count as worse before running a test.
 
 === "Predicted risk (no labels)"
 
-    **Question:** Is the new portfolio riskier? Higher risk marks more harm. Pass scores as-is.
+    **Question:** Do the new applications have higher predicted risk? Higher risk is the concern here, so use the values as-is.
 
     ```python
     test = ss.Dsos(source_risk, target_risk)
@@ -57,11 +54,13 @@ Each score answers a separate question, so test each one on its own. The scoring
     harm = test()
     ```
 
-    The result supplies evidence of movement toward higher risk. Mean predicted risk rises from 44% in `source` to 73% in `target`.
+    Mean predicted risk rises from 44% in the reference group to 73% in the group under review. This is a risk warning, not proof that the model is less accurate.
 
 === "Confidence / LogitGap (no labels)"
 
-    **Question:** Is the model less confident? Lower confidence marks more harm. Negate the scores.
+    **Question:** Is the model less confident about its predictions? Lower confidence is the concern, so reverse the sign before testing.
+
+    `LogitGap` summarizes how far the most likely class is from the alternatives. A smaller gap means the model is less certain.
 
     ```python
     from scipy.special import logit
@@ -81,11 +80,13 @@ Each score answers a separate question, so test each one on its own. The scoring
     harm = test()
     ```
 
-    Risk asks, "How risky does the model think this applicant is?" Confidence asks, "How sure is the model?" `target` predictions are riskier and more confident. The result supplies no evidence of a confidence drop.
+    Risk asks, “How risky does the model think this applicant is?” Confidence asks, “How sure is it?” The new group has both higher predicted risk and higher confidence. This test finds no evidence of a confidence drop.
 
 === "Prediction error / Brier (labels required)"
 
-    **Question:** Is the model more wrong? Higher error marks more harm. Pass scores as-is.
+    **Question:** Is the model making larger errors? Higher error is the concern, so use the values as-is.
+
+    The Brier score is the squared difference between a predicted probability and the known outcome. Larger values mean a larger prediction error.
 
     ```python
     brier_source = (y_source - source_risk) ** 2
@@ -96,17 +97,16 @@ Each score answers a separate question, so test each one on its own. The scoring
     harm = test()
     ```
 
-    The result supplies no evidence of higher error on this split. Predicted risk rises without a matching error rise.
+    This test finds no evidence of higher error in this split. Predicted risk rises without a matching rise in prediction error.
 
-So risk runs higher in `target`. Confidence and error show no harm signal. Read risk as harm, and the rest as reassurance.
+Predicted risk is higher in the new group, but the confidence and error checks do not show the same warning. Higher risk may reflect a riskier group rather than a model that has become less accurate.
 
-**Recap:** you tested three scores as three questions. Risk moved. Confidence and error did not. One alarm never proves harm.
+**Recap:** higher predicted risk, lower confidence, and larger prediction errors are different warning signs. This example found higher risk estimates, but no matching rise in error.
 
 ## Next steps
 
-1. Run [Compare models](compare-scorers.md).
-2. Run [Weight for common support](../how-to/weight-for-common-support.md).
-3. Read [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md).
-4. Read [Report a result](../how-to/report-a-result.md). It records seed and counts.
+1. Follow [Compare models](compare-scorers.md) to compare two models on the same cases.
+2. See [Weight for common support](../how-to/weight-for-common-support.md) when the groups have different mixes of applicants.
+3. Use [Report a result](../how-to/report-a-result.md) to record a repeatable analysis.
 
 --8<-- "snippets/abbreviations.txt"

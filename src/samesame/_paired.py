@@ -195,19 +195,19 @@ class _PairedScorersBase:
     def set_permutation(
         self, seed: _Seed = None, n_permutations: int = 9999, batch: int | None = None
     ) -> Self:
-        """Return a copy with permutation settings.
+        """Return a new holder configured for a paired permutation test.
 
         Parameters
         ----------
         seed :
-            Random state for the swap null: ``None``, ``int``,
+            Random state used to swap model predictions: ``None``, ``int``,
             ``numpy.random.Generator``, or ``numpy.random.SeedSequence``.
         n_permutations :
-            Maximum number of within-observation swaps.
+            Number of within-observation swaps.
         batch :
-            Batch count for ``scipy.stats.permutation_test``. ``None``
-            processes all resamples at once. The value passes through
-            unchanged.
+            Number of swaps to process in each batch. ``None`` processes
+            all resamples at once. The value passes to
+            ``scipy.stats.permutation_test`` unchanged.
 
         Returns
         -------
@@ -272,7 +272,10 @@ class _PairedScorersBase:
 
 
 class DeLong(_PairedScorersBase):
-    """Compare a candidate scorer against a reference scorer.
+    """Compare how well two models rank cases with a known outcome.
+
+    Use this test when overall ranking matters. It compares AUROC values;
+    it does not compare the models' full trade-offs across cutoffs.
 
     Parameters
     ----------
@@ -448,7 +451,10 @@ class DeLong(_PairedScorersBase):
 
 
 class Venkatraman(_PairedScorersBase):
-    """Paired permutation test for identical ROC curves.
+    """Check whether two models have different ROC curves.
+
+    Use this test to compare the models' trade-offs across cutoffs on the
+    same cases with known outcomes. It does not say which model is better.
 
     Parameters
     ----------
@@ -469,16 +475,14 @@ class Venkatraman(_PairedScorersBase):
 
     Notes
     -----
-    The test targets full curve equality, not AUROC equality. Equal
-    AUROC values do not indicate identical curves. The statistic is the
-    summed absolute operating-point gap. It is non-negative and
-    symmetric. It equals ``0.0`` for identical scorers. The test is
-    two-sided by design. The null swaps candidate and reference within
-    each observation with ``permutation_type="samples"``. The null
-    statistic is non-negative, so the implementation passes
-    ``alternative="greater"`` to ``scipy`` and reports
-    ``alternative="two-sided"``. Do not read a small p-value as higher
-    AUROC. Compare AUROC values with `DeLong`.
+    The test compares the full ROC curves, not only their AUROC values.
+    Equal AUROC values do not mean identical curves. The statistic is the
+    summed absolute gap between the curves. It is non-negative and
+    symmetric, and equals ``0.0`` for identical scorers. The test checks
+    for a difference in either direction. Its permutation null swaps
+    candidate and reference within each observation. A small p-value
+    means the curves differ; it does not mean one model has higher AUROC.
+    Compare AUROC values with `DeLong`.
 
     See Also
     --------

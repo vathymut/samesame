@@ -1,40 +1,40 @@
 # How the harm test works
 
-**Purpose:** explain the statistic behind `Dsos`.
-**Read this when:** you need intuition for tail focus or the formal definition.
-**Prerequisites:** read [Benign vs harmful shift](benign-vs-harmful-shift.md) first. It defines the question and orientation.
+**Purpose:** explain why `Dsos` focuses on the high end of a measure.
+**Read this when:** you want to understand the test's reasoning or its formula.
+**Prerequisites:** read [Benign vs harmful shift](benign-vs-harmful-shift.md) first to choose what counts as harm.
 
-Harm hides in the tail. Plain averages miss the tail. `Dsos` looks where harm lives.
+An average can stay nearly the same while a small number of cases move into a worrying range. `Dsos` gives more attention to that high-value tail. Before using it, make sure higher values really do mean more harm.
 
 ```mermaid
 graph TD
-  A[Source and target scores] --> B[Orient score so higher means more harm]
-  B --> C[Trace ROC curve]
-  C --> D[Upweight low-FPR tail]
-  D --> E[Shuffle labels with scores fixed]
-  E --> F[Read one-sided p-value]
+  A[Values in both groups] --> B[Make higher values mean more harm]
+  B --> C[Check cases flagged at different cutoffs]
+  C --> D[Focus on rare high values in the reference group]
+  D --> E[Rearrange group labels; keep values fixed]
+  E --> F[Read the p-value for movement toward harm]
 ```
 
-## 1. Intuition: why a separate statistic?
+## 1. Why use a separate measure?
 
-Plain AUROC weights each part of the ranking equally. That makes a good shift screen. It does not target harm. Harm needs its own lens.
+AUROC summarizes how well values separate the two groups across the full range. That makes it useful for finding a broad change in ranking, but it does not focus on the part of the range where a particular harm may occur.
 
-Harm monitoring targets `target` movement into regions that `source` rarely reaches. Those regions form the harmful high-score tail. `Dsos` upweights that tail.
+For a harm check, you may care most about values in the new group that are rare in the reference group. Those values make up the high-score tail. `Dsos` gives this tail more weight.
 
-`Dsos` uses a tail-weighted AUC. It upweights low-FPR thresholds in `source`.
+`Dsos` uses a tail-weighted AUC. It gives more weight to thresholds that only flag a small share of the reference group.
 
 ![Source versus tail-shifted target densities with extra mass at high scores.](../assets/hist-shift-vs-harm.svg)
 
-`target` mass where `source` is thin drives $T$. That is the harm signal.
+The statistic $T$ increases when more of the group under review falls in ranges that are uncommon in the reference group. That is the signal the test is designed to detect.
 
 ## 2. From ROC intuition to the weighted statistic
 
-Fix a threshold `t` on the oriented score $S$:
+Choose a threshold `t` on the score after you have set its direction so higher values mean more harm:
 
-- $\operatorname{FPR}(t) = P(S > t \mid \text{source})$ is the share of `source` above `t`.
-- $\operatorname{TPR}(t) = P(S > t \mid \text{target})$ is the share of `target` above `t`.
+- $\operatorname{FPR}(t) = P(S > t \mid \text{source})$ is the share of the reference group above `t`.
+- $\operatorname{TPR}(t) = P(S > t \mid \text{target})$ is the share of the group under review above `t`.
 
-Sweeping $t$ traces the ROC curve.
+Changing `t` traces the ROC curve. At each cutoff, the curve compares how many cases in each group would be flagged.
 
 Plain AUROC weights the curve uniformly:
 
@@ -42,7 +42,7 @@ $$
 \operatorname{AUROC} = \int \operatorname{TPR}(t)\, d\operatorname{FPR}(t).
 $$
 
-The harm statistic $T$ upweights thresholds that are rare in `source`:
+The harm statistic $T$ gives more weight to cutoffs that flag few cases in the reference group:
 
 $$
 T = \int \operatorname{TPR}(t)\,\left[1-\operatorname{FPR}(t)\right]^2\, d\operatorname{FPR}(t).
@@ -50,33 +50,33 @@ $$
 
 ![Tail weight versus uniform weight across false positive rate. The uniform AUROC weight stays at 1. The Dsos weight falls from 1 to 0 as FPR rises.](../assets/tail-weight.svg)
 
-Uniform AUROC weights every threshold equally. The squared weight favours the low-FPR tail.
+AUROC gives equal weight across thresholds. The squared weight in $T$ gives more weight to the low-FPR end, where few reference cases are flagged.
 
-The term $1-\operatorname{FPR}(t)$ is the share of `source` at or below $t$. The weight peaks near zero `source` FPR.
+The term $1-\operatorname{FPR}(t)$ is the share of the reference group at or below `t`. The weight is largest when very few reference cases are above the cutoff.
 
-`Dsos` computes $T$. It compares $T$ against a permutation null. The null shuffles `source` and `target` labels with scores and weights fixed. The p-value uses the one-sided `greater` alternative. Higher scores mark more harm.
+`Dsos` computes $T$, then compares it with values from repeatedly shuffling the group labels while keeping scores and weights fixed. A one-sided test checks whether $T$ is unusually high. Higher values must mark more harm.
 
 ## 3. Same permutation idea, different question
 
 | | `MannWhitneyU` | `Dsos` |
 |---|---|---|
-| Question | Is target-over-source AUROC different from 0.5? | Did `target` move into the harmful high-score tail? |
-| Permutation null | Labels are interchangeable, scores stay fixed | Labels are interchangeable, scores stay fixed |
+| Question | Do values tend to rank higher in one group? | Did the group under review move into the high-value range linked to harm? |
+| What is rearranged? | Group labels; scores stay fixed | Group labels; scores stay fixed |
 | Statistic | Two-sided AUROC | One-sided tail-weighted AUC $T$ |
-| Use when | You need a general shift screen | Tail movement warrants action |
-| Blind spots | It misses shape changes near AUROC 0.5. It is not harm-specific | It targets the tail. It misses other shifts |
+| Use when | You want a broad check for a change in ranking | You have a specific concern about movement into the high-value tail |
+| What it may miss | It is not harm-specific and can miss changes that do not alter ranking | It focuses on the tail and can miss other kinds of change |
 
-1. Hold scores fixed in both tests.
-2. Shuffle labels in both tests.
-3. Run the tests as separate questions.
+1. Keep the scores fixed in both tests.
+2. Shuffle the group labels in both tests.
+3. Treat each test as a separate question.
 
-Averages miss the tail. `Dsos` does not. Use the screen for shift and the tail test for harm.
+Use `MannWhitneyU` to check for a broad change in ranking. Use `Dsos` when you have a defined concern about the high-value tail. Neither result alone tells you what happened to real-world outcomes.
 
 ## Next steps
 
-1. Run [Compare outcomes](../tutorials/check-drug-efficacy.md).
-2. Run [Monitor model scores](../tutorials/monitor-credit.md).
-3. Read [Benign vs harmful shift](benign-vs-harmful-shift.md).
+1. Follow [Compare outcomes](../tutorials/check-drug-efficacy.md) to orient a real measure.
+2. Follow [Monitor model scores](../tutorials/monitor-credit.md) for different kinds of model output.
+3. Revisit [Benign vs harmful shift](benign-vs-harmful-shift.md) to choose the question.
 
 ## Reference
 

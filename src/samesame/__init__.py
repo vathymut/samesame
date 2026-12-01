@@ -1,18 +1,19 @@
-"""AUROC contrasts for monitoring scores.
+"""Compare groups, check a measure tied to harm, and compare models.
 
-Each test is a callable holder. Use four steps.
+Use one of these tests when you need to compare groups or models. Each test
+object keeps the data and settings together. Use four steps:
 
-1. Make holder with data.
-2. Configure holder.
-3. Call holder.
+1. Make a holder with data.
+2. Configure the test.
+3. Call the holder to run the test.
 4. Read `pvalue`.
 
-- `MannWhitneyU` tests equal distributions (`AUROC != 0.5`).
-- `Dsos` tests movement toward higher scores.
-- `DeLong` compares AUROC values on shared labels.
-- `Venkatraman` tests equality of paired ROC curves.
+- `MannWhitneyU` checks whether values rank differently between groups.
+- `Dsos` checks movement toward higher values linked to harm.
+- `DeLong` compares how well two models rank known outcomes.
+- `Venkatraman` checks whether two models make different trade-offs.
 
-Each call returns `TestResult`.
+Each call returns a `TestResult` with the p-value and other details.
 """
 
 from ._common import TestResult

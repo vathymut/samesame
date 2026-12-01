@@ -117,24 +117,25 @@ class _TwoSampleBase:
     def set_permutation(
         self, seed: _Seed = None, n_permutations: int = 9999, batch: int | None = None
     ) -> Self:
-        """Return a copy with permutation randomness configured.
+        """Return a new holder configured for a permutation test.
 
         Parameters
         ----------
         seed :
-            Randomness for the permutation null: ``None``, ``int``,
+            Random state used to rearrange group labels: ``None``, ``int``,
             ``numpy.random.Generator``, or ``numpy.random.SeedSequence``.
         n_permutations :
-            Maximum number of label permutations.
+            Number of label rearrangements.
         batch :
-            Batches for ``scipy.stats.permutation_test``; ``None``
-            processes all resamples at once. Passed through unchanged.
+            Number of rearrangements to process in each batch. ``None``
+            processes all resamples at once. Passed to
+            ``scipy.stats.permutation_test`` unchanged.
 
         Returns
         -------
         Self
-            A new holder with the same data, weights, and
-            ``inference="permutation"`` plus the given execution policy.
+            A new holder with the same data and weights, using
+            ``inference="permutation"`` and the given settings.
 
         Raises
         ------
@@ -188,26 +189,29 @@ class _TwoSampleBase:
         p_target: NDArray[np.float64],
         shrinkage: float = 0.0,
     ) -> Self:
-        """Return a weighted copy for common support.
+        """Return a weighted copy that emphasizes profiles in both groups.
 
         Parameters
         ----------
         p_source :
-            Provide calibrated ``P(target | x)`` for `source` with shape
-            ``(n_source,)``. Clip values to ``[1e-6, 1 - 1e-6]``.
+            Calibrated probability that each `source` profile belongs to
+            `target`, given its features. Shape: ``(n_source,)``. Values
+            are clipped to ``[1e-6, 1 - 1e-6]``.
         p_target :
-            Provide calibrated ``P(target | x)`` for `target` with shape
-            ``(n_target,)``. Clip values to ``[1e-6, 1 - 1e-6]``.
+            Calibrated probability that each `target` profile belongs to
+            `target`, given its features. Shape: ``(n_target,)``. Values
+            are clipped to ``[1e-6, 1 - 1e-6]``.
         shrinkage :
-            Blend toward uniform weights in ``[0, 1]``. ``0.0`` applies
-            full overlap weights. ``1.0`` restores the unweighted test.
+            Blend the overlap weights toward equal weights in ``[0, 1]``.
+            ``0.0`` applies full overlap weights. ``1.0`` restores the
+            unweighted test.
 
         Returns
         -------
         Self
-            A new holder of the same class with private mean-normalized
-            weights. It preserves ``inference`` and ``set_permutation``
-            settings. Check ``.ess`` on the copy before you read p-values.
+            A new holder of the same class with mean-normalized weights.
+            It preserves the inference and permutation settings. Check
+            ``.ess`` on the copy before interpreting p-values.
 
         Raises
         ------
@@ -219,8 +223,8 @@ class _TwoSampleBase:
         Notes
         -----
         This method is the sole weighting entry point. Check ``.ess``
-        on the copy before you read p-values. A small ESS reduces
-        precision of the weighted p-value.
+        on the copy before interpreting p-values. A small ESS means the
+        weighted result has lower precision.
         """
         p_s = np.clip(_as_score_vector("p_source", p_source), 1e-6, 1.0 - 1e-6)
         p_t = np.clip(_as_score_vector("p_target", p_target), 1e-6, 1.0 - 1e-6)
@@ -368,7 +372,10 @@ def _dsos_null(
 
 
 class MannWhitneyU(_TwoSampleBase):
-    """Two-sided test of equal distributions.
+    """Check whether values rank differently between two groups.
+
+    The test compares the overall ordering of values. It can flag a change
+    in ranking, but it does not say whether anyone is worse off.
 
     Parameters
     ----------
@@ -385,8 +392,8 @@ class MannWhitneyU(_TwoSampleBase):
     Notes
     -----
     The test labels ``source`` as ``0`` and ``target`` as ``1``. It
-    tests ``AUROC != 0.5``. The statistic is empirical AUROC. It includes
-    the weighted form when `.overlap()` weights exist.
+    checks whether AUROC differs from ``0.5``. The statistic is empirical
+    AUROC, including the weighted form when `.overlap()` weights exist.
 
     See Also
     --------
@@ -439,7 +446,10 @@ class MannWhitneyU(_TwoSampleBase):
 
 
 class Dsos(_TwoSampleBase):
-    """One-sided tail-weighted test for harm.
+    """Check for movement into a high-value range linked to harm.
+
+    Higher values must mean more harm. Reverse the sign when lower values
+    mark worse outcomes.
 
     Parameters
     ----------
@@ -457,9 +467,8 @@ class Dsos(_TwoSampleBase):
     -----
     The statistic integrates ``TPR * (1 - FPR)^2`` over the empirical
     ROC curve. It labels ``source`` as ``0`` and ``target`` as ``1``.
-    It stresses separation at high scores. Higher scores must mark more
-    harm. Negate inputs when lower values mark worse outcomes. The null
-    shuffles labels with scores and weights fixed.
+    It gives more weight to separation at high scores. The test shuffles
+    labels while keeping scores and weights fixed.
 
     See Also
     --------

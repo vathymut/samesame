@@ -1,18 +1,20 @@
 # How to weight for common support
 
-**Task:** test whether a harm alarm persists on shared profiles.
-**You need:** out-of-sample risk scores plus out-of-fold domain probabilities.
+**Task:** check whether a group difference remains among people with similar profiles.
+**You need:** out-of-sample risk scores and out-of-fold estimates of which group each person belongs to.
 **Prerequisites:** run [Monitor model scores](../tutorials/monitor-credit.md) first.
 
-Unweighted risk rises from 44% in `source` to 73% in `target`. That gap mixes risk with composition. The weighted test asks the sharper question: do comparable applicants also score higher?
+The new group has higher predicted risk: 73% versus 44%. But the groups also differ in their applicants. Weighting gives more influence to applicants with similar profiles in both groups. This checks whether the risk difference remains among comparable applicants.
 
-You reuse `X_source`, `X_target`, `source_risk`, and `target_risk` from [Monitor model scores](../tutorials/monitor-credit.md).
+Reuse `X_source`, `X_target`, `source_risk`, and `target_risk` from [Monitor model scores](../tutorials/monitor-credit.md).
 
-## 1. Estimate domain probabilities out of fold
+## 1. Estimate which group each applicant resembles
 
-1. Fit a domain classifier for `P(target|x)`.
-2. Calibrate with `CalibratedClassifierCV` and `cross_val_predict`.
-3. Fit once with all 23 features and once without `ExternalRiskEstimate`.
+The domain model estimates how likely each applicant's features are to come from the group under review. Estimate this out of fold: each applicant must be left out when the model predicts their group.
+
+1. Fit a classifier to distinguish the two groups.
+2. Calibrate its probabilities with `CalibratedClassifierCV` and `cross_val_predict`.
+3. Fit once with all 23 features and once without `ExternalRiskEstimate`, which defined the split.
 
 ```python
 --8<-- "code/credit/common_support_heloc.py:heloc-domain"
@@ -23,13 +25,15 @@ You reuse `X_source`, `X_target`, `source_risk`, and `target_risk` from [Monitor
 | All features | 1.000 | 0.001 | 0.996 |
 | Without split feature | 0.951 | 0.094 | 0.673 |
 
-Use probabilities only for weights. Keep risk scores as the tested score. Leave out any feature that defines the split.
+Domain AUROC measures how well the features separate the two groups. Here, values near 1 mean the groups are easy to tell apart using those features; they do not measure the risk model's accuracy.
 
-## 2. Build weights and check ESS first
+Use these group probabilities to calculate weights, not as the values being tested. Keep the risk scores separate. Leave out any feature that directly defines the split.
+
+## 2. Build weights and check how much information remains
 
 1. Pass out-of-fold probabilities to `.overlap()` with `shrinkage=0.5`.
-2. Read `.ess` before you read any p-value.
-3. Report `ESS/n` with each result.
+2. Check `.ess` before reading a p-value. ESS estimates how many equally weighted applicants would provide similar precision.
+3. Report ESS relative to the original sample size (`ESS/n`).
 
 ```python
 import samesame as ss
@@ -45,7 +49,9 @@ excluding split feature
 Common-support: ESS source 2990/7683, target 856/2188
 ```
 
-## 3. Test whether the alarm persists
+With all features, the target ESS is only 22 out of 2,188. That weighted result has very low precision, so do not rely on its p-value. Excluding the feature used to form the groups retains 856 effective observations in the target group.
+
+## 3. Check whether the risk difference remains
 
 ```python
 import numpy as np
@@ -64,17 +70,17 @@ excluding split feature
 Common-support: p-value 0.0001
 ```
 
-The alarm persists without the split feature. Shared profiles still score higher. Composition alone does not explain the gap.
+After excluding the split feature, the risk difference remains among applicants with comparable profiles. Differences in group composition alone do not explain this result.
 
-## Expected outcome and troubleshooting
+## Interpret the result
 
-A clean run keeps ESS healthy and tests the same alarm on overlap. Low ESS means low precision, not reassurance. See the ESS gate in [API Weighting](../reference/weighting.md).
+A useful weighted result needs enough information in both groups. Low ESS means lower precision, not reassurance. Choose an ESS threshold before interpreting results; see [API: Weighting](../reference/weighting.md) for the weighting details.
 
-**Recap:** you gated on ESS before you read p-values. You kept composition out of the verdict. The alarm must earn its keep on overlap.
+**Recap:** weighting asks whether the result persists among comparable applicants. Check ESS first, and keep the weighted risk values separate from the probabilities used to create the weights.
 
 ## Next steps
 
-1. Read [Common-support weighting](../explanation/common-support-weighting.md).
-2. Read [API Weighting](../reference/weighting.md).
+1. Read [Common-support weighting](../explanation/common-support-weighting.md) for the idea behind the method.
+2. See [API: Weighting](../reference/weighting.md) for parameters and formulas.
 
 --8<-- "snippets/abbreviations.txt"

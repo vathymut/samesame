@@ -1,6 +1,6 @@
 | Test | Use it to ask |
 |---|---|
-| `MannWhitneyU` | Do values in the group under review tend to be higher or lower than in the reference group? |
-| `Dsos` | Is a measure linked to harm moving in the harmful direction in the group under review? |
-| `DeLong` | On the same cases, does the new model distinguish outcomes better or worse than the one in use? |
-| `Venkatraman` | As you make the models more or less cautious about flagging a case, do their trade-offs between missed cases and false alarms differ? |
+| `MannWhitneyU` | Does the group under review tend to have higher or lower values than the reference group? |
+| `Dsos` | Has a measure tied to harm moved into the range you consider harmful? |
+| `DeLong` | On the same cases, does the new model more or less often give higher scores to cases with the outcome than the current model? |
+| `Venkatraman` | As you change the cutoff for flagging a case, do the models make different trade-offs between missed cases and false alarms? |

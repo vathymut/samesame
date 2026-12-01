@@ -1,23 +1,19 @@
 # Tutorial: Compare outcomes
 
-**Purpose:** check whether challenger outcomes are worse than reference outcomes.
-**You need:** one number per person in `source` and `target`, plus a harmful direction.
-**You learn:** run `MannWhitneyU` and `Dsos`, orient an outcome, read the results.
-**Prerequisites:** none. This example uses a lower-is-better outcome to show how to set a harm direction.
+**Purpose:** compare reported outcomes between two treatment groups.
+**You need:** one outcome value for each person and a clear sense of which direction is worse.
+**You learn:** compare the groups and check separately for movement toward worse outcomes.
+**Prerequisites:** none. The example uses a relief scale where lower values are worse.
 
-A new treatment must show that patients are not worse off. Imagine two groups and one relief scale: did outcomes move toward harm? `Dsos` tests movement into worse outcomes without a preset margin.
+When a new treatment is introduced, you may want to know whether outcomes changed and whether more people had poor outcomes. This example compares two groups on a patient-reported relief scale. The tests answer separate questions; neither one proves that the treatments are equally effective.
 
 ## Scenario
 
-The data compare Bowl against Armanaleg from the SAS case study. Patients report relief on a 4-16 scale. Higher relief means better outcome. Bowl averages lower than Armanaleg, but a mean gap alone does not prove a low-relief tail.
+The data come from a published SAS case study. Patients reported relief on a scale from 4 to 16. Higher scores mean better relief. Bowl's average is lower than Armanaleg's, but an average alone does not tell us how many patients had very low relief.
 
 ## 1. Load the data
 
-1. Copy the 70 scores into an array.
-2. Assign the first 28 scores to Armanaleg.
-3. Assign the remaining 42 scores to Bowl.
-4. Treat Armanaleg as `source`.
-5. Treat Bowl as `target`.
+The array contains 70 relief scores. The first 28 are from Armanaleg and the remaining 42 are from Bowl. We use Armanaleg as the reference group (`source`) and Bowl as the group under review (`target`).
 
 ```python
 import numpy as np
@@ -33,11 +29,11 @@ relief = np.array([float(s) for s in datalines])
 armanaleg, bowl = relief[:28], relief[28:]  # source: standard, target: challenger
 ```
 
-Higher relief is better, so lower scores mean more harm. Negate the scores before you call `Dsos`; the test expects higher values to mark harm.
+Higher relief is better, so lower scores point toward worse outcomes. `Dsos` expects higher numbers to mean more harm. Negate the relief scores before using it.
 
 ## 2. Run the tests
 
-The shift screen and harm test ask different questions. Run both on the same groups: `MannWhitneyU` checks the full score range, while `Dsos` tests movement toward the harmful low-relief tail.
+Run both checks on the same groups. `MannWhitneyU` compares the overall ordering of the relief scores. `Dsos` checks whether the group under review has moved toward the low-relief end.
 
 ```python
 import numpy as np
@@ -54,20 +50,19 @@ harm = test()
 
 ## 3. Read the results
 
-Both tests shuffle labels under the null of interchangeability. The two questions stay separate:
+The tests compare the observed results with results from repeatedly reassigning people to the two groups. Their questions stay separate:
 
-- **`MannWhitneyU` (`p = 0.25`)** asks about rank-based shift across the full scale. The result supplies no evidence against the null. The `statistic` holds the target-over-source AUROC.
-- **`Dsos` (`p = 0.15`)** asks about movement into the low-relief tail. The test weights rare thresholds more. The result supplies no evidence of harm.
+- **`MannWhitneyU` (`p = 0.25`)** compares the groups across the full range. The result does not provide strong evidence of a difference. Its `statistic` is an AUROC: a summary of how often values from one group rank above values from the other.
+- **`Dsos` (`p = 0.15`)** focuses on movement into the low-relief end. The result does not provide strong evidence of that harmful movement.
 
-Neither result supplies evidence against the null. The sample holds 28 against 42 patients, so detection power stays low. Small samples need humble reading.
+These results do not show that the treatments are equal. The groups are small—28 and 42 patients—so the tests may miss real differences. Read the results with that limitation in mind.
 
-**Recap:** you oriented the outcome, ran shift and harm tests, and read each p-value in its direction. One score, two questions, no shortcuts.
+**Recap:** you compared the overall outcomes and checked separately for movement toward worse outcomes. The direction of the measure matters: lower relief meant more concern here.
 
 ## Next steps
 
-1. Run [Monitor model scores](monitor-credit.md).
-2. Run [Compare models](compare-scorers.md).
-3. Read [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md).
-4. Read [Report a result](../how-to/report-a-result.md). It records seed and counts.
+1. Follow [Monitor model scores](monitor-credit.md) to check model predictions and outcomes.
+2. See [Choose a test](../explanation/test-choice.md) to compare other questions and tests.
+3. Use [Report a result](../how-to/report-a-result.md) to make the analysis reproducible.
 
 --8<-- "snippets/abbreviations.txt"

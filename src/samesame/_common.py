@@ -76,22 +76,24 @@ def _apply_permutation_settings(
 
 @dataclass(frozen=True, slots=True)
 class TestResult:
-    """Frozen outcome for each test call.
+    """Fixed result returned by each test call.
 
     Attributes
     ----------
     pvalue :
-        P-value in ``[0, 1]``. Sample tests and permutation paired tests
-        use the permutation null. Asymptotic ``DeLong`` uses normal theory.
+        P-value in ``[0, 1]``. It measures how unusual the result is under
+        the scenario tested. Sample tests and permutation paired tests
+        use rearrangements; asymptotic ``DeLong`` uses a normal
+        approximation.
     statistic :
-        Observed statistic. ``MannWhitneyU`` reports AUROC. ``Dsos``
-        reports tail-weighted AUC. ``DeLong`` reports
-        ``AUROC(candidate) - AUROC(reference)``. ``Venkatraman`` reports the
-        summed absolute curve gap.
+        Observed measure. ``MannWhitneyU`` reports AUROC. ``Dsos``
+        reports tail-weighted AUC. ``DeLong`` reports the difference
+        ``AUROC(candidate) - AUROC(reference)``. ``Venkatraman`` reports
+        the summed gap between the curves.
     test_name :
         Test that produced the result.
     alternative :
-        Tested direction.
+        Direction the test checked.
     extra :
         Per-test payload, excluded from equality. Permutation tests carry
         ``"null"`` (read-only null with shape ``(n_permutations,)``) and

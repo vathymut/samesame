@@ -1,13 +1,13 @@
 # `Venkatraman`
 
-Shape test for two paired ROC curves. Use it when equal AUROC values can still hide a shape change. It catches what averages miss.
+Use `Venkatraman` to compare two models' full ROC curves on the same cases. It can detect different trade-offs across cutoffs even when the models have the same AUROC.
 
 | | |
 |---|---|
-| Question | Do the paired ROC curves differ in shape? |
-| Inputs | `y_true`, `candidate`, `reference` |
-| Run | `()`; set resampling with `.set_permutation(...)` |
-| `statistic` | Non-negative summed gap between paired ROC curves |
+| Question | Do the models make different trade-offs across cutoffs? |
+| Inputs | `y_true` known outcomes; predictions from `candidate` and `reference` for the same cases |
+| Run | Call `()`; optionally set permutation settings with `.set_permutation(...)` |
+| `statistic` | Non-negative sum of the gaps between the two curves |
 | `alternative` | `two-sided` |
 
 ```python
@@ -25,21 +25,18 @@ print(shape.pvalue, shape.statistic)
 print(shape.extra["auroc"])
 ```
 
-Expected output: a non-negative shape gap. Read a small p-value as curve difference, not higher AUROC.
+Expected output: a non-negative curve gap. A small p-value is evidence that the curves differ, not that one model has a higher AUROC.
 
 ## Null and statistic
 
-1. Hold labels fixed.
-2. Hold unordered score pairs fixed.
-3. Swap candidate and reference within each observation with `permutation_type="samples"`.
-4. Read two-sided shape gap.
+The test holds the known outcomes fixed. It keeps each case's pair of predictions together and repeatedly swaps which prediction belongs to which model.
 
-`statistic` is non-negative and symmetric, `0.0` for identical models. The test checks curve equality. It does not test superiority. Do not read a small p-value as higher AUROC. Compare AUROC values with `DeLong`.
+`statistic` is non-negative and is `0.0` for identical curves. The test asks whether the models' curves match; it does not say which model is better. Use `DeLong` to compare AUROC values.
 
 ## Edge cases
 
-- The test uses average midranks without jitter.
-- The null gap is non-negative. The code passes `alternative="greater"` to `scipy` and reports `alternative="two-sided"`.
+- Tied predictions receive average ranks. The test does not add random jitter.
+- The curve gap cannot be negative. The implementation uses `alternative="greater"` with SciPy, but the result reports `alternative="two-sided"` because a difference in either direction matters.
 - `extra` holds read-only `"null"` with shape `(n_permutations,)`.
 - `extra` holds `"n_permutations"` and per-model `"auroc"`.
 - The package does not implement `Venkatraman(inference="asymptotic")`. The call raises `NotImplementedError`.

@@ -1,13 +1,13 @@
 # `Dsos`
 
-`Dsos` tests movement into the high-score tail. Use it when higher scores mean more harm and the tail matters most.
+Use `Dsos` when you have a measure linked to harm and want to check whether the group under review has moved into its high-value range. Higher values must mean more harm.
 
 | | |
 |---|---|
-| Question | Did `target` move into the harmful high-score tail? |
-| Inputs | `source`, `target` |
-| Run | `()`; set resampling with `.set_permutation(...)` |
-| `statistic` | Tail-weighted AUC; it is not AUROC |
+| Question | Did `target` move into the high-value range you defined as harmful? |
+| Inputs | `source` reference values; `target` values under review |
+| Run | Call `()`; optionally set permutation settings with `.set_permutation(...)` |
+| `statistic` | Tail-weighted AUC; this is not AUROC |
 | `alternative` | `greater` |
 
 ```python
@@ -23,17 +23,15 @@ harm = test()
 print(harm.pvalue, harm.statistic)
 ```
 
-Expected output: p-value `0.028`. Higher scores mark more harm in this example.
+Expected output: p-value `0.028`. In this example, higher scores represent more harm.
 
-Orient the score before you test: higher values must mean more harm. See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) for score examples.
+Choose the direction before testing: higher values must mean more harm. If lower values mean worse outcomes, reverse the sign. See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) for examples.
 
 ## Null and statistic
 
-1. Hold scores and weights fixed.
-2. Shuffle group labels with `permutation_type="pairings"`.
-3. Read one-sided tail-weighted AUC.
+The test compares the observed tail-weighted AUC with values from repeatedly rearranging the group labels while keeping scores and weights fixed. It checks for movement in the harmful direction.
 
-`statistic` lies in `[0, 1]`. It is not AUROC. Higher values mean more `target` mass in the low-FPR tail. The test targets the tail. It misses other shifts.
+`statistic` is between 0 and 1. It is not AUROC. Higher values mean more of `target` falls into the high-value range while fewer reference cases do. Because the test focuses on the tail, it may miss other kinds of change.
 
 ## Edge cases
 

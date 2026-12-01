@@ -1,45 +1,45 @@
 # Choose a test
 
-**Purpose:** match the test to the question.
-**Read this when:** you hold a score and need the right null.
-**Prerequisites:** choose a score for the outcome you care about. If you plan to use `Dsos`, first define which direction means harm; see [Benign vs harmful shift](benign-vs-harmful-shift.md).
+**Purpose:** choose a test that answers the question you need to decide.
+**Read this when:** you have data and are unsure which comparison fits your question.
+**Prerequisites:** to check for harm, decide what outcome matters and what would count as worse.
 
-A shift alarm invites the next question. The monitoring question is narrower. It asks whether an outcome-tied score moves toward harm, or whether a new model beats the model you use now. One test never answers both at once. Follow the chart below to the right null.
+A change in the data is a reason to ask a more specific question. Are values different between two groups? Is a measure tied to harm moving in the wrong direction? Or does a new model perform differently from the one already in use? These are separate questions, so choose the test that matches the decision.
 
-## 1. What each test asks
+## 1. Start with what you are comparing
 
 ```mermaid
 graph TD
-  A[One score or two models?] -->|One score| B[Harm direction defined?]
-  A -->|Two models| C[Rank win or shape?]
-  B -->|Yes| D[Dsos]
-  B -->|No| E[MannWhitneyU]
-  C -->|Rank win| F[DeLong]
-  C -->|Shape| G[Venkatraman]
+  A[What are you comparing?] -->|One value in two groups| B[Any difference or known concern?]
+  A -->|Two models on the same cases| C[Better overall ranking or different trade-offs?]
+  B -->|Any difference| D[MannWhitneyU]
+  B -->|Known concern| E[Dsos]
+  C -->|Better ranking| F[DeLong]
+  C -->|Different trade-offs| G[Venkatraman]
 ```
 
 --8<-- "snippets/test-choice-table.txt"
 
-Sample tests ask about shift or harm for one score. Paired tests ask about rank win or shape change for two models. Read [Paired AUROC versus shape](paired-auroc-vs-shape.md) for AUROC gap and shape gap.
+For group comparisons, use `MannWhitneyU` to check whether values in one group tend to rank higher or lower overall. Use `Dsos` when you have chosen a measure tied to harm and want to check its harmful direction.
 
-## 2. Why shift screening differs from harm testing
+For two models, use `DeLong` to compare how well they rank cases with a known outcome. Use `Venkatraman` to check whether their trade-offs differ across cutoffs. A cutoff is the point at which a model starts flagging a case. See [Paired AUROC versus shape](paired-auroc-vs-shape.md) for examples.
 
-`MannWhitneyU` screens for rank-based shift. It asks whether target-over-source AUROC differs from 0.5. It does not ask about harm.
+## 2. A change does not always mean harm
 
-`Dsos` tests one-sided harm. It asks whether the tail moved toward higher scores. Orient the score first, then test. Read [Benign vs harmful shift](benign-vs-harmful-shift.md) for the split. Read [How the harm test works](harmful-shift-statistic.md) for the statistic.
+`MannWhitneyU` checks whether the ordering of values differs between groups. It does not tell you whether the change matters or whether people are worse off.
 
-## 3. Why AUROC gap differs from shape gap
+`Dsos` asks a narrower question: did the group under review move toward the part of the range you defined as harmful? Higher values must mean more harm. See [Benign vs harmful shift](benign-vs-harmful-shift.md) for choosing that direction and [How the harm test works](harmful-shift-statistic.md) for how the test focuses on the tail.
 
-`DeLong` compares two AUROC values. It names the better model through `alternative`. `Venkatraman` compares two full ROC curves. It flags any shape difference. It does not name the better model.
+## 3. Better ranking is not the same as different trade-offs
 
-Equal AUROC values do not mean identical curves. Crossing curves can tie on AUROC and still differ in shape. Do not read a small `Venkatraman` p-value as higher AUROC. That reading mistakes shape for rank.
+`DeLong` compares the models' AUROC values, a summary of how well each model ranks cases with and without the outcome. Set `alternative` to ask whether the candidate model ranks better, worse, or differently in either direction.
 
-See [DeLong](../reference/delong.md) for asymptotic versus permutation. Choose the null first. The p-value follows.
+`Venkatraman` compares the models' full ROC curves, which show their trade-offs at different cutoffs. Two models can have the same AUROC but different curves. A small p-value from `Venkatraman` means the curves differ; it does not say which model is better. See [DeLong](../reference/delong.md) for its available calculation methods.
 
 ## Next steps
 
-1. Run [Quickstart](../tutorials/quickstart.md) for the four holder steps.
-2. Read [API Testing](../reference/testing.md) for contracts.
-3. Read [Fix common mistakes](../how-to/fix-common-mistakes.md) before you publish a result.
+1. Follow [Quickstart](../tutorials/quickstart.md) to run a first test.
+2. Read [Fix common mistakes](../how-to/fix-common-mistakes.md) before interpreting a result.
+3. See [API: Testing](../reference/testing.md) for inputs and result fields.
 
 --8<-- "snippets/abbreviations.txt"

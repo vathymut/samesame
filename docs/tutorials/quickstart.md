@@ -1,21 +1,21 @@
 # Tutorial: Quickstart
 
-**Purpose:** run your first shift test in 2 minutes.
+**Purpose:** run a first check on two groups of scores.
 **You need:** Python 3.12 or later, `numpy`, and `samesame`.
-**You learn:** make holder, configure holder, call holder, read `pvalue`.
-**Prerequisites:** none. Read [Choose a test](../explanation/test-choice.md) next to match your question to a test.
+**You learn:** set up a test, run it, and read its result.
+**Prerequisites:** none.
 
-You hold two samples and two questions: did it shift? Did it get worse? You get both answers in four steps. You run one screen for shift and one test for harm.
+An alert can show that a system changed. It cannot tell you whether anyone is worse off. This quickstart asks two separate questions: do the values differ between groups, and are they moving in a direction linked to harm?
 
-Install the package:
+Install `samesame`:
 
 ```bash
 python -m pip install samesame
 ```
 
-## 1. Make holder with data
+## 1. Set up the groups
 
-A score is one number for each item. `source` holds reference scores. `target` holds scores under review. Higher risk marks more harm here. You will reuse this pattern.
+Each number is one application's predicted risk. `source` is the reference group; `target` is the group under review. In this example, higher risk means more concern.
 
 ```python
 import numpy as np
@@ -27,9 +27,9 @@ target = np.array([0.30, 0.42, 0.55, 0.61])
 test = ss.MannWhitneyU(source, target)
 ```
 
-## 2. Configure holder
+## 2. Set the test options
 
-Configuration fixes randomness and returns a new holder. The old holder stays unchanged. Fix both the seed and number of permutations to repeat a permutation test.
+This test uses random rearrangements to judge how unusual the observed difference is. Set a seed and a number of rearrangements so another run can reproduce it. Configuration returns a new test object; it does not change the original.
 
 ```python
 test = test.set_permutation(
@@ -38,20 +38,20 @@ test = test.set_permutation(
 )
 ```
 
-Use `np.random.default_rng(12345)` in tutorials and reports. This example uses 9999 permutations. See [Report a result](../how-to/report-a-result.md) for the fields to record.
+This example uses 9,999 rearrangements. See [Report a result](../how-to/report-a-result.md) for what to record.
 
-## 3. Call holder and read `pvalue`
+## 3. Run the test and read the result
 
 ```python
 shift = test()
 print(shift.pvalue, shift.statistic)
 ```
 
-Expected output: p-value `0.056` and AUROC `0.94`. The result supplies weak evidence of shift, not proof of harm.
+Expected output: p-value `0.056` and AUROC `0.94`. The groups tend to have different values, but this is weak evidence of a difference. It does not show that outcomes got worse.
 
-## 4. Test harm when direction matters
+## 4. Check a direction linked to harm
 
-Use `Dsos` only when higher scores mean more harm. Pass them as-is in this example. If lower scores mean more harm, negate them first; [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) explains how to choose the direction.
+Use `Dsos` when you have chosen a value that is tied to an outcome you care about. It expects higher values to mean more harm. If lower values mean worse outcomes, reverse their sign before testing.
 
 ```python
 test = ss.Dsos(source, target)
@@ -63,20 +63,17 @@ harm = test()
 print(harm.pvalue)
 ```
 
-## Expected outcome and troubleshooting
+## Before you use this with real data
 
-- If scores come from a model, use held-out, out-of-bag, or cross-fitted predictions—not predictions on training observations. See [Monitor model scores](monitor-credit.md) for an example.
-- Fix `seed` and `n_permutations` so reruns match. See [Report a result](../how-to/report-a-result.md) for what to record.
+- If a model produced the values, do not use predictions from observations it trained on. See [Monitor model scores](monitor-credit.md) for an example.
+- Record the seed and number of rearrangements so a reviewer can repeat the test. See [Report a result](../how-to/report-a-result.md).
 
-**Recap:** you ran a shift screen and a harm test with the same four steps. Pick the score for meaning, orient it before you test, and score it out of sample. Carry this rhythm into every test.
+**Recap:** you compared two groups, then checked for movement in a direction linked to harm. These are different questions. Choose values that match the outcome you care about.
 
 ## Next steps
 
-1. Read [Choose a test](../explanation/test-choice.md) to match the test to your question.
-2. Read [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) to choose and orient a harm score.
-3. Run [Test synthetic shift](synthetic-shift.md) for an offline check without HELOC data.
-4. Run [Compare outcomes](check-drug-efficacy.md) for outcomes without models.
-5. Run [Monitor model scores](monitor-credit.md) for deployed models.
-6. Read [Report a result](../how-to/report-a-result.md) to record a reproducible result.
+1. See [Choose a test](../explanation/test-choice.md) to match a test to your question.
+2. Follow [Monitor model scores](monitor-credit.md) for a production example.
+3. Use [Report a result](../how-to/report-a-result.md) to make your findings reproducible.
 
 --8<-- "snippets/abbreviations.txt"

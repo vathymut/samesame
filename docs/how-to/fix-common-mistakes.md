@@ -1,33 +1,34 @@
 # How to fix common mistakes
 
-**Task:** avoid the three mistakes that invalidate a result.
-**You need:** a chosen test plus an oriented score.
-**Prerequisites:** choose a test and a score tied to the outcome you care about.
+**Task:** check the setup before you rely on a test result.
+**You need:** a test, the values you plan to compare, and the question you want answered.
+**Prerequisites:** for `Dsos`, decide which direction means worse before you run the test.
 
-Check these three points before you run a test. Each fix takes one minute, saves a rerun, and protects the result.
+Check these three things before you interpret a result. They help prevent a misleading answer or a rerun.
 
-## 1. Orient the score for `Dsos`
+## 1. Make sure higher values mean more harm
 
-Name the harmful direction before you test. `Dsos` needs one direction: higher scores must mean more harm. See the score examples in [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md).
+`Dsos` checks for movement toward higher values. If lower values mean worse outcomes, reverse the sign before you run the test. Decide what “worse” means first; otherwise the result has no clear interpretation. See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) for examples.
 
-## 2. Keep inputs out of sample
+## 2. Use predictions the model did not train on
 
-Derive model scores from held-out, out-of-bag, or cross-fitted predictions. For weighting, estimate domain probabilities out of fold. See [Monitor model scores](../tutorials/monitor-credit.md) and [Common-support weighting](../explanation/common-support-weighting.md) for these steps in context.
+If a model produced the values, use predictions for cases it did not train on. These can come from a held-out set, out-of-bag predictions, or cross-validation. For weighting, estimate group-membership probabilities out of fold. See [Monitor model scores](../tutorials/monitor-credit.md) and [Common-support weighting](../explanation/common-support-weighting.md).
 
-## 3. Gate each weighted result on ESS
+## 3. Check how much information weighting leaves
 
-Read `.ess` before you read any weighted p-value. Low ESS means low precision. See the ESS gate in [API Weighting](../reference/weighting.md).
+Weighting can give a few observations much more influence than the rest. The effective sample size (`ESS`) estimates how much information remains after weighting. Check `.ess` before reading a weighted p-value. If ESS is low, the result is less precise—not reassuring. See [API: Weighting](../reference/weighting.md).
 
-## Expected outcome and troubleshooting
+## What a sound setup looks like
 
-- **Oriented score plus out-of-sample inputs:** the p-value tests the stated question.
+- **Clear direction:** the value and the meaning of “worse” agree.
+- **Independent predictions:** each model value comes from a case the model did not train on.
+- **Usable ESS:** the weighted result retains enough information for your chosen precision standard.
 
-**Recap:** you oriented the score, kept inputs out of sample, and gated on ESS. Trust grows from clean setup.
+**Recap:** define the concern, keep predictions separate from training, and check information remaining after weighting.
 
 ## Next steps
 
-1. Run [Quickstart](../tutorials/quickstart.md).
-2. Read [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md).
-3. Read [Report a result](report-a-result.md). It records seed and counts.
+1. Follow [Quickstart](../tutorials/quickstart.md) to run a first test.
+2. Use [Report a result](report-a-result.md) to record the setup and result.
 
 --8<-- "snippets/abbreviations.txt"

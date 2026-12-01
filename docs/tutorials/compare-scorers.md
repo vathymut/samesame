@@ -1,20 +1,17 @@
 # Tutorial: Compare models
 
-**Purpose:** test whether a new model beats the model you use now.
-**You need:** one label vector plus two scores per observation.
-**You learn:** run `DeLong` for AUROC gap and `Venkatraman` for shape gap.
-**Prerequisites:** none. This tutorial builds two scores for the same labeled observations and compares them as a pair.
+**Purpose:** compare a candidate model with the model already in use.
+**You need:** known outcomes and predictions from both models for the same cases.
+**You learn:** check which model ranks cases better, and whether their error trade-offs differ.
+**Prerequisites:** none. This tutorial builds two sets of predictions for the same labeled cases.
 
-You hold the same labels and two models that want the job. Both pairs run on HELOC target data, reusing the split at 63 from Monitor model scores.
+Suppose you are deciding whether to replace a model. Compare both models on the same cases, with the same known outcomes. This example reuses the credit-risk data from [Monitor model scores](monitor-credit.md).
 
 ## 1. Load data and create the split
 
 --8<-- "snippets/heloc-sample.txt"
 
-1. Load the HELOC data.
-2. Split at 63 on `ExternalRiskEstimate`.
-3. Assign applications above 63 to `source`.
-4. Assign the rest to `target`.
+The example uses the same split as the monitoring tutorial: applications above a risk-estimate value of 63 are the reference group, and the remaining applications are under review.
 
 ```python
 --8<-- "code/credit/compare_scorers_heloc.py:heloc-split"
@@ -26,17 +23,17 @@ Run the full script. The first run downloads HELOC 45554 into `~/scikit_learn_da
 uv run python docs/code/credit/compare_scorers_heloc.py
 ```
 
-Expect 7,683 `source` and 2,188 `target` rows. The 500-tree forests take a few minutes.
+Expect 7,683 reference applications and 2,188 applications under review. The 500-tree models take a few minutes to fit.
 
-## 2. Produce out-of-sample scores for target
+## 2. Score the same cases with both models
 
-Both models share the same `target` labels. Keep each score in the same row order as those labels; paired tests match values by position. Labels stay fixed during the test, and each score comes from a model that never saw `target` in training.
+Both models must predict the same applications, in the same order, and use the same known outcomes. The tests match predictions to outcomes by position. Neither model should have trained on the cases being compared.
 
-1. Train the full forest on `source` only.
-2. Score `target` with that forest.
-3. Train a second forest without the split feature.
-4. Score `target` with that second forest.
-5. Keep the single-feature score for a second check.
+1. Train a full model using only the reference group.
+2. Use it to predict outcomes for the group under review.
+3. Train a second model without the feature used to make the split.
+4. Use that model to predict the same cases.
+5. Keep the single-feature predictions for another comparison.
 
 ```python
 --8<-- "code/credit/compare_scorers_heloc.py:heloc-risk-model"
@@ -46,11 +43,11 @@ Both models share the same `target` labels. Keep each score in the same row orde
 --8<-- "code/credit/compare_scorers_heloc.py:heloc-second-scorer"
 ```
 
-## 3. Compare full forest against single feature
+## 3. Compare the full model with one feature
 
-**Question:** Is the full forest AUROC higher than one feature?
-**Candidate:** full forest risk.
-**Reference:** negated `ExternalRiskEstimate`.
+**Question:** Does the full model rank cases with the outcome better than one feature alone?
+**Candidate:** full model risk predictions.
+**Reference:** the reversed `ExternalRiskEstimate` value.
 
 ```python
 import numpy as np
@@ -60,7 +57,7 @@ test = ss.DeLong(y_ext, risk_ext, ref_ext)
 win_auc = test(alternative="greater")
 ```
 
-Asymptotic `DeLong` runs directly. Choose `alternative` to state whether you expect the candidate to do better, do worse, or differ in either direction. Permutation tests need `.set_permutation(...)` before you call the holder.
+`DeLong` compares the models' AUROC values, which summarize how well each model ranks cases with and without the outcome. By default, it uses an approximation that runs directly. Set `alternative` to say whether you expect the candidate to do better, worse, or differ in either direction. To use the slower permutation version, configure the test before calling it.
 
 ```python
 test = ss.Venkatraman(y_ext, risk_ext, ref_ext)
@@ -68,16 +65,13 @@ test = test.set_permutation(seed=np.random.default_rng(12345))
 win_shape = test()
 ```
 
-The full model wins clearly.
-`DeLong` reports AUROC 0.65 against 0.54 with `p < 0.0001`.
-`Venkatraman` reports `p = 0.0002`.
-Both tests reject their nulls; ranking and shape agree here.
+The full model ranks the cases better: its AUROC is 0.65, compared with 0.54 for the single feature (`DeLong`, `p < 0.0001`). The models' full ROC curves also differ (`Venkatraman`, `p = 0.0002`). The curve test shows a difference; it does not by itself say which model is better.
 
-## 4. Compare full forest against no-split forest
+## 4. Compare the full model with the model that omits the split feature
 
-**Question:** Does the split feature drive ranking?
-**Candidate:** full forest risk.
-**Reference:** no-split forest risk.
+**Question:** Does including the feature used to form the groups change model performance?
+**Candidate:** full model risk predictions.
+**Reference:** predictions from the model without the split feature.
 
 ```python
 test = ss.DeLong(y_target, target_risk, target_risk_nosplit)
@@ -90,18 +84,13 @@ test = test.set_permutation(seed=np.random.default_rng(12345))
 tie_shape = test()
 ```
 
-The two models agree here.
-`DeLong` reports AUROC 0.65 against 0.65 with `p = 0.64`.
-`Venkatraman` reports `p = 0.87`.
-Neither result supplies evidence against its null. The split feature adds no ranking edge on `target`.
+The tests find no clear difference for these cases. `DeLong` reports AUROC 0.65 for each model (`p = 0.64`), and `Venkatraman` reports `p = 0.87`. This does not prove the models are equal; it means these data did not show a clear difference.
 
-**Recap:** you compared AUROC gap with `DeLong` and shape gap with `Venkatraman`. One pair differs. One pair agrees. One comparison never tells the full story.
+**Recap:** compare models on the same cases. Use `DeLong` to ask whether one ranks outcomes better; use `Venkatraman` to ask whether their full trade-offs differ.
 
 ## Next steps
 
-1. Read [Paired AUROC versus shape](../explanation/paired-auroc-vs-shape.md).
-2. Run [Weight for common support](../how-to/weight-for-common-support.md).
-3. Read [API Testing](../reference/testing.md).
-4. Read [Report a result](../how-to/report-a-result.md). It records seed and counts.
+1. See [Paired AUROC versus shape](../explanation/paired-auroc-vs-shape.md) to understand the two comparisons.
+2. Use [Report a result](../how-to/report-a-result.md) to record enough detail for a rerun.
 
 --8<-- "snippets/abbreviations.txt"
