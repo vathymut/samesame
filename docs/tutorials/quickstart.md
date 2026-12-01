@@ -5,7 +5,7 @@
 **You learn:** set up a test, run it, and read its result.
 **Prerequisites:** none.
 
-An alert can show that a system changed. It cannot tell you whether anyone is worse off. This quickstart asks two separate questions: do the values differ between groups, and are they moving in a direction linked to harm?
+New data can shift scores without making anyone worse off. This quickstart shows two checks: whether values in the group under review tend to rank higher or lower, and whether a score has moved toward a range you consider harmful.
 
 Install `samesame`:
 
@@ -47,7 +47,7 @@ shift = test()
 print(shift.pvalue, shift.statistic)
 ```
 
-Expected output: p-value `0.056` and AUROC `0.94`. The empirical AUROC means a randomly chosen target value tends to rank above a randomly chosen source value (ties count as half). Under the null of equal score distributions (exchangeable group labels), the permutation p-value estimates the probability of a result at least this extreme. It is not the probability that outcomes got worse.
+Expected output: p-value `0.056` and AUROC `0.94`. The target scores tend to rank higher than the source scores. This is weak evidence of a difference, not evidence that outcomes got worse.
 
 ## 4. Check a direction linked to harm
 
@@ -63,17 +63,21 @@ harm = test()
 print(harm.pvalue)
 ```
 
+`Dsos` checks the harmful end of the scores, not just whether the average is higher. A small p-value is a reason to investigate, not proof that outcomes got worse.
+
 ## Before you use this with real data
 
 - If a model produced the values, do not use predictions from observations it trained on. See [Monitor model scores](monitor-credit.md) for an example.
-- Record the seed and `n_permutations` so a reviewer can reproduce the test.
+- Check the score direction and inputs before relying on a result. See [Fix common mistakes](../how-to/fix-common-mistakes.md).
+- Record the seed and `n_permutations` so a reviewer can reproduce the test. See [Report a result](../how-to/report-a-result.md).
 
 **Recap:** you compared two groups, then checked for movement in a direction linked to harm. These are different questions. Choose values that match the outcome you care about.
 
 ## Next steps
 
 1. See [Choose a test](../explanation/test-choice.md) to match a test to your question.
-2. Follow [Monitor model scores](monitor-credit.md) for a production example.
-3. Use [Report a result](../how-to/report-a-result.md) to make your findings reproducible.
+2. Try [Test synthetic shift](synthetic-shift.md) for a no-download example, or [Compare outcomes](check-drug-efficacy.md) for a real-outcome example.
+3. Follow [Monitor model scores](monitor-credit.md) for a production example.
+4. Use [Report a result](../how-to/report-a-result.md) to make your findings reproducible.
 
 --8<-- "snippets/abbreviations.txt"

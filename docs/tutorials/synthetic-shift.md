@@ -34,7 +34,7 @@ shift = test()
 print(shift.pvalue, shift.statistic)
 ```
 
-Expected output: p-value `0.0002` and AUROC `0.65`. The AUROC estimates the probability that a randomly chosen target value ranks above a source value (ties count as half). The permutation result is evidence against the null of equal score distributions (exchangeable group labels), but does not by itself establish harm.
+Expected output: p-value `0.0002` and AUROC `0.65`. The target values tend to rank higher than the source values in this example. The p-value suggests a difference, but does not show that it is harmful.
 
 ## 3. Check movement toward harm
 

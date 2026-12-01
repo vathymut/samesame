@@ -22,7 +22,7 @@ Two models can rank cases equally well overall but behave differently at the cut
 
 The models can have the same AUROC and different curves. Do not read a small `Venkatraman` p-value as evidence that one model has a higher AUROC. Use `DeLong` to compare overall ranking and `Venkatraman` to compare trade-offs.
 
-![Two crossing ROC curves with tied AUROC but different shapes.](../assets/crossing-rocs.svg)
+![Crossing ROC curves with the same AUROC but different shapes.](../assets/crossing-rocs.svg)
 
 The candidate does better at some cutoffs, while the reference does better at others. Their overall AUROCs can still be similar.
 

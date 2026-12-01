@@ -33,7 +33,7 @@ Both models must predict the same applications, in the same order, and use the s
 2. Use it to predict outcomes for the group under review.
 3. Train a second model without the feature used to make the split.
 4. Use that model to predict the same cases.
-5. Keep the single-feature predictions for another comparison.
+5. Keep the split feature as a simple score baseline for another comparison.
 
 ```python
 --8<-- "code/credit/compare_scorers_heloc.py:heloc-risk-model"
@@ -43,11 +43,11 @@ Both models must predict the same applications, in the same order, and use the s
 --8<-- "code/credit/compare_scorers_heloc.py:heloc-second-scorer"
 ```
 
-## 3. Compare the full model with one feature
+## 3. Compare the full model with the feature-only baseline
 
-**Question:** Does the full model rank cases with the outcome better than one feature alone?
+**Question:** Does the full model rank cases with the outcome better than the reversed split-feature score?
 **Candidate:** full model risk predictions.
-**Reference:** the reversed `ExternalRiskEstimate` value.
+**Reference:** the reversed `ExternalRiskEstimate` score, not a fitted model.
 
 ```python
 import numpy as np
@@ -57,7 +57,7 @@ test = ss.DeLong(y_ext, risk_ext, ref_ext)
 win_auc = test(alternative="greater")
 ```
 
-`DeLong` compares the models' AUROC values: the probability that a randomly chosen case with the outcome receives a higher score than a case without it, counting ties as half. By default, it uses DeLong's asymptotic normal test with a paired covariance estimate. Set `alternative="greater"` to test for a higher candidate AUROC, `"less"` for a lower one, or `"two-sided"` for a difference in either direction. To use the permutation version, configure the test before calling it.
+`DeLong` compares the candidate and reference AUROC values: the probability that a randomly chosen case with the outcome receives a higher score than a case without it, counting ties as half. By default, it uses DeLong's asymptotic normal test with a paired covariance estimate. Set `alternative="greater"` to test for a higher candidate AUROC, `"less"` for a lower one, or `"two-sided"` for a difference in either direction. To use the permutation version, configure the test before calling it.
 
 ```python
 test = ss.Venkatraman(y_ext, risk_ext, ref_ext)
@@ -65,7 +65,7 @@ test = test.set_permutation(seed=np.random.default_rng(12345))
 win_shape = test()
 ```
 
-The full model has the higher AUROC on these cases: 0.65 versus 0.54 for the single feature (`DeLong`, `p < 0.0001`). The paired permutation test gives `p = 0.0002` against the null that model labels are interchangeable within each case. The observed ROC curves differ, but this does not identify which model is better at every cutoff.
+On these cases, the full model has a higher AUROC than the feature-only baseline (0.65 versus 0.54; `DeLong`, `p < 0.0001`). The `Venkatraman` test also suggests their ROC curves differ (`p = 0.0002`). That result does not say which score is better at every cutoff.
 
 ## 4. Compare the full model with the model that omits the split feature
 

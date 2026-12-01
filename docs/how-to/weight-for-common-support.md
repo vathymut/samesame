@@ -1,10 +1,10 @@
 # How to weight for common support
 
-**Task:** test whether target applicants retain a high-risk tail among profiles represented in both groups.
+**Task:** check whether high-risk scores still stand out among applicant profiles found in both groups.
 **You need:** out-of-sample risk scores and out-of-fold estimates of which group each person belongs to.
 **Prerequisites:** run [Monitor model scores](../tutorials/monitor-credit.md) first.
 
-`source` is the reference group; `target` is the group under review. The target group has a higher sample mean predicted risk: 73% versus 44%. But the groups also differ in their applicant profiles. Overlap weighting gives more influence to profiles represented in both groups. The one-sided `Dsos` test then asks whether the higher-risk tail remains more pronounced in `target`.
+`source` is the reference group; `target` is the group under review. The target group's average predicted risk is higher: 73% versus 44%. But the groups also differ in their applicants. This guide asks whether high-risk scores still stand out among profiles found in both groups. Overlap weighting gives similar profiles more influence, and `Dsos` checks the high-risk end of the scores.
 
 Reuse `X_source`, `X_target`, `source_risk`, and `target_risk` from [Monitor model scores](../tutorials/monitor-credit.md).
 
@@ -70,7 +70,7 @@ excluding split feature
 Common-support: p-value 0.0001
 ```
 
-After excluding the split feature, the weighted `Dsos` test gives evidence against the label-exchangeability null in the harmful direction (`p = 0.0001`). This indicates that higher risk scores remain more prominent in the weighted overlap region. It is not a test of a mean-risk difference or proof that outcomes are worse.
+After excluding the split feature, the test still finds evidence that high-risk scores stand out in `target` among shared profiles (`p = 0.0001`). This does not compare the groups' average risk or prove that outcomes are worse.
 
 ## Interpret the result
 

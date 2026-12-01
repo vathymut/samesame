@@ -37,8 +37,8 @@ The test compares the observed tail-weighted AUC with its permutation distributi
 
 - The curve keeps each distinct threshold with `drop_intermediate=False`.
 - Ties need no jitter.
-- `extra` holds read-only `"null"` with shape `(n_permutations,)`.
-- `extra` holds `"n_permutations"`.
+- `extra["null"]` is a read-only array of evaluated statistics. It can be shorter than the requested `n_permutations` when SciPy enumerates all possible arrangements.
+- `extra["n_permutations"]` holds the requested count.
 - The package does not implement `inference="asymptotic"`. The call raises `NotImplementedError`.
 
 ## Reference

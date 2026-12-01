@@ -4,27 +4,31 @@
 **You need:** a test, the values you plan to compare, and the question you want answered.
 **Prerequisites:** for `Dsos`, decide which direction means worse before you run the test.
 
-Check these three things before you interpret a result. They help prevent a misleading answer or a rerun.
+Most avoidable problems start in the setup. Check these items before you rely on a result.
 
-## 1. Make sure higher values mean more harm
+## 1. Choose one score for each question
 
-`Dsos` uses a one-sided `greater` alternative to test for a larger tail-weighted AUC. Orient the score so higher values mean more harm; if lower values mean worse outcomes, reverse the sign before testing. Decide what “worse” means first; otherwise the result has no clear interpretation. See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) for examples.
+Risk, confidence, prediction error, and outcomes answer different questions. Choose a score that matches the concern, and test each score separately. A risk change alone does not show that prediction error increased. See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) for examples.
 
-## 2. Use predictions the model did not train on
+## 2. Make sure higher values mean more harm
 
-If a model produced the values, use predictions for cases it did not train on. These can come from a held-out set, out-of-bag predictions, or cross-validation. For weighting, estimate group-membership probabilities out of fold. See [Monitor model scores](../tutorials/monitor-credit.md) and [Common-support weighting](../explanation/common-support-weighting.md).
+Decide what “worse” means before using `Dsos`. Higher values must mean more harm. If lower values mean worse outcomes, reverse the sign before testing.
 
-## 3. Check how much information weighting leaves
+## 3. Use predictions the model did not train on
 
-Weighting can give a few observations much more influence than the rest. Kish's effective sample size (`ESS`) summarizes that weight concentration as an equivalent equally weighted sample size. Check `.ess` before reading a weighted p-value. If ESS is low, the result is less precise—not reassuring. See [API: Weighting](../reference/weighting.md).
+If a model produced the values, use predictions for cases it did not train on. These can come from a held-out set, out-of-bag predictions, or cross-validation. For weighting, estimate group probabilities without using the same cases to train the classifier. See [Monitor model scores](../tutorials/monitor-credit.md) and [Common-support weighting](../explanation/common-support-weighting.md).
 
-## What a sound setup looks like
+## 4. Keep paired model inputs aligned
 
-- **Clear direction:** the value and the meaning of “worse” agree.
-- **Independent predictions:** each model value comes from a case the model did not train on.
-- **Usable ESS:** the weighted result retains enough information for your chosen precision standard.
+For `DeLong` and `Venkatraman`, both models must predict the same cases in the same order, with the same known outcomes. Results are matched by row position. See [Compare models](../tutorials/compare-scorers.md).
 
-**Recap:** define the concern, keep predictions separate from training, and check information remaining after weighting.
+## 5. Check how much information weighting leaves
+
+Weighting can give a few observations much more influence than the rest. Check `.ess` before reading a weighted p-value. A low effective sample size (`ESS`) means the result is less precise—not reassuring. See [API: Weighting](../reference/weighting.md).
+
+For repeatable permutation results, also record the seed and `n_permutations`. See [Report a result](report-a-result.md).
+
+**Recap:** choose a score for the question, orient it before testing harm, use out-of-sample values, keep paired rows aligned, and check ESS before interpreting a weighted result.
 
 ## Next steps
 

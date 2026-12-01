@@ -57,8 +57,8 @@ print(result.pvalue, result.statistic)
 - Tied values receive midranks (the average rank of the tied observations). No random jitter is added.
 - Inputs are matched by position. Keep the labels and both prediction arrays in the same row order.
 - Asymptotic `extra` holds per-model `"auroc"`, `"se"`, and `"z"`.
-- Permutation `extra` holds read-only `"null"` with shape `(n_permutations,)`.
-- Permutation `extra` holds `"n_permutations"` and per-model `"auroc"`.
+- Permutation `extra["null"]` is a read-only array of evaluated statistics. It can be shorter than the requested `n_permutations` when SciPy enumerates all possible arrangements.
+- Permutation `extra["n_permutations"]` holds the requested count; `extra["auroc"]` holds each model's AUROC.
 - Select `alternative` for each call. Use `"greater"` when you want to test whether the candidate's AUROC is higher.
 
 ## Reference

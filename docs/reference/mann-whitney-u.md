@@ -34,8 +34,8 @@ An AUROC above 0.5 means values from `target` tend to rank higher; below 0.5 mea
 ## Edge cases
 
 - Ties use tie-group masses with 0.5 weight. No jitter is needed.
-- `extra` holds read-only `"null"` with shape `(n_permutations,)`.
-- `extra` holds `"n_permutations"`.
+- `extra["null"]` is a read-only array of evaluated statistics. It can be shorter than the requested `n_permutations` when SciPy enumerates all possible arrangements.
+- `extra["n_permutations"]` holds the requested count.
 - The package does not implement `inference="asymptotic"`. The call raises `NotImplementedError`. Use `scipy.stats.mannwhitneyu(..., method="asymptotic")` for that null.
 
 ## Reference

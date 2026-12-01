@@ -203,7 +203,8 @@ class _PairedScorersBase:
             Random state used to swap model predictions: ``None``, ``int``,
             ``numpy.random.Generator``, or ``numpy.random.SeedSequence``.
         n_permutations :
-            Number of within-observation swaps.
+            Requested maximum number of within-observation swaps. If fewer
+            arrangements are available, SciPy evaluates them all.
         batch :
             Number of swaps to process in each batch. ``None`` processes
             all resamples at once. The value passes to

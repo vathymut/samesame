@@ -37,8 +37,8 @@ The test holds the known outcomes fixed. It keeps each case's pair of prediction
 
 - Tied predictions receive midranks (the average rank of the tied observations). The test does not add random jitter.
 - The curve gap cannot be negative. The implementation uses `alternative="greater"` with SciPy, but the result reports `alternative="two-sided"` because a difference in either direction matters.
-- `extra` holds read-only `"null"` with shape `(n_permutations,)`.
-- `extra` holds `"n_permutations"` and per-model `"auroc"`.
+- `extra["null"]` is a read-only array of evaluated statistics. It can be shorter than the requested `n_permutations` when SciPy enumerates all possible arrangements.
+- `extra["n_permutations"]` holds the requested count; `extra["auroc"]` holds each model's AUROC.
 - The package does not implement `Venkatraman(inference="asymptotic")`. The call raises `NotImplementedError`.
 
 ## Reference

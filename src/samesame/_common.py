@@ -98,11 +98,13 @@ class TestResult:
         Tail or direction used to assess the statistic.
     extra :
         Per-test payload, excluded from equality. Permutation tests carry
-        ``"null"`` (read-only null with shape ``(n_permutations,)``) and
-        ``"n_permutations"``. Paired permutation tests add ``"auroc"``
-        with per-scorer AUROC values. Asymptotic ``DeLong`` carries
-        ``"auroc"``, ``"se"``, and ``"z"``. The repr summarizes arrays by
-        shape.
+        ``"null"`` (a read-only array of evaluated statistics) and
+        ``"n_permutations"`` (the requested resample count). If SciPy
+        enumerates all possible arrangements, ``"null"`` can be shorter
+        than the requested count. Paired permutation tests add
+        ``"auroc"`` with per-scorer AUROC values. Asymptotic ``DeLong``
+        carries ``"auroc"``, ``"se"``, and ``"z"``. The repr summarizes
+        arrays by shape.
     """
 
     pvalue: float

@@ -125,7 +125,8 @@ class _TwoSampleBase:
             Random state used to permute group labels: ``None``, ``int``,
             ``numpy.random.Generator``, or ``numpy.random.SeedSequence``.
         n_permutations :
-            Number of label permutations.
+            Requested maximum number of label permutations. If fewer
+            arrangements are available, SciPy evaluates them all.
         batch :
             Number of permutations to process in each batch. ``None``
             processes all resamples at once. Passed to

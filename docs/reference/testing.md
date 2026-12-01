@@ -54,7 +54,9 @@ These timings come from one laptop and will vary. Rerun them with `uv run python
 
 ## Results
 
-Each call returns a frozen [`TestResult`](#samesame.TestResult). It holds the p-value (`pvalue`), the observed measure (`statistic`), the test name, the direction tested, and additional details in `extra`. A p-value is calculated under the test's null hypothesis: it is the probability of a statistic at least as extreme as the observed one, according to the selected alternative. It is not the probability that the null is true, an effect size, or a measure of harm. The meaning of `statistic` depends on the test:
+Each call returns a frozen [`TestResult`](#samesame.TestResult). Its fields cannot be reassigned. Some values inside `extra` can be mutable; permutation `null` arrays are read-only. The result holds the p-value (`pvalue`), the observed measure (`statistic`), the test name, the direction tested, and additional details in `extra`.
+
+A p-value describes how unusual the observed statistic, or a more extreme one, would be if the test's null hypothesis were true. The selected alternative defines which results count as more extreme. A p-value is not the probability that the null is true, an effect size, or a measure of harm. The meaning of `statistic` depends on the test:
 
 | Test | `statistic` | `test_name` | `alternative` |
 |---|---|---|---|
@@ -64,6 +66,8 @@ Each call returns a frozen [`TestResult`](#samesame.TestResult). It holds the p-
 | `Venkatraman` | Non-negative summed gap between paired ROC curves | `Venkatraman (permutation)` | `two-sided` |
 
 Permutation tests compare the observed result with a permutation distribution. The two-sample tests permute group labels while keeping scores and weights fixed; paired tests swap candidate and reference predictions within each case. The observed configuration contributes to the tail count, so permutation p-values are not zero. A two-sided test checks for a difference in either direction.
+
+`n_permutations` is the requested number of resamples. If SciPy can enumerate all possible arrangements with fewer resamples, it evaluates them all. In that case, `extra["null"]` has fewer entries than the requested count, while `extra["n_permutations"]` still reports the requested count.
 
 ## Contracts and pitfalls
 

@@ -5,7 +5,7 @@
 **You learn:** compare the groups and check separately for movement toward worse outcomes.
 **Prerequisites:** none. The example uses a relief scale where lower values are worse.
 
-When a new treatment is introduced, you may want to know whether outcomes changed and whether more people had poor outcomes. This example compares two groups on a patient-reported relief scale. The tests answer separate questions; neither is an equivalence test or, by itself, an estimate of a causal treatment effect.
+When a new treatment is introduced, you may want to know whether outcomes changed and whether more people had poor outcomes. This example compares two groups on a patient-reported relief scale. The tests answer separate questions. They cannot show that the treatments are equally effective or that a treatment caused the observed differences.
 
 ## Scenario
 
@@ -52,10 +52,10 @@ harm = test()
 
 For the permutation reference distribution, the tests permute group labels while keeping the observed relief scores fixed. Under their null, the score distributions are equal, so group labels are exchangeable. This is a statistical reference, not a simulation of treatment assignment. The questions stay separate:
 
-- **`MannWhitneyU` (`p = 0.25`)** tests whether the groups' rank probability differs from `0.5`. Its `statistic` is an AUROC: the probability that a value from `target` ranks above one from `source`, counting ties as half.
-- **`Dsos` (`p = 0.15`)** uses a one-sided alternative to check for movement into the low-relief end. The result does not provide clear evidence against its permutation null.
+- **`MannWhitneyU` (`p = 0.25`)** checks whether values in one group tend to rank higher than values in the other. Its `statistic` is an AUROC: the probability that a value from `target` ranks above one from `source`, counting ties as half. These data give little evidence of a difference.
+- **`Dsos` (`p = 0.15`)** checks for movement into the low-relief tail. These data do not provide clear evidence of that harmful movement.
 
-These results do not show that the treatments are equivalent. The groups are small—28 and 42 patients—so the tests may have low power to detect differences. Read the results with that limitation in mind.
+The groups are small—28 and 42 patients—so the tests may miss real differences. A lack of clear evidence does not mean the treatments are equal.
 
 **Recap:** you compared the overall outcomes and checked separately for movement toward worse outcomes. The direction of the measure matters: lower relief meant more concern here.
 
