@@ -1,11 +1,6 @@
 # Tutorial: Compare models
 
-**Purpose:** compare a candidate model with the model already in use.
-**You need:** known outcomes and predictions from both models for the same cases.
-**You learn:** check which model ranks cases better, and whether their error trade-offs differ.
-**Prerequisites:** none. This tutorial builds two sets of predictions for the same labeled cases.
-
-Suppose you are deciding whether to replace a model. Compare both models on the same cases, with the same known outcomes. This example reuses the credit-risk data from [Monitor model scores](monitor-credit.md).
+Suppose you want to see how a full model compares with a simple feature score. This example uses the same credit-risk data as [Monitor model scores](monitor-credit.md).
 
 ## 1. Load data and create the split
 
@@ -17,30 +12,24 @@ The example uses the same split as the monitoring tutorial: applications above a
 --8<-- "code/credit/compare_scorers_heloc.py:heloc-split"
 ```
 
-Run the full script. The first run downloads HELOC 45554 into `~/scikit_learn_data`; reruns use the cache.
+Run the full script. The first run downloads the dataset; later runs use the cached copy.
 
 ```bash
 uv run python docs/code/credit/compare_scorers_heloc.py
 ```
 
-Expect 7,683 reference applications and 2,188 applications under review. The 500-tree models take a few minutes to fit.
+The split gives 7,683 reference applications and 2,188 applications under review.
 
-## 2. Score the same cases with both models
+## 2. Prepare scores for the same cases
 
-Both models must predict the same applications, in the same order, and use the same known outcomes. The tests match predictions to outcomes by position. Neither model should have trained on the cases being compared.
-
-1. Train a full model using only the reference group.
-2. Use it to predict outcomes for the group under review.
-3. Train a second model without the feature used to make the split.
-4. Use that model to predict the same cases.
-5. Keep the split feature as a simple score baseline for another comparison.
+Train the full model using only the reference group, then score the group under review. Compare those predictions with the reversed split feature on the same cases with known outcomes; inputs are matched by row position.
 
 ```python
 --8<-- "code/credit/compare_scorers_heloc.py:heloc-risk-model"
 ```
 
 ```python
---8<-- "code/credit/compare_scorers_heloc.py:heloc-second-scorer"
+--8<-- "code/credit/compare_scorers_heloc.py:heloc-feature-baseline"
 ```
 
 ## 3. Compare the full model with the feature-only baseline
@@ -57,7 +46,7 @@ test = ss.DeLong(y_ext, risk_ext, ref_ext)
 win_auc = test(alternative="greater")
 ```
 
-`DeLong` compares the candidate and reference AUROC values: how often each score ranks a case with the outcome above one without it, with ties counting as half. By default, it uses an asymptotic test. Set `alternative="greater"` to test for a higher candidate AUROC, `"less"` for a lower one, or `"two-sided"` for a difference in either direction. To use the permutation version, construct the test with `inference="permutation"` and configure it with `.set_permutation(...)` before calling it.
+`DeLong` compares the scores' overall ranking of cases with and without the outcome. By default, it uses an asymptotic test. Set `alternative="greater"` to test whether the candidate ranks better, `"less"` if it ranks worse, or `"two-sided"` for either direction. To use permutations, construct the test with `inference="permutation"` and configure it with `.set_permutation(...)`.
 
 ```python
 test = ss.Venkatraman(y_ext, risk_ext, ref_ext)
@@ -65,32 +54,6 @@ test = test.set_permutation(seed=np.random.default_rng(12345))
 win_shape = test()
 ```
 
-On these cases, the full model has a higher AUROC than the feature-only baseline (0.65 versus 0.54; `DeLong`, `p < 0.0001`). The `Venkatraman` test also suggests their ROC curves differ (`p = 0.0002`). That result does not say which score is better at every cutoff.
+On these cases, the full model has a higher AUROC than the feature-only baseline (0.65 versus 0.54; `DeLong`, `p < 0.0001`). The `Venkatraman` test also finds that their curves differ (`p = 0.0002`), but does not say which score is better at every cutoff.
 
-## 4. Compare the full model with the model that omits the split feature
-
-**Question:** Does including the feature used to form the groups change model performance?
-**Candidate:** full model risk predictions.
-**Reference:** predictions from the model without the split feature.
-
-```python
-test = ss.DeLong(y_target, target_risk, target_risk_nosplit)
-tie_auc = test(alternative="two-sided")
-```
-
-```python
-test = ss.Venkatraman(y_target, target_risk, target_risk_nosplit)
-test = test.set_permutation(seed=np.random.default_rng(12345))
-tie_shape = test()
-```
-
-The tests do not show a clear difference between the models on these cases. `DeLong` reports AUROC 0.65 for each model (`p = 0.64`), and `Venkatraman` reports `p = 0.87`. This does not prove that the models are equivalent.
-
-**Recap:** compare models on the same cases. Use `DeLong` to ask whether one ranks outcomes better; use `Venkatraman` to ask whether their full trade-offs differ.
-
-## Next steps
-
-1. See [Paired AUROC versus shape](../explanation/paired-auroc-vs-shape.md) to understand the two comparisons.
-2. Use [Report a result](../how-to/report-a-result.md) to record enough detail for a rerun.
-
---8<-- "snippets/abbreviations.txt"
+Use [Paired AUROC versus shape](../explanation/paired-auroc-vs-shape.md) to choose between the ranking and curve comparisons.

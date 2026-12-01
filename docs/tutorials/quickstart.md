@@ -1,10 +1,5 @@
 # Tutorial: Quickstart
 
-**Purpose:** run a first check on two groups of scores.
-**You need:** Python 3.12 or later, `numpy`, and `samesame`.
-**You learn:** set up a test, run it, and read its result.
-**Prerequisites:** none.
-
 New data can change scores without making anyone worse off. This quickstart shows two checks: whether scores tend to be higher in the group under review, and whether a measure tied to a concern has moved in the harmful direction.
 
 Install `samesame`:
@@ -47,7 +42,7 @@ shift = test()
 print(shift.pvalue, shift.statistic)
 ```
 
-Expected output: p-value `0.056` and AUROC `0.94`. The target scores tend to rank higher than the source scores in this example. The test gives a weak signal of a difference; it does not show that outcomes got worse.
+Expected output: p-value `0.056` and statistic `0.94`. The target scores tend to rank higher than the source scores. This is a score difference, not a result about whether outcomes got worse.
 
 ## 4. Check a direction linked to harm
 
@@ -65,19 +60,6 @@ print(harm.pvalue)
 
 This check focuses on the high-risk end of the scores, not the average. A small p-value is a reason to investigate, not proof that outcomes got worse.
 
-## Before you use this with real data
+For real model scores, use predictions from cases the model did not train on. Record the seed and requested `n_permutations` if you need to repeat the run.
 
-- If a model produced the values, do not use predictions from observations it trained on. See [Monitor model scores](monitor-credit.md) for an example.
-- Check the score direction and inputs before relying on a result. See [Fix common mistakes](../how-to/fix-common-mistakes.md).
-- Record the seed and `n_permutations` so a reviewer can reproduce the test. See [Report a result](../how-to/report-a-result.md).
-
-**Recap:** you compared two groups, then checked for movement in a direction linked to harm. These are different questions. Choose values that match the outcome you care about.
-
-## Next steps
-
-1. See [Choose a test](../explanation/test-choice.md) to match a test to your question.
-2. Try [Test synthetic shift](synthetic-shift.md) for a no-download example, or [Compare outcomes](check-drug-efficacy.md) for a real-outcome example.
-3. Follow [Monitor model scores](monitor-credit.md) for a production example.
-4. Use [Report a result](../how-to/report-a-result.md) to make your findings reproducible.
-
---8<-- "snippets/abbreviations.txt"
+For other questions, see [Choose a test](../explanation/test-choice.md). For an example using reported outcomes, see [Compare outcomes](check-drug-efficacy.md).

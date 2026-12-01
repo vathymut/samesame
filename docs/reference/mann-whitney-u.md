@@ -1,6 +1,6 @@
 # `MannWhitneyU`
 
-Use `MannWhitneyU` for a two-sided permutation test of rank separation between two groups. It estimates the probabilistic index: the probability that a `target` value exceeds a `source` value, with ties counting as half. It can flag a rank difference, but it does not say whether anyone is worse off. Use a separate harm check for that question.
+Use `MannWhitneyU` for a two-sided permutation test of rank separation between two groups. Its statistic is the area under the receiver operating characteristic curve (AUROC): how often a `target` value ranks above a `source` value, with ties counting as half. It does not say whether anyone is worse off.
 
 | | |
 |---|---|
@@ -23,13 +23,13 @@ shift = test()
 print(shift.pvalue, shift.statistic)
 ```
 
-Expected output: p-value `0.056` and AUROC `0.94`. The empirical AUROC indicates that target values usually rank higher in these eight observations, while the permutation test gives limited evidence against the label-exchangeability null. Neither result shows that outcomes got worse.
+Expected output: p-value `0.056` and AUROC `0.94`. Target values usually rank higher in these eight observations; the result does not show that outcomes got worse.
 
 ## Null and statistic
 
-The test labels the reference group as 0 and the group under review as 1. Its statistic is the empirical AUROC, equivalent to the Mann–Whitney rank statistic scaled to `[0, 1]`. It compares the observed AUROC with its permutation distribution, formed by permuting group labels while keeping values (and any supplied weights) fixed. The null hypothesis is exchangeability of group labels for the pooled values, equivalent to equal score distributions.
+The test labels `source` as 0 and `target` as 1. Its statistic is the empirical AUROC. It shuffles group labels while keeping values and any supplied weights fixed. An AUROC above `0.5` means target values tend to rank higher; below `0.5` means source values tend to rank higher.
 
-An AUROC above 0.5 means values from `target` tend to rank higher; below 0.5 means values from `source` tend to rank higher. The two-sided test checks whether the probabilistic index differs from 0.5. It detects rank separation, not every possible difference between distributions, and it does not test harm.
+The test checks rank separation, not every possible difference between distributions, and it does not test harm.
 
 ## Edge cases
 
@@ -44,5 +44,3 @@ An AUROC above 0.5 means values from `target` tend to rank higher; below 0.5 mea
     options:
       show_root_heading: true
       heading_level: 3
-
---8<-- "snippets/abbreviations.txt"

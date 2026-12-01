@@ -1,6 +1,6 @@
 # `DeLong`
 
-Use `DeLong` to compare two models' AUROC values on the same cases with known outcomes. `alternative="greater"` tests whether the candidate AUROC is higher; `"less"` tests whether it is lower; `"two-sided"` tests for a difference in either direction.
+Use `DeLong` to compare two scores on the same cases with known outcomes. `alternative="greater"` tests whether the candidate AUROC is higher; `"less"` tests whether it is lower; `"two-sided"` tests for a difference in either direction. AUROC is the area under the receiver operating characteristic curve.
 
 | | |
 |---|---|
@@ -26,31 +26,15 @@ print(result.extra["auroc"])
 
 Expected output: AUROC gap `0.22`, with candidate AUROC `1.0` and reference AUROC `0.78`. The candidate has higher rank discrimination on this sample.
 
-By default, `DeLong` uses DeLong's asymptotic normal test: a large-sample normal approximation with a covariance estimate that accounts for the paired predictions. Its null hypothesis is equal AUROCs. To use a permutation test instead, set `inference="permutation"` and configure it with `.set_permutation(seed, n_permutations, batch)`. That method swaps candidate and reference predictions within each case; its null is within-case exchangeability (the two model labels are interchangeable within each pair).
+By default, `DeLong` uses a normal approximation that accounts for paired scores. For a permutation test, set `inference="permutation"` and configure `.set_permutation(seed, n_permutations, batch)`. It swaps candidate and reference predictions within each case.
 
-The default calculation is deterministic and needs no seed. It stores `extra["auroc"]`, `extra["se"]`, and `extra["z"]`. Here, `se` is the estimated standard error of the AUROC difference and `z` is that difference divided by its standard error. If the estimated variance is zero, the test still returns a p-value: `1.0` for tied AUROCs, or `0.0` when the observed difference supports the requested direction.
+The default calculation is deterministic and stores each AUROC, the estimated standard error (`se`), and the test statistic (`z`). If the variance is zero, the p-value is `1.0` for tied AUROCs or `0.0` when the difference supports the requested direction.
 
 ## Choose a calculation method
 
-1. Use the default asymptotic normal test for routine ranking comparisons or when you need a fast, repeatable result.
-2. Consider permutation for small samples or AUROCs near 0 or 1.
-3. Use permutation when you need the same kind of comparison as the other paired tests.
+The default asymptotic test is a good starting point for routine comparisons. Consider permutation for small samples, AUROCs near 0 or 1, or when you want the same kind of comparison as the other paired tests. Set `inference="permutation"` and configure `.set_permutation(...)`.
 
-See [Report a result](../how-to/report-a-result.md) for which settings to record and [API: Testing](testing.md) for `batch`.
-
-```python
-import numpy as np
-import samesame as ss
-
-y_true = np.array([0, 0, 0, 1, 1, 1])
-candidate = np.array([0.1, 0.2, 0.3, 0.7, 0.8, 0.9])
-reference = np.array([0.4, 0.5, 0.6, 0.5, 0.6, 0.7])
-
-test = ss.DeLong(y_true, candidate, reference, inference="permutation")
-test = test.set_permutation(seed=np.random.default_rng(12345))
-result = test(alternative="greater")
-print(result.pvalue, result.statistic)
-```
+See [API: Testing](testing.md) for permutation settings and `batch`.
 
 ## Edge cases
 
@@ -67,5 +51,3 @@ print(result.pvalue, result.statistic)
     options:
       show_root_heading: true
       heading_level: 3
-
---8<-- "snippets/abbreviations.txt"

@@ -1,15 +1,6 @@
 # Tutorial: Compare outcomes
 
-**Purpose:** compare reported outcomes between two treatment groups.
-**You need:** one outcome value for each person and a clear sense of which direction is worse.
-**You learn:** compare the groups and check separately for movement toward worse outcomes.
-**Prerequisites:** none. The example uses a relief scale where lower values are worse.
-
-When a new treatment is introduced, you may want to know whether outcomes changed and whether more people had poor outcomes. This example compares two groups on a patient-reported relief scale. The tests answer separate questions. They cannot show that the treatments are equally effective or that a treatment caused the observed differences.
-
-## Scenario
-
-The data come from a published SAS case study. Patients reported relief on a scale from 4 to 16. Higher scores mean better relief. Bowl's mean relief score is lower than Armanaleg's, but a difference in means alone does not tell us how many patients had very low relief.
+When two treatments are compared, you may care about more than the typical relief score: did more people report very little relief? This example uses a patient-reported scale from 4 to 16, where higher scores mean better relief. The tests compare the groups; they cannot show that treatment caused a difference.
 
 ## 1. Load the data
 
@@ -36,7 +27,6 @@ Higher relief is better, so lower scores point toward worse outcomes. `Dsos` exp
 Run both checks on the same groups. `MannWhitneyU` compares the overall ordering of the relief scores. `Dsos` checks whether the group under review has moved toward the low-relief end.
 
 ```python
-import numpy as np
 import samesame as ss
 
 test = ss.MannWhitneyU(armanaleg, bowl)
@@ -57,12 +47,4 @@ For these comparisons, the tests shuffle which group each relief score belongs t
 
 The groups are small—28 and 42 patients—so the tests may miss real differences. A lack of clear evidence does not mean the treatments are equal.
 
-**Recap:** you compared the overall outcomes and checked separately for movement toward worse outcomes. The direction of the measure matters: lower relief meant more concern here.
-
-## Next steps
-
-1. Follow [Monitor model scores](monitor-credit.md) to check model predictions and outcomes.
-2. See [Choose a test](../explanation/test-choice.md) to compare other questions and tests.
-3. Use [Report a result](../how-to/report-a-result.md) to make the analysis reproducible.
-
---8<-- "snippets/abbreviations.txt"
+For a model-monitoring example, see [Monitor model scores](monitor-credit.md).

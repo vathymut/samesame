@@ -29,7 +29,7 @@ Choose the direction before testing: higher values must mean more harm. If lower
 
 ## Null and statistic
 
-The test compares the observed tail-weighted AUC with its permutation distribution. It permutes group labels while keeping scores and weights fixed; the null is label exchangeability (equal score distributions). The one-sided `greater` alternative checks whether the observed statistic is unusually large in the direction you defined as harmful.
+The test compares the observed tail-weighted AUC with results from shuffled group labels, while keeping scores and weights fixed. The `greater` alternative checks for a larger statistic in the harmful direction.
 
 `statistic` is between 0 and 1. It is not AUROC. Higher values mean stronger separation in the high-value tail: more of `target` falls above cutoffs that flag few `source` cases. Because the test focuses on the tail, it may miss other kinds of change. A small p-value is evidence against the permutation null, not proof of real-world harm.
 
@@ -43,9 +43,9 @@ The test compares the observed tail-weighted AUC with its permutation distributi
 
 ## Reference
 
+Kamulete, V. M. (2022). *Test for non-negligible adverse shifts* (D-SOS). Proceedings of UAI, PMLR 180:959–968.
+
 ::: samesame.Dsos
     options:
       show_root_heading: true
       heading_level: 3
-
---8<-- "snippets/abbreviations.txt"

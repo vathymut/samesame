@@ -36,7 +36,7 @@ uv add samesame
 
 ## Try a first check
 
-Suppose you want to check whether predicted risk tends to be higher in a new group. Here, `source` is the reference group and `target` is the group under review. Give each observation one numeric value—in this case, predicted risk. Higher means riskier. Make a holder, configure it, call it, then read `pvalue`. Keep model predictions out of sample. Set and record the seed and number of permutations so a reviewer can reproduce the test. See [Report a result](https://vathymut.github.io/samesame/how-to/report-a-result/) for what else to record.
+Suppose you want to check whether predicted risk tends to be higher in a new group. Here, `source` is the reference group and `target` is the group under review. Give each observation one numeric value—in this case, predicted risk. Higher means riskier. Make a holder, configure it, call it, then read `pvalue`. For real model scores, use predictions from cases the model did not train on. Record the seed and number of permutations if you need to repeat the run.
 
 ```python
 import numpy as np
@@ -54,15 +54,13 @@ shift = test()
 print(shift.pvalue, shift.statistic)
 ```
 
-Expected output: `0.056 0.94`. The empirical AUROC of `0.94` means a randomly chosen target score tends to rank above a randomly chosen source score (ties count as half). The permutation p-value estimate is `0.056`: under the null of equal score distributions (equivalently, exchangeable group labels), this is the probability of a result at least this extreme. It is not the probability that outcomes got worse.
+Expected output: `0.056 0.94`. The target scores tend to rank higher than the source scores. This is a score difference, not a result about whether outcomes got worse.
 
 ## Next steps
 
 | Your task | Start here |
 |---|---|
 | Compare two groups of items | [Compare outcomes](https://vathymut.github.io/samesame/tutorials/check-drug-efficacy/) |
-| Watch the scores of a model in use | [Monitor model scores](https://vathymut.github.io/samesame/tutorials/monitor-credit/) |
+  | Watch the scores of a model in use | [Monitor model scores](https://vathymut.github.io/samesame/tutorials/monitor-credit/) |
 | Compare two models on shared labels | [Compare models](https://vathymut.github.io/samesame/tutorials/compare-scorers/) |
 | Compare groups with partial overlap | [Weight for common support](https://vathymut.github.io/samesame/how-to/weight-for-common-support/) |
-
---8<-- "snippets/abbreviations.txt"
