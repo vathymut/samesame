@@ -2,7 +2,7 @@
 
 **Purpose:** explain when to restrict a comparison to overlap, and how to read weighted results.
 **Read this when:** groups differ in composition.
-**Prerequisites:** read [Before you test](../tutorials/before-you-test.md) first. It defines scores and overlap checks.
+**Prerequisites:** source and target groups with different feature mixes. Use common-support weighting to check whether a result persists among comparable observations.
 
 An unweighted comparison mixes risk differences with composition differences. Some observations have no counterpart in the other group. The question is whether the alarm persists on shared profiles.
 
@@ -37,7 +37,7 @@ Errors in domain probabilities propagate into weights. A hard cutoff enables a c
 7. Adjust posterior odds first when calibration used another prior.
 8. Keep roles separate. Weights derive from domain probabilities. The tested score stays separate.
 
-See [Before you test](../tutorials/before-you-test.md) for the out-of-sample rule.
+Use out-of-sample or out-of-fold probabilities so each row is excluded from fitting and calibrating its own domain probability. The [weighting guide](../how-to/weight-for-common-support.md) works through this process.
 
 ## 3. Read results with the ESS gate
 

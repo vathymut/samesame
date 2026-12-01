@@ -11,22 +11,18 @@
 </p>
 
 > **Scores shift in production. Most shifts are harmless.**
->
-> Did it shift? Did it get worse?
->
-> `samesame` separates harmful shifts from benign ones.
 
-A score is one number for each item. Think of `source` as your reference sample (often training data or a past deployment) and `target` as the sample under review (often the current deployment). You ask two questions: did it shift, and did it get worse?
+New users, devices, or conditions can change how a system behaves. That does not, by itself, mean people are worse off. Treat every alert as a failure and you chase normal variation; dismiss every alert and a real decline can go unchecked.
 
-Large samples turn trivial shifts into small p-values. `samesame` separates the shift screen from the harm test so you act only when harm shows.
+Use `samesame` to check a change against a concern you care about, or to compare a candidate model with the one in use on the same cases.
 
-If you watch a model in production, start with [Before you test](https://vathymut.github.io/samesame/tutorials/before-you-test/). It defines orientation and the four holder steps. If you hold a score and need the right null, read [Choose a test](https://vathymut.github.io/samesame/explanation/test-choice/).
+## Choose the question
 
-## What do you want to know?
+Choose a test by the decision you need to make, not just because an alert fired.
 
 --8<-- "snippets/test-choice-table.txt"
 
-`DeLong` compares two models by rank. `Venkatraman` compares two full ROC curves. Each test is a callable holder that returns a frozen result. Match your question to the right guide.
+For more guidance on choosing, see [Choose a test](https://vathymut.github.io/samesame/explanation/test-choice/).
 
 ## Install
 
@@ -38,9 +34,9 @@ python -m pip install samesame
 uv add samesame
 ```
 
-## Try it
+## Try a first check
 
-Here higher means riskier. Walk four steps: make, configure, call, read `pvalue`. Record the seed so a reviewer can rerun your test. See [Report a result](https://vathymut.github.io/samesame/how-to/report-a-result/) for fields and [Before you test](https://vathymut.github.io/samesame/tutorials/before-you-test/) for orientation and out-of-sample rules.
+Suppose you want to check whether predicted risk tends to be higher in a new group. Here, `source` is the reference group and `target` is the group under review. Give each observation one numeric value—in this case, predicted risk. Higher means riskier. Make a holder, configure it, call it, then read `pvalue`. Keep model predictions out of sample. Fix and record the seed and number of permutations so a reviewer can rerun the test. See [Report a result](https://vathymut.github.io/samesame/how-to/report-a-result/) for what else to record.
 
 ```python
 import numpy as np
@@ -50,12 +46,15 @@ source = np.array([0.10, 0.22, 0.28, 0.35])
 target = np.array([0.30, 0.42, 0.55, 0.61])
 
 test = ss.MannWhitneyU(source, target)
-test = test.set_permutation(seed=np.random.default_rng(12345))
+test = test.set_permutation(
+    seed=np.random.default_rng(12345),
+    n_permutations=9999,
+)
 shift = test()
 print(shift.pvalue, shift.statistic)
 ```
 
-Two arrays, four steps, one p-value you can defend.
+Expected output: `0.056 0.94`. The second value is AUROC: the new group tends to have higher risk estimates. The p-value is weak evidence of a difference, not evidence that outcomes got worse. A change is a reason to ask the next question—not a verdict.
 
 ## Next steps
 
@@ -65,6 +64,5 @@ Two arrays, four steps, one p-value you can defend.
 | Watch the scores of a model in use | [Monitor model scores](https://vathymut.github.io/samesame/tutorials/monitor-credit/) |
 | Compare two models on shared labels | [Compare models](https://vathymut.github.io/samesame/tutorials/compare-scorers/) |
 | Compare groups with partial overlap | [Weight for common support](https://vathymut.github.io/samesame/how-to/weight-for-common-support/) |
-| See all tests and their inputs | [API: Testing](https://vathymut.github.io/samesame/reference/testing/) · [API: Weighting](https://vathymut.github.io/samesame/reference/weighting/) |
 
 --8<-- "snippets/abbreviations.txt"

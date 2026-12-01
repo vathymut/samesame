@@ -3,7 +3,7 @@
 **Purpose:** run a fast offline check without HELOC data.
 **You need:** Python 3.12 or later, `numpy`, and `samesame`.
 **You learn:** generate `source` and `target`, run shift and harm tests, read p-values.
-**Prerequisites:** read [Before you test](before-you-test.md) first. It defines orientation and the four holder steps.
+**Prerequisites:** run [Quickstart](quickstart.md) first to learn the four holder steps.
 
 No HELOC data? No problem. This check uses `numpy` only and runs in under one second. No download, no waiting.
 

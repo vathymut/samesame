@@ -10,7 +10,6 @@ nav:
   - Home: index.md
   - Tutorials:
     - Quickstart: tutorials/quickstart.md
-    - Before you test: tutorials/before-you-test.md
     - Test synthetic shift: tutorials/synthetic-shift.md
     - Compare outcomes: tutorials/check-drug-efficacy.md
     - Monitor model scores: tutorials/monitor-credit.md

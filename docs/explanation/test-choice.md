@@ -2,7 +2,7 @@
 
 **Purpose:** match the test to the question.
 **Read this when:** you hold a score and need the right null.
-**Prerequisites:** read [Before you test](../tutorials/before-you-test.md) first. It defines scores and orientation.
+**Prerequisites:** choose a score for the outcome you care about. If you plan to use `Dsos`, first define which direction means harm; see [Benign vs harmful shift](benign-vs-harmful-shift.md).
 
 A shift alarm invites the next question. The monitoring question is narrower. It asks whether an outcome-tied score moves toward harm, or whether a new model beats the model you use now. One test never answers both at once. Follow the chart below to the right null.
 

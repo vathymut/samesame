@@ -1,1 +1,0 @@
-Use out-of-sample or out-of-fold values for each model-derived score and each domain probability. In-sample values invalidate the p-value.

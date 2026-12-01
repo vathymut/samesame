@@ -2,7 +2,7 @@
 
 **Purpose:** explain why shift does not equal harm, and how to select a score for `Dsos`.
 **Read this when:** you receive a shift alarm and need the next question.
-**Prerequisites:** read [Before you test](../tutorials/before-you-test.md) first for orientation, then [Choose a test](test-choice.md) for score choice.
+**Prerequisites:** choose an outcome or model failure you want to monitor. Read [Choose a test](test-choice.md) next to match it to a test.
 
 A detectable difference between `source` and `target` is not automatically harm. No single score sees the whole shift — one score can miss a change another catches.
 
@@ -18,8 +18,7 @@ Large samples turn trivial shifts into small p-values. Equal-distribution tests 
 
 1. Define harm first.
 2. Select a score tied to that harm.
-3. Orient the score before you test.
-4. See [Before you test](../tutorials/before-you-test.md) for the full checklist.
+3. Orient the score so higher values mean more harm. Pass it as-is if they already do; otherwise negate it.
 
 | Score | Labels needed? | Harmful direction | Pass to `Dsos` | When it helps |
 |---|---:|---|---|---|

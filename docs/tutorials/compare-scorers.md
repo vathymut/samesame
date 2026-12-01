@@ -3,7 +3,7 @@
 **Purpose:** test whether a new model beats the model you use now.
 **You need:** one label vector plus two scores per observation.
 **You learn:** run `DeLong` for AUROC gap and `Venkatraman` for shape gap.
-**Prerequisites:** read [Before you test](before-you-test.md) first. It defines paired inputs and `seed`.
+**Prerequisites:** none. This tutorial builds two scores for the same labeled observations and compares them as a pair.
 
 You hold the same labels and two models that want the job. Both pairs run on HELOC target data, reusing the split at 63 from Monitor model scores.
 
@@ -30,7 +30,7 @@ Expect 7,683 `source` and 2,188 `target` rows. The 500-tree forests take a few m
 
 ## 2. Produce out-of-sample scores for target
 
-Both models share the same `target` labels. Labels stay fixed during paired tests. Scores come from models that never saw `target` in training.
+Both models share the same `target` labels. Keep each score in the same row order as those labels; paired tests match values by position. Labels stay fixed during the test, and each score comes from a model that never saw `target` in training.
 
 1. Train the full forest on `source` only.
 2. Score `target` with that forest.
@@ -60,7 +60,7 @@ test = ss.DeLong(y_ext, risk_ext, ref_ext)
 win_auc = test(alternative="greater")
 ```
 
-Asymptotic `DeLong` needs no configuration. See [Before you test](before-you-test.md) for holder steps.
+Asymptotic `DeLong` runs directly. Choose `alternative` to state whether you expect the candidate to do better, do worse, or differ in either direction. Permutation tests need `.set_permutation(...)` before you call the holder.
 
 ```python
 test = ss.Venkatraman(y_ext, risk_ext, ref_ext)

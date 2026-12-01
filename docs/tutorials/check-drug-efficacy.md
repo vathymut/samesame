@@ -3,7 +3,7 @@
 **Purpose:** check whether challenger outcomes are worse than reference outcomes.
 **You need:** one number per person in `source` and `target`, plus a harmful direction.
 **You learn:** run `MannWhitneyU` and `Dsos`, orient an outcome, read the results.
-**Prerequisites:** read [Before you test](before-you-test.md) first. It defines orientation and `seed`.
+**Prerequisites:** none. This example uses a lower-is-better outcome to show how to set a harm direction.
 
 A new treatment must show that patients are not worse off. Imagine two groups and one relief scale: did outcomes move toward harm? `Dsos` tests movement into worse outcomes without a preset margin.
 
@@ -33,11 +33,11 @@ relief = np.array([float(s) for s in datalines])
 armanaleg, bowl = relief[:28], relief[28:]  # source: standard, target: challenger
 ```
 
-Higher relief is better. Lower scores mark more harm. Negate the scores before you call `Dsos`.
+Higher relief is better, so lower scores mean more harm. Negate the scores before you call `Dsos`; the test expects higher values to mark harm.
 
 ## 2. Run the tests
 
-Follow the four holder steps in [Before you test](before-you-test.md).
+The shift screen and harm test ask different questions. Run both on the same groups: `MannWhitneyU` checks the full score range, while `Dsos` tests movement toward the harmful low-relief tail.
 
 ```python
 import numpy as np

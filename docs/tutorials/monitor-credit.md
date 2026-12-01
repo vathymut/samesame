@@ -3,7 +3,7 @@
 **Purpose:** monitor a deployed model against a reference sample across risk, confidence, and error scores.
 **You need:** features and labels for `source` and `target`, or the demo dataset.
 **You learn:** select scores for separate questions, and separate shift from harm.
-**Prerequisites:** read [Before you test](before-you-test.md) first. It defines orientation, out-of-sample scoring, and `seed`.
+**Prerequisites:** none. This tutorial loads a demo dataset and shows how to keep each model score out of sample.
 
 Picture a lender whose model learned on low-risk applicants. A new channel brings riskier applicants. Predicted risk rises — but is the pool riskier, the model less accurate on it, or both? Separate those questions so one alarm does not mislead you. See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) for the split.
 
@@ -45,7 +45,7 @@ Both stay out of sample. `source_risk` uses out-of-bag predictions. `target_risk
 
 ## 3. Test scores
 
-Each score answers a separate question. They are not interchangeable: each arrives at a different time. Follow the four holder steps in [Before you test](before-you-test.md).
+Each score answers a separate question, so test each one on its own. The scoring steps above keep predictions out of sample. In each tab, use the score's meaning to decide its harmful direction before building the holder.
 
 === "Predicted risk (no labels)"
 

@@ -25,7 +25,7 @@ print(harm.pvalue, harm.statistic)
 
 Expected output: p-value `0.028`. Higher scores mark more harm in this example.
 
-Orient the score before you test. See [Before you test](../tutorials/before-you-test.md).
+Orient the score before you test: higher values must mean more harm. See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) for score examples.
 
 ## Null and statistic
 

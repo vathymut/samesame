@@ -61,6 +61,5 @@ One split never proves safety. Match the score to the harm you fear.
 
 - Read [Benign vs harmful shift](benign-vs-harmful-shift.md).
 - Run [Monitor model scores](../tutorials/monitor-credit.md).
-- Read [Before you test](../tutorials/before-you-test.md).
 
 --8<-- "snippets/abbreviations.txt"

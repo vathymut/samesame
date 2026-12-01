@@ -2,7 +2,6 @@
 
 **Task:** record a reproducible result for review.
 **You need:** a `TestResult` from a holder call.
-**Prerequisites:** read [Before you test](../tutorials/before-you-test.md) first. It defines orientation and inputs.
 
 Write down enough detail so a reviewer can rerun your test and reach the same p-value. Think of this as a handoff to a tired colleague.
 
@@ -18,11 +17,14 @@ source = np.array([0.10, 0.22, 0.28, 0.35])
 target = np.array([0.30, 0.42, 0.55, 0.61])
 
 test = ss.MannWhitneyU(source, target)
-test = test.set_permutation(seed=np.random.default_rng(12345))
+test = test.set_permutation(
+    seed=np.random.default_rng(12345),
+    n_permutations=9999,
+)
 shift = test()
 ```
 
-Configuration returns a new holder. It keeps the old holder unchanged.
+Configuration returns a new holder. It keeps the old holder unchanged. Fix both the seed and number of permutations so another reader can repeat the run.
 
 ## 2. Report the required fields
 

@@ -2,17 +2,17 @@
 
 **Task:** avoid the three mistakes that invalidate a result.
 **You need:** a chosen test plus an oriented score.
-**Prerequisites:** read [Before you test](../tutorials/before-you-test.md) first.
+**Prerequisites:** choose a test and a score tied to the outcome you care about.
 
 Check these three points before you run a test. Each fix takes one minute, saves a rerun, and protects the result.
 
 ## 1. Orient the score for `Dsos`
 
-Name the harmful direction before you test. Harm must point one way. See the orientation table in [Before you test](../tutorials/before-you-test.md).
+Name the harmful direction before you test. `Dsos` needs one direction: higher scores must mean more harm. See the score examples in [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md).
 
 ## 2. Keep inputs out of sample
 
-Derive each model score and each domain probability out of sample or out of fold. In-sample scores flatter the result. See [Before you test](../tutorials/before-you-test.md).
+Derive model scores from held-out, out-of-bag, or cross-fitted predictions. For weighting, estimate domain probabilities out of fold. See [Monitor model scores](../tutorials/monitor-credit.md) and [Common-support weighting](../explanation/common-support-weighting.md) for these steps in context.
 
 ## 3. Gate each weighted result on ESS
 

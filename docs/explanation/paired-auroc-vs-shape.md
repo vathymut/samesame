@@ -2,7 +2,7 @@
 
 **Purpose:** explain why AUROC gap and shape gap need separate tests.
 **Read this when:** you compare two models on shared labels.
-**Prerequisites:** read [Before you test](../tutorials/before-you-test.md) first. It defines paired inputs and `seed`.
+**Prerequisites:** both models must score the same labeled observations. [Compare models](../tutorials/compare-scorers.md) walks through that setup.
 
 A higher AUROC means better ranking on average. The same AUROC does not mean the same curve. One model can win low while the other wins high, so averages tie while shapes differ. Test the gap you would act on.
 

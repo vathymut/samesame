@@ -58,7 +58,7 @@ Calibrate estimates under the target prior `n_t / (n_s + n_t)` from the array si
 ## Contracts and pitfalls
 
 - **Start unweighted.** Add weights for a defined overlap question. Do not weight by default.
-- **Keep domain probabilities out of sample or out of fold.** See [Before you test](../tutorials/before-you-test.md).
+- **Keep domain probabilities out of sample or out of fold.** See [Common-support weighting](../explanation/common-support-weighting.md) for the estimation steps.
 - **Separate roles.** Weights derive from domain probabilities. The tested score remains separate.
 - **Gate on ESS.** Check `.ess` from the weighted test. Interpret each weighted p-value beside ESS. Report `ESS/n` with each weighted p-value.
 - **Respect limits.** Weights do not create overlap absent from the data.

@@ -63,7 +63,9 @@ Permutation calls use `scipy.stats.permutation_test` with the plus-one rule `(co
 
 ## Contracts and pitfalls
 
-- **Orientation and out-of-sample inputs:** see [Before you test](../tutorials/before-you-test.md).
+- **`Dsos` orientation:** higher scores must mean more harm. See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md).
+- **Out-of-sample model scores:** see [Monitor model scores](../tutorials/monitor-credit.md) and [Compare models](../tutorials/compare-scorers.md).
+- **Out-of-fold domain probabilities:** see [Common-support weighting](../explanation/common-support-weighting.md).
 - **Reproducibility:** see [Report a result](../how-to/report-a-result.md) for the report fields.
 - **Weighting:** start unweighted. See [API Weighting](weighting.md) for the overlap question.
 

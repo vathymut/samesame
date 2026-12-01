@@ -1,6 +1,6 @@
-| Test | Inputs | Question | Run |
-|---|---|---|---|
-| `MannWhitneyU` | `source`, `target` | Is target-over-source AUROC different from 0.5? | `()`; set resampling with `.set_permutation(...)` |
-| `Dsos` | `source`, `target` | Did `target` move into the harmful high-score tail? | `()`; set resampling with `.set_permutation(...)` |
-| `DeLong` | `y_true`, `candidate`, `reference` | Is candidate AUROC different from reference AUROC? | `(alternative)`; asymptotic needs no setup; permutation uses `.set_permutation(...)` |
-| `Venkatraman` | `y_true`, `candidate`, `reference` | Do the paired ROC curves differ in shape? | `()`; set resampling with `.set_permutation(...)` |
+| Test | Use it to ask |
+|---|---|
+| `MannWhitneyU` | Do values in the group under review tend to be higher or lower than in the reference group? |
+| `Dsos` | Is a measure linked to harm moving in the harmful direction in the group under review? |
+| `DeLong` | On the same cases, does the new model distinguish outcomes better or worse than the one in use? |
+| `Venkatraman` | As you make the models more or less cautious about flagging a case, do their trade-offs between missed cases and false alarms differ? |
