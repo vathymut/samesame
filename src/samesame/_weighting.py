@@ -50,11 +50,37 @@ def _normalized_weights(name: str, values: NDArray) -> NDArray[np.float64]:
 
 
 @dataclass(frozen=True, slots=True, eq=False)
-class Weights:
+class Overlap:
     """Mean-normalized overlap weights for each group.
 
     Construction validates both arrays and normalizes each to mean one.
     The class is intentionally unhashable because it holds arrays.
+
+    Use ``Overlap.from_probs`` to build weights from calibrated
+    group-membership probabilities, then pass the result to a two-sample
+    holder with ``overlap_weights=``. Check ``ess`` before you interpret a
+    weighted p-value.
+
+    References
+    ----------
+    Li, F., Morgan, K. L., and Zaslavsky, A. M. (2018). Balancing
+    covariates via propensity score weighting. *Journal of the American
+    Statistical Association*, 113(521), 390–400.
+
+    Rosenbaum, P. R., and Rubin, D. B. (1983). The central role of the
+    propensity score in observational studies for causal effects.
+    *Biometrika*, 70(1), 41–55.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import samesame as ss
+    >>> weights = ss.Overlap.from_probs(
+    ...     np.array([0.5, 0.6, 0.7, 0.8]),
+    ...     np.array([0.2, 0.3, 0.4, 0.5]),
+    ... )
+    >>> tuple(round(value, 2) for value in weights.ess)
+    (3.63, 3.63)
     """
 
     candidate: NDArray[np.float64]
@@ -74,7 +100,7 @@ class Weights:
         )
 
     def __eq__(self, other: object) -> bool:
-        if not isinstance(other, Weights):
+        if not isinstance(other, Overlap):
             return NotImplemented
         return np.array_equal(self.candidate, other.candidate) and np.array_equal(
             self.reference, other.reference
@@ -84,12 +110,12 @@ class Weights:
 
     def __repr__(self) -> str:
         return (
-            f"Weights(candidate=array(shape={self.candidate.shape}), "
+            f"Overlap(candidate=array(shape={self.candidate.shape}), "
             f"reference=array(shape={self.reference.shape}))"
         )
 
     @classmethod
-    def from_probabilities(
+    def from_probs(
         cls,
         p_candidate: NDArray[np.float64],
         p_reference: NDArray[np.float64],
@@ -111,18 +137,29 @@ class Weights:
             Values within ``eps`` of a bound are clipped with a warning.
         shrinkage :
             Blend toward equal weights in ``[0, 1]``. ``0.5`` gives
-            symmetric overlap weights. ``0.0`` applies full overlap
-            weights. ``1.0`` gives equal weights.
+            symmetric overlap weights. ``0.0`` applies the full density
+            ratio. ``1.0`` gives equal weights.
         eps :
             Clip bound in ``(0, 0.5)``. Values in ``[0, 1]`` within ``eps``
             of 0 or 1 move to ``[eps, 1 - eps]``.
 
         Returns
         -------
-        Weights
+        Overlap
             Mean-normalized weights with ``candidate`` and ``reference``
-            arrays. Pass them to the ``weights`` constructor argument
-            and check ``weights.ess`` before testing.
+            arrays. Pass them to the ``overlap_weights`` constructor
+            argument and check ``weights.ess`` before testing.
+
+        Notes
+        -----
+        The weights are proportional to the overlap weights of Li,
+        Morgan, and Zaslavsky (2018) when ``shrinkage=0.5``.
+        ``shrinkage=0`` uses the full density ratio, and ``shrinkage=1``
+        returns equal weights.
+
+        The probabilities must be out-of-fold and calibrated. The test
+        keeps the estimated weights fixed, so the p-value does not account
+        for uncertainty in the weights.
         """
         if not 0.0 <= shrinkage <= 1.0:
             raise ValueError(f"shrinkage must be in [0, 1], got {shrinkage}")
@@ -136,7 +173,12 @@ class Weights:
 
     @property
     def ess(self) -> tuple[float, float]:
-        """Return Kish effective sizes as ``(candidate, reference)``."""
+        """Return Kish effective sizes as ``(candidate, reference)``.
+
+        The effective size is ``(sum w) ** 2 / sum(w ** 2)``. It
+        summarizes weight concentration as an equivalent equally weighted
+        sample size. It is not a count of retained observations.
+        """
         return (
             float(self.candidate.sum() ** 2 / (self.candidate @ self.candidate)),
             float(self.reference.sum() ** 2 / (self.reference @ self.reference)),

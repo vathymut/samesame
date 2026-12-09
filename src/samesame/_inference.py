@@ -95,6 +95,28 @@ class _Holder:
         batch :
             Number of resamples to process in each batch. ``None``
             processes all resamples at once.
+
+        Returns
+        -------
+        TestResult
+            Frozen result with the p-value, the observed statistic, the
+            test name, and the alternative.
+
+        Notes
+        -----
+        The test sets the permutation null. Two-sample tests permute group
+        labels across the pooled scores. Paired tests swap candidate and
+        reference predictions within each case. The observed configuration
+        contributes to the tail count, so the p-value is never zero.
+
+        Examples
+        --------
+        >>> import numpy as np
+        >>> import samesame as ss
+        >>> test = ss.MannWhitneyU(np.array([0.4, 0.5]), np.array([0.1, 0.2]))
+        >>> result = test.permutation(seed=42, n_permutations=64)
+        >>> result.test_name
+        'Mann-Whitney U (permutation)'
         """
         return self._run(
             self._alternative,

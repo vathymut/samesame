@@ -1,6 +1,6 @@
 # Research notes
 
-These notes support [Terminology](../docs/reference/terminology.md). They were compiled on 2026-12-03 from primary documentation and source code. Each file quotes the source wording and gives URLs.
+These notes support the shared terms in [API: Testing](../docs/reference/testing.md#terms) and the per-test reference pages. They were compiled on 2026-12-03 from primary documentation and source code. Each file quotes the source wording and gives URLs.
 
 The API later renamed the two-sample arguments from `source`/`target` to `reference`/`candidate`. Some notes quote the earlier project docs; the source-package quotes are unchanged.
 

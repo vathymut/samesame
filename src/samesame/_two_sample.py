@@ -12,7 +12,7 @@ from scipy.integrate import trapezoid
 from ._inference import _Holder
 from ._types import Alternative, VectorStat
 from ._validation import check_same_length
-from ._weighting import Weights
+from ._weighting import Overlap
 
 
 def _grouped_masses(
@@ -55,7 +55,7 @@ type _NullFactory = Callable[
 class _TwoSample(_Holder):
     """Store scores and optional weights for a two-sample test."""
 
-    __slots__ = ("_weights",)
+    __slots__ = ("_overlap_weights",)
 
     _test_name: ClassVar[str]
     _descending: ClassVar[bool]
@@ -67,30 +67,37 @@ class _TwoSample(_Holder):
         candidate: NDArray[np.float64],
         reference: NDArray[np.float64],
         *,
-        weights: Weights | None = None,
+        overlap_weights: Overlap | None = None,
     ) -> None:
         super().__init__(candidate, reference)
-        if weights is None:
-            self._weights = None
+        if overlap_weights is None:
+            self._overlap_weights = None
             return
-        if not isinstance(weights, Weights):
+        if not isinstance(overlap_weights, Overlap):
             raise TypeError(
-                f"weights must be Weights or None, got {type(weights).__name__}"
+                "overlap_weights must be Overlap or None, "
+                f"got {type(overlap_weights).__name__}"
             )
         check_same_length(
-            "candidate", self._candidate, "weights.candidate", weights.candidate
+            "candidate",
+            self._candidate,
+            "overlap_weights.candidate",
+            overlap_weights.candidate,
         )
         check_same_length(
-            "reference", self._reference, "weights.reference", weights.reference
+            "reference",
+            self._reference,
+            "overlap_weights.reference",
+            overlap_weights.reference,
         )
-        self._weights = weights
+        self._overlap_weights = overlap_weights
 
     def __repr__(self) -> str:
         name = type(self).__name__
         return (
             f"{name}(n_candidate={self._candidate.size}, "
             f"n_reference={self._reference.size}, "
-            f"weighted={self._weights is not None})"
+            f"weighted={self._overlap_weights is not None})"
         )
 
     def _prepare(self) -> tuple[tuple[NDArray, ...], VectorStat]:
@@ -101,8 +108,10 @@ class _TwoSample(_Holder):
         labels = np.repeat([0, 1], [self._reference.size, self._candidate.size])
         weight = (
             None
-            if self._weights is None
-            else np.concatenate((self._weights.reference, self._weights.candidate))
+            if self._overlap_weights is None
+            else np.concatenate(
+                (self._overlap_weights.reference, self._overlap_weights.candidate)
+            )
         )
         order = np.argsort(
             -scores if self._descending else scores,
@@ -158,12 +167,13 @@ def _dsos_null(
 class MannWhitneyU(_TwoSample):
     """Test for rank separation between two groups.
 
-    Its statistic is the probabilistic index: the probability that a
+    The statistic is the probabilistic index: the probability that a
     ``candidate`` value exceeds a ``reference`` value, with ties counting
-    as half. The two-sided test compares this statistic with the
-    distribution from permuting group labels. The statistic describes rank
-    separation; it does not test every possible distributional difference
-    or say whether anyone is worse off.
+    as half. It is also the empirical AUROC when ``candidate`` is labeled
+    ``1``. The two-sided test compares this statistic with the distribution
+    from permuting group labels. The statistic describes rank separation;
+    it does not test every possible distributional difference or say
+    whether anyone is worse off.
 
     The test is also called the Wilcoxon rank-sum test or the
     Mann-Whitney-Wilcoxon test. The probabilistic index is also called
@@ -175,29 +185,28 @@ class MannWhitneyU(_TwoSample):
         Scores under review with shape ``(n_candidate,)``.
     reference :
         Baseline scores with shape ``(n_reference,)``.
-    weights :
+    overlap_weights :
         Mean-normalized overlap weights, or ``None`` when unweighted.
-        Use ``Weights.from_probabilities`` to build weights and check
+        Use ``Overlap.from_probs`` to build weights and check
         ``weights.ess`` before testing.
 
     Notes
     -----
+    Read the observed AUROC from ``.statistic`` before you resample.
+
     Run with ``.permutation()``, for example ``test.permutation(seed=42)``.
-    It uses permutation inference.
-    The only supported alternative is ``"two-sided"``. The package does
-    not implement asymptotic inference; use
-    ``scipy.stats.mannwhitneyu(..., method="asymptotic")`` for that null.
+    It uses permutation inference only. The only supported alternative is
+    ``"two-sided"``. The package does not implement asymptotic inference;
+    use ``scipy.stats.mannwhitneyu(..., method="asymptotic")`` for that null.
 
-    The test labels ``candidate`` as ``1`` and ``reference`` as ``0``.
-    Its statistic is empirical AUROC, equivalent to the Mann-Whitney rank
-    statistic scaled to ``[0, 1]``. The permutation null assumes group
-    labels are exchangeable across the pooled scores, with group sizes
-    fixed. Scores and supplied weights remain fixed during permutations.
-    The p-value tests this label-exchangeability null; it does not test
-    only whether the probabilistic index equals ``0.5`` when the group
-    distributions otherwise differ.
+    The permutation null assumes group labels are exchangeable across the
+    pooled scores, with group sizes fixed. This is stronger than a null
+    that only says the probabilistic index equals ``0.5``. Scores and
+    supplied weights remain fixed during permutations. A p-value from this
+    test does not apply to the weaker probability null when the group
+    distributions differ.
 
-    Weighting uses overlap weights. Pass ``weights`` to the constructor.
+    Weighting uses overlap weights. Pass ``overlap_weights`` to the constructor.
     Check ``weights.ess`` before interpreting a weighted p-value.
 
     See Also
@@ -205,14 +214,24 @@ class MannWhitneyU(_TwoSample):
     Dsos : One-sided tail-weighted test in a defined harm direction.
     DeLong : Paired comparison of two models' AUROCs.
 
+    References
+    ----------
+    Mann, H. B., and Whitney, D. R. (1947). On a test of whether one of
+    two random variables is stochastically larger than the other.
+    *Annals of Mathematical Statistics*, 18(1), 50–60.
+
     Examples
     --------
     >>> import numpy as np
     >>> import samesame as ss
     >>> test = ss.MannWhitneyU(np.array([0.4, 0.5]), np.array([0.1, 0.2]))
+    >>> round(test.statistic, 3)
+    1.0
     >>> result = test.permutation(seed=np.random.default_rng(12345))
     >>> result.test_name
     'Mann-Whitney U (permutation)'
+    >>> result.alternative
+    'two-sided'
     """
 
     __slots__ = ()
@@ -241,28 +260,35 @@ class Dsos(_TwoSample):
         Scores under review with shape ``(n_candidate,)``.
     reference :
         Baseline scores with shape ``(n_reference,)``.
-    weights :
+    overlap_weights :
         Mean-normalized overlap weights, or ``None`` when unweighted.
-        Use ``Weights.from_probabilities`` to build weights and check
+        Use ``Overlap.from_probs`` to build weights and check
         ``weights.ess`` before testing.
 
     Notes
     -----
+    Read the observed tail-weighted AUC from ``.statistic`` before you
+    resample.
+
     Run permutation inference with ``.permutation()``, for example
     ``test.permutation(seed=42)``. The only supported alternative is
     ``"greater"``.
 
     The statistic integrates ``TPR * (1 - FPR)^2`` over the empirical
-    ROC curve. It labels ``candidate`` as ``1`` and ``reference`` as
-    ``0``. It gives more weight to separation at high scores. The D-SOS
-    paper calls its related statistic the weighted AUC (WAUC).
+    ROC curve. It is between ``0`` and ``1`` and is not AUROC. It labels
+    ``candidate`` as ``1`` and ``reference`` as ``0``. It gives more
+    weight to separation at high scores. The D-SOS paper calls its related
+    statistic the weighted AUC (WAUC).
 
     The permutation distribution permutes labels while keeping scores and
     weights fixed. Its null assumes group labels are exchangeable across
     the pooled scores, with group sizes fixed. A small p-value is evidence
     against that null, not proof of real-world harm.
 
-    Weighting uses overlap weights. Pass ``weights`` to the constructor.
+    The p-value is valid only when the scores reflect out-of-sample
+    behaviour. In-sample scores are overfitted.
+
+    Weighting uses overlap weights. Pass ``overlap_weights`` to the constructor.
     Check ``weights.ess`` before interpreting a weighted p-value.
 
     See Also
@@ -270,14 +296,24 @@ class Dsos(_TwoSample):
     MannWhitneyU : Two-sided permutation test of rank separation.
     DeLong : Paired comparison of two models' AUROCs.
 
+    References
+    ----------
+    Kamulete, V. M. (2022). Test for non-negligible adverse shifts.
+    *Proceedings of the 38th Conference on Uncertainty in Artificial
+    Intelligence*, PMLR 180, 959–968.
+
     Examples
     --------
     >>> import numpy as np
     >>> import samesame as ss
     >>> test = ss.Dsos(np.array([0.4, 0.5]), np.array([0.1, 0.2]))
+    >>> round(test.statistic, 3)
+    0.375
     >>> result = test.permutation(seed=np.random.default_rng(12345))
     >>> result.test_name
     'D-SOS (permutation)'
+    >>> result.alternative
+    'greater'
     """
 
     __slots__ = ()

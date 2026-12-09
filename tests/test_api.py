@@ -31,7 +31,7 @@ def test_public_api() -> None:
         "MannWhitneyU",
         "TestResult",
         "Venkatraman",
-        "Weights",
+        "Overlap",
     }
     # Paired holders use labels, candidate, reference.
     assert list(inspect.signature(ss.DeLong).parameters) == [
@@ -47,20 +47,18 @@ def test_public_api() -> None:
     assert list(inspect.signature(ss.MannWhitneyU).parameters) == [
         "candidate",
         "reference",
-        "weights",
+        "overlap_weights",
     ]
     assert list(inspect.signature(ss.Dsos).parameters) == [
         "candidate",
         "reference",
-        "weights",
+        "overlap_weights",
     ]
-    # Weights is keyword-only; from_probabilities options are keyword-only.
+    # overlap_weights is keyword-only; from_probs options are keyword-only.
     sig = inspect.signature(ss.MannWhitneyU)
-    assert sig.parameters["weights"].kind is inspect.Parameter.KEYWORD_ONLY
-    assert isinstance(
-        inspect.getattr_static(ss.Weights, "from_probabilities"), classmethod
-    )
-    sig = inspect.signature(ss.Weights.from_probabilities)
+    assert sig.parameters["overlap_weights"].kind is inspect.Parameter.KEYWORD_ONLY
+    assert isinstance(inspect.getattr_static(ss.Overlap, "from_probs"), classmethod)
+    sig = inspect.signature(ss.Overlap.from_probs)
     assert list(sig.parameters) == [
         "p_candidate",
         "p_reference",
@@ -102,12 +100,12 @@ def test_holder_public_surface(cls: type, expected: set[str]) -> None:
     assert _public_surface(cls) == expected
 
 
-def test_weights_public_surface() -> None:
+def test_overlap_public_surface() -> None:
     expected_fields = ("candidate", "reference")
-    assert [field.name for field in fields(ss.Weights)] == list(expected_fields)
-    assert _public_surface(ss.Weights) - set(expected_fields) == {
+    assert [field.name for field in fields(ss.Overlap)] == list(expected_fields)
+    assert _public_surface(ss.Overlap) - set(expected_fields) == {
         "ess",
-        "from_probabilities",
+        "from_probs",
     }
 
 
@@ -121,7 +119,7 @@ def test_holder_instance_behavior() -> None:
     harm_holder = ss.Dsos(tiny_cand, tiny_ref)
     assert "MannWhitneyU" not in repr(harm_holder)
     weighted = ss.MannWhitneyU(
-        tiny_cand, tiny_ref, weights=ss.Weights(np.ones(2), np.ones(2))
+        tiny_cand, tiny_ref, overlap_weights=ss.Overlap(np.ones(2), np.ones(2))
     )
     assert "weighted=True" in repr(weighted)
     for paired in (

@@ -39,7 +39,9 @@ shift = test.permutation(
 print(f"{shift.pvalue:.3f} {shift.statistic:.4f}")
 ```
 
-Expected output: `0.056 0.9375`. The candidate scores tend to rank higher than the reference scores. This is a score difference, not a result about whether outcomes got worse.
+Expected output: `0.056 0.9375`. The candidate scores tend to rank higher than the reference scores, a cue to check whether that ranking maps to worse outcomes.
+
+`shift.statistic` is the observed AUROC. Use `test.statistic` to read it before you resample.
 
 ## 4. Check a direction linked to harm
 
@@ -54,7 +56,9 @@ harm = test.permutation(
 print(f"{harm.pvalue:.3f}")
 ```
 
-Expected output: `0.028`. This check focuses on the high-risk end of the scores, not the average. A small p-value is evidence against the label-exchangeability null, not proof that outcomes got worse.
+Expected output: `0.028`. This check focuses on the high-risk end of the scores, not the average. A small p-value is evidence against the label-exchangeability null, and a cue to check whether the shifted scores map to worse outcomes.
+
+Both checks use the same `candidate` and `reference` scores. Only the question changed: one asks about rank separation, and the other asks about the harmful tail.
 
 For real model scores, use predictions from cases the model did not train on. See [API: Testing](../reference/testing.md) for the example environment and reproducibility settings.
 

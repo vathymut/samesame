@@ -1,4 +1,20 @@
-"""Runnable standalone script for the scorer comparison tutorial."""
+"""Runnable standalone script for the scorer comparison tutorial.
+
+Run from the repository root with
+``uv run docs/code/credit/compare_scorers_heloc.py``. The inline metadata
+declares the script's dependencies.
+"""
+
+# /// script
+# requires-python = ">=3.12"
+# dependencies = [
+#     "liac-arff",
+#     "numpy",
+#     "scikit-learn>=1.4",
+#     "scipy",
+#     "samesame>=0.6.0",
+# ]
+# ///
 
 # ruff: noqa: I001
 
@@ -10,11 +26,14 @@ from sklearn.datasets import fetch_openml
 
 fico = fetch_openml(data_id=45554, as_frame=False, parser="liac-arff")
 X, y = fico.data, (fico.target == "Bad").astype(int)
-col_split = fico.feature_names.index("ExternalRiskEstimate")
-mask_high = X[:, col_split] > 63
 
-X_reference, y_reference = X[mask_high], y[mask_high]
-X_candidate, y_candidate = X[~mask_high], y[~mask_high]
+# Credit bureau risk score: higher values mean lower risk.
+bureau_col = fico.feature_names.index("ExternalRiskEstimate")
+bureau = X[:, bureau_col].astype(float)
+above_63 = bureau > 63
+
+X_reference, y_reference = X[above_63], y[above_63]
+X_candidate, y_candidate = X[~above_63], y[~above_63]
 # --8<-- [end:heloc-split]
 
 # --8<-- [start:heloc-risk-model]
@@ -32,26 +51,28 @@ reference_risk = rf_bad.oob_decision_function_[:, 1].ravel()
 candidate_risk = rf_bad.predict_proba(X_candidate)[:, 1].ravel()
 # --8<-- [end:heloc-risk-model]
 
-# --8<-- [start:heloc-feature-baseline]
-ext_candidate = X_candidate[:, col_split].astype(float)
-keep = ~np.isnan(ext_candidate)
-y_ext = y_candidate[keep]
-risk_ext = candidate_risk[keep]
-ref_ext = -ext_candidate[keep]
-# --8<-- [end:heloc-feature-baseline]
+# --8<-- [start:heloc-bureau-score]
+# The bureau score is the benchmark. Negate it so higher values mean higher risk.
+known = ~np.isnan(X_candidate[:, bureau_col])
+y_benchmark = y_candidate[known]
+model_risk = candidate_risk[known]
+bureau_risk = -X_candidate[known, bureau_col].astype(float)
+# --8<-- [end:heloc-bureau-score]
 
-# --8<-- [start:heloc-paired-test]
+# --8<-- [start:heloc-delong]
 from sklearn.metrics import roc_auc_score
 
-test = ss.DeLong(y_ext, risk_ext, ref_ext)
+test = ss.DeLong(y_benchmark, model_risk, bureau_risk)
 win_auc = test.asymptotic(alternative="greater")
-print(f"Full vs feature baseline DeLong: p-value {win_auc.pvalue:.4f}")
+print(f"DeLong, model vs bureau score: p-value {win_auc.pvalue:.4f}")
 print(
-    f"AUROC pair: candidate={roc_auc_score(y_ext, risk_ext)} "
-    f"reference={roc_auc_score(y_ext, ref_ext)}"
+    f"AUROC: model={roc_auc_score(y_benchmark, model_risk):.2f}, "
+    f"bureau score={roc_auc_score(y_benchmark, bureau_risk):.2f}"
 )
+# --8<-- [end:heloc-delong]
 
-test = ss.Venkatraman(y_ext, risk_ext, ref_ext)
+# --8<-- [start:heloc-venkatraman]
+test = ss.Venkatraman(y_benchmark, model_risk, bureau_risk)
 win_shape = test.permutation(seed=np.random.default_rng(12345), n_permutations=9999)
-print(f"Full vs feature baseline Venkatraman: p-value {win_shape.pvalue:.4f}")
-# --8<-- [end:heloc-paired-test]
+print(f"Venkatraman, model vs bureau score: p-value {win_shape.pvalue:.4f}")
+# --8<-- [end:heloc-venkatraman]

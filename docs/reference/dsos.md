@@ -4,6 +4,8 @@ Use `Dsos` when you have a measure linked to harm and want to check whether the 
 
 D-SOS was proposed as a test for non-negligible adverse shifts. It asks whether the candidate sample is worse off than the reference sample, not whether the two samples are equal. That distinction matters: a test of equal distributions can reject for a harmless change, and a cleaner candidate sample should not raise an alarm.
 
+D-SOS narrows the question to the high-value tail of a score whose direction you chose. The R `dsos` vignette makes the case at length: tests of equal distributions are often too sensitive for machine-learning pipelines and raise false alarms for changes that do not matter.
+
 | | |
 |---|---|
 | Question | Did `candidate` move into the high-value range you defined as harmful? |
@@ -29,7 +31,11 @@ print(f"{harm.pvalue:.3f} {harm.statistic:.4f}")
 
 Expected output: `0.028 0.2949`.
 
+`test.statistic` returns the observed tail-weighted AUC without resampling. Use it when you need the measure but not a p-value.
+
 In this example, higher scores represent more harm. Choose the direction before testing: higher values must mean more harm. If lower values mean worse outcomes, reverse the sign. See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) for examples.
+
+--8<-- "snippets/out-of-sample-warning.txt"
 
 ## Null and statistic
 
@@ -53,11 +59,10 @@ A small p-value does not establish real-world harm or a causal effect. A non-sig
 
 - The empirical curve keeps every distinct threshold, and ties form groups, so no jitter is needed.
 - `.permutation(...)` runs permutation inference.
-- Scores must reflect out-of-sample behaviour. In-sample training scores are overfitted, and mixing them with out-of-sample candidate scores voids the test.
 
 ## Weighting
 
-Use overlap weights for common support. See [API: Weighting](weighting.md) for the formula, `Weights.from_probabilities`, `Weights`, and `weights.ess`. Pass `weights` to the constructor. Start unweighted; add weights for a defined overlap question.
+Use overlap weights for common support. See [API: Weighting](weighting.md) for the formula, `Overlap.from_probs`, `Overlap`, and `weights.ess`. Pass `overlap_weights` to the constructor. Start unweighted; add weights for a defined overlap question.
 
 ## Also known as
 
@@ -68,6 +73,7 @@ Use overlap weights for common support. See [API: Weighting](weighting.md) for t
 ## Other implementations
 
 - R [`dsos`](https://cran.r-project.org/web/packages/dsos/index.html) is the reference implementation. Its `pt_from_os`, `pt_oob`, `pt_refit`, `at_from_os`, and `wauc_from_os` functions cover permutation and asymptotic inference.
+- The R package also provides a sequential Monte Carlo permutation test. This package implements permutation inference only.
 - No Stata, Julia, or other Python implementation was found.
 - The R package uses the terms *reference (training) sample* and *test (new) sample*. This package uses `reference` and `candidate` for the same two roles.
 
@@ -85,5 +91,4 @@ Kamulete, V. M. (2022). *Test for non-negligible adverse shifts* (D-SOS). Procee
 
 - See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) to choose a measure and direction.
 - Use [Monitor model scores](../tutorials/monitor-credit.md) for an example.
-- See [Terminology](terminology.md) for the weighted AUC name and the other terms for the two samples.
 - See [API: Testing](testing.md) for reproducibility settings.

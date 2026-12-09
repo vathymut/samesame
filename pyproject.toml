@@ -1,7 +1,7 @@
 [project]
 name = "samesame"
 version = "0.6.0"
-description = "Flag harmful shift in model scores with AUROC tests."
+description = "Statistical tests for score groups, adverse shift, and paired model comparison."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = ["numpy >= 1.26", "scipy >= 1.15"]
@@ -44,7 +44,12 @@ build-backend = "uv_build"
 
 [dependency-groups]
 test = ["pytest>=7", "pytest-cov", "scikit-learn >= 1.4"]
-docs = ["mkdocs-material", "mkdocstrings-python", "scikit-learn >= 1.4"]
+docs = [
+  "mkdocs-material",
+  "mkdocs-redirects>=1.2.2,<1.2.3",
+  "mkdocstrings-python",
+  "scikit-learn >= 1.4",
+]
 dev = [
   { include-group = "test" },
   { include-group = "docs" },

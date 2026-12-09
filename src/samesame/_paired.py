@@ -166,7 +166,10 @@ class DeLong(_Paired):
     values, the probability of ranking a case with the outcome above one
     without it (ties count as half). The null hypothesis is that the two
     AUROC values are equal, so their difference is zero. The test does not
-    compare the models' full trade-offs across cutoffs.
+    compare the models' full trade-offs across cutoffs; use `Venkatraman`
+    for that.
+
+    The test is also called DeLong's test for two correlated ROC curves.
 
     Parameters
     ----------
@@ -183,6 +186,8 @@ class DeLong(_Paired):
 
     Notes
     -----
+    Read the observed difference from ``.statistic`` before you resample.
+
     Run asymptotic inference with ``.asymptotic()``, for example
     ``test.asymptotic(alternative="greater")``. Run permutation inference
     with ``.permutation()``, for example
@@ -197,16 +202,34 @@ class DeLong(_Paired):
     The two curves are correlated because both scores come from the same
     cases. The variance of their difference is not the sum of their
     variances; the covariance term accounts for how the scores move
-    together. The asymptotic method estimates that covariance from the
-    scores' structural components and midranks.
+    together. For paired scores,
+    ``Var(c - r) = Var(c) + Var(r) - 2 Cov(c, r)``. The asymptotic method
+    estimates that covariance from the scores' structural components and
+    midranks.
 
     The permutation method swaps candidate and reference predictions
     within each case; its null is within-case exchangeability.
+
+    The result reports the AUROC difference, not ``Z`` or a confidence
+    interval.
 
     See Also
     --------
     MannWhitneyU : Two-sample permutation test of rank separation.
     Dsos : One-sided tail-weighted test in a defined harm direction.
+    Venkatraman : Paired comparison of full ROC curves.
+
+    References
+    ----------
+    DeLong, E. R., DeLong, D. M., and Clarke-Pearson, D. L. (1988).
+    Comparing the areas under two or more correlated receiver operating
+    characteristic curves: A nonparametric approach. *Biometrics*,
+    44(3), 837–845.
+
+    Sun, X., and Xu, W. (2014). Fast implementation of DeLong's algorithm
+    for comparing the areas under correlated receiver operating
+    characteristic curves. *IEEE Signal Processing Letters*, 21(11),
+    1389–1393.
 
     Examples
     --------
@@ -248,6 +271,19 @@ class DeLong(_Paired):
             Tested direction. ``"two-sided"`` tests any difference.
             ``"greater"`` tests higher candidate AUROC. ``"less"`` tests
             lower candidate AUROC.
+
+        Returns
+        -------
+        TestResult
+            Frozen result. ``statistic`` is the AUROC difference.
+
+        Notes
+        -----
+        If the variance is zero, the normal approximation is undefined.
+        With the default two-sided alternative, the result reports
+        ``p = 1.0`` when the AUROCs are equal and ``p = 0.0`` when they
+        differ. A one-sided alternative reports ``p = 0.5`` when they are
+        equal. Do not read this as strong evidence.
         """
         direction = check_alternative(alternative)
         diff, z = _delong_diff_and_z(self)
@@ -291,6 +327,17 @@ class DeLong(_Paired):
         batch :
             Number of resamples to process in each batch. ``None``
             processes all resamples at once.
+
+        Returns
+        -------
+        TestResult
+            Frozen result. ``statistic`` is the AUROC difference.
+
+        Notes
+        -----
+        The permutation null swaps candidate and reference predictions
+        within each case. It assumes the two scores are exchangeable
+        within each case.
         """
         return self._run(
             check_alternative(alternative),
@@ -305,8 +352,11 @@ class Venkatraman(_Paired):
 
     Use this test to compare the models' trade-offs across cutoffs on the
     same cases with known outcomes. The null hypothesis is that the two
-    curves are identical at every operating point, or perfectly
-    superposed. It does not say which model is better.
+    curves are identical at every operating point, that is, they are
+    perfectly superposed. It does not say which model is better.
+
+    The test is also called the Venkatraman-Begg test for a paired
+    design.
 
     Parameters
     ----------
@@ -322,10 +372,14 @@ class Venkatraman(_Paired):
 
     Notes
     -----
+    Read the observed curve gap from ``.statistic`` before you resample.
+
     Run with ``.permutation()``, for example ``test.permutation(seed=42)``.
     This test uses permutation inference and swaps candidate and reference
     within each observation. It reports ``alternative="greater"`` because
-    the gap is non-negative and larger gaps count as more extreme.
+    the gap is non-negative and larger gaps count as more extreme. No
+    reference implementation documents an asymptotic mode, so this package
+    does not provide one.
 
     The test compares paired empirical ROC curves, not only their AUROC
     values. Equal AUROC values do not mean identical curves. The statistic
@@ -342,6 +396,12 @@ class Venkatraman(_Paired):
     --------
     DeLong : Paired comparison of AUROC values.
     Dsos : One-sided tail-weighted test in a defined harm direction.
+
+    References
+    ----------
+    Venkatraman, E. S., and Begg, C. B. (1996). A distribution-free
+    procedure for comparing receiver operating characteristic curves from
+    a paired experiment. *Biometrika*, 83(4), 835–848.
 
     Examples
     --------

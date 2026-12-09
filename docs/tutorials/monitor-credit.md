@@ -2,27 +2,19 @@
 
 Imagine a lender's model starts seeing applicants from a new channel. Their predicted risk is higher. That could mean the applicants are riskier, the model's predictions are less accurate, or both. We check predicted risk and prediction error separately so a change in one is not mistaken for a change in the other.
 
-## 1. Load data and create the split
+## 1. Split the applications
 
 --8<-- "snippets/heloc-sample.txt"
-
-The example uses a public credit-risk dataset. It divides applications at a risk-estimate value of 63: higher values form the baseline (`reference`), and lower values form the group under review (`candidate`).
 
 ```python
 --8<-- "code/credit/common_support_heloc.py:heloc-split"
 ```
 
-From the repository root, run the full script to download the data and create the split. Later runs use the cached copy.
-
-```bash
-uv run --with liac-arff python docs/code/credit/common_support_heloc.py
-```
-
-The split gives 7,683 reference applications and 2,188 applications under review.
+Run the full script to create this split: `uv run docs/code/credit/common_support_heloc.py`.
 
 ## 2. Produce out-of-sample risk scores
 
-Fit the model on the reference group. Use out-of-bag predictions for its cases and the fitted model to score the group under review.
+Fit the model on the reference group and score the group under review with it.
 
 ```python
 import numpy as np
@@ -46,7 +38,7 @@ These scores are out of sample: no case is scored by a model trained on that cas
 
 ## 3. Test scores
 
-Test the risk scores and prediction errors as separate questions. `Dsos` checks the high-value tail, not the mean. Decide what would count as worse before running each test.
+Test the risk scores and prediction errors as separate questions. `Dsos` checks the high-value tail, not the mean.
 
 === "Predicted risk (no labels)"
 
@@ -65,7 +57,7 @@ Test the risk scores and prediction errors as separate questions. `Dsos` checks 
     Predicted-risk D-SOS p-value: 0.0001
     ```
 
-    The sample mean predicted risk rises from 44% in the reference group to 73% in the group under review. This is a descriptive score difference, not proof that the model is less accurate.
+    The mean predicted risk rose from 44% to 73%. The next tab checks whether prediction error moved with it.
 
 === "Prediction error / Brier (labels required)"
 
@@ -89,6 +81,6 @@ Test the risk scores and prediction errors as separate questions. `Dsos` checks 
     Brier-error D-SOS p-value: 1.0000
     ```
 
-Compare each p-value with a decision rule chosen before testing. A p-value that does not cross that rule does not establish equal error or unchanged accuracy. See [`Dsos`](../reference/dsos.md) for the statistic and one-sided alternative.
+The two checks can disagree. The predicted-risk check rejects the null of no adverse shift (`p = 0.0001`); the Brier-error check does not (`p = 1.0000`). The result is consistent with the first explanation: the model gives the new applicants higher risk scores, and their high-error tail does not show an adverse shift. It does not separate a riskier applicant pool from a change in how the model scores them, and it does not show that the model is equally accurate. See [`Dsos`](../reference/dsos.md) for the statistic and one-sided alternative.
 
-Next, [compare models](compare-scorers.md) or [weight for common support](../how-to/weight-for-common-support.md) when the groups have different mixes of applicants.
+Next, [compare models](compare-scorers.md) or [weight for common support](weight-for-common-support.md) when the groups have different mixes of applicants.

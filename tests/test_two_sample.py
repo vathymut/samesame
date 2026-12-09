@@ -84,12 +84,12 @@ def test_overlap_weights() -> None:
     # interior weights [0.2, 1.8] / [1.8, 0.2] (down-weight separated pair).
     p_ref = np.array([0.2 / 1.2, 1.8 / 2.8])
     p_cand = np.array([1.0 / 2.8, 1.0 / 1.2])
-    weights = ss.Weights.from_probabilities(p_cand, p_ref, shrinkage=0.0)
+    weights = ss.Overlap.from_probs(p_cand, p_ref, shrinkage=0.0)
     for cls in TWO_SAMPLE_HOLDERS:
-        cls(overlap_cand, overlap_ref, weights=weights)
+        cls(overlap_cand, overlap_ref, overlap_weights=weights)
     candidate_ess, _ = weights.ess
     assert candidate_ess < 2.0
-    assert ss.Dsos(overlap_cand, overlap_ref, weights=weights).permutation(
+    assert ss.Dsos(overlap_cand, overlap_ref, overlap_weights=weights).permutation(
         n_permutations=100
     ).pvalue == pytest.approx(5 / 6)
 
@@ -97,39 +97,39 @@ def test_overlap_weights() -> None:
 def test_uniform_weights_match_unweighted() -> None:
     ref_grid = np.linspace(0.0, 1.0, 30)
     cand_grid = np.linspace(0.15, 1.15, 30)
-    uniform_weights = ss.Weights.from_probabilities(
+    uniform_weights = ss.Overlap.from_probs(
         np.full(30, 0.5), np.full(30, 0.5), shrinkage=1.0
     )
     assert uniform_weights.candidate == pytest.approx(np.ones(30))
     assert uniform_weights.reference == pytest.approx(np.ones(30))
     two = ss.MannWhitneyU(cand_grid, ref_grid)
-    uniform = ss.MannWhitneyU(cand_grid, ref_grid, weights=uniform_weights)
+    uniform = ss.MannWhitneyU(cand_grid, ref_grid, overlap_weights=uniform_weights)
     assert uniform_weights.ess == (30.0, 30.0)
-    skewed_weights = ss.Weights.from_probabilities(
+    skewed_weights = ss.Overlap.from_probs(
         np.linspace(0.05, 0.95, 30), np.linspace(0.05, 0.95, 30)
     )
-    skewed = ss.MannWhitneyU(cand_grid, ref_grid, weights=skewed_weights)
+    skewed = ss.MannWhitneyU(cand_grid, ref_grid, overlap_weights=skewed_weights)
     base_shift = two.permutation(seed=42, n_permutations=64)
     assert base_shift == uniform.permutation(seed=42, n_permutations=64)
     assert base_shift != skewed.permutation(seed=42, n_permutations=64)
 
     harm = ss.Dsos(cand_grid, ref_grid)
     base_harm = harm.permutation(seed=42, n_permutations=64)
-    uniform_harm = ss.Dsos(cand_grid, ref_grid, weights=uniform_weights)
+    uniform_harm = ss.Dsos(cand_grid, ref_grid, overlap_weights=uniform_weights)
     assert base_harm == uniform_harm.permutation(seed=42, n_permutations=64)
-    skewed_harm = ss.Dsos(cand_grid, ref_grid, weights=skewed_weights)
+    skewed_harm = ss.Dsos(cand_grid, ref_grid, overlap_weights=skewed_weights)
     assert base_harm.pvalue < skewed_harm.permutation(seed=42, n_permutations=64).pvalue
 
 
 def test_ess_and_shrinkage() -> None:
     # ESS travels with the weights; shrinkage blends toward uniform.
     p_cand, p_ref = tiny_probabilities()
-    full = ss.Weights.from_probabilities(p_cand, p_ref, shrinkage=0.0)
+    full = ss.Overlap.from_probs(p_cand, p_ref, shrinkage=0.0)
     assert full.ess == pytest.approx((1.8, 1.8))
-    half = ss.Weights.from_probabilities(p_cand, p_ref, shrinkage=0.5)
+    half = ss.Overlap.from_probs(p_cand, p_ref, shrinkage=0.5)
     assert half.ess == pytest.approx((1.8989, 1.8989), abs=1e-4)
     with pytest.warns(UserWarning, match="clipped"):
-        bounded = ss.Weights.from_probabilities(
+        bounded = ss.Overlap.from_probs(
             np.array([0.5, 1.0]), np.array([0.0, 0.5]), shrinkage=0.0
         )
     assert bounded.ess == pytest.approx((1.0, 1.0), abs=1e-4)

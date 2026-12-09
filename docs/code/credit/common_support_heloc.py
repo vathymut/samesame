@@ -1,6 +1,23 @@
-"""Runnable standalone script for the common-support weighting example."""
+"""Runnable standalone script for the common-support weighting example.
 
-# ruff: noqa: I001
+Run from the repository root with
+``uv run docs/code/credit/common_support_heloc.py``. The inline metadata
+declares the script's dependencies.
+"""
+
+# /// script
+# requires-python = ">=3.12"
+# dependencies = [
+#     "liac-arff",
+#     "numpy",
+#     "scikit-learn>=1.4",
+#     "scipy",
+#     "samesame>=0.6.0",
+# ]
+# ///
+
+# Snippet blocks repeat imports so that each block stands alone in the docs.
+# ruff: noqa: F811, I001
 
 import samesame as ss
 
@@ -10,27 +27,25 @@ from sklearn.datasets import fetch_openml
 
 fico = fetch_openml(data_id=45554, as_frame=False, parser="liac-arff")
 X, y = fico.data, (fico.target == "Bad").astype(int)
-col_split = fico.feature_names.index("ExternalRiskEstimate")
-mask_high = X[:, col_split] > 63
 
-X_reference, y_reference = X[mask_high], y[mask_high]
-X_candidate, y_candidate = X[~mask_high], y[~mask_high]
+# Credit bureau risk score: higher values mean lower risk.
+bureau_col = fico.feature_names.index("ExternalRiskEstimate")
+bureau = X[:, bureau_col].astype(float)
+above_63 = bureau > 63
+
+X_reference, y_reference = X[above_63], y[above_63]
+X_candidate, y_candidate = X[~above_63], y[~above_63]
 # --8<-- [end:heloc-split]
 
-# --8<-- [start:heloc-domain]
+# --8<-- [start:heloc-domain-model]
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import cross_val_predict
 
-labels = np.repeat([0, 1], [len(X_reference), len(X_candidate)])
-X_concat = np.vstack([X_reference, X_candidate])
 
-domain_probabilities = {}
-for label, X_domain in [
-    ("all features", X_concat),
-    ("excluding split feature", np.delete(X_concat, col_split, axis=1)),
-]:
-    rf_domain = CalibratedClassifierCV(
+def membership_probability(X_domain, labels):
+    """Estimate P(candidate | profile) out of fold."""
+    classifier = CalibratedClassifierCV(
         estimator=RandomForestClassifier(
             n_estimators=500,
             random_state=12345,
@@ -39,14 +54,24 @@ for label, X_domain in [
         method="sigmoid",
         cv=5,
     )
-    domain_probabilities[label] = cross_val_predict(
-        rf_domain,
+    return cross_val_predict(
+        classifier,
         X_domain,
         labels,
         cv=5,
         method="predict_proba",
     )[:, 1]
-# --8<-- [end:heloc-domain]
+
+
+# --8<-- [end:heloc-domain-model]
+
+# --8<-- [start:heloc-domain-probabilities]
+labels = np.repeat([0, 1], [len(X_reference), len(X_candidate)])
+X_concat = np.vstack([X_reference, X_candidate])
+
+all_features = membership_probability(X_concat, labels)
+without_bureau = membership_probability(np.delete(X_concat, bureau_col, axis=1), labels)
+# --8<-- [end:heloc-domain-probabilities]
 
 # --8<-- [start:heloc-risk-model]
 from sklearn.ensemble import RandomForestClassifier
@@ -64,33 +89,39 @@ candidate_risk = rf_bad.predict_proba(X_candidate)[:, 1].ravel()
 # --8<-- [end:heloc-risk-model]
 
 # --8<-- [start:heloc-weights]
-weight_sets = {}
-for label, domain_prob in domain_probabilities.items():
-    reference_prob = domain_prob[labels == 0]
-    candidate_prob = domain_prob[labels == 1]
-    weights = ss.Weights.from_probabilities(
-        candidate_prob, reference_prob, shrinkage=0.5
-    )
-    weighted = ss.Dsos(candidate_risk, reference_risk, weights=weights)
-    weight_sets[label] = {"Common-support": weighted}
-    print(f"\n{label}")
-    ess_candidate, ess_reference = weights.ess
-    print(
-        f"Common-support: ESS candidate {ess_candidate:.0f}/{len(candidate_prob)}, "
-        f"reference {ess_reference:.0f}/{len(reference_prob)}"
-    )
+weights_all = ss.Overlap.from_probs(
+    all_features[labels == 1], all_features[labels == 0], shrinkage=0.5
+)
+weights_no_bureau = ss.Overlap.from_probs(
+    without_bureau[labels == 1], without_bureau[labels == 0], shrinkage=0.5
+)
 # --8<-- [end:heloc-weights]
 
-# --8<-- [start:heloc-test]
-test = ss.Dsos(candidate_risk, reference_risk)
-result = test.permutation(seed=np.random.default_rng(12345), n_permutations=9999)
-print(f"Unweighted p-value: {result.pvalue:.4f}")
+# --8<-- [start:heloc-ess]
+for name, weights in [
+    ("All features", weights_all),
+    ("Excluding the bureau score", weights_no_bureau),
+]:
+    ess_candidate, ess_reference = weights.ess
+    print(
+        f"{name}: ESS candidate {ess_candidate:.0f}/{len(X_candidate)}, "
+        f"reference {ess_reference:.0f}/{len(X_reference)}"
+    )
+# --8<-- [end:heloc-ess]
 
-for label, methods in weight_sets.items():
-    print(f"\n{label}")
-    for name, weighted in methods.items():
-        result = weighted.permutation(
-            seed=np.random.default_rng(12345), n_permutations=9999
-        )
-        print(f"{name}: p-value {result.pvalue:.4f}")
+# --8<-- [start:heloc-test]
+unweighted = ss.Dsos(candidate_risk, reference_risk).permutation(
+    seed=np.random.default_rng(12345), n_permutations=9999
+)
+print(f"Unweighted p-value: {unweighted.pvalue:.4f}")
+
+all_weights = ss.Dsos(
+    candidate_risk, reference_risk, overlap_weights=weights_all
+).permutation(seed=np.random.default_rng(12345), n_permutations=9999)
+print(f"All features p-value: {all_weights.pvalue:.4f}")
+
+no_bureau = ss.Dsos(
+    candidate_risk, reference_risk, overlap_weights=weights_no_bureau
+).permutation(seed=np.random.default_rng(12345), n_permutations=9999)
+print(f"Excluding the bureau score p-value: {no_bureau.pvalue:.4f}")
 # --8<-- [end:heloc-test]

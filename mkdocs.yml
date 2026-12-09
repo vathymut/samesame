@@ -2,7 +2,7 @@ site_name: samesame
 repo_url: https://github.com/vathymut/samesame
 repo_name: vathymut/samesame
 site_url: https://vathymut.github.io/samesame/
-site_description: Flag harmful shift in model scores with AUROC tests.
+site_description: Statistical tests for score groups, adverse shift, and paired model comparison.
 site_author: Vathy M. Kamulete
 copyright: Copyright &copy; Vathy M. Kamulete
 
@@ -13,15 +13,15 @@ nav:
     - Compare outcomes: tutorials/check-drug-efficacy.md
     - Monitor model scores: tutorials/monitor-credit.md
     - Compare models: tutorials/compare-scorers.md
-  - How-to guides:
-    - Weight for common support: how-to/weight-for-common-support.md
+    - Weight for common support: tutorials/weight-for-common-support.md
+    - Test with overlap weights: tutorials/test-with-overlap-weights.md
   - Explanation:
     - Choose a test: explanation/test-choice.md
     - Benign vs harmful shift: explanation/benign-vs-harmful-shift.md
+    - Same data, different null: explanation/same-data-different-null.md
     - Paired AUROC versus shape: explanation/paired-auroc-vs-shape.md
   - Reference:
     - "API: Testing": reference/testing.md
-    - "Terminology": reference/terminology.md
     - "MannWhitneyU": reference/mann-whitney-u.md
     - "Dsos": reference/dsos.md
     - "DeLong": reference/delong.md
@@ -29,6 +29,10 @@ nav:
     - "API: Weighting": reference/weighting.md
 plugins:
   - search
+  - redirects:
+      redirect_maps:
+        "reference/terminology.md": "reference/testing.md#terms"
+        "how-to/weight-for-common-support.md": "tutorials/weight-for-common-support.md"
   - autorefs
   - mkdocstrings:
       handlers:

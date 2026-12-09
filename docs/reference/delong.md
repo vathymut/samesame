@@ -35,7 +35,21 @@ Expected output: `0.1425 0.2222`. The positive statistic means the candidate ran
 
 The asymptotic calculation estimates the AUROC difference and its variance from the scores' structural components and midranks, then uses a normal reference distribution for the p-value. The computation follows the Sun and Xu (2014) midrank algorithm. The result reports the AUROC difference, not the standard error or z-score.
 
-If the variance is zero, the normal approximation is undefined. With the default two-sided alternative, the result reports `p = 1.0` when the AUROCs are equal and `p = 0.0` when they differ. A one-sided alternative reports `p = 0.5` when they are equal. Do not read this as strong evidence.
+For paired scores, the variance of the difference is:
+
+$$
+\operatorname{Var}(\hat\theta_c - \hat\theta_r)
+= \operatorname{Var}(\hat\theta_c) + \operatorname{Var}(\hat\theta_r)
+- 2\operatorname{Cov}(\hat\theta_c, \hat\theta_r).
+$$
+
+Here $\hat\theta_c$ and $\hat\theta_r$ are the candidate and reference AUROCs.
+
+The covariance term is large when the two scores rank the cases in a similar way. Treating the AUROCs as independent drops that term, overstates the standard error, and changes the p-value.
+
+The result reports the difference itself. pROC reports `Z` and a confidence interval for the difference. Stata `roccomp` reports a chi-square statistic. For a two-sided comparison, `Z` squared is a one-degree-of-freedom chi-square, so the numbers can agree even when the labels differ.
+
+If the variance is zero, the normal approximation is undefined. With the default two-sided alternative, the result reports `p = 1.0` when the AUROCs are equal and `p = 0.0` when they differ. A one-sided alternative reports `p = 0.5` when they are equal. Do not read this as strong evidence. pROC warns that a p-value of 1 when both AUROCs are 1 is misleading.
 
 ## Choose a calculation method
 
@@ -49,7 +63,7 @@ A higher AUROC does not show that the model is better at your decision threshold
 
 Do not infer a difference from two separate confidence intervals. If another package reports one interval per AUROC, those intervals can overlap while the difference is still clearly on one side of zero. They do not describe how the two scores move together.
 
-The asymptotic result is degenerate when both AUROCs are 1. pROC warns that a p-value of 1 in that case is misleading. This package also does not implement partial AUC or smoothed ROC curves.
+The asymptotic result is degenerate when both AUROCs are 1. This package also does not implement partial AUC or smoothed ROC curves.
 
 ## Edge cases
 
@@ -67,11 +81,13 @@ The DeLong literature says *AUC* or *area under the ROC curve*. This package use
 
 ## Other implementations
 
-- R [`pROC::roc.test(..., method = "delong")`](https://search.r-project.org/CRAN/refmans/pROC/html/roc.test.html) reports `Z` and documents the null as a difference in AUC.
+- R [`pROC::roc.test(..., method = "delong")`](https://search.r-project.org/CRAN/refmans/pROC/html/roc.test.html) reports `Z`, a confidence interval for the difference, and documents the null as a difference in AUC. It compares two curves only.
 - R [`precrec::auc_delong()`](https://evalclass.github.io/precrec/reference/auc_delong.html) and `auc_diff()` provide the covariance matrix and the paired comparison.
-- Stata [`roccomp`](https://www.stata.com/manuals/rroccomp.pdf) tests `H0: area(mod1) = area(mod2)` with the DeLong covariance. It uses wide-form data for paired samples.
+- Stata [`roccomp`](https://www.stata.com/manuals/rroccomp.pdf) tests `H0: area(mod1) = area(mod2)` with the DeLong covariance and reports a chi-square statistic. It can compare more than two areas and uses wide-form data for paired samples.
 - Python [`MLstatkit.Delong_test`](https://pypi.org/project/MLstatkit/) and [`rocauc-comparison`](https://pypi.org/project/rocauc-comparison/) implement the same test with fewer result fields.
 - No documented Julia implementation was found.
+
+This package compares exactly two models and reports the AUROC difference.
 
 ## Reference
 
@@ -89,5 +105,4 @@ Sun, X., and Xu, W. (2014). Fast implementation of DeLong's algorithm for compar
 
 - See [Paired AUROC versus shape](../explanation/paired-auroc-vs-shape.md) to compare `DeLong` with `Venkatraman`.
 - Run [Compare models](../tutorials/compare-scorers.md).
-- See [Terminology](terminology.md) for the correlated-AUC vocabulary in other packages.
 - See [API: Testing](testing.md) for reproducibility settings.

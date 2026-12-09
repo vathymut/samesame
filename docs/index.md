@@ -14,6 +14,8 @@
 
 `samesame` provides statistical tests for comparing score groups, checking a score for adverse shift, and comparing models on the same cases. A score change does not, by itself, show that people are worse off.
 
+Use a test of equal distributions when any change matters. Use these tests when you need a decision: is the `candidate` group worse off, or does one model rank cases better? The narrower question avoids false alarms from harmless change.
+
 ## Install
 
 You need Python 3.12 or later.
@@ -26,7 +28,7 @@ uv add samesame
 
 ## Quick example
 
-`candidate` is the group under review; `reference` is the baseline. This example checks whether predicted-risk scores tend to rank higher in the candidate group. It is a score comparison, not a test of whether outcomes got worse.
+`candidate` is the group under review; `reference` is the baseline. This example checks whether predicted-risk scores tend to rank higher in the candidate group.
 
 ```python
 import numpy as np
@@ -45,30 +47,58 @@ print(shift.pvalue, shift.statistic)
 
 Expected output: `0.056 0.9375`. The candidate scores tend to rank higher in this example.
 
-For versions and reproducibility, see [API: Testing](reference/testing.md#reproducibility).
+For versions and reproducibility, see [API: Testing](https://vathymut.github.io/samesame/reference/testing/#reproducibility).
 
 ## Choose the question
 
 Choose a test by the decision you need to make, not just because an alert fired.
 
---8<-- "snippets/test-choice-table.txt"
+<!-- Inline: this page is also the PyPI README, and PyPI does not expand
+     MkDocs snippets. Keep the table in sync with
+     snippets/test-choice-table.txt. -->
 
-For more guidance, see [Choose a test](explanation/test-choice.md).
+| Test | Use it to ask |
+|---|---|
+| `MannWhitneyU` | Do values in the candidate group tend to rank higher or lower than values in the reference group? |
+| `Dsos` | Did a score move toward the high end you chose as harmful? |
+| `DeLong` | On the same cases, does the candidate rank outcomes better than the reference model? |
+| `Venkatraman` | On the same cases, do the models make different trade-offs between catching cases and false alarms? |
+
+For more guidance, see [Choose a test](https://vathymut.github.io/samesame/explanation/test-choice/).
 
 ## Next steps
 
+<!-- This page is also the PyPI and GitHub README. Use absolute site URLs
+     so the links work off the MkDocs site. -->
+
 | Your task | Start here |
 |---|---|
-| Compare two groups of items | [Compare outcomes](tutorials/check-drug-efficacy.md) |
-| Watch the scores of a model in use | [Monitor model scores](tutorials/monitor-credit.md) |
-| Compare two models on shared labels | [Compare models](tutorials/compare-scorers.md) |
-| Compare groups with partial overlap | [Weight for common support](how-to/weight-for-common-support.md) |
+| Compare two groups of items | [Compare outcomes](https://vathymut.github.io/samesame/tutorials/check-drug-efficacy/) |
+| Watch the scores of a model in use | [Monitor model scores](https://vathymut.github.io/samesame/tutorials/monitor-credit/) |
+| Compare two models on shared labels | [Compare models](https://vathymut.github.io/samesame/tutorials/compare-scorers/) |
+| Compare groups with partial overlap | [Weight for common support](https://vathymut.github.io/samesame/tutorials/weight-for-common-support/) |
+| Test groups after weighting | [Test with overlap weights](https://vathymut.github.io/samesame/tutorials/test-with-overlap-weights/) |
+
+## Scope
+
+- The package compares two samples or two models. It does not compare more than two models in one call.
+- `MannWhitneyU`, `Dsos`, and `Venkatraman` use permutation inference. `DeLong` also offers an asymptotic test.
+- The package does not implement partial AUC, smoothed ROC curves, or causal inference. It does not identify the feature that caused a shift.
+
+## How to cite
+
+If you use `samesame` in a report or paper, cite the package and the D-SOS paper:
+
+Kamulete, V. M. (2022). Test for non-negligible adverse shifts. *Proceedings of the 38th Conference on Uncertainty in Artificial Intelligence*, PMLR 180:959–968.
+
+The [citation metadata](https://github.com/vathymut/samesame/blob/main/CITATION.cff) gives the software entry.
 
 ## Further reading
 
 - [Are you OK? Test for harmful (adverse) shift](https://vathymut.org/posts/2023-01-03-are-you-ok) and [In gentle praise of classifier tests](https://vathymut.org/posts/2022-01-22-in-gentle-praise-of-modern-tests) — two posts by the author.
 - [Equivalence and Noninferiority Testing Using SAS/STAT Software](https://support.sas.com/resources/papers/proceedings15/SAS1911-2015.pdf) — the case study behind the treatment example.
 - Related R package: [`dsos`](https://cran.r-project.org/web/packages/dsos/) and its [10-minute crash course](https://cran.r-project.org/web/packages/dsos/vignettes/motivation.html).
-- Paired ROC comparisons: R [`pROC`](https://rdrr.io/cran/pROC/man/roc.test.html) implements the DeLong and Venkatraman tests, and Stata `roccomp` implements DeLong. See [Terminology](reference/terminology.md) for the names used in other software.
+- Rank tests in other packages: SciPy [`mannwhitneyu`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html) and Julia [`HypothesisTests.jl`](https://juliastats.org/HypothesisTests.jl/stable/nonparametric/#Mann-Whitney-U-test).
+- Paired ROC comparisons: R [`pROC`](https://rdrr.io/cran/pROC/man/roc.test.html) implements the DeLong and Venkatraman tests, and Stata `roccomp` implements DeLong. See [API: Testing](https://vathymut.github.io/samesame/reference/testing/#terms) for the shared terms.
 
 > **Why “samesame”?** The name comes from the expression “same, same … but different,” used in parts of the world for things that seem alike but are not identical. Score groups can look similar and still differ.

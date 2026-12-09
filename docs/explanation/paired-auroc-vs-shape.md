@@ -4,14 +4,14 @@ Two models can rank cases equally well overall but make different trade-offs at 
 
 ## 1. What each test compares
 
-`DeLong` compares the models' area under the receiver operating characteristic curve (AUROC), which summarizes how well each score ranks cases with and without the outcome.
+`DeLong` compares the models' area under the receiver operating characteristic curve (AUROC). An AUROC is the probability that a score ranks a case that has the outcome above one that does not, so it summarizes overall ranking.
 
 `Venkatraman` compares the models' receiver operating characteristic (ROC) curves: the trade-offs they make across score cutoffs.
 
 | | `DeLong` | `Venkatraman` |
 |---|---|---|
 | Question | Does one model rank cases better overall? | Do the models make different trade-offs across cutoffs? |
-| Null | The two AUROC values are equal | The two curves are identical at every operating point |
+| Null | The two AUROC values are equal | The two curves are identical at every operating point (perfectly superposed) |
 | `statistic` | `AUROC(candidate) - AUROC(reference)` | Non-negative summed gap between the curves |
 | Direction | Choose `greater`, `less`, or `two-sided` | Always `greater` |
 | Use when | The overall ranking matters to your decision | Different error trade-offs matter to your decision |
@@ -27,14 +27,18 @@ For the permutation versions, outcomes stay fixed while the two predictions are 
 
 For `DeLong`, the two AUROCs are correlated because they are computed on the same cases, so the asymptotic test includes a covariance term. Some DeLong documentation calls the quantity AUC; `samesame` calls it AUROC. Two separate confidence intervals can overlap even when the difference is clearly on one side of zero; do not use that overlap as a test.
 
-For `Venkatraman`, the statistic is a non-negative curve gap, so larger gaps are more extreme. The test does not identify which model has the better curve. [pROC](https://rdrr.io/cran/pROC/man/roc.test.html) now calls it "Compare two ROC curves" and returns no AUC estimate, after readers misread it as an AUC test.
+pROC reports `Z` and a confidence interval for the paired DeLong difference. Stata `roccomp` reports a chi-square statistic. This package reports the difference itself, so compare the sign and size, not the field name.
+
+For `Venkatraman`, the statistic is a non-negative curve gap, so larger gaps are more extreme. The test does not identify which model has the better curve. pROC documents `roc.test` as "Compare two ROC curves" and sets its AUC estimate to `NULL` for this method because an AUC is not relevant. This package labels the direction `greater` because the gap cannot be negative.
+
+Rejection says the curves differ somewhere, not which model is better. Do not use it to order models by AUROC; see [`Venkatraman`](../reference/venkatraman.md#what-this-does-not-establish) for the type III error caution.
 
 `DeLong` offers explicit `.asymptotic()` and `.permutation()` methods; `Venkatraman` uses permutations. See [API: Testing](../reference/testing.md) for exact inputs and results.
 
 ## Next steps
 
 - Run both comparisons in [Compare models](../tutorials/compare-scorers.md).
-- Use [Terminology](../reference/terminology.md) for the paired-ROC vocabulary.
+- See [`DeLong`](../reference/delong.md) and [`Venkatraman`](../reference/venkatraman.md) for the paired-ROC vocabulary.
 
 ## References
 
