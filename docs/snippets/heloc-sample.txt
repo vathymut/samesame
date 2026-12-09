@@ -1,1 +1,7 @@
-The tutorial uses HELOC applications from the FICO Challenge. The source is OpenML 45554. The set holds 9,871 rows. The label marks 90+ days past due. Load with `sklearn.datasets.fetch_openml(data_id=45554, as_frame=False, parser="liac-arff")`. You need `scikit-learn >= 1.4`, `numpy`, `scipy`, and `samesame`. The split uses 63 on `ExternalRiskEstimate`. `source` holds 7,683 applications above 63 with 43.5% bad rate. `target` holds 2,188 applications at or below 63 with 81.9% bad rate. Expect these counts after the split. Models use 500 trees with `random_state=12345` and `min_samples_leaf=10`. Reports use `seed=np.random.default_rng(12345)`.
+The tutorial uses HELOC applications from the FICO Challenge. The data is OpenML dataset 45554, with 9,871 rows. The label marks 90+ days past due. Load it with `sklearn.datasets.fetch_openml(data_id=45554, as_frame=False, parser="liac-arff")`.
+
+The scripts need Python 3.12 or later, `scikit-learn >= 1.4`, `numpy`, `scipy`, and `samesame`. They also use scikit-learn's optional `liac-arff` parser. Each page's run command supplies it with `uv run --with liac-arff`. Run the commands from the repository root; `uv` uses `uv.lock` for project dependencies. The parser is not pinned in that lockfile. Record its installed version when you need to repeat a run exactly.
+
+The first run downloads the dataset. Later runs use the cache. The split uses 63 on `ExternalRiskEstimate`. `reference` holds 7,683 applications above 63 with 43.5% bad rate. `candidate` holds 2,188 applications at or below 63 with 81.9% bad rate. Expect these counts after the split.
+
+Models use 500 trees with `random_state=12345` and `min_samples_leaf=10`. Reports use `seed=np.random.default_rng(12345)` and `n_permutations=9999`.

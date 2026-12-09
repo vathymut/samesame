@@ -1,53 +1,89 @@
 # `Dsos`
 
-`Dsos` tests movement into the high-score tail. Use it when higher scores mean more harm and the tail matters most.
+Use `Dsos` when you have a measure linked to harm and want to check whether the `candidate` group has moved into its high-value range.
+
+D-SOS was proposed as a test for non-negligible adverse shifts. It asks whether the candidate sample is worse off than the reference sample, not whether the two samples are equal. That distinction matters: a test of equal distributions can reject for a harmless change, and a cleaner candidate sample should not raise an alarm.
 
 | | |
 |---|---|
-| Question | Did `target` move into the harmful high-score tail? |
-| Inputs | `source`, `target` |
-| Run | `()`; set resampling with `.set_permutation(...)` |
-| `statistic` | Tail-weighted AUC; it is not AUROC |
+| Question | Did `candidate` move into the high-value range you defined as harmful? |
+| Inputs | `candidate` values under review; `reference` baseline values |
+| Run | `.permutation(seed=..., n_permutations=..., batch=...)` |
+| `statistic` | Tail-weighted AUC; this is not AUROC |
 | `alternative` | `greater` |
 
 ```python
 import numpy as np
 import samesame as ss
 
-source = np.array([0.10, 0.22, 0.28, 0.35])
-target = np.array([0.30, 0.42, 0.55, 0.61])
+candidate = np.array([0.30, 0.42, 0.55, 0.61])
+reference = np.array([0.10, 0.22, 0.28, 0.35])
 
-test = ss.Dsos(source, target)
-test = test.set_permutation(seed=np.random.default_rng(12345))
-harm = test()
-print(harm.pvalue, harm.statistic)
+test = ss.Dsos(candidate, reference)
+harm = test.permutation(
+    seed=np.random.default_rng(12345),
+    n_permutations=9999
+)
+print(f"{harm.pvalue:.3f} {harm.statistic:.4f}")
 ```
 
-Expected output: p-value `0.028`. Higher scores mark more harm in this example.
+Expected output: `0.028 0.2949`.
 
-Orient the score before you test. See [Before you test](../tutorials/before-you-test.md).
+In this example, higher scores represent more harm. Choose the direction before testing: higher values must mean more harm. If lower values mean worse outcomes, reverse the sign. See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) for examples.
 
 ## Null and statistic
 
-1. Hold scores and weights fixed.
-2. Shuffle group labels with `permutation_type="pairings"`.
-3. Read one-sided tail-weighted AUC.
+The test compares the observed tail-weighted AUC with results from shuffled group labels.
 
-`statistic` lies in `[0, 1]`. It is not AUROC. Higher values mean more `target` mass in the low-FPR tail. The test targets the tail. It misses other shifts.
+--8<-- "snippets/two-sample-permutation-null.txt"
+
+The `greater` alternative counts larger statistics in the harmful direction as more extreme.
+
+`statistic` integrates `TPR * (1 - FPR)^2` over the empirical ROC curve. It is between 0 and 1. Higher values mean stronger separation in the high-value tail: more of `candidate` falls above cutoffs that flag few `reference` cases. Because the test focuses on the tail, it may miss other kinds of change.
+
+The D-SOS paper calls its statistic the weighted AUC (WAUC). This package reports a related tail-weighted form. The weights discount the safe, low-score region and shift attention to the high-score tail. They adapt to the reference distribution, so you do not set a cutoff or an equivalence margin. The paper calls this similar in spirit to a noninferiority test.
+
+D-SOS is one-sided by design. A candidate sample with lower scores is evidence against adverse shift, so the test does not reject for a cleaner sample.
+
+## What this does not establish
+
+A small p-value does not establish real-world harm or a causal effect. A non-significant result does not show that the samples are equal or that no harm occurred. The test also does not identify which features caused the shift or compare average risk.
 
 ## Edge cases
 
 - The curve keeps each distinct threshold with `drop_intermediate=False`.
 - Ties need no jitter.
-- `extra` holds read-only `"null"` with shape `(n_permutations,)`.
-- `extra` holds `"n_permutations"`.
-- The package does not implement `inference="asymptotic"`. The call raises `NotImplementedError`.
+- `.permutation(...)` runs permutation inference.
+- Scores must reflect out-of-sample behaviour. In-sample training scores are overfitted, and mixing them with out-of-sample candidate scores voids the test.
+
+## Weighting
+
+Use overlap weights for common support. See [API: Weighting](weighting.md) for the formula, `Weights.from_probabilities`, `Weights`, and `weights.ess`. Pass `weights` to the constructor. Start unweighted; add weights for a defined overlap question.
+
+## Also known as
+
+- D-SOS, also written `dsos`
+- Test for no adverse shift
+- Weighted AUC (WAUC) in the R package `dsos`; this package reports a tail-weighted AUC
+
+## Other implementations
+
+- R [`dsos`](https://cran.r-project.org/web/packages/dsos/index.html) is the reference implementation. Its `pt_from_os`, `pt_oob`, `pt_refit`, `at_from_os`, and `wauc_from_os` functions cover permutation and asymptotic inference.
+- No Stata, Julia, or other Python implementation was found.
+- The R package uses the terms *reference (training) sample* and *test (new) sample*. This package uses `reference` and `candidate` for the same two roles.
 
 ## Reference
+
+Kamulete, V. M. (2022). *Test for non-negligible adverse shifts* (D-SOS). Proceedings of UAI, PMLR 180:959–968.
 
 ::: samesame.Dsos
     options:
       show_root_heading: true
       heading_level: 3
 
---8<-- "snippets/abbreviations.txt"
+## Next steps
+
+- See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) to choose a measure and direction.
+- Use [Monitor model scores](../tutorials/monitor-credit.md) for an example.
+- See [Terminology](terminology.md) for the weighted AUC name and the other terms for the two samples.
+- See [API: Testing](testing.md) for reproducibility settings.

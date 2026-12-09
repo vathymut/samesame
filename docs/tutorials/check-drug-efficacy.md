@@ -1,23 +1,12 @@
 # Tutorial: Compare outcomes
 
-**Purpose:** check whether challenger outcomes are worse than reference outcomes.
-**You need:** one number per person in `source` and `target`, plus a harmful direction.
-**You learn:** run `MannWhitneyU` and `Dsos`, orient an outcome, read the results.
-**Prerequisites:** read [Before you test](before-you-test.md) first. It defines orientation and `seed`.
+When two treatments are compared, you may care about more than the typical relief score: did more people report very little relief? This example uses a patient-reported scale from 4 to 16, where higher scores mean better relief. The tests compare the groups; they cannot show that treatment caused a difference.
 
-A new treatment must show that patients are not worse off. Imagine two groups and one relief scale: did outcomes move toward harm? `Dsos` tests movement into worse outcomes without a preset margin.
-
-## Scenario
-
-The data compare Bowl against Armanaleg from the SAS case study. Patients report relief on a 4-16 scale. Higher relief means better outcome. Bowl averages lower than Armanaleg, but a mean gap alone does not prove a low-relief tail.
+Before you start, install `samesame` as shown in the [Quickstart](quickstart.md).
 
 ## 1. Load the data
 
-1. Copy the 70 scores into an array.
-2. Assign the first 28 scores to Armanaleg.
-3. Assign the remaining 42 scores to Bowl.
-4. Treat Armanaleg as `source`.
-5. Treat Bowl as `target`.
+The array contains 70 relief scores. The first 28 are from Armanaleg and the remaining 42 are from Bowl. We use Armanaleg as the baseline (`reference`) and Bowl as the group under review (`candidate`).
 
 ```python
 import numpy as np
@@ -30,44 +19,49 @@ datalines = (
   "7 12 10 11 10 8 6 9 11 8 5 11 10 8"
 ).split()
 relief = np.array([float(s) for s in datalines])
-armanaleg, bowl = relief[:28], relief[28:]  # source: standard, target: challenger
+armanaleg, bowl = relief[:28], relief[28:]  # reference: standard, candidate: under review
 ```
 
-Higher relief is better. Lower scores mark more harm. Negate the scores before you call `Dsos`.
+Higher relief is better, so lower scores point toward worse outcomes. `Dsos` expects higher numbers to mean more harm. Negate the relief scores before using it.
 
 ## 2. Run the tests
 
-Follow the four holder steps in [Before you test](before-you-test.md).
+Run both checks on the same groups. `MannWhitneyU` compares the overall ordering of the relief scores. `Dsos` checks whether the group under review has moved toward the low-relief end.
 
 ```python
-import numpy as np
 import samesame as ss
 
-test = ss.MannWhitneyU(armanaleg, bowl)
-test = test.set_permutation(seed=np.random.default_rng(12345))
-shift = test()
+test = ss.MannWhitneyU(bowl, armanaleg)
+shift = test.permutation(
+    seed=np.random.default_rng(12345),
+    n_permutations=9999
+)
+print(f"MannWhitneyU p-value: {shift.pvalue:.2f}")
 
-test = ss.Dsos(-armanaleg, -bowl)
-test = test.set_permutation(seed=np.random.default_rng(12345))
-harm = test()
+test = ss.Dsos(-bowl, -armanaleg)
+harm = test.permutation(
+    seed=np.random.default_rng(12345),
+    n_permutations=9999
+)
+print(f"Dsos p-value: {harm.pvalue:.2f}")
+```
+
+Expected output:
+
+```text
+MannWhitneyU p-value: 0.25
+Dsos p-value: 0.15
 ```
 
 ## 3. Read the results
 
-Both tests shuffle labels under the null of interchangeability. The two questions stay separate:
+For these comparisons, the tests shuffle group labels while keeping scores fixed. This is a way to compare the observed groups, not a simulation of treatment assignment. The questions stay separate:
 
-- **`MannWhitneyU` (`p = 0.25`)** asks about rank-based shift across the full scale. The result supplies no evidence against the null. The `statistic` holds the target-over-source AUROC.
-- **`Dsos` (`p = 0.15`)** asks about movement into the low-relief tail. The test weights rare thresholds more. The result supplies no evidence of harm.
+--8<-- "snippets/two-sample-permutation-null.txt"
 
-Neither result supplies evidence against the null. The sample holds 28 against 42 patients, so detection power stays low. Small samples need humble reading.
+- **`MannWhitneyU` (`p = 0.25`)** tests rank separation in either direction. These data give little evidence against exchangeable group labels.
+- **`Dsos` (`p = 0.15`)** tests for movement into the low-relief tail. These data do not provide clear evidence against exchangeable group labels in the harmful direction.
 
-**Recap:** you oriented the outcome, ran shift and harm tests, and read each p-value in its direction. One score, two questions, no shortcuts.
+The groups are small—28 and 42 patients—so the tests may miss real differences. A lack of clear evidence does not mean the treatments are equal.
 
-## Next steps
-
-1. Run [Monitor model scores](monitor-credit.md).
-2. Run [Compare models](compare-scorers.md).
-3. Read [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md).
-4. Read [Report a result](../how-to/report-a-result.md). It records seed and counts.
-
---8<-- "snippets/abbreviations.txt"
+For a model-monitoring example, see [Monitor model scores](monitor-credit.md). See [API: Testing](../reference/testing.md) for the example environment and reproducibility settings.

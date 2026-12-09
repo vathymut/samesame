@@ -1,0 +1,1 @@
+`reference` is the baseline group. `candidate` is the group under review. A group probability `P(candidate|x)` estimates how likely a profile is to come from `candidate`, based on its features. Use these probabilities to build overlap weights; keep them separate from the values being tested.

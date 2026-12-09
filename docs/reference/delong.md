@@ -1,72 +1,93 @@
 # `DeLong`
 
-AUROC gap test for two models on shared labels. Use it to name the better model.
+Use `DeLong` to compare two models on the same cases with known outcomes. The statistic is `AUROC(candidate) - AUROC(reference)`. The null hypothesis is that the two AUROC values are equal, so the difference is zero.
+
+The two curves are *correlated*, or *paired*: they come from two measurements on the same cases. Because the AUROCs rise and fall together on the same cases, the variance of their difference is not the sum of their variances. The test includes a covariance term. Ignoring the pairing can change the standard error and the p-value.
+
+Choose the alternative before testing. It defaults to `"two-sided"`, which counts differences in either direction. `"greater"` counts positive differences as more extreme, and `"less"` counts negative differences. The permutation version instead assumes candidate and reference scores are exchangeable within each case.
 
 | | |
 |---|---|
-| Question | Is candidate AUROC different from reference AUROC? |
-| Inputs | `y_true`, `candidate`, `reference` |
-| Run | `(alternative)`; asymptotic needs no setup; permutation uses `.set_permutation(...)` |
+| Question | Does the candidate model rank cases better or worse overall? |
+| Inputs | `labels` known outcomes; predictions from `candidate` and `reference` for the same cases |
+| Run | `.asymptotic(alternative=...)` or `.permutation(alternative=..., seed=..., n_permutations=..., batch=...)` |
 | `statistic` | `AUROC(candidate) - AUROC(reference)` |
-| `alternative` | Caller selects `two-sided`, `greater`, or `less` |
+| `alternative` | `two-sided` (default), `greater`, or `less` |
 
 ```python
 import numpy as np
 import samesame as ss
 
-y_true = np.array([0, 0, 0, 1, 1, 1])
+labels = np.array([0, 0, 0, 1, 1, 1])
 candidate = np.array([0.1, 0.2, 0.3, 0.7, 0.8, 0.9])
 reference = np.array([0.4, 0.5, 0.6, 0.5, 0.6, 0.7])
 
-test = ss.DeLong(y_true, candidate, reference)
-result = test(alternative="greater")
-print(result.pvalue, result.statistic)
-print(result.extra["auroc"])
+test = ss.DeLong(labels, candidate, reference)
+result = test.asymptotic(alternative="greater")
+print(f"{result.pvalue:.4f} {result.statistic:.4f}")
 ```
 
-Expected output: AUROC gap `0.22` with candidate `1.0` against reference `0.78`. Candidate AUROC exceeds reference AUROC.
+Expected output: `0.1425 0.2222`. The positive statistic means the candidate ranks cases better on this sample.
 
-`DeLong` uses asymptotic inference by default with the Sun and Xu covariance. The paired swap test uses `inference="permutation"`. It takes settings from `.set_permutation(seed, n_permutations, batch)`.
+## Null and statistic
 
-Asymptotic `DeLong` is deterministic and needs no `seed`. It stores `extra["auroc"]`, `extra["se"]`, and `extra["z"]`. A zero-variance comparison still returns a p-value. It returns `1.0` for tied AUROC values and `0.0` in the supported decisive direction.
+`.asymptotic()` uses a normal approximation for paired scores. `.permutation(...)` swaps candidate and reference predictions within each case and assumes within-case exchangeability.
 
-## Choose inference
+The asymptotic calculation estimates the AUROC difference and its variance from the scores' structural components and midranks, then uses a normal reference distribution for the p-value. The computation follows the Sun and Xu (2014) midrank algorithm. The result reports the AUROC difference, not the standard error or z-score.
 
-1. Use asymptotic for routine ranking comparison.
-2. Use asymptotic when you need a fast deterministic p-value.
-3. Use permutation for small samples or AUROC values near 0 or 1.
-4. Use permutation when you must match the other swap nulls.
+If the variance is zero, the normal approximation is undefined. With the default two-sided alternative, the result reports `p = 1.0` when the AUROCs are equal and `p = 0.0` when they differ. A one-sided alternative reports `p = 0.5` when they are equal. Do not read this as strong evidence.
 
-See [Report a result](../how-to/report-a-result.md) for `seed` and `n_permutations` and [API Testing](testing.md) for `batch`.
+## Choose a calculation method
 
-```python
-import numpy as np
-import samesame as ss
+Use the asymptotic test for routine comparisons. Consider permutation for small samples or AUROCs near 0 or 1.
 
-y_true = np.array([0, 0, 0, 1, 1, 1])
-candidate = np.array([0.1, 0.2, 0.3, 0.7, 0.8, 0.9])
-reference = np.array([0.4, 0.5, 0.6, 0.5, 0.6, 0.7])
+See [API: Testing](testing.md) for permutation settings and `batch`.
 
-test = ss.DeLong(y_true, candidate, reference, inference="permutation")
-test = test.set_permutation(seed=np.random.default_rng(12345))
-result = test(alternative="greater")
-print(result.pvalue, result.statistic)
-```
+## What this does not establish
+
+A higher AUROC does not show that the model is better at your decision threshold or that it improves outcomes. The test compares AUROC values, not full ROC curves; use `Venkatraman` for shape.
+
+Do not infer a difference from two separate confidence intervals. If another package reports one interval per AUROC, those intervals can overlap while the difference is still clearly on one side of zero. They do not describe how the two scores move together.
+
+The asymptotic result is degenerate when both AUROCs are 1. pROC warns that a p-value of 1 in that case is misleading. This package also does not implement partial AUC or smoothed ROC curves.
 
 ## Edge cases
 
-- Ranks use average midranks. Ties need no jitter.
-- Order is positional. Keep labels fixed. Keep pairs aligned.
-- Asymptotic `extra` holds per-model `"auroc"`, `"se"`, and `"z"`.
-- Permutation `extra` holds read-only `"null"` with shape `(n_permutations,)`.
-- Permutation `extra` holds `"n_permutations"` and per-model `"auroc"`.
-- Select `alternative` before each call. Use `"greater"` when higher candidate AUROC warrants action.
+- Tied values receive midranks (the average rank of the tied observations). No random jitter is added.
+- Inputs are matched by position. Keep the labels and both prediction arrays in the same row order.
+- The result reports the AUROC difference only. Compute each model's AUROC from its scores and the labels when you need the levels.
+
+## Also known as
+
+- DeLong's test for two correlated ROC curves
+- DeLong–DeLong–Clarke-Pearson test
+- Paired or correlated AUC comparison
+
+The DeLong literature says *AUC* or *area under the ROC curve*. This package uses *AUROC* for the same quantity. The terms *c-statistic* and *concordance index* are translations, not the names used in the method's documentation.
+
+## Other implementations
+
+- R [`pROC::roc.test(..., method = "delong")`](https://search.r-project.org/CRAN/refmans/pROC/html/roc.test.html) reports `Z` and documents the null as a difference in AUC.
+- R [`precrec::auc_delong()`](https://evalclass.github.io/precrec/reference/auc_delong.html) and `auc_diff()` provide the covariance matrix and the paired comparison.
+- Stata [`roccomp`](https://www.stata.com/manuals/rroccomp.pdf) tests `H0: area(mod1) = area(mod2)` with the DeLong covariance. It uses wide-form data for paired samples.
+- Python [`MLstatkit.Delong_test`](https://pypi.org/project/MLstatkit/) and [`rocauc-comparison`](https://pypi.org/project/rocauc-comparison/) implement the same test with fewer result fields.
+- No documented Julia implementation was found.
 
 ## Reference
+
+DeLong, E. R., DeLong, D. M., and Clarke-Pearson, D. L. (1988). Comparing the areas under two or more correlated receiver operating characteristic curves: A nonparametric approach. *Biometrics*, 44(3), 837–845.
+
+Sun, X., and Xu, W. (2014). Fast implementation of DeLong's algorithm for comparing the areas under correlated receiver operating characteristic curves. *IEEE Signal Processing Letters*, 21(11), 1389–1393.
 
 ::: samesame.DeLong
     options:
       show_root_heading: true
       heading_level: 3
+      inherited_members: [statistic]
 
---8<-- "snippets/abbreviations.txt"
+## Next steps
+
+- See [Paired AUROC versus shape](../explanation/paired-auroc-vs-shape.md) to compare `DeLong` with `Venkatraman`.
+- Run [Compare models](../tutorials/compare-scorers.md).
+- See [Terminology](terminology.md) for the correlated-AUC vocabulary in other packages.
+- See [API: Testing](testing.md) for reproducibility settings.

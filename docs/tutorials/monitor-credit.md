@@ -1,38 +1,28 @@
 # Tutorial: Monitor model scores
 
-**Purpose:** monitor a deployed model against a reference sample across risk, confidence, and error scores.
-**You need:** features and labels for `source` and `target`, or the demo dataset.
-**You learn:** select scores for separate questions, and separate shift from harm.
-**Prerequisites:** read [Before you test](before-you-test.md) first. It defines orientation, out-of-sample scoring, and `seed`.
-
-Picture a lender whose model learned on low-risk applicants. A new channel brings riskier applicants. Predicted risk rises — but is the pool riskier, the model less accurate on it, or both? Separate those questions so one alarm does not mislead you. See [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md) for the split.
+Imagine a lender's model starts seeing applicants from a new channel. Their predicted risk is higher. That could mean the applicants are riskier, the model's predictions are less accurate, or both. We check predicted risk and prediction error separately so a change in one is not mistaken for a change in the other.
 
 ## 1. Load data and create the split
 
 --8<-- "snippets/heloc-sample.txt"
 
-1. Load the HELOC data.
-2. Split at 63 on `ExternalRiskEstimate`.
-3. Assign applications above 63 to `source`.
-4. Assign the rest to `target`.
+The example uses a public credit-risk dataset. It divides applications at a risk-estimate value of 63: higher values form the baseline (`reference`), and lower values form the group under review (`candidate`).
 
 ```python
 --8<-- "code/credit/common_support_heloc.py:heloc-split"
 ```
 
-Run the full script. The first run downloads HELOC 45554 into `~/scikit_learn_data`; reruns use the cache.
+From the repository root, run the full script. The first run downloads the dataset; later runs use the cached copy.
 
 ```bash
-uv run python docs/code/credit/common_support_heloc.py
+uv run --with liac-arff python docs/code/credit/common_support_heloc.py
 ```
 
-Expect 7,683 `source` and 2,188 `target` rows. The 500-tree forests take a few minutes. For an offline run, see [Test synthetic shift](synthetic-shift.md). It uses `numpy` only.
+The split gives 7,683 reference applications and 2,188 applications under review.
 
 ## 2. Produce out-of-sample risk scores
 
-1. Train the risk model on `source` only.
-2. Use out-of-bag predictions for `source`.
-3. Use held-out predictions for `target`.
+Fit the model on the reference group. Use out-of-bag predictions for its cases and the fitted model to score the group under review.
 
 ```python
 import numpy as np
@@ -41,72 +31,52 @@ import samesame as ss
 --8<-- "code/credit/common_support_heloc.py:heloc-risk-model"
 ```
 
-Both stay out of sample. `source_risk` uses out-of-bag predictions. `target_risk` uses held-out predictions from the same source-trained model. Now ask each score its own question.
+```python
+print(
+    f"Mean predicted risk: reference={reference_risk.mean():.0%}, "
+    f"candidate={candidate_risk.mean():.0%}"
+)
+```
+
+These scores are out of sample: no case is scored by a model trained on that case. In-sample scores can look too good.
 
 ## 3. Test scores
 
-Each score answers a separate question. They are not interchangeable: each arrives at a different time. Follow the four holder steps in [Before you test](before-you-test.md).
+Test the risk scores and prediction errors as separate questions. `Dsos` checks the high-value tail, not the mean. Decide what would count as worse before running each test.
 
 === "Predicted risk (no labels)"
 
-    **Question:** Is the new portfolio riskier? Higher risk marks more harm. Pass scores as-is.
+    **Question:** Do the new applications move into the high-risk tail? Higher risk is the concern, so use the values as-is.
 
     ```python
-    test = ss.Dsos(source_risk, target_risk)
-    test = test.set_permutation(seed=np.random.default_rng(12345))
-    harm = test()
+    test = ss.Dsos(candidate_risk, reference_risk)
+    harm = test.permutation(
+        seed=np.random.default_rng(12345),
+        n_permutations=9999
+    )
+    print(f"Predicted-risk D-SOS p-value: {harm.pvalue:.4f}")
     ```
 
-    The result supplies evidence of movement toward higher risk. Mean predicted risk rises from 44% in `source` to 73% in `target`.
-
-=== "Confidence / LogitGap (no labels)"
-
-    **Question:** Is the model less confident? Lower confidence marks more harm. Negate the scores.
-
-    ```python
-    from scipy.special import logit
-
-
-    def logit_gap(probabilities: np.ndarray) -> np.ndarray:
-        logits = logit(np.clip(probabilities, 1e-6, 1.0 - 1e-6))
-        top = logits.max(axis=1)
-        return top - (logits.sum(axis=1) - top) / (logits.shape[1] - 1)
-
-
-    source_conf = logit_gap(rf_bad.oob_decision_function_)
-    target_conf = logit_gap(rf_bad.predict_proba(X_target))
-
-    test = ss.Dsos(-source_conf, -target_conf)
-    test = test.set_permutation(seed=np.random.default_rng(12345))
-    harm = test()
-    ```
-
-    Risk asks, "How risky does the model think this applicant is?" Confidence asks, "How sure is the model?" `target` predictions are riskier and more confident. The result supplies no evidence of a confidence drop.
+    The sample mean predicted risk rises from 44% in the reference group to 73% in the group under review. This is a descriptive score difference, not proof that the model is less accurate.
 
 === "Prediction error / Brier (labels required)"
 
-    **Question:** Is the model more wrong? Higher error marks more harm. Pass scores as-is.
+    **Question:** Does the group under review move into the high-error tail? Higher error is the concern, so use the values as-is.
+
+    The Brier score is the squared difference between a predicted probability and the known outcome. Larger values mean a larger prediction error.
 
     ```python
-    brier_source = (y_source - source_risk) ** 2
-    brier_target = (y_target - target_risk) ** 2
+    brier_reference = (y_reference - reference_risk) ** 2
+    brier_candidate = (y_candidate - candidate_risk) ** 2
 
-    test = ss.Dsos(brier_source, brier_target)
-    test = test.set_permutation(seed=np.random.default_rng(12345))
-    harm = test()
+    test = ss.Dsos(brier_candidate, brier_reference)
+    error_check = test.permutation(
+        seed=np.random.default_rng(12345),
+        n_permutations=9999
+    )
+    print(f"Brier-error D-SOS p-value: {error_check.pvalue:.4f}")
     ```
 
-    The result supplies no evidence of higher error on this split. Predicted risk rises without a matching error rise.
+Compare each p-value with a decision rule chosen before testing. A p-value that does not cross that rule does not establish equal error or unchanged accuracy. See [`Dsos`](../reference/dsos.md) for the statistic and one-sided alternative.
 
-So risk runs higher in `target`. Confidence and error show no harm signal. Read risk as harm, and the rest as reassurance.
-
-**Recap:** you tested three scores as three questions. Risk moved. Confidence and error did not. One alarm never proves harm.
-
-## Next steps
-
-1. Run [Compare models](compare-scorers.md).
-2. Run [Weight for common support](../how-to/weight-for-common-support.md).
-3. Read [Benign vs harmful shift](../explanation/benign-vs-harmful-shift.md).
-4. Read [Report a result](../how-to/report-a-result.md). It records seed and counts.
-
---8<-- "snippets/abbreviations.txt"
+Next, [compare models](compare-scorers.md) or [weight for common support](../how-to/weight-for-common-support.md) when the groups have different mixes of applicants.

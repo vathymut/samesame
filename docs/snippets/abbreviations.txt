@@ -1,4 +1,0 @@
-*[AUROC]: Area Under the Receiver Operating Characteristic curve
-*[ROC]: Receiver Operating Characteristic
-*[FPR]: false positive rate
-*[ESS]: effective sample size

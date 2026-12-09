@@ -11,26 +11,12 @@
 </p>
 
 > **Scores shift in production. Most shifts are harmless.**
->
-> Did it shift? Did it get worse?
->
-> `samesame` separates harmful shifts from benign ones.
 
-A score is one number for each item. Think of `source` as your reference sample (often training data or a past deployment) and `target` as the sample under review (often the current deployment). You ask two questions: did it shift, and did it get worse?
-
-Large samples turn trivial shifts into small p-values. `samesame` separates the shift screen from the harm test so you act only when harm shows.
-
-If you watch a model in production, start with [Before you test](https://vathymut.github.io/samesame/tutorials/before-you-test/). It defines orientation and the four holder steps. If you hold a score and need the right null, read [Choose a test](https://vathymut.github.io/samesame/explanation/test-choice/).
-
-## What do you want to know?
-
---8<-- "snippets/test-choice-table.txt"
-
-`DeLong` compares two models by rank. `Venkatraman` compares two full ROC curves. Each test is a callable holder that returns a frozen result. Match your question to the right guide.
+`samesame` provides statistical tests for comparing score groups, checking a score for adverse shift, and comparing models on the same cases. A score change does not, by itself, show that people are worse off.
 
 ## Install
 
-You need Python 3.12 or a later version.
+You need Python 3.12 or later.
 
 ```bash
 python -m pip install samesame
@@ -38,33 +24,51 @@ python -m pip install samesame
 uv add samesame
 ```
 
-## Try it
+## Quick example
 
-Here higher means riskier. Walk four steps: make, configure, call, read `pvalue`. Record the seed so a reviewer can rerun your test. See [Report a result](https://vathymut.github.io/samesame/how-to/report-a-result/) for fields and [Before you test](https://vathymut.github.io/samesame/tutorials/before-you-test/) for orientation and out-of-sample rules.
+`candidate` is the group under review; `reference` is the baseline. This example checks whether predicted-risk scores tend to rank higher in the candidate group. It is a score comparison, not a test of whether outcomes got worse.
 
 ```python
 import numpy as np
 import samesame as ss
 
-source = np.array([0.10, 0.22, 0.28, 0.35])
-target = np.array([0.30, 0.42, 0.55, 0.61])
+candidate = np.array([0.30, 0.42, 0.55, 0.61])
+reference = np.array([0.10, 0.22, 0.28, 0.35])
 
-test = ss.MannWhitneyU(source, target)
-test = test.set_permutation(seed=np.random.default_rng(12345))
-shift = test()
+test = ss.MannWhitneyU(candidate, reference)
+shift = test.permutation(
+    seed=np.random.default_rng(12345),
+    n_permutations=9999
+)
 print(shift.pvalue, shift.statistic)
 ```
 
-Two arrays, four steps, one p-value you can defend.
+Expected output: `0.056 0.9375`. The candidate scores tend to rank higher in this example.
+
+For versions and reproducibility, see [API: Testing](reference/testing.md#reproducibility).
+
+## Choose the question
+
+Choose a test by the decision you need to make, not just because an alert fired.
+
+--8<-- "snippets/test-choice-table.txt"
+
+For more guidance, see [Choose a test](explanation/test-choice.md).
 
 ## Next steps
 
 | Your task | Start here |
 |---|---|
-| Compare two groups of items | [Compare outcomes](https://vathymut.github.io/samesame/tutorials/check-drug-efficacy/) |
-| Watch the scores of a model in use | [Monitor model scores](https://vathymut.github.io/samesame/tutorials/monitor-credit/) |
-| Compare two models on shared labels | [Compare models](https://vathymut.github.io/samesame/tutorials/compare-scorers/) |
-| Compare groups with partial overlap | [Weight for common support](https://vathymut.github.io/samesame/how-to/weight-for-common-support/) |
-| See all tests and their inputs | [API: Testing](https://vathymut.github.io/samesame/reference/testing/) · [API: Weighting](https://vathymut.github.io/samesame/reference/weighting/) |
+| Compare two groups of items | [Compare outcomes](tutorials/check-drug-efficacy.md) |
+| Watch the scores of a model in use | [Monitor model scores](tutorials/monitor-credit.md) |
+| Compare two models on shared labels | [Compare models](tutorials/compare-scorers.md) |
+| Compare groups with partial overlap | [Weight for common support](how-to/weight-for-common-support.md) |
 
---8<-- "snippets/abbreviations.txt"
+## Further reading
+
+- [Are you OK? Test for harmful (adverse) shift](https://vathymut.org/posts/2023-01-03-are-you-ok) and [In gentle praise of classifier tests](https://vathymut.org/posts/2022-01-22-in-gentle-praise-of-modern-tests) — two posts by the author.
+- [Equivalence and Noninferiority Testing Using SAS/STAT Software](https://support.sas.com/resources/papers/proceedings15/SAS1911-2015.pdf) — the case study behind the treatment example.
+- Related R package: [`dsos`](https://cran.r-project.org/web/packages/dsos/) and its [10-minute crash course](https://cran.r-project.org/web/packages/dsos/vignettes/motivation.html).
+- Paired ROC comparisons: R [`pROC`](https://rdrr.io/cran/pROC/man/roc.test.html) implements the DeLong and Venkatraman tests, and Stata `roccomp` implements DeLong. See [Terminology](reference/terminology.md) for the names used in other software.
+
+> **Why “samesame”?** The name comes from the expression “same, same … but different,” used in parts of the world for things that seem alike but are not identical. Score groups can look similar and still differ.

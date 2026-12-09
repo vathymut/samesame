@@ -1,83 +1,68 @@
 # API: Testing
 
-Each test is a callable holder: it holds data, and a call runs the test. Start here when you know the question but not the call. The four steps never change.
-
-## Choose a test
-
---8<-- "snippets/test-choice-table.txt"
-
-Open each page for signatures: [`MannWhitneyU`](mann-whitney-u.md), [`Dsos`](dsos.md), [`DeLong`](delong.md), [`Venkatraman`](venkatraman.md).
-
-Read [Choose a test](../explanation/test-choice.md) to match the test to the question and [Paired AUROC versus shape](../explanation/paired-auroc-vs-shape.md) to separate rank win from shape change.
+Use this page to run a test with a holder and read its result. Start with [Choose a test](../explanation/test-choice.md) if you need help matching a method to your decision. Exact inputs and results are on the pages for [`MannWhitneyU`](mann-whitney-u.md), [`Dsos`](dsos.md), [`DeLong`](delong.md), and [`Venkatraman`](venkatraman.md).
 
 ## Run a test
 
 --8<-- "snippets/holder-steps.txt"
 
+The holder keeps the input data. Pass options to `.permutation()` or `.asymptotic()`; the holder does not store them.
+
 ```python
 import numpy as np
 import samesame as ss
 
-source = np.array([0.10, 0.22, 0.28, 0.35])
-target = np.array([0.30, 0.42, 0.55, 0.61])
+candidate = np.array([0.30, 0.42, 0.55, 0.61])
+reference = np.array([0.10, 0.22, 0.28, 0.35])
 
-test = ss.MannWhitneyU(source, target)
-test = test.set_permutation(seed=np.random.default_rng(12345))
-shift = test()
+test = ss.MannWhitneyU(candidate, reference)
+shift = test.permutation(
+    seed=np.random.default_rng(12345)
+)
 ```
 
-Asymptotic `DeLong` needs no configuration. Permutation `DeLong` uses `.set_permutation(...)`.
-
-## Set batch for large runs
-
-Defaults are `seed=None`, `n_permutations=9999`, and `batch=None`. Fix `seed` for reruns.
-
---8<-- "snippets/permutation-batch.txt"
-
-Batch keeps the p-value identical and caps peak memory. Without `batch` the vectorized null holds `B * n` values at once; with `batch=100` it processes 100 resamples at a time.
-
-| Case | n | B | `batch` | sec |
-|---|---|---:|:---:|---:|
-| `MannWhitneyU` | 1000 | 999 | `None` | 0.02 |
-| `MannWhitneyU` | 1000 | 999 | `100` | 0.02 |
-| `Dsos` | 1000 | 999 | `None` | 0.03 |
-| `Dsos` | 1000 | 999 | `100` | 0.02 |
-| `DeLong` asymptotic | 600 | 0 | - | 0.00 |
-| `DeLong` permutation | 600 | 999 | `None` | 0.06 |
-| `DeLong` permutation | 600 | 999 | `100` | 0.07 |
-
-Timings come from one laptop run. Rerun them with `uv run python docs/code/bench/permutation_bench.py`. Prefer asymptotic `DeLong` for routine ranking; use permutation for small samples or edge AUROC values.
-
-## Results
-
-Each call returns a frozen [`TestResult`](#samesame.TestResult). The result holds `pvalue`, `statistic`, `test_name`, `alternative`, and `extra`. The `statistic` depends on the test:
-
-| Test | `statistic` | `test_name` | `alternative` |
-|---|---|---|---|
-| `MannWhitneyU` | AUROC with `source = 0` and `target = 1` | `Mann-Whitney U (permutation)` | `two-sided` |
-| `Dsos` | Tail-weighted AUC; it is not AUROC | `D-SOS (permutation)` | `greater` |
-| `DeLong` | `AUROC(candidate) - AUROC(reference)` | `DeLong (asymptotic)` or `DeLong (permutation)` | caller selects |
-| `Venkatraman` | Non-negative summed gap between paired ROC curves | `Venkatraman (permutation)` | `two-sided` |
-
-Permutation calls use `scipy.stats.permutation_test` with the plus-one rule `(count + 1) / (n_permutations + 1)`. Permutation p-values never equal zero exactly. A two-sided test doubles the smaller one-sided tail.
-
-## Contracts and pitfalls
-
-- **Orientation and out-of-sample inputs:** see [Before you test](../tutorials/before-you-test.md).
-- **Reproducibility:** see [Report a result](../how-to/report-a-result.md) for the report fields.
-- **Weighting:** start unweighted. See [API Weighting](weighting.md) for the overlap question.
-
-See [Fix common mistakes](../how-to/fix-common-mistakes.md) for each check.
+`DeLong` uses `.asymptotic(alternative=...)` or `.permutation(alternative=..., ...)`. `Dsos` uses `.permutation(...)` only.
 
 ## Design note
 
-Holders keep steps separate. Make holder, configure holder, call holder, read `pvalue`. Configuration returns a new holder. It keeps the old holder unchanged. The design follows [infer](https://infer.netlify.app/) for steps and [HypothesisTests.jl](https://juliastats.org/HypothesisTests.jl/stable/) for holders and frozen `TestResult`.
+The holder pattern takes inspiration from [R `infer`](https://infer.netlify.app/) for separating test steps and [Julia `HypothesisTests.jl`](https://juliastats.org/HypothesisTests.jl/stable/) for holder objects and frozen results.
 
-## Next steps
+For two-group tests, `candidate` is the group under review and `reference` is the baseline. For paired model tests, `candidate` is the model under review and `reference` is the baseline. See [Terminology](terminology.md) for the shared terms.
 
-- Run [Monitor model scores](../tutorials/monitor-credit.md).
-- Run [Compare models](../tutorials/compare-scorers.md).
-- Read [API Weighting](weighting.md).
+## Set batch for large runs
+
+`.permutation()` accepts `seed=0`, `n_permutations=9999`, and `batch=None`. `DeLong` also accepts `alternative`, which defaults to `"two-sided"`; `"greater"` and `"less"` select a one-sided direction. The other tests have a fixed direction. The default seed repeats the same sampled run. Pass `seed=None` for a non-repeatable run. `seed` accepts `None`, an integer, `numpy.random.Generator`, or `numpy.random.SeedSequence`. Two-sample holders accept `weights` in the constructor; build them with `Weights.from_probabilities` and check `weights.ess`; see [API: Weighting](weighting.md).
+
+--8<-- "snippets/permutation-batch.txt"
+
+## Reproducibility
+
+--8<-- "snippets/reproducibility.txt"
+
+## Results
+
+Each `.permutation()` or `.asymptotic()` call returns a frozen [`TestResult`](#samesame.TestResult). Its fields cannot be reassigned. The result holds the p-value (`pvalue`), the observed measure (`statistic`), the test name (`test_name`), and the test's direction (`alternative`). Equality compares these four fields. `pvalue` must be in `[0, 1]`. Asymptotic `DeLong` computes its p-value from a normal approximation internally; it does not report the standard error or z-score. Compute other summaries, such as AUROC values, from your own data.
+
+A p-value measures how unusual the observed result would be if the test's null hypothesis were true. The selected `alternative` defines which results count as more extreme. A p-value is not the probability that the null is true or a measure of harm. The meaning of `statistic` depends on the test:
+
+| Test | `statistic` | `test_name` | `alternative` |
+|---|---|---|---|
+| `MannWhitneyU` | AUROC with `candidate = 1` and `reference = 0` | `Mann-Whitney U (permutation)` | `two-sided` |
+| `Dsos` | Tail-weighted AUC (related to WAUC); it is not AUROC | `D-SOS (permutation)` | `greater` |
+| `DeLong` | `AUROC(candidate) - AUROC(reference)` | `DeLong (asymptotic)` or `DeLong (permutation)` | caller selects |
+| `Venkatraman` | Non-negative summed difference in total errors across rank thresholds | `Venkatraman (permutation)` | `greater` |
+
+AUROC is the area under the receiver operating characteristic curve. See [Terminology](terminology.md) for the core terms and the names these tests use in other software. `alternative` always matches the value passed to SciPy. `Venkatraman` uses `greater` because the gap cannot be negative.
+
+Permutation tests compare the observed result with a permutation distribution. The observed configuration contributes to the tail count, so permutation p-values are not zero.
+
+--8<-- "snippets/two-sample-permutation-null.txt"
+
+Paired permutation tests swap candidate and reference predictions within each case and assume that these scores are exchangeable within each case. The asymptotic `DeLong` test instead tests a zero AUROC difference against a normal reference distribution. Each test page describes its statistic and alternative.
+
+## Repeated monitoring
+
+Each p-value describes one comparison. It does not control false alerts across many metrics, groups, or time windows. For ongoing monitoring, define the comparisons and alert policy in advance, and use a method that accounts for repeated testing.
 
 ## References
 
@@ -93,4 +78,7 @@ Holders keep steps separate. Make holder, configure holder, call holder, read `p
       show_root_heading: true
       heading_level: 3
 
---8<-- "snippets/abbreviations.txt"
+## Next steps
+
+- Use [Choose a test](../explanation/test-choice.md) to select a comparison.
+- See the individual test references for inputs and test-specific results: [`MannWhitneyU`](mann-whitney-u.md), [`Dsos`](dsos.md), [`DeLong`](delong.md), and [`Venkatraman`](venkatraman.md).

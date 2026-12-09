@@ -1,55 +1,43 @@
 # Paired AUROC versus shape
 
-**Purpose:** explain why AUROC gap and shape gap need separate tests.
-**Read this when:** you compare two models on shared labels.
-**Prerequisites:** read [Before you test](../tutorials/before-you-test.md) first. It defines paired inputs and `seed`.
+Two models can rank cases equally well overall but make different trade-offs at the cutoffs you use. Choose the comparison that matches your decision.
 
-A higher AUROC means better ranking on average. The same AUROC does not mean the same curve. One model can win low while the other wins high, so averages tie while shapes differ. Test the gap you would act on.
+## 1. What each test compares
 
-## 1. What each paired test targets
+`DeLong` compares the models' area under the receiver operating characteristic curve (AUROC), which summarizes how well each score ranks cases with and without the outcome.
 
-`DeLong` compares two AUROC values.
-`Venkatraman` compares two full ROC curves.
-Use `DeLong` to name the better model.
-Use `Venkatraman` to flag any shape difference.
+`Venkatraman` compares the models' receiver operating characteristic (ROC) curves: the trade-offs they make across score cutoffs.
 
 | | `DeLong` | `Venkatraman` |
 |---|---|---|
-| Question | Is candidate AUROC different from reference AUROC? | Do the paired curves differ in shape? |
-| `statistic` | `AUROC(candidate) - AUROC(reference)` | Non-negative summed curve gap |
-| Direction | Caller selects `greater`, `less`, or `two-sided` | Always `two-sided` |
-| Use when | Higher AUROC warrants action | Any shape change warrants review |
-| Blind spot | It misses crossing curves with equal AUROC | It does not name the better model |
+| Question | Does one model rank cases better overall? | Do the models make different trade-offs across cutoffs? |
+| Null | The two AUROC values are equal | The two curves are identical at every operating point |
+| `statistic` | `AUROC(candidate) - AUROC(reference)` | Non-negative summed gap between the curves |
+| Direction | Choose `greater`, `less`, or `two-sided` | Always `greater` |
+| Use when | The overall ranking matters to your decision | Different error trade-offs matter to your decision |
+| What it may miss | Curves that cross but have the same AUROC | Which model has the higher AUROC |
 
-Equal AUROC values do not mean identical curves. Do not read a small `Venkatraman` p-value as higher AUROC. Compare AUROC values with `DeLong`. Compare shapes with `Venkatraman`.
+![Crossing ROC curves with the same AUROC but different shapes.](../assets/crossing-rocs.svg)
 
-![Two crossing ROC curves with tied AUROC but different shapes.](../assets/crossing-rocs.svg)
+The candidate does better at some cutoffs, while the reference does better at others. Their overall AUROCs can still be similar.
 
-Candidate wins at low FPR while reference wins high. Similar averages hide the shape split.
+## 2. How the paired comparison works
 
-## 2. Same swap idea, different question
+For the permutation versions, outcomes stay fixed while the two predictions are swapped within each case. The null assumes that candidate and reference predictions are exchangeable within each case.
 
-Paired tests share one null structure. Labels stay fixed. Unordered score pairs stay fixed. The null swaps candidate and reference within each observation. Only the question changes.
+For `DeLong`, the two AUROCs are correlated because they are computed on the same cases, so the asymptotic test includes a covariance term. Some DeLong documentation calls the quantity AUC; `samesame` calls it AUROC. Two separate confidence intervals can overlap even when the difference is clearly on one side of zero; do not use that overlap as a test.
 
-1. Hold labels fixed in both tests.
-2. Hold unordered pairs fixed in both tests.
-3. Swap models within each observation.
-4. Run the tests as separate questions.
+For `Venkatraman`, the statistic is a non-negative curve gap, so larger gaps are more extreme. The test does not identify which model has the better curve. [pROC](https://rdrr.io/cran/pROC/man/roc.test.html) now calls it "Compare two ROC curves" and returns no AUC estimate, after readers misread it as an AUC test.
 
-`DeLong` uses normal theory by default. `Venkatraman` uses permutation by default. See [API Testing](../reference/testing.md) for `extra` fields and [Report a result](../how-to/report-a-result.md) for `seed` and `n_permutations`.
-
-Tie on rank can still hide a shape gap. Test the gap you would act on.
+`DeLong` offers explicit `.asymptotic()` and `.permutation()` methods; `Venkatraman` uses permutations. See [API: Testing](../reference/testing.md) for exact inputs and results.
 
 ## Next steps
 
-1. Run [Compare models](../tutorials/compare-scorers.md).
-2. Run [Monitor model scores](../tutorials/monitor-credit.md).
-3. Read [API Testing](../reference/testing.md).
+- Run both comparisons in [Compare models](../tutorials/compare-scorers.md).
+- Use [Terminology](../reference/terminology.md) for the paired-ROC vocabulary.
 
 ## References
 
 - DeLong, DeLong, and Clarke-Pearson, “Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach,” *Biometrics*, 1988.
 - Sun and Xu, “Fast Implementation of DeLong’s Algorithm for Comparing the Areas Under Correlated Receiver Operating Characteristic Curves,” *IEEE Signal Processing Letters*, 2014.
 - Venkatraman and Begg, “A Distribution-Free Procedure for Comparing Receiver Operating Characteristic Curves from a Paired Experiment,” *Biometrika*, 1996. This package uses average midranks without jitter.
-
---8<-- "snippets/abbreviations.txt"

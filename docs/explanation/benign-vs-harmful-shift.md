@@ -1,44 +1,28 @@
 # Benign vs harmful shift
 
-**Purpose:** explain why shift does not equal harm, and how to select a score for `Dsos`.
-**Read this when:** you receive a shift alarm and need the next question.
-**Prerequisites:** read [Before you test](../tutorials/before-you-test.md) first for orientation, then [Choose a test](test-choice.md) for score choice.
+A system can behave differently without causing worse outcomes. `candidate` is the group under review; `reference` is the baseline. A change is *benign* when it does not make the group under review worse off. It is *adverse*, or *harmful*, when it does. Choose a score that reflects the problem you want to catch: no single score can reveal every kind of problem.
 
-A detectable difference between `source` and `target` is not automatically harm. No single score sees the whole shift — one score can miss a change another catches.
+## Choose a score linked to the concern
 
-## 1. Why shift tests alarm without harm
+`MannWhitneyU` summarizes whether scores in one group tend to rank higher and tests against an exchangeable-label permutation null. `Dsos` tests the high end of a score you linked to harm. For `Dsos`, higher values must mean worse outcomes; reverse the sign if lower values are worse.
 
-Large samples turn trivial shifts into small p-values. Equal-distribution tests compare `source` with `target`. They do not test whether a difference matters. When each alarm triggers retraining, teams spend effort with no gain.
+The D-SOS null is that the candidate sample is not substantively worse than the reference sample. It is not a null of equal distributions. `Dsos` is one-sided by design, so a candidate sample that shifts toward lower scores does not raise an alarm.
 
-`MannWhitneyU` is a two-sided permutation test. It uses Area Under the Receiver Operating Characteristic curve (AUROC). AUROC rescales the Mann-Whitney U statistic to [0,1]. `MannWhitneyU` tests whether target-over-source AUROC differs from 0.5. It works as a rank-based shift screen. It is neither an omnibus test nor a harm test. It returns plain AUROC as `statistic`. Distribution tests at ML scale are "too sensitive and also uninformative" (Polyzotis et al. 2019). The harm test takes a narrower view.
-
-`Dsos` tests a narrower question. It tests the null of no adverse shift toward higher scores. It does not test distribution identity. It returns a one-sided tail-weighted AUC. It is not AUROC. Call `Dsos` only for a score with a defined harm direction. That separate call records your choice.
-
-## 2. Common score choices
-
-1. Define harm first.
-2. Select a score tied to that harm.
-3. Orient the score before you test.
-4. See [Before you test](../tutorials/before-you-test.md) for the full checklist.
+The R [`dsos`](https://cran.r-project.org/web/packages/dsos/index.html) package uses the same interpretation. It describes a significant result as the test set being worse off relative to the reference (training) scores, not as evidence that the distributions differ.
 
 | Score | Labels needed? | Harmful direction | Pass to `Dsos` | When it helps |
 |---|---:|---|---|---|
-| Predicted risk | No | Higher risk | as-is | Output marks harm |
-| Confidence (e.g. `LogitGap`) | No | Lower certainty | negate (`-score`) | Early warning before labels |
-| Outlier / atypicality | No | Higher atypicality | as-is | Flag unfamiliar inputs |
-| Prediction error (Brier, log loss) | Yes | Larger error | as-is | Post-outcome accuracy check |
-| Outcome of interest (higher is better) | No | Lower outcome | negate (`-score`) | Compare cohorts or batches |
-
-Name the harm first. Test it second. A score without a harm direction cannot show harm.
+| Predicted risk | No | Higher risk | as-is | Flag a group that the model estimates to be riskier |
+| Confidence (e.g. `LogitGap`) | No | Lower certainty | negate (`-score`) | Watch for less certain predictions before outcomes arrive |
+| Outlier / atypicality | No | More unusual inputs | as-is | Find cases unlike those seen before |
+| Prediction error (Brier, log loss) | Yes | Larger error | as-is | Check accuracy after outcomes arrive |
+| Outcome of interest (higher is better) | No | Lower outcome | negate (`-score`) | Compare groups or batches on a real outcome |
 
 ## Next steps
 
-1. Run [Compare outcomes](../tutorials/check-drug-efficacy.md).
-2. Run [Monitor model scores](../tutorials/monitor-credit.md).
-3. Read [How the harm test works](harmful-shift-statistic.md).
+- See [Compare outcomes](../tutorials/check-drug-efficacy.md) for a real measure.
+- See [Monitor model scores](../tutorials/monitor-credit.md) for model predictions.
 
 ## Reference
 
 - Polyzotis, N. et al. (2019). *Data validation for machine learning.* Proc. MLSys 1:334–347.
-
---8<-- "snippets/abbreviations.txt"
