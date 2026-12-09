@@ -13,8 +13,8 @@ X, y = fico.data, (fico.target == "Bad").astype(int)
 col_split = fico.feature_names.index("ExternalRiskEstimate")
 mask_high = X[:, col_split] > 63
 
-X_source, y_source = X[mask_high], y[mask_high]
-X_target, y_target = X[~mask_high], y[~mask_high]
+X_reference, y_reference = X[mask_high], y[mask_high]
+X_candidate, y_candidate = X[~mask_high], y[~mask_high]
 # --8<-- [end:heloc-split]
 
 # --8<-- [start:heloc-domain]
@@ -22,8 +22,8 @@ from sklearn.calibration import CalibratedClassifierCV
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import cross_val_predict
 
-labels = np.repeat([0, 1], [len(X_source), len(X_target)])
-X_concat = np.vstack([X_source, X_target])
+labels = np.repeat([0, 1], [len(X_reference), len(X_candidate)])
+X_concat = np.vstack([X_reference, X_candidate])
 
 domain_probabilities = {}
 for label, X_domain in [
@@ -57,42 +57,40 @@ rf_bad = RandomForestClassifier(
     random_state=12345,
     min_samples_leaf=10,
 )
-rf_bad.fit(X_source, y_source)
+rf_bad.fit(X_reference, y_reference)
 
-source_risk = rf_bad.oob_decision_function_[:, 1].ravel()
-target_risk = rf_bad.predict_proba(X_target)[:, 1].ravel()
+reference_risk = rf_bad.oob_decision_function_[:, 1].ravel()
+candidate_risk = rf_bad.predict_proba(X_candidate)[:, 1].ravel()
 # --8<-- [end:heloc-risk-model]
 
 # --8<-- [start:heloc-weights]
 weight_sets = {}
-two = ss.Dsos(source_risk, target_risk)
 for label, domain_prob in domain_probabilities.items():
-    source_prob = domain_prob[labels == 0]
-    target_prob = domain_prob[labels == 1]
-    weighted = two.overlap(
-        source_prob,
-        target_prob,
-        shrinkage=0.5,
+    reference_prob = domain_prob[labels == 0]
+    candidate_prob = domain_prob[labels == 1]
+    weights = ss.Weights.from_probabilities(
+        candidate_prob, reference_prob, shrinkage=0.5
     )
+    weighted = ss.Dsos(candidate_risk, reference_risk, weights=weights)
     weight_sets[label] = {"Common-support": weighted}
     print(f"\n{label}")
-    ess_source, ess_target = weighted.ess or (float("nan"), float("nan"))
+    ess_candidate, ess_reference = weights.ess
     print(
-        f"Common-support: ESS source {ess_source:.0f}/{len(source_prob)}, "
-        f"target {ess_target:.0f}/{len(target_prob)}"
+        f"Common-support: ESS candidate {ess_candidate:.0f}/{len(candidate_prob)}, "
+        f"reference {ess_reference:.0f}/{len(reference_prob)}"
     )
 # --8<-- [end:heloc-weights]
 
 # --8<-- [start:heloc-test]
-test = ss.Dsos(source_risk, target_risk)
-test = test.set_permutation(seed=np.random.default_rng(12345))
-result = test()
+test = ss.Dsos(candidate_risk, reference_risk)
+result = test.permutation(seed=np.random.default_rng(12345), n_permutations=9999)
 print(f"Unweighted p-value: {result.pvalue:.4f}")
 
 for label, methods in weight_sets.items():
     print(f"\n{label}")
-    for method, weighted in methods.items():
-        weighted = weighted.set_permutation(seed=np.random.default_rng(12345))
-        result = weighted()
-        print(f"{method}: p-value {result.pvalue:.4f}")
+    for name, weighted in methods.items():
+        result = weighted.permutation(
+            seed=np.random.default_rng(12345), n_permutations=9999
+        )
+        print(f"{name}: p-value {result.pvalue:.4f}")
 # --8<-- [end:heloc-test]

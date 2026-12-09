@@ -10,30 +10,23 @@ nav:
   - Home: index.md
   - Tutorials:
     - Quickstart: tutorials/quickstart.md
-    - Before you test: tutorials/before-you-test.md
-    - Test synthetic shift: tutorials/synthetic-shift.md
     - Compare outcomes: tutorials/check-drug-efficacy.md
     - Monitor model scores: tutorials/monitor-credit.md
     - Compare models: tutorials/compare-scorers.md
   - How-to guides:
     - Weight for common support: how-to/weight-for-common-support.md
-    - Fix common mistakes: how-to/fix-common-mistakes.md
-    - Report a result: how-to/report-a-result.md
   - Explanation:
     - Choose a test: explanation/test-choice.md
     - Benign vs harmful shift: explanation/benign-vs-harmful-shift.md
-    - How the harm test works: explanation/harmful-shift-statistic.md
     - Paired AUROC versus shape: explanation/paired-auroc-vs-shape.md
-    - Common-support weighting: explanation/common-support-weighting.md
-    - Why one score or split is not enough: explanation/score-choice-iris.md
   - Reference:
     - "API: Testing": reference/testing.md
+    - "Terminology": reference/terminology.md
     - "MannWhitneyU": reference/mann-whitney-u.md
     - "Dsos": reference/dsos.md
     - "DeLong": reference/delong.md
     - "Venkatraman": reference/venkatraman.md
     - "API: Weighting": reference/weighting.md
-    - Glossary: reference/glossary.md
 plugins:
   - search
   - autorefs
@@ -100,7 +93,7 @@ markdown_extensions:
   - admonition
   - pymdownx.details
 extra:
-  version: 0.5.0
+  version: 0.9.0
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/vathymut/samesame

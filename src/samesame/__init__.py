@@ -1,23 +1,27 @@
-"""AUROC contrasts for monitoring scores.
+"""Compare candidate and reference groups, test for adverse shift, and compare models.
 
-Each test is a callable holder. Use four steps.
+Each test holder keeps the input data. Permutation tests run with
+``.permutation(seed=..., n_permutations=..., batch=...)``. ``DeLong`` also
+accepts ``alternative=...`` and provides ``.asymptotic(alternative=...)``.
+Read ``pvalue`` and ``statistic`` from the returned ``TestResult``.
 
-1. Make holder with data.
-2. Configure holder.
-3. Call holder.
-4. Read `pvalue`.
+- `MannWhitneyU` checks whether scores in one group tend to rank above
+  those in the other.
+- `Dsos` checks whether candidate scores move into the high end of a measure
+  linked to harm.
+- `DeLong` compares how well two models rank known outcomes.
+- `Venkatraman` checks whether two models make different trade-offs.
 
-- `MannWhitneyU` tests equal distributions (`AUROC != 0.5`).
-- `Dsos` tests movement toward higher scores.
-- `DeLong` compares AUROC values on shared labels.
-- `Venkatraman` tests equality of paired ROC curves.
-
-Each call returns `TestResult`.
+Build overlap weights with ``Weights.from_probabilities`` and check
+``weights.ess`` before testing. Each ``.permutation()`` or
+``.asymptotic()`` call returns a ``TestResult`` with the p-value and
+other details.
 """
 
-from ._common import TestResult
 from ._paired import DeLong, Venkatraman
+from ._result import TestResult
 from ._two_sample import Dsos, MannWhitneyU
+from ._weighting import Weights
 
 __all__ = [
     "DeLong",
@@ -25,4 +29,5 @@ __all__ = [
     "MannWhitneyU",
     "TestResult",
     "Venkatraman",
+    "Weights",
 ]
