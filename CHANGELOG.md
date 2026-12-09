@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-09
+
 ### Added
 
 - Reference page "Terminology": defines the shared terms and maps each test's null, statistic, and common names. Each test page lists the Python, R, Stata, and Julia implementations.
