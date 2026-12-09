@@ -12,7 +12,7 @@ The example uses a public credit-risk dataset. It divides applications at a risk
 --8<-- "code/credit/common_support_heloc.py:heloc-split"
 ```
 
-From the repository root, run the full script. The first run downloads the dataset; later runs use the cached copy.
+From the repository root, run the full script to download the data and create the split. Later runs use the cached copy.
 
 ```bash
 uv run --with liac-arff python docs/code/credit/common_support_heloc.py
@@ -38,6 +38,10 @@ print(
 )
 ```
 
+```text
+Mean predicted risk: reference=44%, candidate=73%
+```
+
 These scores are out of sample: no case is scored by a model trained on that case. In-sample scores can look too good.
 
 ## 3. Test scores
@@ -55,6 +59,10 @@ Test the risk scores and prediction errors as separate questions. `Dsos` checks 
         n_permutations=9999
     )
     print(f"Predicted-risk D-SOS p-value: {harm.pvalue:.4f}")
+    ```
+
+    ```text
+    Predicted-risk D-SOS p-value: 0.0001
     ```
 
     The sample mean predicted risk rises from 44% in the reference group to 73% in the group under review. This is a descriptive score difference, not proof that the model is less accurate.
@@ -75,6 +83,10 @@ Test the risk scores and prediction errors as separate questions. `Dsos` checks 
         n_permutations=9999
     )
     print(f"Brier-error D-SOS p-value: {error_check.pvalue:.4f}")
+    ```
+
+    ```text
+    Brier-error D-SOS p-value: 1.0000
     ```
 
 Compare each p-value with a decision rule chosen before testing. A p-value that does not cross that rule does not establish equal error or unchanged accuracy. See [`Dsos`](../reference/dsos.md) for the statistic and one-sided alternative.

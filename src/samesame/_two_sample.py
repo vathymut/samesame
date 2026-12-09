@@ -177,12 +177,12 @@ class MannWhitneyU(_TwoSample):
         Baseline scores with shape ``(n_reference,)``.
     weights :
         Mean-normalized overlap weights, or ``None`` when unweighted.
-        Use :meth:`Weights.from_probabilities` to build weights and check
+        Use ``Weights.from_probabilities`` to build weights and check
         ``weights.ess`` before testing.
 
     Notes
     -----
-    Run with :meth:`permutation`, for example ``test.permutation(seed=42)``.
+    Run with ``.permutation()``, for example ``test.permutation(seed=42)``.
     It uses permutation inference.
     The only supported alternative is ``"two-sided"``. The package does
     not implement asymptotic inference; use
@@ -243,12 +243,12 @@ class Dsos(_TwoSample):
         Baseline scores with shape ``(n_reference,)``.
     weights :
         Mean-normalized overlap weights, or ``None`` when unweighted.
-        Use :meth:`Weights.from_probabilities` to build weights and check
+        Use ``Weights.from_probabilities`` to build weights and check
         ``weights.ess`` before testing.
 
     Notes
     -----
-    Run permutation inference with :meth:`permutation`, for example
+    Run permutation inference with ``.permutation()``, for example
     ``test.permutation(seed=42)``. The only supported alternative is
     ``"greater"``.
 

@@ -51,8 +51,7 @@ A small p-value does not establish real-world harm or a causal effect. A non-sig
 
 ## Edge cases
 
-- The curve keeps each distinct threshold with `drop_intermediate=False`.
-- Ties need no jitter.
+- The empirical curve keeps every distinct threshold, and ties form groups, so no jitter is needed.
 - `.permutation(...)` runs permutation inference.
 - Scores must reflect out-of-sample behaviour. In-sample training scores are overfitted, and mixing them with out-of-sample candidate scores voids the test.
 
@@ -80,6 +79,7 @@ Kamulete, V. M. (2022). *Test for non-negligible adverse shifts* (D-SOS). Procee
     options:
       show_root_heading: true
       heading_level: 3
+      inherited_members: [statistic]
 
 ## Next steps
 

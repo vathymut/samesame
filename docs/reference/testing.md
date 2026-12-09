@@ -6,7 +6,7 @@ Use this page to run a test with a holder and read its result. Start with [Choos
 
 --8<-- "snippets/holder-steps.txt"
 
-The holder keeps the input data. Pass options to `.permutation()` or `.asymptotic()`; the holder does not store them.
+The holder keeps the input data. Read the observed measure without resampling from the holder's `statistic` property. Pass options to `.permutation()` or `.asymptotic()`; the holder does not store them.
 
 ```python
 import numpy as np

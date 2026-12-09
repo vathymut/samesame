@@ -183,9 +183,9 @@ class DeLong(_Paired):
 
     Notes
     -----
-    Run asymptotic inference with :meth:`asymptotic`, for example
+    Run asymptotic inference with ``.asymptotic()``, for example
     ``test.asymptotic(alternative="greater")``. Run permutation inference
-    with :meth:`permutation`, for example
+    with ``.permutation()``, for example
     ``test.permutation(alternative="greater", seed=42)``.
 
     Order is positional. ``alternative="greater"`` tests whether the
@@ -322,7 +322,7 @@ class Venkatraman(_Paired):
 
     Notes
     -----
-    Run with :meth:`permutation`, for example ``test.permutation(seed=42)``.
+    Run with ``.permutation()``, for example ``test.permutation(seed=42)``.
     This test uses permutation inference and swaps candidate and reference
     within each observation. It reports ``alternative="greater"`` because
     the gap is non-negative and larger gaps count as more extreme.

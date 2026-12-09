@@ -61,7 +61,7 @@ Use overlap weights for common support. See [API: Weighting](weighting.md) for t
 - Mann–Whitney–Wilcoxon (MWW) test
 - Wilcoxon–Mann–Whitney (WMW) test
 
-The statistic has several names: probabilistic index, probability of superiority, common-language effect size, and AUROC. The symbol differs by package: `U` in SciPy, Stata, and Julia; `W` in R and `rstatix`.
+The statistic has several names: probabilistic index, probability of superiority, common-language effect size, and AUROC. The symbol differs by package: `U` in SciPy and Julia; `W` in R and `rstatix`; `T` in Stata.
 
 ## Other implementations
 
@@ -78,6 +78,7 @@ Mann, H. B., and Whitney, D. R. (1947). On a test of whether one of two random v
     options:
       show_root_heading: true
       heading_level: 3
+      inherited_members: [statistic]
 
 ## Next steps
 

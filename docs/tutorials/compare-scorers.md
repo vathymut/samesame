@@ -22,7 +22,7 @@ The split gives 7,683 reference applications and 2,188 applications under review
 
 ## 2. Prepare scores for the same cases
 
-Train the full model using only the reference group, then score the group under review. Compare those predictions with the reversed split feature on the same cases with known outcomes; inputs are matched by row position.
+Train the full model using only the reference group, then score the group under review. Compare those predictions with the reversed split feature on the same cases with known outcomes; inputs are matched by row position. `ExternalRiskEstimate` is higher for lower-risk applicants, so the example negates it to make higher values mean higher risk, matching the label.
 
 ```python
 --8<-- "code/credit/compare_scorers_heloc.py:heloc-risk-model"
