@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: samesame
+abstract: "Statistical tests for score groups, adverse shift, and paired model comparison."
+type: software
+authors:
+  - family-names: Kamulete
+    given-names: Vathy M.
+    orcid: "https://orcid.org/0000-0002-4451-3743"
+    email: vathymut@gmail.com
+repository-code: "https://github.com/vathymut/samesame"
+url: "https://vathymut.github.io/samesame/"
+license: MIT
+version: 0.6.0
+date-released: "2026-12-09"
+keywords:
+  - drift detection
+  - data monitoring
+  - dataset shift
+  - data validation
+  - model validation
+  - noninferiority tests
+  - covariate balance
+  - statistical tests
+preferred-citation:
+  type: conference-paper
+  title: "Test for non-negligible adverse shifts"
+  authors:
+    - family-names: Kamulete
+      given-names: Vathy M.
+  collection-title: "Proceedings of the 38th Conference on Uncertainty in Artificial Intelligence"
+  series: "Proceedings of Machine Learning Research"
+  volume: 180
+  start: 959
+  end: 968
+  year: 2022
+  url: "https://proceedings.mlr.press/v180/kamulete22a.html"

@@ -1,59 +1,63 @@
 # Tutorial: Compare models
 
-Suppose you want to see how a full model compares with a simple feature score. This example uses the same credit-risk data as [Monitor model scores](monitor-credit.md).
+Suppose you want to see how a full model compares with a single credit bureau score. This example uses the same credit-risk data as [Monitor model scores](monitor-credit.md).
 
-## 1. Load data and create the split
+## 1. Split the applications
 
 --8<-- "snippets/heloc-sample.txt"
-
-The example uses the same split as the monitoring tutorial: applications above a risk-estimate value of 63 are the reference group, and the remaining applications are under review.
 
 ```python
 --8<-- "code/credit/compare_scorers_heloc.py:heloc-split"
 ```
 
-Run the full script. The first run downloads the dataset; later runs use the cached copy.
-
-```bash
-uv run python docs/code/credit/compare_scorers_heloc.py
-```
-
-The split gives 7,683 reference applications and 2,188 applications under review.
+Run the full script for the same split: `uv run docs/code/credit/compare_scorers_heloc.py`.
 
 ## 2. Prepare scores for the same cases
 
-Train the full model using only the reference group, then score the group under review. Compare those predictions with the reversed split feature on the same cases with known outcomes; inputs are matched by row position.
+Train the full model on the reference group, then score the group under review. Compare those predictions with the bureau score on the same cases, in the same row order. A higher bureau score means lower risk, so the example negates it to match the label.
 
 ```python
 --8<-- "code/credit/compare_scorers_heloc.py:heloc-risk-model"
 ```
 
 ```python
---8<-- "code/credit/compare_scorers_heloc.py:heloc-feature-baseline"
+--8<-- "code/credit/compare_scorers_heloc.py:heloc-bureau-score"
 ```
 
-## 3. Compare the full model with the feature-only baseline
+## 3. Compare the full model with the credit bureau score
 
-**Question:** Does the full model rank cases with the outcome better than the reversed split-feature score?
-**Candidate:** full model risk predictions.
-**Reference:** the reversed `ExternalRiskEstimate` score, not a fitted model.
+- **Question:** Does the full model rank cases with the outcome better than the credit bureau score?
+- **Candidate:** full model risk predictions.
+- **Reference:** the credit bureau score, used as the benchmark model.
+
+`DeLong` compares the two AUROC values. An AUROC is the probability that a score ranks a bad case above a good one, so a higher AUROC means better overall ranking. The example uses its asymptotic test and the `greater` alternative, which asks whether the model has the higher AUROC.
 
 ```python
 import numpy as np
 import samesame as ss
 
-test = ss.DeLong(y_ext, risk_ext, ref_ext)
-win_auc = test(alternative="greater")
+--8<-- "code/credit/compare_scorers_heloc.py:heloc-delong"
 ```
 
-`DeLong` compares the scores' overall ranking of cases with and without the outcome. By default, it uses an asymptotic test. Set `alternative="greater"` to test whether the candidate ranks better, `"less"` if it ranks worse, or `"two-sided"` for either direction. To use permutations, construct the test with `inference="permutation"` and configure it with `.set_permutation(...)`.
+```text
+DeLong, model vs bureau score: p-value 0.0000
+AUROC: model=0.65, bureau score=0.54
+```
+
+The full model ranks these cases better than the bureau score alone.
+
+`Venkatraman` compares the ROC curves across cutoffs, with within-case permutations. It asks whether the curves differ, not which of them is higher.
 
 ```python
-test = ss.Venkatraman(y_ext, risk_ext, ref_ext)
-test = test.set_permutation(seed=np.random.default_rng(12345))
-win_shape = test()
+--8<-- "code/credit/compare_scorers_heloc.py:heloc-venkatraman"
 ```
 
-On these cases, the full model has a higher AUROC than the feature-only baseline (0.65 versus 0.54; `DeLong`, `p < 0.0001`). The `Venkatraman` test also finds that their curves differ (`p = 0.0002`), but does not say which score is better at every cutoff.
+```text
+Venkatraman, model vs bureau score: p-value 0.0002
+```
 
-Use [Paired AUROC versus shape](../explanation/paired-auroc-vs-shape.md) to choose between the ranking and curve comparisons.
+The curves differ, so the two scores trade off differently at some cutoffs. The test does not say which score is better at every cutoff.
+
+The two tests can disagree, and that is information, not a contradiction. `DeLong` asks about overall ranking. `Venkatraman` asks whether the curves differ at one or more operating points. See [Paired AUROC versus shape](../explanation/paired-auroc-vs-shape.md) for what each comparison can establish.
+
+Next, [weight for common support](weight-for-common-support.md) when the two groups have different mixes of applicants.

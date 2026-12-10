@@ -1,10 +1,16 @@
 # Benign vs harmful shift
 
-A system can behave differently without causing worse outcomes. `source` is the reference group; `target` is the group under review. Choose a score that reflects the problem you want to catch: no single score can reveal every kind of problem.
+A system can behave differently without causing worse outcomes. `candidate` is the group under review; `reference` is the baseline. A change is *benign* when it does not make the group under review worse off. It is *adverse*, or *harmful*, when it does. Choose a score that reflects the problem you want to catch: no single score can reveal every kind of problem.
+
+--8<-- "snippets/out-of-sample-warning.txt"
 
 ## Choose a score linked to the concern
 
-`MannWhitneyU` checks whether scores tend to rank higher in one group. `Dsos` checks the high end of a score you linked to harm. For `Dsos`, higher values must mean worse outcomes; reverse the sign if lower values are worse.
+`MannWhitneyU` summarizes whether scores in one group tend to rank higher and tests against an exchangeable-label permutation null. `Dsos` tests the high end of a score you linked to harm. For `Dsos`, higher values must mean worse outcomes; reverse the sign if lower values are worse.
+
+The D-SOS null is that the candidate sample is not substantively worse than the reference sample. It is not a null of equal distributions. `Dsos` is one-sided by design, so a candidate sample that shifts toward lower scores does not raise an alarm.
+
+The R [`dsos`](https://cran.r-project.org/web/packages/dsos/index.html) package uses the same interpretation. It describes a significant result as the test set being worse off relative to the reference (training) scores, not as evidence that the distributions differ.
 
 | Score | Labels needed? | Harmful direction | Pass to `Dsos` | When it helps |
 |---|---:|---|---|---|
@@ -14,11 +20,13 @@ A system can behave differently without causing worse outcomes. `source` is the 
 | Prediction error (Brier, log loss) | Yes | Larger error | as-is | Check accuracy after outcomes arrive |
 | Outcome of interest (higher is better) | No | Lower outcome | negate (`-score`) | Compare groups or batches on a real outcome |
 
-The same measure can mean different things in different settings. A score change is not automatically a change in the real outcome.
+A shift can raise one score and not another. A prediction-error check can stay quiet while a confidence check alarms, because the two scores measure different notions of harm. Test the scores that match the decision you need to make. Do not treat one non-significant result as evidence that every kind of harm is absent.
 
 ## Next steps
 
-See [Compare outcomes](../tutorials/check-drug-efficacy.md) for a real measure and [Monitor model scores](../tutorials/monitor-credit.md) for model predictions.
+- See [Compare outcomes](../tutorials/check-drug-efficacy.md) for a real measure.
+- See [Monitor model scores](../tutorials/monitor-credit.md) for model predictions.
+- See [Same data, different null](same-data-different-null.md) for a worked contrast with `MannWhitneyU`.
 
 ## Reference
 

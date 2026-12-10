@@ -1,8 +1,8 @@
 """Cut a local release commit and tag.
 
 Updates pyproject.toml with `uv version`, copies the version to
-mkdocs.yml, stamps CHANGELOG.md, checks the versions match, then
-commits and tags. Push the tag to start the release workflow.
+mkdocs.yml and CITATION.cff, stamps CHANGELOG.md, checks the versions
+match, then commits and tags. Push the tag to start the release workflow.
 
 Use stdlib only. Run with `uv run python scripts/release.py --help`.
 """
@@ -17,8 +17,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PYPROJECT = ROOT / "pyproject.toml"
 MKDOCS = ROOT / "mkdocs.yml"
+CITATION = ROOT / "CITATION.cff"
 CHANGELOG = ROOT / "CHANGELOG.md"
 VERSION_PATTERN = re.compile(r"^  version:\s*\S+\s*$", re.MULTILINE)
+CITATION_VERSION_PATTERN = re.compile(r"^version:\s*\S+\s*$", re.MULTILINE)
+CITATION_DATE_PATTERN = re.compile(r"^date-released:\s*\S+\s*$", re.MULTILINE)
 
 
 def run(*args: str) -> str:
@@ -50,15 +53,30 @@ def sync_docs_version(version: str) -> None:
     MKDOCS.write_text(updated)
 
 
-def stamp_changelog(version: str) -> None:
+def sync_citation_version(version: str, released: str) -> None:
+    """Set the version and release date in CITATION.cff."""
+    text = CITATION.read_text()
+    updated, count = CITATION_VERSION_PATTERN.subn(f"version: {version}", text, count=1)
+    if count != 1:
+        print("CITATION.cff has no `version: <value>` key.")
+        raise SystemExit(1)
+    updated, count = CITATION_DATE_PATTERN.subn(
+        f'date-released: "{released}"', updated, count=1
+    )
+    if count != 1:
+        print("CITATION.cff has no `date-released: <value>` key.")
+        raise SystemExit(1)
+    CITATION.write_text(updated)
+
+
+def stamp_changelog(version: str, released: str) -> None:
     """Move [Unreleased] entries to a dated version section."""
     text = CHANGELOG.read_text()
     marker = "## [Unreleased]"
     if marker not in text:
         print("CHANGELOG.md has no `## [Unreleased]` section.")
         raise SystemExit(1)
-    today = date.today().isoformat()
-    stamped = text.replace(marker, f"{marker}\n\n## [{version}] - {today}", 1)
+    stamped = text.replace(marker, f"{marker}\n\n## [{version}] - {released}", 1)
     CHANGELOG.write_text(stamped)
 
 
@@ -81,11 +99,14 @@ def dry_run_report(old: str, new: str) -> None:
     if VERSION_PATTERN.search(MKDOCS.read_text()) is None:
         print("mkdocs.yml has no `  version: <value>` key.")
         raise SystemExit(1)
+    if CITATION_VERSION_PATTERN.search(CITATION.read_text()) is None:
+        print("CITATION.cff has no `version: <value>` key.")
+        raise SystemExit(1)
     if "## [Unreleased]" not in CHANGELOG.read_text():
         print("CHANGELOG.md has no `## [Unreleased]` section.")
         raise SystemExit(1)
     print(f"Release plan: {old} => {new}")
-    print("Update: pyproject.toml, uv.lock, mkdocs.yml, CHANGELOG.md")
+    print("Update: pyproject.toml, uv.lock, mkdocs.yml, CITATION.cff, CHANGELOG.md")
     print(f"Commit: chore(release): {new}")
     print(f"Tag: v{new}")
     print(f"Then: git push origin main v{new}")
@@ -140,10 +161,20 @@ def main() -> None:
         raise SystemExit(1)
 
     sync_docs_version(new)
-    stamp_changelog(new)
+    released = date.today().isoformat()
+    sync_citation_version(new, released)
+    stamp_changelog(new, released)
     run("uv", "run", "python", "scripts/check_versions.py")
 
-    run("git", "add", "pyproject.toml", "uv.lock", "mkdocs.yml", "CHANGELOG.md")
+    run(
+        "git",
+        "add",
+        "pyproject.toml",
+        "uv.lock",
+        "mkdocs.yml",
+        "CITATION.cff",
+        "CHANGELOG.md",
+    )
     run("git", "commit", "-m", f"chore(release): {new}")
     run("git", "tag", "-a", f"v{new}", "-m", f"v{new}")
 
