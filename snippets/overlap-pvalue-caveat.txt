@@ -1,0 +1,4 @@
+!!! warning "Interpret weighted p-values with care"
+    `Overlap.from_probs()` estimates weights from group-membership probabilities. The permutation test keeps those weights fixed while it permutes group labels. It does not refit the classifier or account for uncertainty from estimating weights.
+
+    The p-value does not establish that confounding is controlled. Use it only when the fixed-weight label-permutation null is justified for your design.

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Flag harmful shift in model scores with AUROC tests.">
+        <meta name="description" content="Statistical tests for score groups, adverse shift, and paired model comparison.">
       
       
         <meta name="author" content="Vathy M. Kamulete">
@@ -274,28 +274,6 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../how-to/weight-for-common-support/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  How-to guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
         <a href="../../explanation/test-choice/" class="md-tabs__link">
           
   
@@ -422,6 +400,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -671,50 +653,21 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
+              
+                
   
   
   
   
-    
-    
-      
+    <li class="md-nav__item">
+      <a href="../weight-for-common-support/" class="md-nav__link">
         
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
   
   
   <span class="md-ellipsis">
     
   
-    How-to guides
+    Weight for common support
   
 
     
@@ -722,19 +675,11 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    How-to guides
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+              
             
               
                 
@@ -743,14 +688,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how-to/weight-for-common-support/" class="md-nav__link">
+      <a href="../test-with-overlap-weights/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Weight for common support
+    Test with overlap weights
   
 
     
@@ -786,6 +731,8 @@
       
         
       
+        
+      
     
     
     
@@ -801,10 +748,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -822,8 +769,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -876,6 +823,34 @@
     
   
     Benign vs harmful shift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/same-data-different-null/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Same data, different null
   
 
     
@@ -960,10 +935,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
             
   
   
@@ -981,8 +956,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1246,7 +1221,7 @@
 <h1 id="tutorial-compare-outcomes">Tutorial: Compare outcomes<a class="headerlink" href="#tutorial-compare-outcomes" title="Permanent link">&para;</a></h1>
 <p>When two treatments are compared, you may care about more than the typical relief score: did more people report very little relief? This example uses a patient-reported scale from 4 to 16, where higher scores mean better relief. The tests compare the groups; they cannot show that treatment caused a difference.</p>
 <h2 id="1-load-the-data">1. Load the data<a class="headerlink" href="#1-load-the-data" title="Permanent link">&para;</a></h2>
-<p>The array contains 70 relief scores. The first 28 are from Armanaleg and the remaining 42 are from Bowl. We use Armanaleg as the reference group (<code>source</code>) and Bowl as the group under review (<code>target</code>).</p>
+<p>The array contains 70 relief scores. The first 28 are from Armanaleg and the remaining 42 are from Bowl. We use Armanaleg as the baseline (<code>reference</code>) and Bowl as the group under review (<code>candidate</code>).</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="n">datalines</span> <span class="o">=</span> <span class="p">(</span>
@@ -1257,29 +1232,44 @@
   <span class="s2">"7 12 10 11 10 8 6 9 11 8 5 11 10 8"</span>
 <span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
 <span class="n">relief</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">datalines</span><span class="p">])</span>
-<span class="n">armanaleg</span><span class="p">,</span> <span class="n">bowl</span> <span class="o">=</span> <span class="n">relief</span><span class="p">[:</span><span class="mi">28</span><span class="p">],</span> <span class="n">relief</span><span class="p">[</span><span class="mi">28</span><span class="p">:]</span>  <span class="c1"># source: standard, target: challenger</span>
+<span class="n">armanaleg</span><span class="p">,</span> <span class="n">bowl</span> <span class="o">=</span> <span class="n">relief</span><span class="p">[:</span><span class="mi">28</span><span class="p">],</span> <span class="n">relief</span><span class="p">[</span><span class="mi">28</span><span class="p">:]</span>  <span class="c1"># reference: standard, candidate: under review</span>
 </code></pre></div>
 <p>Higher relief is better, so lower scores point toward worse outcomes. <code>Dsos</code> expects higher numbers to mean more harm. Negate the relief scores before using it.</p>
 <h2 id="2-run-the-tests">2. Run the tests<a class="headerlink" href="#2-run-the-tests" title="Permanent link">&para;</a></h2>
 <p>Run both checks on the same groups. <code>MannWhitneyU</code> compares the overall ordering of the relief scores. <code>Dsos</code> checks whether the group under review has moved toward the low-relief end.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
 
-<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">MannWhitneyU</span><span class="p">(</span><span class="n">armanaleg</span><span class="p">,</span> <span class="n">bowl</span><span class="p">)</span>
-<span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">))</span>
-<span class="n">shift</span> <span class="o">=</span> <span class="n">test</span><span class="p">()</span>
+<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">MannWhitneyU</span><span class="p">(</span><span class="n">bowl</span><span class="p">,</span> <span class="n">armanaleg</span><span class="p">)</span>
+<span class="n">shift</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
+    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"MannWhitneyU p-value: </span><span class="si">{</span><span class="n">shift</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Dsos</span><span class="p">(</span><span class="o">-</span><span class="n">armanaleg</span><span class="p">,</span> <span class="o">-</span><span class="n">bowl</span><span class="p">)</span>
-<span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">))</span>
-<span class="n">harm</span> <span class="o">=</span> <span class="n">test</span><span class="p">()</span>
+<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Dsos</span><span class="p">(</span><span class="o">-</span><span class="n">bowl</span><span class="p">,</span> <span class="o">-</span><span class="n">armanaleg</span><span class="p">)</span>
+<span class="n">harm</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
+    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Dsos p-value: </span><span class="si">{</span><span class="n">harm</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p>Expected output:</p>
+<div class="highlight"><pre><span></span><code>MannWhitneyU p-value: 0.25
+Dsos p-value: 0.15
 </code></pre></div>
 <h2 id="3-read-the-results">3. Read the results<a class="headerlink" href="#3-read-the-results" title="Permanent link">&para;</a></h2>
-<p>For these comparisons, the tests shuffle which group each relief score belongs to while keeping the scores fixed. This is a way to compare the observed groups, not a simulation of treatment assignment. The questions stay separate:</p>
+<p>For these comparisons, the tests shuffle group labels while keeping scores fixed. This is a way to compare the observed groups, not a simulation of treatment assignment. The questions stay separate:</p>
+<p>The two-sample permutation null assumes that group labels are exchangeable across the pooled scores. Every assignment with the same group sizes must be equally valid. Scores and any supplied weights stay fixed during permutations.</p>
 <ul>
-<li><strong><code>MannWhitneyU</code> (<code>p = 0.25</code>)</strong> checks whether values in one group tend to rank higher than values in the other. These data give little evidence of a difference.</li>
-<li><strong><code>Dsos</code> (<code>p = 0.15</code>)</strong> checks for movement into the low-relief tail. These data do not provide clear evidence of that harmful movement.</li>
+<li><strong><code>MannWhitneyU</code> (<code>p = 0.25</code>)</strong> tests rank separation in either direction. These data give little evidence against exchangeable group labels.</li>
+<li><strong><code>Dsos</code> (<code>p = 0.15</code>)</strong> tests for movement into the low-relief tail. These data do not provide clear evidence against exchangeable group labels in the harmful direction.</li>
 </ul>
-<p>The groups are small—28 and 42 patients—so the tests may miss real differences. A lack of clear evidence does not mean the treatments are equal.</p>
-<p>For a model-monitoring example, see <a href="../monitor-credit/">Monitor model scores</a>.</p>
+<p>Read <code>Dsos</code> as a noninferiority-style check, not a test of equality. It asks whether Bowl is worse off than Armanaleg. <code>p = 0.15</code> does not provide evidence of an adverse shift. The test sets no fixed margin; it compares the candidate tail with the reference distribution. The original analysis used a fixed two-unit margin. It reached a similar conclusion about mean relief; D-SOS does not test that margin:</p>
+<blockquote>
+<p>This suggests, as you’d hoped, that the efficacy of Bowl is not appreciably worse than that of Armanaleg—that is, the mean relief score for Bowl is at most 2 units less than that for Armanaleg.</p>
+<p>— Castelloe and Watts (2015), <a href="https://support.sas.com/resources/papers/proceedings15/SAS1911-2015.pdf">Equivalence and Noninferiority Testing Using SAS/STAT Software</a></p>
+</blockquote>
+<p>For a model-monitoring example, see <a href="../monitor-credit/">Monitor model scores</a>. See <a href="../../reference/testing/">API: Testing</a> for the example environment and reproducibility settings.</p>
 
 
 
@@ -1402,7 +1392,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.5.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.6.0"}</script>
     
     
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>

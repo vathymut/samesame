@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Flag harmful shift in model scores with AUROC tests.">
+        <meta name="description" content="Statistical tests for score groups, adverse shift, and paired model comparison.">
       
       
         <meta name="author" content="Vathy M. Kamulete">
@@ -272,28 +272,6 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../how-to/weight-for-common-support/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  How-to guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
         <a href="../../explanation/test-choice/" class="md-tabs__link">
           
   
@@ -420,6 +398,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -588,50 +570,21 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
+              
+                
   
   
   
   
-    
-    
-      
+    <li class="md-nav__item">
+      <a href="../../tutorials/weight-for-common-support/" class="md-nav__link">
         
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
   
   
   <span class="md-ellipsis">
     
   
-    How-to guides
+    Weight for common support
   
 
     
@@ -639,19 +592,11 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    How-to guides
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+              
             
               
                 
@@ -660,14 +605,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how-to/weight-for-common-support/" class="md-nav__link">
+      <a href="../../tutorials/test-with-overlap-weights/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Weight for common support
+    Test with overlap weights
   
 
     
@@ -703,6 +648,8 @@
       
         
       
+        
+      
     
     
     
@@ -718,10 +665,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -739,8 +686,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -793,6 +740,34 @@
     
   
     Benign vs harmful shift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/same-data-different-null/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Same data, different null
   
 
     
@@ -880,10 +855,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
@@ -901,8 +876,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1063,6 +1038,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#null-and-statistic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Null and statistic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#choose-a-calculation-method" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1074,10 +1060,43 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-this-does-not-establish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this does not establish
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#edge-cases" class="md-nav__link">
     <span class="md-ellipsis">
       
         Edge cases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#also-known-as" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Also known as
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-implementations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other implementations
       
     </span>
   </a>
@@ -1109,10 +1128,32 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#samesame.DeLong.__call__" class="md-nav__link">
+  <a href="#samesame.DeLong.statistic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        __call__
+        statistic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#samesame.DeLong.asymptotic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        asymptotic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#samesame.DeLong.permutation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        permutation
       
     </span>
   </a>
@@ -1126,6 +1167,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next steps
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1278,7 +1330,9 @@
 
 
 <h1 id="delong"><code>DeLong</code><a class="headerlink" href="#delong" title="Permanent link">&para;</a></h1>
-<p>Use <code>DeLong</code> to compare two scores on the same cases with known outcomes. <code>alternative="greater"</code> tests whether the candidate AUROC is higher; <code>"less"</code> tests whether it is lower; <code>"two-sided"</code> tests for a difference in either direction. AUROC is the area under the receiver operating characteristic curve.</p>
+<p>Use <code>DeLong</code> to compare two models on the same cases with known outcomes. The statistic is <code>AUROC(candidate) - AUROC(reference)</code>. The null hypothesis is that the two AUROC values are equal, so the difference is zero.</p>
+<p>The two curves are <em>correlated</em>, or <em>paired</em>: they come from two measurements on the same cases. Because the AUROCs rise and fall together on the same cases, the variance of their difference is not the sum of their variances. The test includes a covariance term. Ignoring the pairing can change the standard error and the p-value.</p>
+<p>Choose the alternative before testing. It defaults to <code>"two-sided"</code>, which counts differences in either direction. <code>"greater"</code> counts positive differences as more extreme, and <code>"less"</code> counts negative differences. The permutation version instead assumes candidate and reference scores are exchangeable within each case.</p>
 <table>
 <thead>
 <tr>
@@ -1293,11 +1347,11 @@
 </tr>
 <tr>
 <td>Inputs</td>
-<td><code>y_true</code> known outcomes; predictions from <code>candidate</code> and <code>reference</code> for the same cases</td>
+<td><code>labels</code> known outcomes; predictions from <code>candidate</code> and <code>reference</code> for the same cases</td>
 </tr>
 <tr>
 <td>Run</td>
-<td>Call with <code>(alternative)</code>; the default asymptotic test needs no setup; permutation uses <code>.set_permutation(...)</code></td>
+<td><code>.asymptotic(alternative=...)</code> or <code>.permutation(alternative=..., seed=..., n_permutations=..., batch=...)</code></td>
 </tr>
 <tr>
 <td><code>statistic</code></td>
@@ -1305,38 +1359,67 @@
 </tr>
 <tr>
 <td><code>alternative</code></td>
-<td>Caller selects <code>two-sided</code>, <code>greater</code>, or <code>less</code></td>
+<td><code>two-sided</code> (default), <code>greater</code>, or <code>less</code></td>
 </tr>
 </tbody>
 </table>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
 
-<span class="n">y_true</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
 <span class="n">candidate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">])</span>
 <span class="n">reference</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">])</span>
 
-<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">DeLong</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">candidate</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">test</span><span class="p">(</span><span class="n">alternative</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">pvalue</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">statistic</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">extra</span><span class="p">[</span><span class="s2">"auroc"</span><span class="p">])</span>
+<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">DeLong</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">candidate</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">asymptotic</span><span class="p">(</span><span class="n">alternative</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
-<p>Expected output: AUROC gap <code>0.22</code>, with candidate AUROC <code>1.0</code> and reference AUROC <code>0.78</code>. The candidate has higher rank discrimination on this sample.</p>
-<p>By default, <code>DeLong</code> uses a normal approximation that accounts for paired scores. For a permutation test, set <code>inference="permutation"</code> and configure <code>.set_permutation(seed, n_permutations, batch)</code>. It swaps candidate and reference predictions within each case.</p>
-<p>The default calculation is deterministic and stores each AUROC, the estimated standard error (<code>se</code>), and the test statistic (<code>z</code>). If the variance is zero, the p-value is <code>1.0</code> for tied AUROCs or <code>0.0</code> when the difference supports the requested direction.</p>
+<p>Expected output: <code>0.1425 0.2222</code>. The positive statistic means the candidate ranks cases better on this sample.</p>
+<h2 id="null-and-statistic">Null and statistic<a class="headerlink" href="#null-and-statistic" title="Permanent link">&para;</a></h2>
+<p><code>.asymptotic()</code> uses a normal approximation for paired scores. <code>.permutation(...)</code> swaps candidate and reference predictions within each case and assumes within-case exchangeability.</p>
+<p>The asymptotic calculation estimates the AUROC difference and its variance from the scores' structural components and midranks, then uses a normal reference distribution for the p-value. The computation follows the Sun and Xu (2014) midrank algorithm. The result reports the AUROC difference, not the standard error or z-score.</p>
+<p>For paired scores, the variance of the difference is:</p>
+<div class="arithmatex">\[
+\operatorname{Var}(\hat\theta_c - \hat\theta_r)
+= \operatorname{Var}(\hat\theta_c) + \operatorname{Var}(\hat\theta_r)
+- 2\operatorname{Cov}(\hat\theta_c, \hat\theta_r).
+\]</div>
+<p>Here <span class="arithmatex">\(\hat\theta_c\)</span> and <span class="arithmatex">\(\hat\theta_r\)</span> are the candidate and reference AUROCs.</p>
+<p>The covariance term is large when the two scores rank the cases in a similar way. Treating the AUROCs as independent drops that term, overstates the standard error, and changes the p-value.</p>
+<p>The result reports the difference itself. pROC reports <code>Z</code> and a confidence interval for the difference. Stata <code>roccomp</code> reports a chi-square statistic. For a two-sided comparison, <code>Z</code> squared is a one-degree-of-freedom chi-square, so the numbers can agree even when the labels differ.</p>
+<p>If the variance is zero, the normal approximation is undefined. With the default two-sided alternative, the result reports <code>p = 1.0</code> when the AUROCs are equal and <code>p = 0.0</code> when they differ. A one-sided alternative reports <code>p = 0.5</code> when they are equal. Do not read this as strong evidence. pROC warns that a p-value of 1 when both AUROCs are 1 is misleading.</p>
 <h2 id="choose-a-calculation-method">Choose a calculation method<a class="headerlink" href="#choose-a-calculation-method" title="Permanent link">&para;</a></h2>
-<p>The default asymptotic test is a good starting point for routine comparisons. Consider permutation for small samples, AUROCs near 0 or 1, or when you want the same kind of comparison as the other paired tests. Set <code>inference="permutation"</code> and configure <code>.set_permutation(...)</code>.</p>
+<p>Use the asymptotic test for routine comparisons. Consider permutation for small samples or AUROCs near 0 or 1.</p>
 <p>See <a href="../testing/">API: Testing</a> for permutation settings and <code>batch</code>.</p>
+<h2 id="what-this-does-not-establish">What this does not establish<a class="headerlink" href="#what-this-does-not-establish" title="Permanent link">&para;</a></h2>
+<p>A higher AUROC does not show that the model is better at your decision threshold or that it improves outcomes. The test compares AUROC values, not full ROC curves; use <code>Venkatraman</code> for shape.</p>
+<p>Do not infer a difference from two separate confidence intervals. If another package reports one interval per AUROC, those intervals can overlap while the difference is still clearly on one side of zero. They do not describe how the two scores move together.</p>
+<p>The asymptotic result is degenerate when both AUROCs are 1. This package also does not implement partial AUC or smoothed ROC curves.</p>
 <h2 id="edge-cases">Edge cases<a class="headerlink" href="#edge-cases" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Tied values receive midranks (the average rank of the tied observations). No random jitter is added.</li>
 <li>Inputs are matched by position. Keep the labels and both prediction arrays in the same row order.</li>
-<li>Asymptotic <code>extra</code> holds per-model <code>"auroc"</code>, <code>"se"</code>, and <code>"z"</code>.</li>
-<li>Permutation <code>extra["null"]</code> is a read-only array of evaluated statistics. It can be shorter than the requested <code>n_permutations</code> when SciPy enumerates all possible arrangements.</li>
-<li>Permutation <code>extra["n_permutations"]</code> holds the requested count; <code>extra["auroc"]</code> holds each model's AUROC.</li>
-<li>Select <code>alternative</code> for each call. Use <code>"greater"</code> when you want to test whether the candidate's AUROC is higher.</li>
+<li>The result reports the AUROC difference only. Compute each model's AUROC from its scores and the labels when you need the levels.</li>
 </ul>
+<h2 id="also-known-as">Also known as<a class="headerlink" href="#also-known-as" title="Permanent link">&para;</a></h2>
+<ul>
+<li>DeLong's test for two correlated ROC curves</li>
+<li>DeLong–DeLong–Clarke-Pearson test</li>
+<li>Paired or correlated AUC comparison</li>
+</ul>
+<p>The DeLong literature says <em>AUC</em> or <em>area under the ROC curve</em>. This package uses <em>AUROC</em> for the same quantity. The terms <em>c-statistic</em> and <em>concordance index</em> are translations, not the names used in the method's documentation.</p>
+<h2 id="other-implementations">Other implementations<a class="headerlink" href="#other-implementations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>R <a href="https://search.r-project.org/CRAN/refmans/pROC/html/roc.test.html"><code>pROC::roc.test(..., method = "delong")</code></a> reports <code>Z</code>, a confidence interval for the difference, and documents the null as a difference in AUC. It compares two curves only.</li>
+<li>R <a href="https://evalclass.github.io/precrec/reference/auc_delong.html"><code>precrec::auc_delong()</code></a> and <code>auc_diff()</code> provide the covariance matrix and the paired comparison.</li>
+<li>Stata <a href="https://www.stata.com/manuals/rroccomp.pdf"><code>roccomp</code></a> tests <code>H0: area(mod1) = area(mod2)</code> with the DeLong covariance and reports a chi-square statistic. It can compare more than two areas and uses wide-form data for paired samples.</li>
+<li>Python <a href="https://pypi.org/project/MLstatkit/"><code>MLstatkit.Delong_test</code></a> and <a href="https://pypi.org/project/rocauc-comparison/"><code>rocauc-comparison</code></a> implement the same test with fewer result fields.</li>
+<li>No documented Julia implementation was found.</li>
+</ul>
+<p>This package compares exactly two models and reports the AUROC difference.</p>
 <h2 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h2>
+<p>DeLong, E. R., DeLong, D. M., and Clarke-Pearson, D. L. (1988). Comparing the areas under two or more correlated receiver operating characteristic curves: A nonparametric approach. <em>Biometrics</em>, 44(3), 837–845.</p>
+<p>Sun, X., and Xu, W. (2014). Fast implementation of DeLong's algorithm for comparing the areas under correlated receiver operating characteristic curves. <em>IEEE Signal Processing Letters</em>, 21(11), 1389–1393.</p>
 
 
 <div class="doc doc-object doc-class">
@@ -1352,15 +1435,18 @@
 
     <div class="doc doc-contents first">
             <p class="doc doc-class-bases">
-              Bases: <code><span title="samesame._paired._PairedScorersBase">_PairedScorersBase</span></code></p>
+              Bases: <code><span title="samesame._paired._Paired">_Paired</span></code></p>
 
 
 
         <p>Compare how well two models rank cases with a known outcome.</p>
 <p>Use this paired test when overall ranking matters. It compares AUROC
 values, the probability of ranking a case with the outcome above one
-without it (ties count as half). It does not compare the models' full
-trade-offs across cutoffs.</p>
+without it (ties count as half). The null hypothesis is that the two
+AUROC values are equal, so their difference is zero. The test does not
+compare the models' full trade-offs across cutoffs; use <code>Venkatraman</code>
+for that.</p>
+<p>The test is also called DeLong's test for two correlated ROC curves.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -1376,7 +1462,7 @@ trade-offs across cutoffs.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>y_true</code>
+                <code>labels</code>
             </td>
             <td>
                   <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.int_">int_</span>]</code>
@@ -1400,7 +1486,7 @@ classes must exist. The class copies and freezes the array.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Scores under test with shape <code>(n_samples,)</code>. The minuend uses
+                <p>Scores under review with shape <code>(n_samples,)</code>. The minuend uses
 <code>statistic = AUROC(candidate) - AUROC(reference)</code>. The class copies
 and freezes the array.</p>
               </div>
@@ -1418,31 +1504,12 @@ and freezes the array.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Provide baseline scores with shape <code>(n_samples,)</code>. The test
-subtracts these scores. The class copies and freezes the array.</p>
+                <p>Baseline scores with shape <code>(n_samples,)</code>. The test subtracts
+these scores. The class copies and freezes the array.</p>
               </div>
             </td>
             <td>
                 <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>inference</code>
-            </td>
-            <td>
-                  <code><span title="typing.Literal">Literal</span>[&#39;permutation&#39;, &#39;asymptotic&#39;]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p><code>"asymptotic"</code> is the default. It uses the paired midrank
-covariance with a normal-theory p-value. <code>"permutation"</code>
-swaps candidate and reference within each observation.
-Configure it with :meth:<code>set_permutation</code>.</p>
-              </div>
-            </td>
-            <td>
-                  <code>&#39;asymptotic&#39;</code>
             </td>
           </tr>
       </tbody>
@@ -1451,42 +1518,64 @@ Configure it with :meth:<code>set_permutation</code>.</p>
 
 <details class="note" open>
   <summary>Notes</summary>
-  <p>Order is positional. <code>alternative="greater"</code> tests whether the
+  <p>Read the observed difference from <code>.statistic</code> before you resample.</p>
+<p>Run asymptotic inference with <code>.asymptotic()</code>, for example
+<code>test.asymptotic(alternative="greater")</code>. Run permutation inference
+with <code>.permutation()</code>, for example
+<code>test.permutation(alternative="greater", seed=42)</code>.</p>
+<p>Order is positional. <code>alternative="greater"</code> tests whether the
 candidate AUROC is higher than the reference AUROC;
-<code>"less"</code> tests whether it is lower. The default asymptotic method
-uses a paired covariance estimate and a normal reference distribution.
-The permutation method swaps candidate and reference predictions
+<code>"less"</code> tests whether it is lower. The asymptotic method
+tests a zero AUROC difference with a paired covariance estimate and a
+normal reference distribution.</p>
+<p>The two curves are correlated because both scores come from the same
+cases. The variance of their difference is not the sum of their
+variances; the covariance term accounts for how the scores move
+together. For paired scores,
+<code>Var(c - r) = Var(c) + Var(r) - 2 Cov(c, r)</code>. The asymptotic method
+estimates that covariance from the scores' structural components and
+midranks.</p>
+<p>The permutation method swaps candidate and reference predictions
 within each case; its null is within-case exchangeability.</p>
+<p>The result reports the AUROC difference, not <code>Z</code> or a confidence
+interval.</p>
 </details>
 
 <details class="see-also" open>
   <summary>See Also</summary>
   <p>MannWhitneyU : Two-sample permutation test of rank separation.
-Dsos : One-sided tail-weighted test in a defined harm direction.</p>
+Dsos : One-sided tail-weighted test in a defined harm direction.
+Venkatraman : Paired comparison of full ROC curves.</p>
+</details>
+
+<details class="references" open>
+  <summary>References</summary>
+  <p>DeLong, E. R., DeLong, D. M., and Clarke-Pearson, D. L. (1988).
+Comparing the areas under two or more correlated receiver operating
+characteristic curves: A nonparametric approach. <em>Biometrics</em>,
+44(3), 837–845.</p>
+<p>Sun, X., and Xu, W. (2014). Fast implementation of DeLong's algorithm
+for comparing the areas under correlated receiver operating
+characteristic curves. <em>IEEE Signal Processing Letters</em>, 21(11),
+1389–1393.</p>
 </details>
 
 <p><span class="doc-section-title">Examples:</span></p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">y_true</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">candidate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">reference</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">DeLong</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">candidate</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">test</span><span class="p">(</span><span class="n">alternative</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">DeLong</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">candidate</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">asymptotic</span><span class="p">(</span><span class="n">alternative</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">result</span><span class="o">.</span><span class="n">test_name</span>
 <span class="go">'DeLong (asymptotic)'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">statistic</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
 <span class="go">0.222</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">pvalue</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
 <span class="go">0.143</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">extra</span><span class="p">[</span><span class="s2">"auroc"</span><span class="p">][</span><span class="s2">"candidate"</span><span class="p">]),</span> <span class="mi">3</span><span class="p">)</span>
-<span class="go">1.0</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">extra</span><span class="p">[</span><span class="s2">"auroc"</span><span class="p">][</span><span class="s2">"reference"</span><span class="p">]),</span> <span class="mi">3</span><span class="p">)</span>
-<span class="go">0.778</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">perm</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">DeLong</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="n">y_true</span><span class="p">,</span> <span class="n">candidate</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="n">inference</span><span class="o">=</span><span class="s2">"permutation"</span>
-<span class="gp">... </span><span class="p">)</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">n_permutations</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">presult</span> <span class="o">=</span> <span class="n">perm</span><span class="p">(</span><span class="n">alternative</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">perm</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">DeLong</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">candidate</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">presult</span> <span class="o">=</span> <span class="n">perm</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">n_permutations</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">presult</span><span class="o">.</span><span class="n">test_name</span>
 <span class="go">'DeLong (permutation)'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">presult</span><span class="o">.</span><span class="n">statistic</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
@@ -1506,7 +1595,120 @@ Dsos : One-sided tail-weighted test in a defined harm direction.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/samesame/_paired.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">275</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span>
+<span class="normal">238</span>
+<span class="normal">239</span>
+<span class="normal">240</span>
+<span class="normal">241</span>
+<span class="normal">242</span>
+<span class="normal">243</span>
+<span class="normal">244</span>
+<span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span>
+<span class="normal">250</span>
+<span class="normal">251</span>
+<span class="normal">252</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span>
+<span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span>
+<span class="normal">265</span>
+<span class="normal">266</span>
+<span class="normal">267</span>
+<span class="normal">268</span>
+<span class="normal">269</span>
+<span class="normal">270</span>
+<span class="normal">271</span>
+<span class="normal">272</span>
+<span class="normal">273</span>
+<span class="normal">274</span>
+<span class="normal">275</span>
 <span class="normal">276</span>
 <span class="normal">277</span>
 <span class="normal">278</span>
@@ -1578,177 +1780,95 @@ Dsos : One-sided tail-weighted test in a defined harm direction.</p>
 <span class="normal">344</span>
 <span class="normal">345</span>
 <span class="normal">346</span>
-<span class="normal">347</span>
-<span class="normal">348</span>
-<span class="normal">349</span>
-<span class="normal">350</span>
-<span class="normal">351</span>
-<span class="normal">352</span>
-<span class="normal">353</span>
-<span class="normal">354</span>
-<span class="normal">355</span>
-<span class="normal">356</span>
-<span class="normal">357</span>
-<span class="normal">358</span>
-<span class="normal">359</span>
-<span class="normal">360</span>
-<span class="normal">361</span>
-<span class="normal">362</span>
-<span class="normal">363</span>
-<span class="normal">364</span>
-<span class="normal">365</span>
-<span class="normal">366</span>
-<span class="normal">367</span>
-<span class="normal">368</span>
-<span class="normal">369</span>
-<span class="normal">370</span>
-<span class="normal">371</span>
-<span class="normal">372</span>
-<span class="normal">373</span>
-<span class="normal">374</span>
-<span class="normal">375</span>
-<span class="normal">376</span>
-<span class="normal">377</span>
-<span class="normal">378</span>
-<span class="normal">379</span>
-<span class="normal">380</span>
-<span class="normal">381</span>
-<span class="normal">382</span>
-<span class="normal">383</span>
-<span class="normal">384</span>
-<span class="normal">385</span>
-<span class="normal">386</span>
-<span class="normal">387</span>
-<span class="normal">388</span>
-<span class="normal">389</span>
-<span class="normal">390</span>
-<span class="normal">391</span>
-<span class="normal">392</span>
-<span class="normal">393</span>
-<span class="normal">394</span>
-<span class="normal">395</span>
-<span class="normal">396</span>
-<span class="normal">397</span>
-<span class="normal">398</span>
-<span class="normal">399</span>
-<span class="normal">400</span>
-<span class="normal">401</span>
-<span class="normal">402</span>
-<span class="normal">403</span>
-<span class="normal">404</span>
-<span class="normal">405</span>
-<span class="normal">406</span>
-<span class="normal">407</span>
-<span class="normal">408</span>
-<span class="normal">409</span>
-<span class="normal">410</span>
-<span class="normal">411</span>
-<span class="normal">412</span>
-<span class="normal">413</span>
-<span class="normal">414</span>
-<span class="normal">415</span>
-<span class="normal">416</span>
-<span class="normal">417</span>
-<span class="normal">418</span>
-<span class="normal">419</span>
-<span class="normal">420</span>
-<span class="normal">421</span>
-<span class="normal">422</span>
-<span class="normal">423</span>
-<span class="normal">424</span>
-<span class="normal">425</span>
-<span class="normal">426</span>
-<span class="normal">427</span>
-<span class="normal">428</span>
-<span class="normal">429</span>
-<span class="normal">430</span>
-<span class="normal">431</span>
-<span class="normal">432</span>
-<span class="normal">433</span>
-<span class="normal">434</span>
-<span class="normal">435</span>
-<span class="normal">436</span>
-<span class="normal">437</span>
-<span class="normal">438</span>
-<span class="normal">439</span>
-<span class="normal">440</span>
-<span class="normal">441</span>
-<span class="normal">442</span>
-<span class="normal">443</span>
-<span class="normal">444</span>
-<span class="normal">445</span>
-<span class="normal">446</span>
-<span class="normal">447</span>
-<span class="normal">448</span>
-<span class="normal">449</span>
-<span class="normal">450</span>
-<span class="normal">451</span>
-<span class="normal">452</span>
-<span class="normal">453</span>
-<span class="normal">454</span>
-<span class="normal">455</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">DeLong</span><span class="p">(</span><span class="n">_PairedScorersBase</span><span class="p">):</span>
+<span class="normal">347</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">DeLong</span><span class="p">(</span><span class="n">_Paired</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Compare how well two models rank cases with a known outcome.</span>
 
 <span class="sd">    Use this paired test when overall ranking matters. It compares AUROC</span>
 <span class="sd">    values, the probability of ranking a case with the outcome above one</span>
-<span class="sd">    without it (ties count as half). It does not compare the models' full</span>
-<span class="sd">    trade-offs across cutoffs.</span>
+<span class="sd">    without it (ties count as half). The null hypothesis is that the two</span>
+<span class="sd">    AUROC values are equal, so their difference is zero. The test does not</span>
+<span class="sd">    compare the models' full trade-offs across cutoffs; use `Venkatraman`</span>
+<span class="sd">    for that.</span>
+
+<span class="sd">    The test is also called DeLong's test for two correlated ROC curves.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    y_true :</span>
+<span class="sd">    labels :</span>
 <span class="sd">        Binary labels (``0``/``1``) with shape ``(n_samples,)``. Both</span>
 <span class="sd">        classes must exist. The class copies and freezes the array.</span>
 <span class="sd">    candidate :</span>
-<span class="sd">        Scores under test with shape ``(n_samples,)``. The minuend uses</span>
+<span class="sd">        Scores under review with shape ``(n_samples,)``. The minuend uses</span>
 <span class="sd">        ``statistic = AUROC(candidate) - AUROC(reference)``. The class copies</span>
 <span class="sd">        and freezes the array.</span>
 <span class="sd">    reference :</span>
-<span class="sd">        Provide baseline scores with shape ``(n_samples,)``. The test</span>
-<span class="sd">        subtracts these scores. The class copies and freezes the array.</span>
-<span class="sd">    inference :</span>
-<span class="sd">        ``"asymptotic"`` is the default. It uses the paired midrank</span>
-<span class="sd">        covariance with a normal-theory p-value. ``"permutation"``</span>
-<span class="sd">        swaps candidate and reference within each observation.</span>
-<span class="sd">        Configure it with :meth:`set_permutation`.</span>
+<span class="sd">        Baseline scores with shape ``(n_samples,)``. The test subtracts</span>
+<span class="sd">        these scores. The class copies and freezes the array.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
+<span class="sd">    Read the observed difference from ``.statistic`` before you resample.</span>
+
+<span class="sd">    Run asymptotic inference with ``.asymptotic()``, for example</span>
+<span class="sd">    ``test.asymptotic(alternative="greater")``. Run permutation inference</span>
+<span class="sd">    with ``.permutation()``, for example</span>
+<span class="sd">    ``test.permutation(alternative="greater", seed=42)``.</span>
+
 <span class="sd">    Order is positional. ``alternative="greater"`` tests whether the</span>
 <span class="sd">    candidate AUROC is higher than the reference AUROC;</span>
-<span class="sd">    ``"less"`` tests whether it is lower. The default asymptotic method</span>
-<span class="sd">    uses a paired covariance estimate and a normal reference distribution.</span>
+<span class="sd">    ``"less"`` tests whether it is lower. The asymptotic method</span>
+<span class="sd">    tests a zero AUROC difference with a paired covariance estimate and a</span>
+<span class="sd">    normal reference distribution.</span>
+
+<span class="sd">    The two curves are correlated because both scores come from the same</span>
+<span class="sd">    cases. The variance of their difference is not the sum of their</span>
+<span class="sd">    variances; the covariance term accounts for how the scores move</span>
+<span class="sd">    together. For paired scores,</span>
+<span class="sd">    ``Var(c - r) = Var(c) + Var(r) - 2 Cov(c, r)``. The asymptotic method</span>
+<span class="sd">    estimates that covariance from the scores' structural components and</span>
+<span class="sd">    midranks.</span>
+
 <span class="sd">    The permutation method swaps candidate and reference predictions</span>
 <span class="sd">    within each case; its null is within-case exchangeability.</span>
+
+<span class="sd">    The result reports the AUROC difference, not ``Z`` or a confidence</span>
+<span class="sd">    interval.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
 <span class="sd">    MannWhitneyU : Two-sample permutation test of rank separation.</span>
 <span class="sd">    Dsos : One-sided tail-weighted test in a defined harm direction.</span>
+<span class="sd">    Venkatraman : Paired comparison of full ROC curves.</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    DeLong, E. R., DeLong, D. M., and Clarke-Pearson, D. L. (1988).</span>
+<span class="sd">    Comparing the areas under two or more correlated receiver operating</span>
+<span class="sd">    characteristic curves: A nonparametric approach. *Biometrics*,</span>
+<span class="sd">    44(3), 837–845.</span>
+
+<span class="sd">    Sun, X., and Xu, W. (2014). Fast implementation of DeLong's algorithm</span>
+<span class="sd">    for comparing the areas under correlated receiver operating</span>
+<span class="sd">    characteristic curves. *IEEE Signal Processing Letters*, 21(11),</span>
+<span class="sd">    1389–1393.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">    &gt;&gt;&gt; import samesame as ss</span>
-<span class="sd">    &gt;&gt;&gt; y_true = np.array([0, 0, 0, 1, 1, 1])</span>
+<span class="sd">    &gt;&gt;&gt; labels = np.array([0, 0, 0, 1, 1, 1])</span>
 <span class="sd">    &gt;&gt;&gt; candidate = np.array([0.1, 0.2, 0.3, 0.7, 0.8, 0.9])</span>
 <span class="sd">    &gt;&gt;&gt; reference = np.array([0.4, 0.5, 0.6, 0.5, 0.6, 0.7])</span>
-<span class="sd">    &gt;&gt;&gt; test = ss.DeLong(y_true, candidate, reference)</span>
-<span class="sd">    &gt;&gt;&gt; result = test(alternative="greater")</span>
+<span class="sd">    &gt;&gt;&gt; test = ss.DeLong(labels, candidate, reference)</span>
+<span class="sd">    &gt;&gt;&gt; result = test.asymptotic(alternative="greater")</span>
 <span class="sd">    &gt;&gt;&gt; result.test_name</span>
 <span class="sd">    'DeLong (asymptotic)'</span>
 <span class="sd">    &gt;&gt;&gt; round(float(result.statistic), 3)</span>
 <span class="sd">    0.222</span>
 <span class="sd">    &gt;&gt;&gt; round(float(result.pvalue), 3)</span>
 <span class="sd">    0.143</span>
-<span class="sd">    &gt;&gt;&gt; round(float(result.extra["auroc"]["candidate"]), 3)</span>
-<span class="sd">    1.0</span>
-<span class="sd">    &gt;&gt;&gt; round(float(result.extra["auroc"]["reference"]), 3)</span>
-<span class="sd">    0.778</span>
-<span class="sd">    &gt;&gt;&gt; perm = ss.DeLong(</span>
-<span class="sd">    ...     y_true, candidate, reference, inference="permutation"</span>
-<span class="sd">    ... ).set_permutation(seed=42, n_permutations=64)</span>
-<span class="sd">    &gt;&gt;&gt; presult = perm(alternative="greater")</span>
+<span class="sd">    &gt;&gt;&gt; perm = ss.DeLong(labels, candidate, reference)</span>
+<span class="sd">    &gt;&gt;&gt; presult = perm.permutation(seed=42, n_permutations=64, alternative="greater")</span>
 <span class="sd">    &gt;&gt;&gt; presult.test_name</span>
 <span class="sd">    'DeLong (permutation)'</span>
 <span class="sd">    &gt;&gt;&gt; round(float(presult.statistic), 3)</span>
@@ -1759,20 +1879,12 @@ Dsos : One-sided tail-weighted test in a defined harm direction.</p>
 <span class="sd">    'greater'</span>
 <span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span>
-        <span class="n">y_true</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int_</span><span class="p">],</span>
-        <span class="n">candidate</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span>
-        <span class="n">reference</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span>
-        <span class="n">inference</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"permutation"</span><span class="p">,</span> <span class="s2">"asymptotic"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"asymptotic"</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">candidate</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="n">inference</span><span class="p">)</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">_test_name</span> <span class="o">=</span> <span class="s2">"DeLong (permutation)"</span>
+    <span class="n">_null_factory</span> <span class="o">=</span> <span class="n">_delong_vec_stat</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span>
-        <span class="n">alternative</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"two-sided"</span><span class="p">,</span> <span class="s2">"greater"</span><span class="p">,</span> <span class="s2">"less"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"two-sided"</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Compare AUROC values of candidate against reference.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">asymptotic</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">alternative</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"two-sided"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Run DeLong with asymptotic inference.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1784,38 +1896,21 @@ Dsos : One-sided tail-weighted test in a defined harm direction.</p>
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        TestResult</span>
-<span class="sd">            The call dispatches on ``inference``. Asymptotic results use</span>
-<span class="sd">            ``test_name="DeLong (asymptotic)"``. Their ``extra`` carries</span>
-<span class="sd">            per-scorer ``auroc``, ``se``, and ``z``. Permutation results</span>
-<span class="sd">            use ``test_name="DeLong (permutation)"``. Their ``extra``</span>
-<span class="sd">            carries read-only ``"null"``, ``"n_permutations"``, and</span>
-<span class="sd">            per-scorer ``"auroc"``.</span>
+<span class="sd">            Frozen result. ``statistic`` is the AUROC difference.</span>
 
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If `alternative` is not ``"two-sided"``, ``"greater"``, or</span>
-<span class="sd">            ``"less"``.</span>
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        If the variance is zero, the normal approximation is undefined.</span>
+<span class="sd">        With the default two-sided alternative, the result reports</span>
+<span class="sd">        ``p = 1.0`` when the AUROCs are equal and ``p = 0.0`` when they</span>
+<span class="sd">        differ. A one-sided alternative reports ``p = 0.5`` when they are</span>
+<span class="sd">        equal. Do not read this as strong evidence.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">alternative</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"two-sided"</span><span class="p">,</span> <span class="s2">"greater"</span><span class="p">,</span> <span class="s2">"less"</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"alternative must be 'two-sided', 'greater', or 'less', "</span>
-                <span class="sa">f</span><span class="s2">"got </span><span class="si">{</span><span class="n">alternative</span><span class="si">!r}</span><span class="s2">"</span>
-            <span class="p">)</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inference</span> <span class="o">==</span> <span class="s2">"permutation"</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_permutation</span><span class="p">(</span><span class="n">alternative</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asymptotic</span><span class="p">(</span><span class="n">alternative</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_asymptotic</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">alternative</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"two-sided"</span><span class="p">,</span> <span class="s2">"greater"</span><span class="p">,</span> <span class="s2">"less"</span><span class="p">]</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return the normal-theory comparison from midrank covariance."""</span>
-        <span class="n">diff</span><span class="p">,</span> <span class="n">se</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">auc_c</span><span class="p">,</span> <span class="n">auc_r</span> <span class="o">=</span> <span class="n">_delong_moments</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">y_true</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidate</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_reference</span>
-        <span class="p">)</span>
-        <span class="k">if</span> <span class="n">alternative</span> <span class="o">==</span> <span class="s2">"two-sided"</span><span class="p">:</span>
+        <span class="n">direction</span> <span class="o">=</span> <span class="n">check_alternative</span><span class="p">(</span><span class="n">alternative</span><span class="p">)</span>
+        <span class="n">diff</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">_delong_diff_and_z</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="n">Alternative</span><span class="o">.</span><span class="n">TWO_SIDED</span><span class="p">:</span>
             <span class="n">pvalue</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">norm</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">z</span><span class="p">)))</span>
-        <span class="k">elif</span> <span class="n">alternative</span> <span class="o">==</span> <span class="s2">"greater"</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">direction</span> <span class="o">==</span> <span class="n">Alternative</span><span class="o">.</span><span class="n">GREATER</span><span class="p">:</span>
             <span class="n">pvalue</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">norm</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">z</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">pvalue</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">z</span><span class="p">))</span>
@@ -1823,49 +1918,53 @@ Dsos : One-sided tail-weighted test in a defined harm direction.</p>
             <span class="n">pvalue</span><span class="o">=</span><span class="n">pvalue</span><span class="p">,</span>
             <span class="n">statistic</span><span class="o">=</span><span class="n">diff</span><span class="p">,</span>
             <span class="n">test_name</span><span class="o">=</span><span class="s2">"DeLong (asymptotic)"</span><span class="p">,</span>
-            <span class="n">alternative</span><span class="o">=</span><span class="n">alternative</span><span class="p">,</span>
-            <span class="n">extra</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">"auroc"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"candidate"</span><span class="p">:</span> <span class="n">auc_c</span><span class="p">,</span> <span class="s2">"reference"</span><span class="p">:</span> <span class="n">auc_r</span><span class="p">},</span>
-                <span class="s2">"se"</span><span class="p">:</span> <span class="n">se</span><span class="p">,</span>
-                <span class="s2">"z"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">z</span><span class="p">),</span>
-            <span class="p">},</span>
+            <span class="n">alternative</span><span class="o">=</span><span class="n">direction</span><span class="p">,</span>
         <span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_permutation</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">alternative</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"two-sided"</span><span class="p">,</span> <span class="s2">"greater"</span><span class="p">,</span> <span class="s2">"less"</span><span class="p">]</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">permutation</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">alternative</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"two-sided"</span><span class="p">,</span>
+        <span class="n">seed</span><span class="p">:</span> <span class="n">Seed</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="n">n_permutations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">9999</span><span class="p">,</span>
+        <span class="n">batch</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return the paired swap null.</span>
+<span class="w">        </span><span class="sd">"""Run DeLong with paired permutation inference.</span>
 
-<span class="sd">        Labels stay fixed. Unordered score pairs stay fixed.</span>
-<span class="sd">        ``permutation_type="samples"`` swaps candidate and reference</span>
-<span class="sd">        within each observation.</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        alternative :</span>
+<span class="sd">            Tested direction. ``"two-sided"`` tests any difference.</span>
+<span class="sd">            ``"greater"`` tests higher candidate AUROC. ``"less"`` tests</span>
+<span class="sd">            lower candidate AUROC.</span>
+<span class="sd">        seed :</span>
+<span class="sd">            Random state: ``None``, ``int``, ``numpy.random.Generator``, or</span>
+<span class="sd">            ``numpy.random.SeedSequence``. Defaults to ``0`` for a repeatable</span>
+<span class="sd">            run. Pass ``None`` for a non-repeatable run. A supplied</span>
+<span class="sd">            ``Generator`` advances when used.</span>
+<span class="sd">        n_permutations :</span>
+<span class="sd">            Requested maximum number of resamples. If fewer arrangements</span>
+<span class="sd">            are available, SciPy evaluates them all.</span>
+<span class="sd">        batch :</span>
+<span class="sd">            Number of resamples to process in each batch. ``None``</span>
+<span class="sd">            processes all resamples at once.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        TestResult</span>
+<span class="sd">            Frozen result. ``statistic`` is the AUROC difference.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        The permutation null swaps candidate and reference predictions</span>
+<span class="sd">        within each case. It assumes the two scores are exchangeable</span>
+<span class="sd">        within each case.</span>
 <span class="sd">        """</span>
-        <span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">auc_c</span><span class="p">,</span> <span class="n">auc_r</span><span class="p">,</span> <span class="n">pos</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_paired_aurocs</span><span class="p">()</span>
-
-        <span class="k">def</span><span class="w"> </span><span class="nf">vec_stat</span><span class="p">(</span>
-            <span class="n">c</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span> <span class="n">r</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
-        <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
-            <span class="n">cc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
-            <span class="n">rr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
-            <span class="n">rc</span> <span class="o">=</span> <span class="n">rankdata</span><span class="p">(</span><span class="n">cc</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
-            <span class="n">rd</span> <span class="o">=</span> <span class="n">rankdata</span><span class="p">(</span><span class="n">rr</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
-            <span class="n">denom</span> <span class="o">=</span> <span class="n">m</span> <span class="o">*</span> <span class="n">n</span>
-            <span class="n">base</span> <span class="o">=</span> <span class="n">m</span> <span class="o">*</span> <span class="p">(</span><span class="n">m</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
-            <span class="k">if</span> <span class="n">rc</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
-                    <span class="p">(</span><span class="n">rc</span><span class="p">[</span><span class="n">pos</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">-</span> <span class="n">base</span><span class="p">)</span> <span class="o">/</span> <span class="n">denom</span> <span class="o">-</span> <span class="p">(</span><span class="n">rd</span><span class="p">[</span><span class="n">pos</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">-</span> <span class="n">base</span><span class="p">)</span> <span class="o">/</span> <span class="n">denom</span>
-                <span class="p">)</span>
-            <span class="k">return</span> <span class="p">(</span><span class="n">rc</span><span class="p">[:,</span> <span class="n">pos</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">base</span><span class="p">)</span> <span class="o">/</span> <span class="n">denom</span> <span class="o">-</span> <span class="p">(</span>
-                <span class="n">rd</span><span class="p">[:,</span> <span class="n">pos</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">base</span>
-            <span class="p">)</span> <span class="o">/</span> <span class="n">denom</span>
-
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_swap_permutations</span><span class="p">(</span>
-            <span class="n">vec_stat</span><span class="p">,</span>
-            <span class="n">alternative</span><span class="p">,</span>
-            <span class="s2">"DeLong (permutation)"</span><span class="p">,</span>
-            <span class="n">alternative</span><span class="p">,</span>
-            <span class="n">auc_c</span><span class="p">,</span>
-            <span class="n">auc_r</span><span class="p">,</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run</span><span class="p">(</span>
+            <span class="n">check_alternative</span><span class="p">(</span><span class="n">alternative</span><span class="p">),</span>
+            <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+            <span class="n">n_permutations</span><span class="o">=</span><span class="n">n_permutations</span><span class="p">,</span>
+            <span class="n">batch</span><span class="o">=</span><span class="n">batch</span><span class="p">,</span>
         <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
               </details>
@@ -1880,21 +1979,43 @@ Dsos : One-sided tail-weighted test in a defined harm direction.</p>
 
 
 
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="samesame.DeLong.statistic" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">statistic</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+<a href="#samesame.DeLong.statistic" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the observed statistic without resampling.</p>
+
+    </div>
+
+</div>
+
 
 
 
 <div class="doc doc-object doc-function">
 
 
-<h4 id="samesame.DeLong.__call__" class="doc doc-heading">
-            <code class="highlight language-python"><span class="fm">__call__</span><span class="p">(</span><span class="n">alternative</span><span class="o">=</span><span class="s1">'two-sided'</span><span class="p">)</span></code>
+<h4 id="samesame.DeLong.asymptotic" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">asymptotic</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="s1">'two-sided'</span><span class="p">)</span></code>
 
-<a href="#samesame.DeLong.__call__" class="headerlink" title="Permanent link">&para;</a></h4>
+<a href="#samesame.DeLong.asymptotic" class="headerlink" title="Permanent link">&para;</a></h4>
 
 
     <div class="doc doc-contents ">
 
-        <p>Compare AUROC values of candidate against reference.</p>
+        <p>Run DeLong with asymptotic inference.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -1913,7 +2034,7 @@ Dsos : One-sided tail-weighted test in a defined harm direction.</p>
                 <code>alternative</code>
             </td>
             <td>
-                  <code><span title="typing.Literal">Literal</span>[&#39;two-sided&#39;, &#39;greater&#39;, &#39;less&#39;]</code>
+                  <code><span title="str">str</span></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1946,16 +2067,11 @@ lower candidate AUROC.</p>
 
   
       dataclass
-   (samesame._common.TestResult)" href="../testing/#samesame.TestResult">TestResult</a></code>
+   (samesame._result.TestResult)" href="../testing/#samesame.TestResult">TestResult</a></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>The call dispatches on <code>inference</code>. Asymptotic results use
-<code>test_name="DeLong (asymptotic)"</code>. Their <code>extra</code> carries
-per-scorer <code>auroc</code>, <code>se</code>, and <code>z</code>. Permutation results
-use <code>test_name="DeLong (permutation)"</code>. Their <code>extra</code>
-carries read-only <code>"null"</code>, <code>"n_permutations"</code>, and
-per-scorer <code>"auroc"</code>.</p>
+                <p>Frozen result. <code>statistic</code> is the AUROC difference.</p>
               </div>
             </td>
           </tr>
@@ -1963,73 +2079,55 @@ per-scorer <code>"auroc"</code>.</p>
     </table>
 
 
-<p><span class="doc-section-title">Raises:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="ValueError">ValueError</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>If <code>alternative</code> is not <code>"two-sided"</code>, <code>"greater"</code>, or
-<code>"less"</code>.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>If the variance is zero, the normal approximation is undefined.
+With the default two-sided alternative, the result reports
+<code>p = 1.0</code> when the AUROCs are equal and <code>p = 0.0</code> when they
+differ. A one-sided alternative reports <code>p = 0.5</code> when they are
+equal. Do not read this as strong evidence.</p>
+</details>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/samesame/_paired.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">357</span>
-<span class="normal">358</span>
-<span class="normal">359</span>
-<span class="normal">360</span>
-<span class="normal">361</span>
-<span class="normal">362</span>
-<span class="normal">363</span>
-<span class="normal">364</span>
-<span class="normal">365</span>
-<span class="normal">366</span>
-<span class="normal">367</span>
-<span class="normal">368</span>
-<span class="normal">369</span>
-<span class="normal">370</span>
-<span class="normal">371</span>
-<span class="normal">372</span>
-<span class="normal">373</span>
-<span class="normal">374</span>
-<span class="normal">375</span>
-<span class="normal">376</span>
-<span class="normal">377</span>
-<span class="normal">378</span>
-<span class="normal">379</span>
-<span class="normal">380</span>
-<span class="normal">381</span>
-<span class="normal">382</span>
-<span class="normal">383</span>
-<span class="normal">384</span>
-<span class="normal">385</span>
-<span class="normal">386</span>
-<span class="normal">387</span>
-<span class="normal">388</span>
-<span class="normal">389</span>
-<span class="normal">390</span>
-<span class="normal">391</span>
-<span class="normal">392</span>
-<span class="normal">393</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span>
-    <span class="bp">self</span><span class="p">,</span>
-    <span class="n">alternative</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"two-sided"</span><span class="p">,</span> <span class="s2">"greater"</span><span class="p">,</span> <span class="s2">"less"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"two-sided"</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Compare AUROC values of candidate against reference.</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">265</span>
+<span class="normal">266</span>
+<span class="normal">267</span>
+<span class="normal">268</span>
+<span class="normal">269</span>
+<span class="normal">270</span>
+<span class="normal">271</span>
+<span class="normal">272</span>
+<span class="normal">273</span>
+<span class="normal">274</span>
+<span class="normal">275</span>
+<span class="normal">276</span>
+<span class="normal">277</span>
+<span class="normal">278</span>
+<span class="normal">279</span>
+<span class="normal">280</span>
+<span class="normal">281</span>
+<span class="normal">282</span>
+<span class="normal">283</span>
+<span class="normal">284</span>
+<span class="normal">285</span>
+<span class="normal">286</span>
+<span class="normal">287</span>
+<span class="normal">288</span>
+<span class="normal">289</span>
+<span class="normal">290</span>
+<span class="normal">291</span>
+<span class="normal">292</span>
+<span class="normal">293</span>
+<span class="normal">294</span>
+<span class="normal">295</span>
+<span class="normal">296</span>
+<span class="normal">297</span>
+<span class="normal">298</span>
+<span class="normal">299</span>
+<span class="normal">300</span>
+<span class="normal">301</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">asymptotic</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">alternative</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"two-sided"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run DeLong with asymptotic inference.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -2041,27 +2139,262 @@ per-scorer <code>"auroc"</code>.</p>
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    TestResult</span>
-<span class="sd">        The call dispatches on ``inference``. Asymptotic results use</span>
-<span class="sd">        ``test_name="DeLong (asymptotic)"``. Their ``extra`` carries</span>
-<span class="sd">        per-scorer ``auroc``, ``se``, and ``z``. Permutation results</span>
-<span class="sd">        use ``test_name="DeLong (permutation)"``. Their ``extra``</span>
-<span class="sd">        carries read-only ``"null"``, ``"n_permutations"``, and</span>
-<span class="sd">        per-scorer ``"auroc"``.</span>
+<span class="sd">        Frozen result. ``statistic`` is the AUROC difference.</span>
 
-<span class="sd">    Raises</span>
-<span class="sd">    ------</span>
-<span class="sd">    ValueError</span>
-<span class="sd">        If `alternative` is not ``"two-sided"``, ``"greater"``, or</span>
-<span class="sd">        ``"less"``.</span>
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    If the variance is zero, the normal approximation is undefined.</span>
+<span class="sd">    With the default two-sided alternative, the result reports</span>
+<span class="sd">    ``p = 1.0`` when the AUROCs are equal and ``p = 0.0`` when they</span>
+<span class="sd">    differ. A one-sided alternative reports ``p = 0.5`` when they are</span>
+<span class="sd">    equal. Do not read this as strong evidence.</span>
 <span class="sd">    """</span>
-    <span class="k">if</span> <span class="n">alternative</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"two-sided"</span><span class="p">,</span> <span class="s2">"greater"</span><span class="p">,</span> <span class="s2">"less"</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"alternative must be 'two-sided', 'greater', or 'less', "</span>
-            <span class="sa">f</span><span class="s2">"got </span><span class="si">{</span><span class="n">alternative</span><span class="si">!r}</span><span class="s2">"</span>
-        <span class="p">)</span>
-    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inference</span> <span class="o">==</span> <span class="s2">"permutation"</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_permutation</span><span class="p">(</span><span class="n">alternative</span><span class="p">)</span>
-    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asymptotic</span><span class="p">(</span><span class="n">alternative</span><span class="p">)</span>
+    <span class="n">direction</span> <span class="o">=</span> <span class="n">check_alternative</span><span class="p">(</span><span class="n">alternative</span><span class="p">)</span>
+    <span class="n">diff</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">_delong_diff_and_z</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="n">Alternative</span><span class="o">.</span><span class="n">TWO_SIDED</span><span class="p">:</span>
+        <span class="n">pvalue</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">norm</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">z</span><span class="p">)))</span>
+    <span class="k">elif</span> <span class="n">direction</span> <span class="o">==</span> <span class="n">Alternative</span><span class="o">.</span><span class="n">GREATER</span><span class="p">:</span>
+        <span class="n">pvalue</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">norm</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">z</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">pvalue</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">z</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">TestResult</span><span class="p">(</span>
+        <span class="n">pvalue</span><span class="o">=</span><span class="n">pvalue</span><span class="p">,</span>
+        <span class="n">statistic</span><span class="o">=</span><span class="n">diff</span><span class="p">,</span>
+        <span class="n">test_name</span><span class="o">=</span><span class="s2">"DeLong (asymptotic)"</span><span class="p">,</span>
+        <span class="n">alternative</span><span class="o">=</span><span class="n">direction</span><span class="p">,</span>
+    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="samesame.DeLong.permutation" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">permutation</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">alternative</span><span class="o">=</span><span class="s1">'two-sided'</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span> <span class="n">batch</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#samesame.DeLong.permutation" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run DeLong with paired permutation inference.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>alternative</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tested direction. <code>"two-sided"</code> tests any difference.
+<code>"greater"</code> tests higher candidate AUROC. <code>"less"</code> tests
+lower candidate AUROC.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;two-sided&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>seed</code>
+            </td>
+            <td>
+                  <code><span title="samesame._types.Seed">Seed</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Random state: <code>None</code>, <code>int</code>, <code>numpy.random.Generator</code>, or
+<code>numpy.random.SeedSequence</code>. Defaults to <code>0</code> for a repeatable
+run. Pass <code>None</code> for a non-repeatable run. A supplied
+<code>Generator</code> advances when used.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n_permutations</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Requested maximum number of resamples. If fewer arrangements
+are available, SciPy evaluates them all.</p>
+              </div>
+            </td>
+            <td>
+                  <code>9999</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>batch</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Number of resamples to process in each batch. <code>None</code>
+processes all resamples at once.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="samesame.TestResult
+
+
+  
+      dataclass
+   (samesame._result.TestResult)" href="../testing/#samesame.TestResult">TestResult</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Frozen result. <code>statistic</code> is the AUROC difference.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>The permutation null swaps candidate and reference predictions
+within each case. It assumes the two scores are exchangeable
+within each case.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/samesame/_paired.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">303</span>
+<span class="normal">304</span>
+<span class="normal">305</span>
+<span class="normal">306</span>
+<span class="normal">307</span>
+<span class="normal">308</span>
+<span class="normal">309</span>
+<span class="normal">310</span>
+<span class="normal">311</span>
+<span class="normal">312</span>
+<span class="normal">313</span>
+<span class="normal">314</span>
+<span class="normal">315</span>
+<span class="normal">316</span>
+<span class="normal">317</span>
+<span class="normal">318</span>
+<span class="normal">319</span>
+<span class="normal">320</span>
+<span class="normal">321</span>
+<span class="normal">322</span>
+<span class="normal">323</span>
+<span class="normal">324</span>
+<span class="normal">325</span>
+<span class="normal">326</span>
+<span class="normal">327</span>
+<span class="normal">328</span>
+<span class="normal">329</span>
+<span class="normal">330</span>
+<span class="normal">331</span>
+<span class="normal">332</span>
+<span class="normal">333</span>
+<span class="normal">334</span>
+<span class="normal">335</span>
+<span class="normal">336</span>
+<span class="normal">337</span>
+<span class="normal">338</span>
+<span class="normal">339</span>
+<span class="normal">340</span>
+<span class="normal">341</span>
+<span class="normal">342</span>
+<span class="normal">343</span>
+<span class="normal">344</span>
+<span class="normal">345</span>
+<span class="normal">346</span>
+<span class="normal">347</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">permutation</span><span class="p">(</span>
+    <span class="bp">self</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">alternative</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"two-sided"</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="n">Seed</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">n_permutations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">9999</span><span class="p">,</span>
+    <span class="n">batch</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run DeLong with paired permutation inference.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    alternative :</span>
+<span class="sd">        Tested direction. ``"two-sided"`` tests any difference.</span>
+<span class="sd">        ``"greater"`` tests higher candidate AUROC. ``"less"`` tests</span>
+<span class="sd">        lower candidate AUROC.</span>
+<span class="sd">    seed :</span>
+<span class="sd">        Random state: ``None``, ``int``, ``numpy.random.Generator``, or</span>
+<span class="sd">        ``numpy.random.SeedSequence``. Defaults to ``0`` for a repeatable</span>
+<span class="sd">        run. Pass ``None`` for a non-repeatable run. A supplied</span>
+<span class="sd">        ``Generator`` advances when used.</span>
+<span class="sd">    n_permutations :</span>
+<span class="sd">        Requested maximum number of resamples. If fewer arrangements</span>
+<span class="sd">        are available, SciPy evaluates them all.</span>
+<span class="sd">    batch :</span>
+<span class="sd">        Number of resamples to process in each batch. ``None``</span>
+<span class="sd">        processes all resamples at once.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    TestResult</span>
+<span class="sd">        Frozen result. ``statistic`` is the AUROC difference.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The permutation null swaps candidate and reference predictions</span>
+<span class="sd">    within each case. It assumes the two scores are exchangeable</span>
+<span class="sd">    within each case.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run</span><span class="p">(</span>
+        <span class="n">check_alternative</span><span class="p">(</span><span class="n">alternative</span><span class="p">),</span>
+        <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+        <span class="n">n_permutations</span><span class="o">=</span><span class="n">n_permutations</span><span class="p">,</span>
+        <span class="n">batch</span><span class="o">=</span><span class="n">batch</span><span class="p">,</span>
+    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2074,7 +2407,12 @@ per-scorer <code>"auroc"</code>.</p>
 
     </div>
 
-</div>
+</div><h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
+<ul>
+<li>See <a href="../../explanation/paired-auroc-vs-shape/">Paired AUROC versus shape</a> to compare <code>DeLong</code> with <code>Venkatraman</code>.</li>
+<li>Run <a href="../../tutorials/compare-scorers/">Compare models</a>.</li>
+<li>See <a href="../testing/">API: Testing</a> for reproducibility settings.</li>
+</ul>
 
 
 
@@ -2197,7 +2535,7 @@ per-scorer <code>"auroc"</code>.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.5.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.6.0"}</script>
     
     
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>

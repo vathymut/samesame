@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Flag harmful shift in model scores with AUROC tests.">
+        <meta name="description" content="Statistical tests for score groups, adverse shift, and paired model comparison.">
       
       
         <meta name="author" content="Vathy M. Kamulete">
@@ -272,28 +272,6 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../how-to/weight-for-common-support/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  How-to guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
         <a href="../../explanation/test-choice/" class="md-tabs__link">
           
   
@@ -420,6 +398,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -588,50 +570,21 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
+              
+                
   
   
   
   
-    
-    
-      
+    <li class="md-nav__item">
+      <a href="../../tutorials/weight-for-common-support/" class="md-nav__link">
         
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
   
   
   <span class="md-ellipsis">
     
   
-    How-to guides
+    Weight for common support
   
 
     
@@ -639,19 +592,11 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    How-to guides
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+              
             
               
                 
@@ -660,14 +605,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how-to/weight-for-common-support/" class="md-nav__link">
+      <a href="../../tutorials/test-with-overlap-weights/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Weight for common support
+    Test with overlap weights
   
 
     
@@ -703,6 +648,8 @@
       
         
       
+        
+      
     
     
     
@@ -718,10 +665,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -739,8 +686,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -793,6 +740,34 @@
     
   
     Benign vs harmful shift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/same-data-different-null/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Same data, different null
   
 
     
@@ -880,10 +855,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
@@ -901,8 +876,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1046,10 +1021,54 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-this-does-not-establish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this does not establish
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#edge-cases" class="md-nav__link">
     <span class="md-ellipsis">
       
         Edge cases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#weighting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weighting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#also-known-as" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Also known as
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-implementations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other implementations
       
     </span>
   </a>
@@ -1081,10 +1100,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#samesame.Dsos.__call__" class="md-nav__link">
+  <a href="#samesame.Dsos.statistic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        __call__
+        statistic
       
     </span>
   </a>
@@ -1098,6 +1117,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next steps
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1278,7 +1308,9 @@
 
 
 <h1 id="dsos"><code>Dsos</code><a class="headerlink" href="#dsos" title="Permanent link">&para;</a></h1>
-<p>Use <code>Dsos</code> when you have a measure linked to harm and want to check whether the group under review has moved into its high-value range. Higher values must mean more harm.</p>
+<p>Use <code>Dsos</code> when you have a measure linked to harm and want to check whether the <code>candidate</code> group has moved into its high-value range.</p>
+<p>D-SOS was proposed as a test for non-negligible adverse shifts. It asks whether the candidate sample is worse off than the reference sample, not whether the two samples are equal. That distinction matters: a test of equal distributions can reject for a harmless change, and a cleaner candidate sample should not raise an alarm.</p>
+<p>D-SOS narrows the question to the high-value tail of a score whose direction you chose. The R <code>dsos</code> vignette makes the case at length: tests of equal distributions are often too sensitive for machine-learning pipelines and raise false alarms for changes that do not matter.</p>
 <table>
 <thead>
 <tr>
@@ -1289,15 +1321,15 @@
 <tbody>
 <tr>
 <td>Question</td>
-<td>Did <code>target</code> move into the high-value range you defined as harmful?</td>
+<td>Did <code>candidate</code> move into the high-value range you defined as harmful?</td>
 </tr>
 <tr>
 <td>Inputs</td>
-<td><code>source</code> reference values; <code>target</code> values under review</td>
+<td><code>candidate</code> values under review; <code>reference</code> baseline values</td>
 </tr>
 <tr>
 <td>Run</td>
-<td>Call <code>()</code>; optionally set permutation settings with <code>.set_permutation(...)</code></td>
+<td><code>.permutation(seed=..., n_permutations=..., batch=...)</code></td>
 </tr>
 <tr>
 <td><code>statistic</code></td>
@@ -1312,26 +1344,51 @@
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
 
-<span class="n">source</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.28</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">])</span>
-<span class="n">target</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.42</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.61</span><span class="p">])</span>
+<span class="n">candidate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.42</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.61</span><span class="p">])</span>
+<span class="n">reference</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.28</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">])</span>
 
-<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Dsos</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
-<span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">))</span>
-<span class="n">harm</span> <span class="o">=</span> <span class="n">test</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">harm</span><span class="o">.</span><span class="n">pvalue</span><span class="p">,</span> <span class="n">harm</span><span class="o">.</span><span class="n">statistic</span><span class="p">)</span>
+<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Dsos</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
+<span class="n">harm</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
+    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">harm</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">harm</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
-<p>Expected output: p-value <code>0.028</code>. In this example, higher scores represent more harm.</p>
-<p>Choose the direction before testing: higher values must mean more harm. If lower values mean worse outcomes, reverse the sign. See <a href="../../explanation/benign-vs-harmful-shift/">Benign vs harmful shift</a> for examples.</p>
+<p>Expected output: <code>0.028 0.2949</code>.</p>
+<p><code>test.statistic</code> returns the observed tail-weighted AUC without resampling. Use it when you need the measure but not a p-value.</p>
+<p>In this example, higher scores represent more harm. Choose the direction before testing: higher values must mean more harm. If lower values mean worse outcomes, reverse the sign. See <a href="../../explanation/benign-vs-harmful-shift/">Benign vs harmful shift</a> for examples.</p>
+<div class="admonition warning">
+<p class="admonition-title">Use out-of-sample scores</p>
+<p>A D-SOS p-value is valid only when the scores reflect out-of-sample behaviour. In-sample scores are overfitted, and mixing them with out-of-sample scores voids the test. The R <code>dsos</code> manual states the same rule. A fresh validation set is the simplest fix.</p>
+</div>
 <h2 id="null-and-statistic">Null and statistic<a class="headerlink" href="#null-and-statistic" title="Permanent link">&para;</a></h2>
-<p>The test compares the observed tail-weighted AUC with results from shuffled group labels, while keeping scores and weights fixed. The <code>greater</code> alternative checks for a larger statistic in the harmful direction.</p>
-<p><code>statistic</code> is between 0 and 1. It is not AUROC. Higher values mean stronger separation in the high-value tail: more of <code>target</code> falls above cutoffs that flag few <code>source</code> cases. Because the test focuses on the tail, it may miss other kinds of change. A small p-value is evidence against the permutation null, not proof of real-world harm.</p>
+<p>The test compares the observed tail-weighted AUC with results from shuffled group labels.</p>
+<p>The two-sample permutation null assumes that group labels are exchangeable across the pooled scores. Every assignment with the same group sizes must be equally valid. Scores and any supplied weights stay fixed during permutations.</p>
+<p>The <code>greater</code> alternative counts larger statistics in the harmful direction as more extreme.</p>
+<p><code>statistic</code> integrates <code>TPR * (1 - FPR)^2</code> over the empirical ROC curve. It is between 0 and 1. Higher values mean stronger separation in the high-value tail: more of <code>candidate</code> falls above cutoffs that flag few <code>reference</code> cases. Because the test focuses on the tail, it may miss other kinds of change.</p>
+<p>The D-SOS paper calls its statistic the weighted AUC (WAUC). This package reports a related tail-weighted form. The weights discount the safe, low-score region and shift attention to the high-score tail. They adapt to the reference distribution, so you do not set a cutoff or an equivalence margin. The paper calls this similar in spirit to a noninferiority test.</p>
+<p>D-SOS is one-sided by design. A candidate sample with lower scores is evidence against adverse shift, so the test does not reject for a cleaner sample.</p>
+<h2 id="what-this-does-not-establish">What this does not establish<a class="headerlink" href="#what-this-does-not-establish" title="Permanent link">&para;</a></h2>
+<p>A small p-value does not establish real-world harm or a causal effect. A non-significant result does not show that the samples are equal or that no harm occurred. The test also does not identify which features caused the shift or compare average risk.</p>
 <h2 id="edge-cases">Edge cases<a class="headerlink" href="#edge-cases" title="Permanent link">&para;</a></h2>
 <ul>
-<li>The curve keeps each distinct threshold with <code>drop_intermediate=False</code>.</li>
-<li>Ties need no jitter.</li>
-<li><code>extra["null"]</code> is a read-only array of evaluated statistics. It can be shorter than the requested <code>n_permutations</code> when SciPy enumerates all possible arrangements.</li>
-<li><code>extra["n_permutations"]</code> holds the requested count.</li>
-<li>The package does not implement <code>inference="asymptotic"</code>. The call raises <code>NotImplementedError</code>.</li>
+<li>The empirical curve keeps every distinct threshold, and ties form groups, so no jitter is needed.</li>
+<li><code>.permutation(...)</code> runs permutation inference.</li>
+</ul>
+<h2 id="weighting">Weighting<a class="headerlink" href="#weighting" title="Permanent link">&para;</a></h2>
+<p>Use overlap weights for common support. See <a href="../weighting/">API: Weighting</a> for the formula, <code>Overlap.from_probs</code>, <code>Overlap</code>, and <code>weights.ess</code>. Pass <code>overlap_weights</code> to the constructor. Start unweighted; add weights for a defined overlap question.</p>
+<h2 id="also-known-as">Also known as<a class="headerlink" href="#also-known-as" title="Permanent link">&para;</a></h2>
+<ul>
+<li>D-SOS, also written <code>dsos</code></li>
+<li>Test for no adverse shift</li>
+<li>Weighted AUC (WAUC) in the R package <code>dsos</code>; this package reports a tail-weighted AUC</li>
+</ul>
+<h2 id="other-implementations">Other implementations<a class="headerlink" href="#other-implementations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>R <a href="https://cran.r-project.org/web/packages/dsos/index.html"><code>dsos</code></a> is the reference implementation. Its <code>pt_from_os</code>, <code>pt_oob</code>, <code>pt_refit</code>, <code>at_from_os</code>, and <code>wauc_from_os</code> functions cover permutation and asymptotic inference.</li>
+<li>The R package also provides a sequential Monte Carlo permutation test. This package implements permutation inference only.</li>
+<li>No Stata, Julia, or other Python implementation was found.</li>
+<li>The R package uses the terms <em>reference (training) sample</em> and <em>test (new) sample</em>. This package uses <code>reference</code> and <code>candidate</code> for the same two roles.</li>
 </ul>
 <h2 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h2>
 <p>Kamulete, V. M. (2022). <em>Test for non-negligible adverse shifts</em> (D-SOS). Proceedings of UAI, PMLR 180:959–968.</p>
@@ -1350,7 +1407,7 @@
 
     <div class="doc doc-contents first">
             <p class="doc doc-class-bases">
-              Bases: <code><span title="samesame._two_sample._TwoSampleBase">_TwoSampleBase</span></code></p>
+              Bases: <code><span title="samesame._two_sample._TwoSample">_TwoSample</span></code></p>
 
 
 
@@ -1358,6 +1415,11 @@
 <p>Higher values must mean more harm. Reverse the sign when lower values
 mark worse outcomes. The one-sided <code>greater</code> alternative tests for
 a larger tail-weighted AUC.</p>
+<p>D-SOS asks whether the <code>candidate</code> sample is worse off than the
+<code>reference</code> sample. It does not ask whether the two samples are
+equal. A test of equal distributions can reject for a harmless change;
+this test is one-sided by design, so a cleaner <code>candidate</code> sample
+does not raise an alarm.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -1373,14 +1435,14 @@ a larger tail-weighted AUC.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>source</code>
+                <code>candidate</code>
             </td>
             <td>
                   <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Reference scores with shape <code>(n_source,)</code>.</p>
+                <p>Scores under review with shape <code>(n_candidate,)</code>.</p>
               </div>
             </td>
             <td>
@@ -1389,14 +1451,14 @@ a larger tail-weighted AUC.</p>
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>target</code>
+                <code>reference</code>
             </td>
             <td>
                   <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Scores under review with shape <code>(n_target,)</code>.</p>
+                <p>Baseline scores with shape <code>(n_reference,)</code>.</p>
               </div>
             </td>
             <td>
@@ -1405,21 +1467,25 @@ a larger tail-weighted AUC.</p>
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>inference</code>
+                <code>overlap_weights</code>
             </td>
             <td>
-                  <code><span title="typing.Literal">Literal</span>[&#39;permutation&#39;, &#39;asymptotic&#39;]</code>
+                  <code><a class="autorefs autorefs-internal" title="samesame.Overlap
+
+
+  
+      dataclass
+   (samesame._weighting.Overlap)" href="../weighting/#samesame.Overlap">Overlap</a> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p><code>"permutation"</code> permutes labels with scores and weights fixed.
-It is the default. <code>"asymptotic"</code> is not implemented. A call
-with it raises. Configure permutation randomness with
-:meth:<code>set_permutation</code>.</p>
+                <p>Mean-normalized overlap weights, or <code>None</code> when unweighted.
+Use <code>Overlap.from_probs</code> to build weights and check
+<code>weights.ess</code> before testing.</p>
               </div>
             </td>
             <td>
-                  <code>&#39;permutation&#39;</code>
+                  <code>None</code>
             </td>
           </tr>
       </tbody>
@@ -1428,12 +1494,24 @@ with it raises. Configure permutation randomness with
 
 <details class="note" open>
   <summary>Notes</summary>
-  <p>The statistic integrates <code>TPR * (1 - FPR)^2</code> over the empirical
-ROC curve. It labels <code>source</code> as <code>0</code> and <code>target</code> as <code>1</code>.
-It gives more weight to separation at high scores. The permutation
-distribution permutes labels while keeping scores and weights fixed;
-its null assumes label exchangeability. A small p-value is evidence
+  <p>Read the observed tail-weighted AUC from <code>.statistic</code> before you
+resample.</p>
+<p>Run permutation inference with <code>.permutation()</code>, for example
+<code>test.permutation(seed=42)</code>. The only supported alternative is
+<code>"greater"</code>.</p>
+<p>The statistic integrates <code>TPR * (1 - FPR)^2</code> over the empirical
+ROC curve. It is between <code>0</code> and <code>1</code> and is not AUROC. It labels
+<code>candidate</code> as <code>1</code> and <code>reference</code> as <code>0</code>. It gives more
+weight to separation at high scores. The D-SOS paper calls its related
+statistic the weighted AUC (WAUC).</p>
+<p>The permutation distribution permutes labels while keeping scores and
+weights fixed. Its null assumes group labels are exchangeable across
+the pooled scores, with group sizes fixed. A small p-value is evidence
 against that null, not proof of real-world harm.</p>
+<p>The p-value is valid only when the scores reflect out-of-sample
+behaviour. In-sample scores are overfitted.</p>
+<p>Weighting uses overlap weights. Pass <code>overlap_weights</code> to the constructor.
+Check <code>weights.ess</code> before interpreting a weighted p-value.</p>
 </details>
 
 <details class="see-also" open>
@@ -1442,14 +1520,24 @@ against that null, not proof of real-world harm.</p>
 DeLong : Paired comparison of two models' AUROCs.</p>
 </details>
 
+<details class="references" open>
+  <summary>References</summary>
+  <p>Kamulete, V. M. (2022). Test for non-negligible adverse shifts.
+<em>Proceedings of the 38th Conference on Uncertainty in Artificial
+Intelligence</em>, PMLR 180, 959–968.</p>
+</details>
+
 <p><span class="doc-section-title">Examples:</span></p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Dsos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">test</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Dsos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">]))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">test</span><span class="o">.</span><span class="n">statistic</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">0.375</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">result</span><span class="o">.</span><span class="n">test_name</span>
 <span class="go">'D-SOS (permutation)'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span><span class="o">.</span><span class="n">alternative</span>
+<span class="go">'greater'</span>
 </code></pre></div>
 
 
@@ -1461,155 +1549,165 @@ DeLong : Paired comparison of two models' AUROCs.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/samesame/_two_sample.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">455</span>
-<span class="normal">456</span>
-<span class="normal">457</span>
-<span class="normal">458</span>
-<span class="normal">459</span>
-<span class="normal">460</span>
-<span class="normal">461</span>
-<span class="normal">462</span>
-<span class="normal">463</span>
-<span class="normal">464</span>
-<span class="normal">465</span>
-<span class="normal">466</span>
-<span class="normal">467</span>
-<span class="normal">468</span>
-<span class="normal">469</span>
-<span class="normal">470</span>
-<span class="normal">471</span>
-<span class="normal">472</span>
-<span class="normal">473</span>
-<span class="normal">474</span>
-<span class="normal">475</span>
-<span class="normal">476</span>
-<span class="normal">477</span>
-<span class="normal">478</span>
-<span class="normal">479</span>
-<span class="normal">480</span>
-<span class="normal">481</span>
-<span class="normal">482</span>
-<span class="normal">483</span>
-<span class="normal">484</span>
-<span class="normal">485</span>
-<span class="normal">486</span>
-<span class="normal">487</span>
-<span class="normal">488</span>
-<span class="normal">489</span>
-<span class="normal">490</span>
-<span class="normal">491</span>
-<span class="normal">492</span>
-<span class="normal">493</span>
-<span class="normal">494</span>
-<span class="normal">495</span>
-<span class="normal">496</span>
-<span class="normal">497</span>
-<span class="normal">498</span>
-<span class="normal">499</span>
-<span class="normal">500</span>
-<span class="normal">501</span>
-<span class="normal">502</span>
-<span class="normal">503</span>
-<span class="normal">504</span>
-<span class="normal">505</span>
-<span class="normal">506</span>
-<span class="normal">507</span>
-<span class="normal">508</span>
-<span class="normal">509</span>
-<span class="normal">510</span>
-<span class="normal">511</span>
-<span class="normal">512</span>
-<span class="normal">513</span>
-<span class="normal">514</span>
-<span class="normal">515</span>
-<span class="normal">516</span>
-<span class="normal">517</span>
-<span class="normal">518</span>
-<span class="normal">519</span>
-<span class="normal">520</span>
-<span class="normal">521</span>
-<span class="normal">522</span>
-<span class="normal">523</span>
-<span class="normal">524</span>
-<span class="normal">525</span>
-<span class="normal">526</span>
-<span class="normal">527</span>
-<span class="normal">528</span>
-<span class="normal">529</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Dsos</span><span class="p">(</span><span class="n">_TwoSampleBase</span><span class="p">):</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">244</span>
+<span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span>
+<span class="normal">250</span>
+<span class="normal">251</span>
+<span class="normal">252</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span>
+<span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span>
+<span class="normal">265</span>
+<span class="normal">266</span>
+<span class="normal">267</span>
+<span class="normal">268</span>
+<span class="normal">269</span>
+<span class="normal">270</span>
+<span class="normal">271</span>
+<span class="normal">272</span>
+<span class="normal">273</span>
+<span class="normal">274</span>
+<span class="normal">275</span>
+<span class="normal">276</span>
+<span class="normal">277</span>
+<span class="normal">278</span>
+<span class="normal">279</span>
+<span class="normal">280</span>
+<span class="normal">281</span>
+<span class="normal">282</span>
+<span class="normal">283</span>
+<span class="normal">284</span>
+<span class="normal">285</span>
+<span class="normal">286</span>
+<span class="normal">287</span>
+<span class="normal">288</span>
+<span class="normal">289</span>
+<span class="normal">290</span>
+<span class="normal">291</span>
+<span class="normal">292</span>
+<span class="normal">293</span>
+<span class="normal">294</span>
+<span class="normal">295</span>
+<span class="normal">296</span>
+<span class="normal">297</span>
+<span class="normal">298</span>
+<span class="normal">299</span>
+<span class="normal">300</span>
+<span class="normal">301</span>
+<span class="normal">302</span>
+<span class="normal">303</span>
+<span class="normal">304</span>
+<span class="normal">305</span>
+<span class="normal">306</span>
+<span class="normal">307</span>
+<span class="normal">308</span>
+<span class="normal">309</span>
+<span class="normal">310</span>
+<span class="normal">311</span>
+<span class="normal">312</span>
+<span class="normal">313</span>
+<span class="normal">314</span>
+<span class="normal">315</span>
+<span class="normal">316</span>
+<span class="normal">317</span>
+<span class="normal">318</span>
+<span class="normal">319</span>
+<span class="normal">320</span>
+<span class="normal">321</span>
+<span class="normal">322</span>
+<span class="normal">323</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Dsos</span><span class="p">(</span><span class="n">_TwoSample</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Test for movement into a high-value range linked to harm.</span>
 
 <span class="sd">    Higher values must mean more harm. Reverse the sign when lower values</span>
 <span class="sd">    mark worse outcomes. The one-sided ``greater`` alternative tests for</span>
 <span class="sd">    a larger tail-weighted AUC.</span>
 
+<span class="sd">    D-SOS asks whether the ``candidate`` sample is worse off than the</span>
+<span class="sd">    ``reference`` sample. It does not ask whether the two samples are</span>
+<span class="sd">    equal. A test of equal distributions can reject for a harmless change;</span>
+<span class="sd">    this test is one-sided by design, so a cleaner ``candidate`` sample</span>
+<span class="sd">    does not raise an alarm.</span>
+
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    source :</span>
-<span class="sd">        Reference scores with shape ``(n_source,)``.</span>
-<span class="sd">    target :</span>
-<span class="sd">        Scores under review with shape ``(n_target,)``.</span>
-<span class="sd">    inference :</span>
-<span class="sd">        ``"permutation"`` permutes labels with scores and weights fixed.</span>
-<span class="sd">        It is the default. ``"asymptotic"`` is not implemented. A call</span>
-<span class="sd">        with it raises. Configure permutation randomness with</span>
-<span class="sd">        :meth:`set_permutation`.</span>
+<span class="sd">    candidate :</span>
+<span class="sd">        Scores under review with shape ``(n_candidate,)``.</span>
+<span class="sd">    reference :</span>
+<span class="sd">        Baseline scores with shape ``(n_reference,)``.</span>
+<span class="sd">    overlap_weights :</span>
+<span class="sd">        Mean-normalized overlap weights, or ``None`` when unweighted.</span>
+<span class="sd">        Use ``Overlap.from_probs`` to build weights and check</span>
+<span class="sd">        ``weights.ess`` before testing.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
+<span class="sd">    Read the observed tail-weighted AUC from ``.statistic`` before you</span>
+<span class="sd">    resample.</span>
+
+<span class="sd">    Run permutation inference with ``.permutation()``, for example</span>
+<span class="sd">    ``test.permutation(seed=42)``. The only supported alternative is</span>
+<span class="sd">    ``"greater"``.</span>
+
 <span class="sd">    The statistic integrates ``TPR * (1 - FPR)^2`` over the empirical</span>
-<span class="sd">    ROC curve. It labels ``source`` as ``0`` and ``target`` as ``1``.</span>
-<span class="sd">    It gives more weight to separation at high scores. The permutation</span>
-<span class="sd">    distribution permutes labels while keeping scores and weights fixed;</span>
-<span class="sd">    its null assumes label exchangeability. A small p-value is evidence</span>
+<span class="sd">    ROC curve. It is between ``0`` and ``1`` and is not AUROC. It labels</span>
+<span class="sd">    ``candidate`` as ``1`` and ``reference`` as ``0``. It gives more</span>
+<span class="sd">    weight to separation at high scores. The D-SOS paper calls its related</span>
+<span class="sd">    statistic the weighted AUC (WAUC).</span>
+
+<span class="sd">    The permutation distribution permutes labels while keeping scores and</span>
+<span class="sd">    weights fixed. Its null assumes group labels are exchangeable across</span>
+<span class="sd">    the pooled scores, with group sizes fixed. A small p-value is evidence</span>
 <span class="sd">    against that null, not proof of real-world harm.</span>
+
+<span class="sd">    The p-value is valid only when the scores reflect out-of-sample</span>
+<span class="sd">    behaviour. In-sample scores are overfitted.</span>
+
+<span class="sd">    Weighting uses overlap weights. Pass ``overlap_weights`` to the constructor.</span>
+<span class="sd">    Check ``weights.ess`` before interpreting a weighted p-value.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
 <span class="sd">    MannWhitneyU : Two-sided permutation test of rank separation.</span>
 <span class="sd">    DeLong : Paired comparison of two models' AUROCs.</span>
 
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Kamulete, V. M. (2022). Test for non-negligible adverse shifts.</span>
+<span class="sd">    *Proceedings of the 38th Conference on Uncertainty in Artificial</span>
+<span class="sd">    Intelligence*, PMLR 180, 959–968.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">    &gt;&gt;&gt; import samesame as ss</span>
-<span class="sd">    &gt;&gt;&gt; test = ss.Dsos(np.array([0.1, 0.2]), np.array([0.4, 0.5]))</span>
-<span class="sd">    &gt;&gt;&gt; test = test.set_permutation(seed=np.random.default_rng(12345))</span>
-<span class="sd">    &gt;&gt;&gt; result = test()</span>
+<span class="sd">    &gt;&gt;&gt; test = ss.Dsos(np.array([0.4, 0.5]), np.array([0.1, 0.2]))</span>
+<span class="sd">    &gt;&gt;&gt; round(test.statistic, 3)</span>
+<span class="sd">    0.375</span>
+<span class="sd">    &gt;&gt;&gt; result = test.permutation(seed=np.random.default_rng(12345))</span>
 <span class="sd">    &gt;&gt;&gt; result.test_name</span>
 <span class="sd">    'D-SOS (permutation)'</span>
+<span class="sd">    &gt;&gt;&gt; result.alternative</span>
+<span class="sd">    'greater'</span>
 <span class="sd">    """</span>
 
-    <span class="n">_TEST_NAME</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"Mann-Whitney U (permutation)"</span><span class="p">,</span> <span class="s2">"D-SOS (permutation)"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="s2">"D-SOS (permutation)"</span>
-    <span class="p">)</span>
-    <span class="n">_ALTERNATIVE</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"two-sided"</span><span class="p">,</span> <span class="s2">"greater"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"greater"</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Run the test for the selected ``inference``.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        TestResult</span>
-<span class="sd">            It holds ``test_name="D-SOS (permutation)"`` and</span>
-<span class="sd">            ``alternative="greater"``. ``statistic`` equals observed</span>
-<span class="sd">            tail-weighted AUC. It lies in ``[0, 1]``. It is not AUROC.</span>
-<span class="sd">            ``extra`` carries read-only ``"null"`` and</span>
-<span class="sd">            ``"n_permutations"``.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        NotImplementedError</span>
-<span class="sd">            If ``inference="asymptotic"``. This package implements only</span>
-<span class="sd">            the permutation null for ``Dsos``.</span>
-<span class="sd">        """</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inference</span> <span class="o">!=</span> <span class="s2">"permutation"</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-                <span class="s2">"inference='asymptotic' is not implemented for Dsos; "</span>
-                <span class="s2">"use the permutation test instead"</span>
-            <span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_label_permutations</span><span class="p">(</span>
-            <span class="n">_tail_weighted_auc</span><span class="p">,</span> <span class="n">_descending_order</span><span class="p">,</span> <span class="n">_dsos_null</span>
-        <span class="p">)</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">_test_name</span> <span class="o">=</span> <span class="s2">"D-SOS (permutation)"</span>
+    <span class="n">_alternative</span> <span class="o">=</span> <span class="n">Alternative</span><span class="o">.</span><span class="n">GREATER</span>
+    <span class="n">_descending</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">_null_factory</span> <span class="o">=</span> <span class="n">_dsos_null</span>
 </code></pre></div></td></tr></table></div>
               </details>
 
@@ -1623,137 +1721,30 @@ DeLong : Paired comparison of two models' AUROCs.</p>
 
 
 
+<div class="doc doc-object doc-attribute">
 
 
 
-<div class="doc doc-object doc-function">
+<h4 id="samesame.Dsos.statistic" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">statistic</span></code>
 
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
 
-<h4 id="samesame.Dsos.__call__" class="doc doc-heading">
-            <code class="highlight language-python"><span class="fm">__call__</span><span class="p">()</span></code>
-
-<a href="#samesame.Dsos.__call__" class="headerlink" title="Permanent link">&para;</a></h4>
+<a href="#samesame.Dsos.statistic" class="headerlink" title="Permanent link">&para;</a></h4>
 
 
     <div class="doc doc-contents ">
 
-        <p>Run the test for the selected <code>inference</code>.</p>
+        <p>Return the observed statistic without resampling.</p>
 
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><a class="autorefs autorefs-internal" title="samesame.TestResult
-
-
-  
-      dataclass
-   (samesame._common.TestResult)" href="../testing/#samesame.TestResult">TestResult</a></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>It holds <code>test_name="D-SOS (permutation)"</code> and
-<code>alternative="greater"</code>. <code>statistic</code> equals observed
-tail-weighted AUC. It lies in <code>[0, 1]</code>. It is not AUROC.
-<code>extra</code> carries read-only <code>"null"</code> and
-<code>"n_permutations"</code>.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-<p><span class="doc-section-title">Raises:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="NotImplementedError">NotImplementedError</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>If <code>inference="asymptotic"</code>. This package implements only
-the permutation null for <code>Dsos</code>.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-            <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/samesame/_two_sample.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">504</span>
-<span class="normal">505</span>
-<span class="normal">506</span>
-<span class="normal">507</span>
-<span class="normal">508</span>
-<span class="normal">509</span>
-<span class="normal">510</span>
-<span class="normal">511</span>
-<span class="normal">512</span>
-<span class="normal">513</span>
-<span class="normal">514</span>
-<span class="normal">515</span>
-<span class="normal">516</span>
-<span class="normal">517</span>
-<span class="normal">518</span>
-<span class="normal">519</span>
-<span class="normal">520</span>
-<span class="normal">521</span>
-<span class="normal">522</span>
-<span class="normal">523</span>
-<span class="normal">524</span>
-<span class="normal">525</span>
-<span class="normal">526</span>
-<span class="normal">527</span>
-<span class="normal">528</span>
-<span class="normal">529</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Run the test for the selected ``inference``.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    TestResult</span>
-<span class="sd">        It holds ``test_name="D-SOS (permutation)"`` and</span>
-<span class="sd">        ``alternative="greater"``. ``statistic`` equals observed</span>
-<span class="sd">        tail-weighted AUC. It lies in ``[0, 1]``. It is not AUROC.</span>
-<span class="sd">        ``extra`` carries read-only ``"null"`` and</span>
-<span class="sd">        ``"n_permutations"``.</span>
-
-<span class="sd">    Raises</span>
-<span class="sd">    ------</span>
-<span class="sd">    NotImplementedError</span>
-<span class="sd">        If ``inference="asymptotic"``. This package implements only</span>
-<span class="sd">        the permutation null for ``Dsos``.</span>
-<span class="sd">    """</span>
-    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inference</span> <span class="o">!=</span> <span class="s2">"permutation"</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-            <span class="s2">"inference='asymptotic' is not implemented for Dsos; "</span>
-            <span class="s2">"use the permutation test instead"</span>
-        <span class="p">)</span>
-    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_label_permutations</span><span class="p">(</span>
-        <span class="n">_tail_weighted_auc</span><span class="p">,</span> <span class="n">_descending_order</span><span class="p">,</span> <span class="n">_dsos_null</span>
-    <span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-            </details>
     </div>
 
 </div>
+
+
+
 
 
 
@@ -1761,7 +1752,12 @@ the permutation null for <code>Dsos</code>.</p>
 
     </div>
 
-</div>
+</div><h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
+<ul>
+<li>See <a href="../../explanation/benign-vs-harmful-shift/">Benign vs harmful shift</a> to choose a measure and direction.</li>
+<li>Use <a href="../../tutorials/monitor-credit/">Monitor model scores</a> for an example.</li>
+<li>See <a href="../testing/">API: Testing</a> for reproducibility settings.</li>
+</ul>
 
 
 
@@ -1884,7 +1880,7 @@ the permutation null for <code>Dsos</code>.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.5.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.6.0"}</script>
     
     
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>

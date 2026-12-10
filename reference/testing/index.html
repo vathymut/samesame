@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Flag harmful shift in model scores with AUROC tests.">
+        <meta name="description" content="Statistical tests for score groups, adverse shift, and paired model comparison.">
       
       
         <meta name="author" content="Vathy M. Kamulete">
@@ -272,28 +272,6 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../how-to/weight-for-common-support/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  How-to guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
         <a href="../../explanation/test-choice/" class="md-tabs__link">
           
   
@@ -420,6 +398,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -588,50 +570,21 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
+              
+                
   
   
   
   
-    
-    
-      
+    <li class="md-nav__item">
+      <a href="../../tutorials/weight-for-common-support/" class="md-nav__link">
         
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
   
   
   <span class="md-ellipsis">
     
   
-    How-to guides
+    Weight for common support
   
 
     
@@ -639,19 +592,11 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    How-to guides
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+              
             
               
                 
@@ -660,14 +605,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how-to/weight-for-common-support/" class="md-nav__link">
+      <a href="../../tutorials/test-with-overlap-weights/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Weight for common support
+    Test with overlap weights
   
 
     
@@ -703,6 +648,8 @@
       
         
       
+        
+      
     
     
     
@@ -718,10 +665,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -739,8 +686,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -793,6 +740,34 @@
     
   
     Benign vs harmful shift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/same-data-different-null/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Same data, different null
   
 
     
@@ -880,10 +855,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
@@ -901,8 +876,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -979,10 +954,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#pick-a-test" class="md-nav__link">
+  <a href="#terms" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pick a test
+        Terms
       
     </span>
   </a>
@@ -1001,32 +976,93 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#read-the-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read the result
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results-by-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results by test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permutation-p-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permutation p-values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-for-large-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options for large runs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducibility
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reproducibility">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dataset-tutorials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dataset tutorials
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repeated-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repeated monitoring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#design-note" class="md-nav__link">
     <span class="md-ellipsis">
       
         Design note
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#set-batch-for-large-runs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Set batch for large runs
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#results" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Results
       
     </span>
   </a>
@@ -1065,10 +1101,38 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="TestResult">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#samesame.TestResult.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
 </li>
         
       </ul>
     </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next steps
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1305,40 +1369,100 @@
 
 
 <h1 id="api-testing">API: Testing<a class="headerlink" href="#api-testing" title="Permanent link">&para;</a></h1>
-<p>Each test object holds the data and settings for one comparison. Call it to run the test. This page summarizes the available tests and their exact inputs and results.</p>
-<h2 id="pick-a-test">Pick a test<a class="headerlink" href="#pick-a-test" title="Permanent link">&para;</a></h2>
-<p>See <a href="../../explanation/test-choice/">Choose a test</a> to match a task to a test. Exact inputs and results are listed on the pages for <a href="../mann-whitney-u/"><code>MannWhitneyU</code></a>, <a href="../dsos/"><code>Dsos</code></a>, <a href="../delong/"><code>DeLong</code></a>, and <a href="../venkatraman/"><code>Venkatraman</code></a>.</p>
+<p>Use this page to run a test with a holder and read its result. Start with <a href="../../explanation/test-choice/">Choose a test</a> if you need help matching a method to your decision. Exact inputs and results are on the pages for <a href="../mann-whitney-u/"><code>MannWhitneyU</code></a>, <a href="../dsos/"><code>Dsos</code></a>, <a href="../delong/"><code>DeLong</code></a>, and <a href="../venkatraman/"><code>Venkatraman</code></a>.</p>
+<h2 id="terms">Terms<a class="headerlink" href="#terms" title="Permanent link">&para;</a></h2>
+<p>The examples use the same terms throughout.</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>candidate</code></td>
+<td>The sample or model under review.</td>
+</tr>
+<tr>
+<td><code>reference</code></td>
+<td>The baseline sample, model, or distribution.</td>
+</tr>
+<tr>
+<td>Score</td>
+<td>A numeric value for one observation. A score is not an outcome.</td>
+</tr>
+<tr>
+<td>Adverse shift</td>
+<td>A move toward worse outcomes in the <code>candidate</code> sample.</td>
+</tr>
+<tr>
+<td><code>labels</code></td>
+<td>Known outcome for each case in a paired test: <code>0</code> or <code>1</code>.</td>
+</tr>
+<tr>
+<td><code>overlap_weights</code></td>
+<td>Mean-normalized overlap weights for common support. Pass them to the constructor.</td>
+</tr>
+</tbody>
+</table>
+<p>Other packages use different names for the two samples. In domain-shift work, <code>target</code> or <code>test</code> means <code>candidate</code>, and <code>source</code>, <code>control</code>, or <code>training</code> means <code>reference</code>. In supervised learning, <code>target</code> can also mean the outcome; this package calls that <code>labels</code>.</p>
+<p>All two-sample constructors take <code>candidate</code> first and <code>reference</code> second. The paired tests take <code>labels</code> first, then <code>candidate</code> and <code>reference</code> for the same cases.</p>
 <h2 id="run-a-test">Run a test<a class="headerlink" href="#run-a-test" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Make a holder with your data.</li>
-<li>Configure the test.</li>
-<li>Call the holder to run it.</li>
-<li>Read <code>pvalue</code>.</li>
+<li>Call <code>.permutation(...)</code> or <code>.asymptotic(...)</code> with any non-default options.</li>
+<li>Read <code>pvalue</code> and <code>statistic</code> from the result.</li>
 </ol>
-<p>The holder keeps your data and settings together. Configuration returns a new holder and leaves the original unchanged.</p>
-<h2 id="design-note">Design note<a class="headerlink" href="#design-note" title="Permanent link">&para;</a></h2>
-<p>The holder pattern takes inspiration from <a href="https://infer.netlify.app/">R <code>infer</code></a> for separating test steps and <a href="https://juliastats.org/HypothesisTests.jl/stable/">Julia <code>HypothesisTests.jl</code></a> for holder objects and frozen results.</p>
-<p>For two-group tests, <code>source</code> is the reference group and <code>target</code> is the group under review. For paired model tests, <code>candidate</code> is the model being considered and <code>reference</code> is the baseline.</p>
+<p>The holder keeps the input data. Read the observed measure without resampling from the holder's <code>statistic</code> property. Pass options to <code>.permutation()</code> or <code>.asymptotic()</code>; the holder does not store them.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
 
-<span class="n">source</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.28</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">])</span>
-<span class="n">target</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.42</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.61</span><span class="p">])</span>
+<span class="n">candidate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.42</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.61</span><span class="p">])</span>
+<span class="n">reference</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.28</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">])</span>
 
-<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">MannWhitneyU</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
-<span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">))</span>
-<span class="n">shift</span> <span class="o">=</span> <span class="n">test</span><span class="p">()</span>
+<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">MannWhitneyU</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
+<span class="n">shift</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">)</span>
+<span class="p">)</span>
 </code></pre></div>
-<p><code>DeLong</code> uses an asymptotic normal test by default and needs no permutation settings. To use its permutation version, call <code>.set_permutation(...)</code> before running the test.</p>
-<h2 id="set-batch-for-large-runs">Set batch for large runs<a class="headerlink" href="#set-batch-for-large-runs" title="Permanent link">&para;</a></h2>
-<p>Permutation settings default to <code>seed=None</code>, <code>n_permutations=9999</code>, and <code>batch=None</code>. Set a seed to repeat sampled results.</p>
-<p>Use <code>batch</code> when the sample is large (<code>n &gt; 5000</code>) or you run many permutations (<code>n_permutations &gt;= 9999</code>). Try <code>batch=100</code> as a starting point. It processes permutations in chunks to limit peak memory. Keep the same seed, permutation count, and batch size when reproducing a sampled result.</p>
-<div class="highlight"><pre><span></span><code><span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span> <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span> <span class="n">batch</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
-</code></pre></div>
-<p>Batching limits peak memory by processing permutations in chunks. With <code>batch=100</code>, the test processes 100 permutations at a time. Keep the seed, permutation count, and batch size fixed when reproducing a sampled result.</p>
-<h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h2>
-<p>Each call returns a frozen <a href="#samesame.TestResult"><code>TestResult</code></a>. Its fields cannot be reassigned. Some values inside <code>extra</code> can be mutable; permutation <code>null</code> arrays are read-only. The result holds the p-value (<code>pvalue</code>), the observed measure (<code>statistic</code>), the test name, the direction tested, and additional details in <code>extra</code>.</p>
-<p>A p-value measures how unusual the observed result would be if the test's null hypothesis were true. The selected <code>alternative</code> defines which results count as more extreme. A p-value is not the probability that the null is true or a measure of harm. The meaning of <code>statistic</code> depends on the test:</p>
+<p><code>DeLong</code> uses <code>.asymptotic(alternative=...)</code> or <code>.permutation(alternative=..., ...)</code>. <code>Dsos</code> uses <code>.permutation(...)</code> only.</p>
+<p>Two-sample holders accept <code>overlap_weights</code> in the constructor. Build them with <code>Overlap.from_probs</code> and check <code>weights.ess</code>; see <a href="../weighting/">API: Weighting</a>.</p>
+<h2 id="read-the-result">Read the result<a class="headerlink" href="#read-the-result" title="Permanent link">&para;</a></h2>
+<p>Each <code>.permutation()</code> or <code>.asymptotic()</code> call returns a frozen <a href="#samesame.TestResult"><code>TestResult</code></a>. Its fields cannot be reassigned.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pvalue</code></td>
+<td>Probability of a statistic at least as extreme as the observed one, under the test's null.</td>
+</tr>
+<tr>
+<td><code>statistic</code></td>
+<td>Observed measure. <a href="#results-by-test">Results by test</a> gives the measure for each test.</td>
+</tr>
+<tr>
+<td><code>test_name</code></td>
+<td>Test and inference method, as plain text.</td>
+</tr>
+<tr>
+<td><code>alternative</code></td>
+<td>Direction used to assess the statistic.</td>
+</tr>
+</tbody>
+</table>
+<p>Equality compares these four fields. <code>pvalue</code> must lie in <code>[0, 1]</code>. Asymptotic <code>DeLong</code> computes its p-value from a normal approximation internally; it does not report the standard error or z-score. Compute other summaries, such as AUROC values, from your own data.</p>
+<div class="admonition note">
+<p class="admonition-title">What a p-value is not</p>
+<p>A p-value measures how unusual the observed result would be if the test's null hypothesis were true. The selected <code>alternative</code> defines which results count as more extreme. A p-value is not the probability that the null is true, and it is not a measure of harm.</p>
+</div>
+<h2 id="results-by-test">Results by test<a class="headerlink" href="#results-by-test" title="Permanent link">&para;</a></h2>
+<p>The meaning of <code>statistic</code> depends on the test:</p>
 <table>
 <thead>
 <tr>
@@ -1351,13 +1475,13 @@
 <tbody>
 <tr>
 <td><code>MannWhitneyU</code></td>
-<td>AUROC with <code>source = 0</code> and <code>target = 1</code></td>
+<td>AUROC with <code>candidate = 1</code> and <code>reference = 0</code></td>
 <td><code>Mann-Whitney U (permutation)</code></td>
 <td><code>two-sided</code></td>
 </tr>
 <tr>
 <td><code>Dsos</code></td>
-<td>Tail-weighted AUC; it is not AUROC</td>
+<td>Tail-weighted AUC (related to WAUC); it is not AUROC</td>
 <td><code>D-SOS (permutation)</code></td>
 <td><code>greater</code></td>
 </tr>
@@ -1369,15 +1493,45 @@
 </tr>
 <tr>
 <td><code>Venkatraman</code></td>
-<td>Non-negative summed gap between paired ROC curves</td>
+<td>Non-negative summed difference in total errors across rank thresholds</td>
 <td><code>Venkatraman (permutation)</code></td>
-<td><code>two-sided</code></td>
+<td><code>greater</code></td>
 </tr>
 </tbody>
 </table>
-<p>AUROC is the area under the receiver operating characteristic curve. It summarizes how well a score ranks cases with and without the outcome.</p>
-<p>Permutation tests compare the observed result with a permutation distribution. The two-sample tests permute group labels while keeping scores and weights fixed; paired tests swap candidate and reference predictions within each case. The observed configuration contributes to the tail count, so permutation p-values are not zero. A two-sided test checks for a difference in either direction.</p>
-<p><code>n_permutations</code> is the requested number of resamples. If SciPy can enumerate all possible arrangements with fewer resamples, it evaluates them all. In that case, <code>extra["null"]</code> has fewer entries than the requested count, while <code>extra["n_permutations"]</code> still reports the requested count.</p>
+<p>AUROC is the area under the receiver operating characteristic curve. <code>samesame</code> reports AUROC for <code>MannWhitneyU</code>, not <code>U</code>, and a difference in AUROC for <code>DeLong</code>, not <code>Z</code> or χ². Compare the statistic, not the field name. Each test page lists the calls and statistic names used by other software. <code>alternative</code> always matches the value passed to SciPy. <code>Venkatraman</code> uses <code>greater</code> because the gap cannot be negative.</p>
+<h2 id="permutation-p-values">Permutation p-values<a class="headerlink" href="#permutation-p-values" title="Permanent link">&para;</a></h2>
+<p>Permutation tests compare the observed result with a permutation distribution. The observed configuration contributes to the tail count, so permutation p-values are not zero.</p>
+<p>The two-sample permutation null assumes that group labels are exchangeable across the pooled scores. Every assignment with the same group sizes must be equally valid. Scores and any supplied weights stay fixed during permutations.</p>
+<p>Paired permutation tests swap candidate and reference predictions within each case and assume that these scores are exchangeable within each case. The asymptotic <code>DeLong</code> test instead tests a zero AUROC difference against a normal reference distribution. Each test page describes its statistic and alternative.</p>
+<h2 id="options-for-large-runs">Options for large runs<a class="headerlink" href="#options-for-large-runs" title="Permanent link">&para;</a></h2>
+<p><code>.permutation()</code> accepts <code>seed</code>, <code>n_permutations</code>, and <code>batch</code>.</p>
+<ul>
+<li><code>seed</code> defaults to <code>0</code>, so the same call repeats the same sampled run. Pass <code>seed=None</code> for a non-repeatable run. <code>seed</code> accepts <code>None</code>, an integer, <code>numpy.random.Generator</code>, or <code>numpy.random.SeedSequence</code>.</li>
+<li><code>n_permutations</code> defaults to <code>9999</code>. If it is large enough, SciPy evaluates the full index-permutation distribution: <code>n!</code> for the two-sample label permutation and <code>2**n</code> for the paired swap, where <code>n</code> is the pooled sample size or the number of cases. That is not the same as every distinct group assignment.</li>
+<li><code>batch</code> limits peak memory. The snippet below shows a starting value.</li>
+<li><code>DeLong</code> also accepts <code>alternative</code>, which defaults to <code>"two-sided"</code>. <code>"greater"</code> and <code>"less"</code> select a one-sided direction. The other tests have a fixed direction.</li>
+</ul>
+<p>Use <code>batch</code> when the sample is large (<code>n &gt; 5000</code>) or you run many permutations (<code>n_permutations &gt;= 9999</code>). Try <code>batch=100</code> as a starting point. It processes permutations in chunks to limit peak memory. Keep the same seed, permutation count, and batch size when reproducing a sampled result. For <code>DeLong</code>, keep the same <code>alternative</code> too.</p>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
+    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
+    <span class="n">batch</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<h2 id="reproducibility">Reproducibility<a class="headerlink" href="#reproducibility" title="Permanent link">&para;</a></h2>
+<p>These example outputs were checked with Python 3.13.2, samesame 0.6.0, NumPy 2.5.4, SciPy 1.18.1, and scikit-learn 1.9.1. In a repository checkout, <code>uv sync</code> uses the dependency versions in <code>uv.lock</code>.</p>
+<p>To reproduce sampled permutation results, record Python and package versions, plus <code>seed</code>, <code>n_permutations</code>, and <code>batch</code>. For <code>DeLong</code>, also record <code>alternative</code>.</p>
+<h3 id="dataset-tutorials">Dataset tutorials<a class="headerlink" href="#dataset-tutorials" title="Permanent link">&para;</a></h3>
+<p><a href="../../tutorials/monitor-credit/">Monitor model scores</a>, <a href="../../tutorials/weight-for-common-support/">Weight for common support</a>, and <a href="../../tutorials/test-with-overlap-weights/">Test with overlap weights</a> download the HELOC data from OpenML; <a href="../../tutorials/compare-scorers/">Compare models</a> downloads the same data. They are slower than the examples above, and the offline test run does not cover them. Each script declares its dependencies in a PEP 723 header. Run a script with <code>uv</code>:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>docs/code/credit/common_support_heloc.py
+uv<span class="w"> </span>run<span class="w"> </span>docs/code/credit/compare_scorers_heloc.py
+</code></pre></div>
+<p>The header declares Python 3.12 or later, NumPy, SciPy, scikit-learn 1.4 or later, <code>liac-arff</code>, and <code>samesame</code> 0.6.0 or later. <code>uv</code> builds a separate environment from these declarations, so the scripts do not use <code>uv.lock</code>. The note above lists the exact versions that produced the printed output.</p>
+<h2 id="repeated-monitoring">Repeated monitoring<a class="headerlink" href="#repeated-monitoring" title="Permanent link">&para;</a></h2>
+<p>Each p-value describes one comparison. It does not control false alerts across many metrics, groups, or time windows. For ongoing monitoring, define the comparisons and alert policy in advance, and use a method that accounts for repeated testing.</p>
+<h2 id="design-note">Design note<a class="headerlink" href="#design-note" title="Permanent link">&para;</a></h2>
+<p>The holder pattern takes inspiration from <a href="https://infer.netlify.app/">R <code>infer</code></a> for separating test steps and <a href="https://juliastats.org/HypothesisTests.jl/stable/">Julia <code>HypothesisTests.jl</code></a> for holder objects and frozen results.</p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>
 <li>DeLong, DeLong, and Clarke-Pearson, “Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach,” <em>Biometrics</em>, 1988.</li>
@@ -1407,7 +1561,7 @@
 
 
 
-        <p>Fixed result returned by each test call.</p>
+        <p>Fixed result returned by each test run.</p>
 
 
 <p><span class="doc-section-title">Attributes:</span></p>
@@ -1446,53 +1600,44 @@ asymptotic <code>DeLong</code> uses a normal approximation.</p>
                 <p>Observed measure. <code>MannWhitneyU</code> reports AUROC. <code>Dsos</code>
 reports tail-weighted AUC. <code>DeLong</code> reports the difference
 <code>AUROC(candidate) - AUROC(reference)</code>. <code>Venkatraman</code> reports
-the summed gap between the curves.</p>
+the summed gap in total errors across rank thresholds.</p>
               </div>
             </td>
           </tr>
           <tr class="doc-section-item">
             <td><code><span title="samesame.TestResult.test_name">test_name</span></code></td>
             <td>
-                  <code><span title="typing.Literal">Literal</span>[&#39;Mann-Whitney U (permutation)&#39;, &#39;D-SOS (permutation)&#39;, &#39;DeLong (asymptotic)&#39;, &#39;DeLong (permutation)&#39;, &#39;Venkatraman (permutation)&#39;]</code>
+                  <code><span title="str">str</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Test that produced the result.</p>
+                <p>Test that produced the result, as plain text.</p>
               </div>
             </td>
           </tr>
           <tr class="doc-section-item">
             <td><code><span title="samesame.TestResult.alternative">alternative</span></code></td>
             <td>
-                  <code><span title="typing.Literal">Literal</span>[&#39;two-sided&#39;, &#39;greater&#39;, &#39;less&#39;]</code>
+                  <code><span title="str">str</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Tail or direction used to assess the statistic.</p>
-              </div>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td><code><span title="samesame.TestResult.extra">extra</span></code></td>
-            <td>
-                  <code><span title="collections.abc.Mapping">Mapping</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Per-test payload, excluded from equality. Permutation tests carry
-<code>"null"</code> (a read-only array of evaluated statistics) and
-<code>"n_permutations"</code> (the requested resample count). If SciPy
-enumerates all possible arrangements, <code>"null"</code> can be shorter
-than the requested count. Paired permutation tests add
-<code>"auroc"</code> with per-scorer AUROC values. Asymptotic <code>DeLong</code>
-carries <code>"auroc"</code>, <code>"se"</code>, and <code>"z"</code>. The repr summarizes
-arrays by shape.</p>
+                <p>Tail or direction used to assess the statistic, as plain text.
+<code>MannWhitneyU</code> always reports <code>"two-sided"</code>. <code>Dsos</code> and
+<code>Venkatraman</code> always report <code>"greater"</code>. <code>DeLong</code> reports the
+caller-selected direction.</p>
               </div>
             </td>
           </tr>
       </tbody>
     </table>
 
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>Equality compares every field. Compute extra summaries, such as AUROC
+values, from the arrays passed to the holder or with another package.</p>
+</details>
 
 
 
@@ -1501,67 +1646,55 @@ arrays by shape.</p>
 
 
               <details class="mkdocstrings-source">
-                <summary>Source code in <code>src/samesame/_common.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 77</span>
-<span class="normal"> 78</span>
-<span class="normal"> 79</span>
-<span class="normal"> 80</span>
-<span class="normal"> 81</span>
-<span class="normal"> 82</span>
-<span class="normal"> 83</span>
-<span class="normal"> 84</span>
-<span class="normal"> 85</span>
-<span class="normal"> 86</span>
-<span class="normal"> 87</span>
-<span class="normal"> 88</span>
-<span class="normal"> 89</span>
-<span class="normal"> 90</span>
-<span class="normal"> 91</span>
-<span class="normal"> 92</span>
-<span class="normal"> 93</span>
-<span class="normal"> 94</span>
-<span class="normal"> 95</span>
-<span class="normal"> 96</span>
-<span class="normal"> 97</span>
-<span class="normal"> 98</span>
-<span class="normal"> 99</span>
-<span class="normal">100</span>
-<span class="normal">101</span>
-<span class="normal">102</span>
-<span class="normal">103</span>
-<span class="normal">104</span>
-<span class="normal">105</span>
-<span class="normal">106</span>
-<span class="normal">107</span>
-<span class="normal">108</span>
-<span class="normal">109</span>
-<span class="normal">110</span>
-<span class="normal">111</span>
-<span class="normal">112</span>
-<span class="normal">113</span>
-<span class="normal">114</span>
-<span class="normal">115</span>
-<span class="normal">116</span>
-<span class="normal">117</span>
-<span class="normal">118</span>
-<span class="normal">119</span>
-<span class="normal">120</span>
-<span class="normal">121</span>
-<span class="normal">122</span>
-<span class="normal">123</span>
-<span class="normal">124</span>
-<span class="normal">125</span>
-<span class="normal">126</span>
-<span class="normal">127</span>
-<span class="normal">128</span>
-<span class="normal">129</span>
-<span class="normal">130</span>
-<span class="normal">131</span>
-<span class="normal">132</span>
-<span class="normal">133</span>
-<span class="normal">134</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <summary>Source code in <code>src/samesame/_result.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">TestResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Fixed result returned by each test call.</span>
+<span class="w">    </span><span class="sd">"""Fixed result returned by each test run.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -1576,47 +1709,35 @@ arrays by shape.</p>
 <span class="sd">        Observed measure. ``MannWhitneyU`` reports AUROC. ``Dsos``</span>
 <span class="sd">        reports tail-weighted AUC. ``DeLong`` reports the difference</span>
 <span class="sd">        ``AUROC(candidate) - AUROC(reference)``. ``Venkatraman`` reports</span>
-<span class="sd">        the summed gap between the curves.</span>
+<span class="sd">        the summed gap in total errors across rank thresholds.</span>
 <span class="sd">    test_name :</span>
-<span class="sd">        Test that produced the result.</span>
+<span class="sd">        Test that produced the result, as plain text.</span>
 <span class="sd">    alternative :</span>
-<span class="sd">        Tail or direction used to assess the statistic.</span>
-<span class="sd">    extra :</span>
-<span class="sd">        Per-test payload, excluded from equality. Permutation tests carry</span>
-<span class="sd">        ``"null"`` (a read-only array of evaluated statistics) and</span>
-<span class="sd">        ``"n_permutations"`` (the requested resample count). If SciPy</span>
-<span class="sd">        enumerates all possible arrangements, ``"null"`` can be shorter</span>
-<span class="sd">        than the requested count. Paired permutation tests add</span>
-<span class="sd">        ``"auroc"`` with per-scorer AUROC values. Asymptotic ``DeLong``</span>
-<span class="sd">        carries ``"auroc"``, ``"se"``, and ``"z"``. The repr summarizes</span>
-<span class="sd">        arrays by shape.</span>
+<span class="sd">        Tail or direction used to assess the statistic, as plain text.</span>
+<span class="sd">        ``MannWhitneyU`` always reports ``"two-sided"``. ``Dsos`` and</span>
+<span class="sd">        ``Venkatraman`` always report ``"greater"``. ``DeLong`` reports the</span>
+<span class="sd">        caller-selected direction.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Equality compares every field. Compute extra summaries, such as AUROC</span>
+<span class="sd">    values, from the arrays passed to the holder or with another package.</span>
 <span class="sd">    """</span>
 
     <span class="n">pvalue</span><span class="p">:</span> <span class="nb">float</span>
     <span class="n">statistic</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">test_name</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span>
-        <span class="s2">"Mann-Whitney U (permutation)"</span><span class="p">,</span>
-        <span class="s2">"D-SOS (permutation)"</span><span class="p">,</span>
-        <span class="s2">"DeLong (asymptotic)"</span><span class="p">,</span>
-        <span class="s2">"DeLong (permutation)"</span><span class="p">,</span>
-        <span class="s2">"Venkatraman (permutation)"</span><span class="p">,</span>
-    <span class="p">]</span>
-    <span class="n">alternative</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"two-sided"</span><span class="p">,</span> <span class="s2">"greater"</span><span class="p">,</span> <span class="s2">"less"</span><span class="p">]</span>
-    <span class="n">extra</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">,</span> <span class="n">compare</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">hash</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">test_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">alternative</span><span class="p">:</span> <span class="nb">str</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">extra</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
-                <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">=array(shape=</span><span class="si">{</span><span class="n">value</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, dtype=</span><span class="si">{</span><span class="n">value</span><span class="o">.</span><span class="n">dtype</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="n">inner</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"TestResult(pvalue=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">pvalue</span><span class="si">!r}</span><span class="s2">, statistic=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">statistic</span><span class="si">!r}</span><span class="s2">, "</span>
-            <span class="sa">f</span><span class="s2">"test_name=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">test_name</span><span class="si">!r}</span><span class="s2">, "</span>
-            <span class="sa">f</span><span class="s2">"alternative=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">alternative</span><span class="si">!r}</span><span class="s2">, extra=</span><span class="se">{{</span><span class="si">{</span><span class="n">inner</span><span class="si">}</span><span class="se">}}</span><span class="s2">)"</span>
-        <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Validate invariants and store plain strings."""</span>
+        <span class="c1"># Alternative is a str subclass. Store plain str so repr and</span>
+        <span class="c1"># doctests show 'value' instead of an enum repr.</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"test_name"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">test_name</span><span class="p">))</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"alternative"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alternative</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pvalue</span><span class="p">)</span> <span class="ow">and</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pvalue</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"pvalue must be finite and in [0, 1]"</span><span class="p">)</span>
+        <span class="n">check_alternative</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alternative</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
               </details>
 
@@ -1633,13 +1754,56 @@ arrays by shape.</p>
 
 
 
+<div class="doc doc-object doc-function">
+
+
+<h4 id="samesame.TestResult.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span></code>
+
+<a href="#samesame.TestResult.__post_init__" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Validate invariants and store plain strings.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/samesame/_result.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validate invariants and store plain strings."""</span>
+    <span class="c1"># Alternative is a str subclass. Store plain str so repr and</span>
+    <span class="c1"># doctests show 'value' instead of an enum repr.</span>
+    <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"test_name"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">test_name</span><span class="p">))</span>
+    <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"alternative"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alternative</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pvalue</span><span class="p">)</span> <span class="ow">and</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pvalue</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"pvalue must be finite and in [0, 1]"</span><span class="p">)</span>
+    <span class="n">check_alternative</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alternative</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
 
 
   </div>
 
     </div>
 
-</div>
+</div><h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Use <a href="../../explanation/test-choice/">Choose a test</a> to select a comparison.</li>
+<li>See the individual test references for inputs and test-specific results: <a href="../mann-whitney-u/"><code>MannWhitneyU</code></a>, <a href="../dsos/"><code>Dsos</code></a>, <a href="../delong/"><code>DeLong</code></a>, and <a href="../venkatraman/"><code>Venkatraman</code></a>.</li>
+</ul>
 
 
 
@@ -1762,7 +1926,7 @@ arrays by shape.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.5.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.6.0"}</script>
     
     
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>

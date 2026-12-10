@@ -1,6 +1,6 @@
 | Test | Use it to ask |
 |---|---|
-| `MannWhitneyU` | Do values in the group under review tend to rank higher or lower than values in the reference group? |
+| `MannWhitneyU` | Do values in the candidate group tend to rank higher or lower than values in the reference group? |
 | `Dsos` | Did a score move toward the high end you chose as harmful? |
-| `DeLong` | On the same cases, does the candidate rank outcomes better than the current model? |
+| `DeLong` | On the same cases, does the candidate rank outcomes better than the reference model? |
 | `Venkatraman` | On the same cases, do the models make different trade-offs between catching cases and false alarms? |

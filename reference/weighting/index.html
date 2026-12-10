@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Flag harmful shift in model scores with AUROC tests.">
+        <meta name="description" content="Statistical tests for score groups, adverse shift, and paired model comparison.">
       
       
         <meta name="author" content="Vathy M. Kamulete">
@@ -270,28 +270,6 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../how-to/weight-for-common-support/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  How-to guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
         <a href="../../explanation/test-choice/" class="md-tabs__link">
           
   
@@ -418,6 +396,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -586,50 +568,21 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
+              
+                
   
   
   
   
-    
-    
-      
+    <li class="md-nav__item">
+      <a href="../../tutorials/weight-for-common-support/" class="md-nav__link">
         
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
   
   
   <span class="md-ellipsis">
     
   
-    How-to guides
+    Weight for common support
   
 
     
@@ -637,19 +590,11 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    How-to guides
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+              
             
               
                 
@@ -658,14 +603,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how-to/weight-for-common-support/" class="md-nav__link">
+      <a href="../../tutorials/test-with-overlap-weights/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Weight for common support
+    Test with overlap weights
   
 
     
@@ -701,6 +646,8 @@
       
         
       
+        
+      
     
     
     
@@ -716,10 +663,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -737,8 +684,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -791,6 +738,34 @@
     
   
     Benign vs harmful shift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/same-data-different-null/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Same data, different null
   
 
     
@@ -878,10 +853,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
@@ -899,8 +874,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1117,10 +1092,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#at-a-glance" class="md-nav__link">
+  <a href="#rules" class="md-nav__link">
     <span class="md-ellipsis">
       
-        At a glance
+        Rules
       
     </span>
   </a>
@@ -1132,6 +1107,106 @@
     <span class="md-ellipsis">
       
         Formula
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-not-to-use-weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When not to use weights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objects
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Objects">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#samesame.Overlap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overlap
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Overlap">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#samesame.Overlap.ess" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ess
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#samesame.Overlap.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#samesame.Overlap.from_probs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        from_probs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next steps
       
     </span>
   </a>
@@ -1231,59 +1306,791 @@
 
 
 <h1 id="api-weighting">API: Weighting<a class="headerlink" href="#api-weighting" title="Permanent link">&para;</a></h1>
-<p>Use overlap weighting when the groups have some feature profiles in common and you want to check whether a result remains among those comparable profiles. <code>.overlap()</code> gives less influence to profiles that are rare in the other group. It cannot create overlap where none exists.</p>
-<p><code>source</code> is the reference group; <code>target</code> is the group under review.</p>
-<h2 id="at-a-glance">At a glance<a class="headerlink" href="#at-a-glance" title="Permanent link">&para;</a></h2>
+<p>Use overlap weighting when the groups have some feature profiles in common and you want to check whether a result remains among those comparable profiles. Overlap weights give less influence to profiles that are rare in the other group. They cannot create overlap where none exists.</p>
+<p>The method implements the overlap weights of Li, Morgan, and Zaslavsky (2018) at its default <code>shrinkage=0.5</code>. The <code>shrinkage</code> option blends toward equal weights.</p>
+<p><code>reference</code> is the baseline group; <code>candidate</code> is the group under review.</p>
+<p>Build weights with <code>Overlap.from_probs(p_candidate, p_reference)</code>, then pass them to <code>MannWhitneyU</code> or <code>Dsos</code> with <code>overlap_weights=</code>. The probabilities are group-membership probabilities (<code>p_candidate</code>, <code>p_reference</code>), not the scores being tested.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
+
+<span class="n">reference</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.28</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">])</span>
+<span class="n">candidate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.42</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.61</span><span class="p">])</span>
+<span class="n">p_candidate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">])</span>
+<span class="n">p_reference</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+
+<span class="n">weights</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Overlap</span><span class="o">.</span><span class="n">from_probs</span><span class="p">(</span><span class="n">p_candidate</span><span class="p">,</span> <span class="n">p_reference</span><span class="p">,</span> <span class="n">shrinkage</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">weights</span><span class="o">.</span><span class="n">ess</span><span class="p">)</span>
+
+<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Dsos</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="n">overlap_weights</span><span class="o">=</span><span class="n">weights</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
+    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">weights</span><span class="o">.</span><span class="n">ess</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p>Expected output:</p>
+<div class="highlight"><pre><span></span><code>(3.6296296296296293, 3.62962962962963)
+(3.63, 3.63)
+0.0578 0.2568
+</code></pre></div>
+<p>For real data, estimate group probabilities out of fold with <code>cross_val_predict</code> and <code>CalibratedClassifierCV</code>. See <a href="../../tutorials/weight-for-common-support/">Weight for common support</a> for an example.</p>
+<p>The holder validates the <code>Overlap</code> object at construction. Keep the object you passed and read <code>weights.ess</code> for Kish effective sizes as a <code>(candidate, reference)</code> tuple. The object normalizes each group to mean one, so its arrays are always mean-normalized. An unweighted holder has no weights; its effective sizes are the group sizes. Check <code>weights.ess</code> before interpreting a weighted p-value.</p>
+<p>Pass <code>seed</code>, <code>n_permutations</code>, and <code>batch</code> to <code>.permutation()</code>. <code>DeLong.permutation()</code> also accepts <code>alternative</code>. See <a href="../testing/">API: Testing</a> for <code>alternative</code> and <code>batch</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Interpret weighted p-values with care</p>
+<p><code>Overlap.from_probs()</code> estimates weights from group-membership probabilities. The permutation test keeps those weights fixed while it permutes group labels. It does not refit the classifier or account for uncertainty from estimating weights.</p>
+<p>The p-value does not establish that confounding is controlled. Use it only when the fixed-weight label-permutation null is justified for your design.</p>
+</div>
+<h2 id="rules">Rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Pass <code>overlap_weights</code> to the constructor. There is no <code>.overlap()</code> method and no <code>sample_weight</code> argument. Build weights with <code>Overlap.from_probs</code>.</li>
+<li><code>overlap_weights</code> must be an <code>Overlap</code> object. Tuples are not accepted.</li>
+<li>The <code>Overlap</code> object validates both arrays at construction: 1-D, non-empty, finite, non-negative, and at least one positive value per group. It then normalizes each group to mean one. It is unhashable because it holds arrays.</li>
+<li>Probabilities must lie in <code>[0, 1]</code>. Values outside that range raise <code>ValueError</code>. Values within <code>eps</code> of a bound are clipped to <code>[eps, 1 - eps]</code> with a warning; provide calibrated values away from 0 and 1.</li>
+<li><code>shrinkage</code> defaults to <code>0.5</code>. <code>eps</code> defaults to <code>1e-6</code>.</li>
+<li><code>Overlap.ess</code> reports Kish's effective sample size: <code>(sum w)^2 / sum(w^2)</code>. This summarizes weight concentration as an equivalent equally weighted sample size; it is not a literal number of retained observations.</li>
+</ul>
+<h2 id="formula">Formula<a class="headerlink" href="#formula" title="Permanent link">&para;</a></h2>
+<p>Let <code>p_candidate</code> and <code>p_reference</code> contain the calibrated <code>P(candidate|x)</code> values for each profile. Let <code>n_c</code> and <code>n_r</code> be the group sizes. After adjusting for the group-size prior, the odds give the estimated feature-density ratio between the groups.</p>
+<p>The method first estimates how much more common each profile is in one group than the other:</p>
+<ul>
+<li><code>r_r = p_reference / (1 - p_reference) * n_r / n_c</code> for <code>reference</code>.</li>
+<li><code>r_c = (1 - p_candidate) / p_candidate * n_c / n_r</code> for <code>candidate</code>.</li>
+</ul>
+<p>For <code>shrinkage</code> <code>s</code>, the unnormalized weight equals <code>1 / (s + (1 - s) / r)</code>. The method then scales the weights to have a mean of one within each group.</p>
 <table>
 <thead>
 <tr>
-<th>Entry</th>
-<th>Role</th>
-<th>Output</th>
+<th><code>shrinkage</code></th>
+<th>Weight</th>
+<th>Use</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>MannWhitneyU(...).overlap()</code> / <code>Dsos(...).overlap()</code></td>
-<td>Convert calibrated <code>P(target\|x)</code> values into overlap weights</td>
-<td>Weighted copy of the same test class with <code>.ess</code></td>
+<td><code>0.0</code></td>
+<td>Full density ratio</td>
+<td>Strongest adjustment, but can increase variability. Use it only when overlap is strong.</td>
+</tr>
+<tr>
+<td><code>0.5</code></td>
+<td>Overlap weights</td>
+<td>Default. Balances adjustment and precision.</td>
+</tr>
+<tr>
+<td><code>1.0</code></td>
+<td>Equal weights</td>
+<td>Reproduces the unweighted test.</td>
 </tr>
 </tbody>
 </table>
-<p><code>.overlap()</code> takes calibrated group-membership probabilities (<code>p_source</code>, <code>p_target</code>), not the scores being tested. It returns a weighted copy of the same test class. Its <code>.ess</code> property reports Kish's effective sample size: <code>(sum w)^2 / sum(w^2)</code>. This summarizes weight concentration as an equivalent equally weighted sample size; it is not a literal number of retained observations.</p>
-<p><code>.overlap()</code> and <code>.set_permutation()</code> each return a new test object and leave the original unchanged. See <a href="../testing/">API: Testing</a> for <code>batch</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
+<p>At the default <code>shrinkage=0.5</code>, overlap weights are bounded, unlike inverse-probability weights, so a profile with a probability near 0 or 1 does not dominate the result. The formula is bounded for any <code>shrinkage &gt; 0</code>; only <code>shrinkage=0.0</code> gives the unbounded full density ratio.</p>
+<p>Check <code>weights.ess</code> before interpreting the p-value. Treat <code>ESS/n</code> below <code>0.1</code>, or a collapse in either group, as a warning that the result has low precision; this is a practical warning threshold, not a universal validity cutoff. A larger p-value after ESS collapses is not reassurance.</p>
+<p>Unpack the pair as <code>ess_candidate, ess_reference = weights.ess</code>, then divide each value by its group size for the fractions. Use <code>min(weights.ess)</code> and <code>max(weights.ess)</code> for a quick summary.</p>
+<p>Calibrate probabilities using the candidate-group share implied by the array sizes, <code>n_c / (n_c + n_r)</code>. If calibration used a different group share, adjust the odds before calling <code>Overlap.from_probs()</code>.</p>
+<p>Use out-of-fold group probabilities and keep them separate from the scores being tested. Start unweighted; add weights for a defined overlap question. Overlap weights cannot create overlap where none exists.</p>
+<h2 id="when-not-to-use-weights">When not to use weights<a class="headerlink" href="#when-not-to-use-weights" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The groups have no shared profiles. Overlap weights cannot make a comparison valid where the data have no common support.</li>
+<li>The probabilities are in-sample or uncalibrated. Estimation error and overfitting can distort the weights.</li>
+<li>You need a population-average result. Overlap weights target the overlap population, not the full population.</li>
+</ul>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Li, F., Morgan, K. L., and Zaslavsky, A. M. (2018). Balancing covariates via propensity score weighting. <em>Journal of the American Statistical Association</em>, 113(521), 390–400.</li>
+<li>Rosenbaum, P. R., and Rubin, D. B. (1983). The central role of the propensity score in observational studies for causal effects. <em>Biometrika</em>, 70(1), 41–55.</li>
+</ul>
+<h2 id="objects">Objects<a class="headerlink" href="#objects" title="Permanent link">&para;</a></h2>
 
-<span class="n">source</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.28</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">])</span>
-<span class="n">target</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.42</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.61</span><span class="p">])</span>
-<span class="n">p_source</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
-<span class="n">p_target</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">])</span>
 
-<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Dsos</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
-<span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">overlap</span><span class="p">(</span><span class="n">p_source</span><span class="p">,</span> <span class="n">p_target</span><span class="p">,</span> <span class="n">shrinkage</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
-<span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">))</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">test</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">test</span><span class="o">.</span><span class="n">ess</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">pvalue</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">statistic</span><span class="p">)</span>
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="samesame.Overlap" class="doc doc-heading">
+            <code>samesame.Overlap</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#samesame.Overlap" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Mean-normalized overlap weights for each group.</p>
+<p>Construction validates both arrays and normalizes each to mean one.
+The class is intentionally unhashable because it holds arrays.</p>
+<p>Use <code>Overlap.from_probs</code> to build weights from calibrated
+group-membership probabilities, then pass the result to a two-sample
+holder with <code>overlap_weights=</code>. Check <code>ess</code> before you interpret a
+weighted p-value.</p>
+
+
+<details class="references" open>
+  <summary>References</summary>
+  <p>Li, F., Morgan, K. L., and Zaslavsky, A. M. (2018). Balancing
+covariates via propensity score weighting. <em>Journal of the American
+Statistical Association</em>, 113(521), 390–400.</p>
+<p>Rosenbaum, P. R., and Rubin, D. B. (1983). The central role of the
+propensity score in observational studies for causal effects.
+<em>Biometrika</em>, 70(1), 41–55.</p>
+</details>
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">weights</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Overlap</span><span class="o">.</span><span class="n">from_probs</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">]),</span>
+<span class="gp">... </span>    <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]),</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">tuple</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">weights</span><span class="o">.</span><span class="n">ess</span><span class="p">)</span>
+<span class="go">(3.63, 3.63)</span>
 </code></pre></div>
-<p>For real data, estimate group probabilities out of fold with <code>cross_val_predict</code> and <code>CalibratedClassifierCV</code>. See <a href="../../how-to/weight-for-common-support/">Weight for common support</a> for an example.</p>
-<h2 id="formula">Formula<a class="headerlink" href="#formula" title="Permanent link">&para;</a></h2>
-<p>Let <code>p_source</code> and <code>p_target</code> contain the calibrated probability that each profile belongs to the group under review, given its features (<code>P(target|x)</code>). Let <code>n_s</code> and <code>n_t</code> be the group sizes. After adjusting for the group-size prior, the odds give the estimated feature-density ratio between the groups. The implementation clips probabilities to <code>[1e-6, 1 - 1e-6]</code>.</p>
-<p>The method first estimates how much more common each profile is in one group than the other:</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>src/samesame/_weighting.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">eq</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Overlap</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Mean-normalized overlap weights for each group.</span>
+
+<span class="sd">    Construction validates both arrays and normalizes each to mean one.</span>
+<span class="sd">    The class is intentionally unhashable because it holds arrays.</span>
+
+<span class="sd">    Use ``Overlap.from_probs`` to build weights from calibrated</span>
+<span class="sd">    group-membership probabilities, then pass the result to a two-sample</span>
+<span class="sd">    holder with ``overlap_weights=``. Check ``ess`` before you interpret a</span>
+<span class="sd">    weighted p-value.</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Li, F., Morgan, K. L., and Zaslavsky, A. M. (2018). Balancing</span>
+<span class="sd">    covariates via propensity score weighting. *Journal of the American</span>
+<span class="sd">    Statistical Association*, 113(521), 390–400.</span>
+
+<span class="sd">    Rosenbaum, P. R., and Rubin, D. B. (1983). The central role of the</span>
+<span class="sd">    propensity score in observational studies for causal effects.</span>
+<span class="sd">    *Biometrika*, 70(1), 41–55.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; import samesame as ss</span>
+<span class="sd">    &gt;&gt;&gt; weights = ss.Overlap.from_probs(</span>
+<span class="sd">    ...     np.array([0.5, 0.6, 0.7, 0.8]),</span>
+<span class="sd">    ...     np.array([0.2, 0.3, 0.4, 0.5]),</span>
+<span class="sd">    ... )</span>
+<span class="sd">    &gt;&gt;&gt; tuple(round(value, 2) for value in weights.ess)</span>
+<span class="sd">    (3.63, 3.63)</span>
+<span class="sd">    """</span>
+
+    <span class="n">candidate</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span>
+    <span class="n">reference</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Validate and mean-normalize both weight arrays."""</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="s2">"candidate"</span><span class="p">,</span>
+            <span class="n">_normalized_weights</span><span class="p">(</span><span class="s2">"weights.candidate"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">candidate</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="s2">"reference"</span><span class="p">,</span>
+            <span class="n">_normalized_weights</span><span class="p">(</span><span class="s2">"weights.reference"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">reference</span><span class="p">),</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Overlap</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">NotImplemented</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">candidate</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">candidate</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reference</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">reference</span>
+        <span class="p">)</span>
+
+    <span class="fm">__hash__</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># type: ignore[assignment]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Overlap(candidate=array(shape=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">candidate</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">), "</span>
+            <span class="sa">f</span><span class="s2">"reference=array(shape=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">reference</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">))"</span>
+        <span class="p">)</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_probs</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span>
+        <span class="n">p_candidate</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span>
+        <span class="n">p_reference</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">shrinkage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+        <span class="n">eps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_DEFAULT_EPS</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return mean-normalized overlap weights from group probabilities.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        p_candidate :</span>
+<span class="sd">            Calibrated probability that each `candidate` profile is</span>
+<span class="sd">            classified as `candidate`. Values must lie in ``[0, 1]``.</span>
+<span class="sd">            Values within ``eps`` of a bound are clipped with a warning.</span>
+<span class="sd">        p_reference :</span>
+<span class="sd">            Calibrated probability that each `reference` profile is</span>
+<span class="sd">            classified as `candidate`. Values must lie in ``[0, 1]``.</span>
+<span class="sd">            Values within ``eps`` of a bound are clipped with a warning.</span>
+<span class="sd">        shrinkage :</span>
+<span class="sd">            Blend toward equal weights in ``[0, 1]``. ``0.5`` gives</span>
+<span class="sd">            symmetric overlap weights. ``0.0`` applies the full density</span>
+<span class="sd">            ratio. ``1.0`` gives equal weights.</span>
+<span class="sd">        eps :</span>
+<span class="sd">            Clip bound in ``(0, 0.5)``. Values in ``[0, 1]`` within ``eps``</span>
+<span class="sd">            of 0 or 1 move to ``[eps, 1 - eps]``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Overlap</span>
+<span class="sd">            Mean-normalized weights with ``candidate`` and ``reference``</span>
+<span class="sd">            arrays. Pass them to the ``overlap_weights`` constructor</span>
+<span class="sd">            argument and check ``weights.ess`` before testing.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        The weights are proportional to the overlap weights of Li,</span>
+<span class="sd">        Morgan, and Zaslavsky (2018) when ``shrinkage=0.5``.</span>
+<span class="sd">        ``shrinkage=0`` uses the full density ratio, and ``shrinkage=1``</span>
+<span class="sd">        returns equal weights.</span>
+
+<span class="sd">        The probabilities must be out-of-fold and calibrated. The test</span>
+<span class="sd">        keeps the estimated weights fixed, so the p-value does not account</span>
+<span class="sd">        for uncertainty in the weights.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="n">shrinkage</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"shrinkage must be in [0, 1], got </span><span class="si">{</span><span class="n">shrinkage</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">p_c</span> <span class="o">=</span> <span class="n">_clipped_probability</span><span class="p">(</span><span class="s2">"p_candidate"</span><span class="p">,</span> <span class="n">p_candidate</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="n">eps</span><span class="p">)</span>
+        <span class="n">p_r</span> <span class="o">=</span> <span class="n">_clipped_probability</span><span class="p">(</span><span class="s2">"p_reference"</span><span class="p">,</span> <span class="n">p_reference</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="n">eps</span><span class="p">)</span>
+        <span class="n">ratio_c</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">p_c</span><span class="p">)</span> <span class="o">/</span> <span class="n">p_c</span> <span class="o">*</span> <span class="p">(</span><span class="n">p_c</span><span class="o">.</span><span class="n">size</span> <span class="o">/</span> <span class="n">p_r</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+        <span class="n">ratio_r</span> <span class="o">=</span> <span class="n">p_r</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">p_r</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">p_r</span><span class="o">.</span><span class="n">size</span> <span class="o">/</span> <span class="n">p_c</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+        <span class="n">w_candidate</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">shrinkage</span> <span class="o">+</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">shrinkage</span><span class="p">)</span> <span class="o">/</span> <span class="n">ratio_c</span><span class="p">)</span>
+        <span class="n">w_reference</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">shrinkage</span> <span class="o">+</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">shrinkage</span><span class="p">)</span> <span class="o">/</span> <span class="n">ratio_r</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">candidate</span><span class="o">=</span><span class="n">w_candidate</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">w_reference</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ess</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return Kish effective sizes as ``(candidate, reference)``.</span>
+
+<span class="sd">        The effective size is ``(sum w) ** 2 / sum(w ** 2)``. It</span>
+<span class="sd">        summarizes weight concentration as an equivalent equally weighted</span>
+<span class="sd">        sample size. It is not a count of retained observations.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">candidate</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">candidate</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">candidate</span><span class="p">)),</span>
+            <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reference</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reference</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">reference</span><span class="p">)),</span>
+        <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="samesame.Overlap.ess" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">ess</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+<a href="#samesame.Overlap.ess" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return Kish effective sizes as <code>(candidate, reference)</code>.</p>
+<p>The effective size is <code>(sum w) ** 2 / sum(w ** 2)</code>. It
+summarizes weight concentration as an equivalent equally weighted
+sample size. It is not a count of retained observations.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="samesame.Overlap.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span></code>
+
+<a href="#samesame.Overlap.__post_init__" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Validate and mean-normalize both weight arrays.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/samesame/_weighting.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validate and mean-normalize both weight arrays."""</span>
+    <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="s2">"candidate"</span><span class="p">,</span>
+        <span class="n">_normalized_weights</span><span class="p">(</span><span class="s2">"weights.candidate"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">candidate</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="s2">"reference"</span><span class="p">,</span>
+        <span class="n">_normalized_weights</span><span class="p">(</span><span class="s2">"weights.reference"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">reference</span><span class="p">),</span>
+    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="samesame.Overlap.from_probs" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">from_probs</span><span class="p">(</span><span class="n">p_candidate</span><span class="p">,</span> <span class="n">p_reference</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">shrinkage</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="n">_DEFAULT_EPS</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+<a href="#samesame.Overlap.from_probs" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return mean-normalized overlap weights from group probabilities.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>p_candidate</code>
+            </td>
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Calibrated probability that each <code>candidate</code> profile is
+classified as <code>candidate</code>. Values must lie in <code>[0, 1]</code>.
+Values within <code>eps</code> of a bound are clipped with a warning.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>p_reference</code>
+            </td>
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Calibrated probability that each <code>reference</code> profile is
+classified as <code>candidate</code>. Values must lie in <code>[0, 1]</code>.
+Values within <code>eps</code> of a bound are clipped with a warning.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>shrinkage</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Blend toward equal weights in <code>[0, 1]</code>. <code>0.5</code> gives
+symmetric overlap weights. <code>0.0</code> applies the full density
+ratio. <code>1.0</code> gives equal weights.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.5</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>eps</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Clip bound in <code>(0, 0.5)</code>. Values in <code>[0, 1]</code> within <code>eps</code>
+of 0 or 1 move to <code>[eps, 1 - eps]</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="samesame._weighting._DEFAULT_EPS">_DEFAULT_EPS</span></code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="samesame.Overlap
+
+
+  
+      dataclass
+   (samesame._weighting.Overlap)" href="#samesame.Overlap">Overlap</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mean-normalized weights with <code>candidate</code> and <code>reference</code>
+arrays. Pass them to the <code>overlap_weights</code> constructor
+argument and check <code>weights.ess</code> before testing.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>The weights are proportional to the overlap weights of Li,
+Morgan, and Zaslavsky (2018) when <code>shrinkage=0.5</code>.
+<code>shrinkage=0</code> uses the full density ratio, and <code>shrinkage=1</code>
+returns equal weights.</p>
+<p>The probabilities must be out-of-fold and calibrated. The test
+keeps the estimated weights fixed, so the p-value does not account
+for uncertainty in the weights.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/samesame/_weighting.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">from_probs</span><span class="p">(</span>
+    <span class="bp">cls</span><span class="p">,</span>
+    <span class="n">p_candidate</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span>
+    <span class="n">p_reference</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">shrinkage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">eps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_DEFAULT_EPS</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return mean-normalized overlap weights from group probabilities.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    p_candidate :</span>
+<span class="sd">        Calibrated probability that each `candidate` profile is</span>
+<span class="sd">        classified as `candidate`. Values must lie in ``[0, 1]``.</span>
+<span class="sd">        Values within ``eps`` of a bound are clipped with a warning.</span>
+<span class="sd">    p_reference :</span>
+<span class="sd">        Calibrated probability that each `reference` profile is</span>
+<span class="sd">        classified as `candidate`. Values must lie in ``[0, 1]``.</span>
+<span class="sd">        Values within ``eps`` of a bound are clipped with a warning.</span>
+<span class="sd">    shrinkage :</span>
+<span class="sd">        Blend toward equal weights in ``[0, 1]``. ``0.5`` gives</span>
+<span class="sd">        symmetric overlap weights. ``0.0`` applies the full density</span>
+<span class="sd">        ratio. ``1.0`` gives equal weights.</span>
+<span class="sd">    eps :</span>
+<span class="sd">        Clip bound in ``(0, 0.5)``. Values in ``[0, 1]`` within ``eps``</span>
+<span class="sd">        of 0 or 1 move to ``[eps, 1 - eps]``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Overlap</span>
+<span class="sd">        Mean-normalized weights with ``candidate`` and ``reference``</span>
+<span class="sd">        arrays. Pass them to the ``overlap_weights`` constructor</span>
+<span class="sd">        argument and check ``weights.ess`` before testing.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The weights are proportional to the overlap weights of Li,</span>
+<span class="sd">    Morgan, and Zaslavsky (2018) when ``shrinkage=0.5``.</span>
+<span class="sd">    ``shrinkage=0`` uses the full density ratio, and ``shrinkage=1``</span>
+<span class="sd">    returns equal weights.</span>
+
+<span class="sd">    The probabilities must be out-of-fold and calibrated. The test</span>
+<span class="sd">    keeps the estimated weights fixed, so the p-value does not account</span>
+<span class="sd">    for uncertainty in the weights.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="n">shrinkage</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"shrinkage must be in [0, 1], got </span><span class="si">{</span><span class="n">shrinkage</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">p_c</span> <span class="o">=</span> <span class="n">_clipped_probability</span><span class="p">(</span><span class="s2">"p_candidate"</span><span class="p">,</span> <span class="n">p_candidate</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="n">eps</span><span class="p">)</span>
+    <span class="n">p_r</span> <span class="o">=</span> <span class="n">_clipped_probability</span><span class="p">(</span><span class="s2">"p_reference"</span><span class="p">,</span> <span class="n">p_reference</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="n">eps</span><span class="p">)</span>
+    <span class="n">ratio_c</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">p_c</span><span class="p">)</span> <span class="o">/</span> <span class="n">p_c</span> <span class="o">*</span> <span class="p">(</span><span class="n">p_c</span><span class="o">.</span><span class="n">size</span> <span class="o">/</span> <span class="n">p_r</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+    <span class="n">ratio_r</span> <span class="o">=</span> <span class="n">p_r</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">p_r</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">p_r</span><span class="o">.</span><span class="n">size</span> <span class="o">/</span> <span class="n">p_c</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+    <span class="n">w_candidate</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">shrinkage</span> <span class="o">+</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">shrinkage</span><span class="p">)</span> <span class="o">/</span> <span class="n">ratio_c</span><span class="p">)</span>
+    <span class="n">w_reference</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">shrinkage</span> <span class="o">+</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">shrinkage</span><span class="p">)</span> <span class="o">/</span> <span class="n">ratio_r</span><span class="p">)</span>
+    <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">candidate</span><span class="o">=</span><span class="n">w_candidate</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="n">w_reference</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>r_s = p_source / (1 - p_source) * n_s / n_t</code> for <code>source</code>.</li>
-<li><code>r_t = (1 - p_target) / p_target * n_t / n_s</code> for <code>target</code>.</li>
+<li>Use the <a href="../../tutorials/weight-for-common-support/">weighting tutorial</a> for a real-data workflow.</li>
+<li>Run the tests with <a href="../../tutorials/test-with-overlap-weights/">Test with overlap weights</a>.</li>
+<li>See <a href="../testing/">API: Testing</a> for result fields and permutation settings.</li>
 </ul>
-<p>For <code>shrinkage</code> <code>s</code>, the unnormalized weight equals <code>1 / (s + (1 - s) / r)</code>. The method then scales the weights to have a mean of one within each group.</p>
-<ul>
-<li><code>0.0</code> uses the full density ratio. It makes the strongest adjustment but can increase variability. The API default is <code>0.0</code>; use it only when overlap is strong.</li>
-<li><code>0.5</code> gives symmetric overlap weights, which emphasize the region of covariate overlap. This is the recommended starting point because it balances adjustment and precision.</li>
-<li><code>1.0</code> gives every observation equal weight, returning the unweighted test.</li>
-</ul>
-<p>Check <code>.ess</code> before interpreting the p-value. Treat <code>ESS/n</code> below <code>0.1</code>, or a collapse in either group, as a warning that the result has low precision; this is a practical warning threshold, not a universal validity cutoff. A larger p-value after ESS collapses is not reassurance.</p>
-<p>Calibrate probabilities using the target-group share implied by the array sizes, <code>n_t / (n_s + n_t)</code>. If calibration used a different group share, adjust the odds before calling <code>.overlap()</code>.</p>
-<p>Use out-of-fold group probabilities and keep them separate from the scores being tested. Start unweighted; add weights for a defined overlap question. Check <code>.ess</code> before interpreting a weighted p-value. Weights cannot create overlap where none exists.</p>
 
 
 
@@ -1390,7 +2197,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.5.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.6.0"}</script>
     
     
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>

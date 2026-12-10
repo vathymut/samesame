@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Flag harmful shift in model scores with AUROC tests.">
+        <meta name="description" content="Statistical tests for score groups, adverse shift, and paired model comparison.">
       
       
         <meta name="author" content="Vathy M. Kamulete">
@@ -272,28 +272,6 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../how-to/weight-for-common-support/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  How-to guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
         <a href="../../explanation/test-choice/" class="md-tabs__link">
           
   
@@ -420,6 +398,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -588,50 +570,21 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
+              
+                
   
   
   
   
-    
-    
-      
+    <li class="md-nav__item">
+      <a href="../../tutorials/weight-for-common-support/" class="md-nav__link">
         
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
   
   
   <span class="md-ellipsis">
     
   
-    How-to guides
+    Weight for common support
   
 
     
@@ -639,19 +592,11 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    How-to guides
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+              
             
               
                 
@@ -660,14 +605,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how-to/weight-for-common-support/" class="md-nav__link">
+      <a href="../../tutorials/test-with-overlap-weights/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Weight for common support
+    Test with overlap weights
   
 
     
@@ -703,6 +648,8 @@
       
         
       
+        
+      
     
     
     
@@ -718,10 +665,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -739,8 +686,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -793,6 +740,34 @@
     
   
     Benign vs harmful shift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/same-data-different-null/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Same data, different null
   
 
     
@@ -880,10 +855,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
@@ -901,8 +876,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1018,10 +993,54 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-this-does-not-establish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this does not establish
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#edge-cases" class="md-nav__link">
     <span class="md-ellipsis">
       
         Edge cases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#weighting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weighting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#also-known-as" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Also known as
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-implementations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other implementations
       
     </span>
   </a>
@@ -1053,10 +1072,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#samesame.MannWhitneyU.__call__" class="md-nav__link">
+  <a href="#samesame.MannWhitneyU.statistic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        __call__
+        statistic
       
     </span>
   </a>
@@ -1070,6 +1089,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next steps
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1278,7 +1308,8 @@
 
 
 <h1 id="mannwhitneyu"><code>MannWhitneyU</code><a class="headerlink" href="#mannwhitneyu" title="Permanent link">&para;</a></h1>
-<p>Use <code>MannWhitneyU</code> for a two-sided permutation test of rank separation between two groups. Its statistic is the area under the receiver operating characteristic curve (AUROC): how often a <code>target</code> value ranks above a <code>source</code> value, with ties counting as half. It does not say whether anyone is worse off.</p>
+<p>Use <code>MannWhitneyU</code> to compare rank separation between two groups. Its statistic is the area under the receiver operating characteristic curve (AUROC): the probability that a <code>candidate</code> value ranks above a <code>reference</code> value, with ties counting as half.</p>
+<p>The two-sided permutation test assumes that group labels are exchangeable for the pooled scores. Its p-value tests that null. It does not test only whether the rank probability is <code>0.5</code> when the distributions otherwise differ.</p>
 <table>
 <thead>
 <tr>
@@ -1289,19 +1320,19 @@
 <tbody>
 <tr>
 <td>Question</td>
-<td>Does the <code>target</code>-versus-<code>source</code> rank probability differ from <code>0.5</code>?</td>
+<td>Is the observed rank separation unusual under exchangeable group labels?</td>
 </tr>
 <tr>
 <td>Inputs</td>
-<td><code>source</code> reference values; <code>target</code> values under review</td>
+<td><code>candidate</code> values under review; <code>reference</code> baseline values</td>
 </tr>
 <tr>
 <td>Run</td>
-<td>Call <code>()</code>; optionally set permutation settings with <code>.set_permutation(...)</code></td>
+<td><code>.permutation(seed=..., n_permutations=..., batch=...)</code></td>
 </tr>
 <tr>
 <td><code>statistic</code></td>
-<td>AUROC, with <code>source</code> labeled 0 and <code>target</code> labeled 1</td>
+<td>AUROC, with <code>candidate</code> labeled 1 and <code>reference</code> labeled 0</td>
 </tr>
 <tr>
 <td><code>alternative</code></td>
@@ -1312,26 +1343,52 @@
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
 
-<span class="n">source</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.28</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">])</span>
-<span class="n">target</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.42</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.61</span><span class="p">])</span>
+<span class="n">candidate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.42</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.61</span><span class="p">])</span>
+<span class="n">reference</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.28</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">])</span>
 
-<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">MannWhitneyU</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
-<span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">))</span>
-<span class="n">shift</span> <span class="o">=</span> <span class="n">test</span><span class="p">()</span>
+<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">MannWhitneyU</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
+<span class="n">shift</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
+    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span>
+<span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">shift</span><span class="o">.</span><span class="n">pvalue</span><span class="p">,</span> <span class="n">shift</span><span class="o">.</span><span class="n">statistic</span><span class="p">)</span>
 </code></pre></div>
-<p>Expected output: p-value <code>0.056</code> and AUROC <code>0.94</code>. Target values usually rank higher in these eight observations; the result does not show that outcomes got worse.</p>
+<p>Expected output: <code>0.056 0.9375</code>. Candidate values usually rank higher in these eight observations.</p>
+<p><code>test.statistic</code> returns the observed AUROC without resampling. Use it when you need the measure but not a p-value.</p>
 <h2 id="null-and-statistic">Null and statistic<a class="headerlink" href="#null-and-statistic" title="Permanent link">&para;</a></h2>
-<p>The test labels <code>source</code> as 0 and <code>target</code> as 1. Its statistic is the empirical AUROC. It shuffles group labels while keeping values and any supplied weights fixed. An AUROC above <code>0.5</code> means target values tend to rank higher; below <code>0.5</code> means source values tend to rank higher.</p>
-<p>The test checks rank separation, not every possible difference between distributions, and it does not test harm.</p>
+<p>The test labels <code>candidate</code> as 1 and <code>reference</code> as 0. The AUROC equals the Mann–Whitney U statistic divided by the product of the two group sizes. A value of <code>0.5</code> means that neither group tends to rank above the other.</p>
+<p>Under the null, the pooled observations are exchangeable: every assignment of group labels with the same group sizes is equally likely. This is stronger than a null that only says <code>P(candidate &gt; reference) = 0.5</code>. Julia's <code>HypothesisTests.jl</code> makes the same point: equality of the distributions is what makes the exact test valid, and the weaker probability statement is not enough.</p>
+<p>The two-sample permutation null assumes that group labels are exchangeable across the pooled scores. Every assignment with the same group sizes must be equally valid. Scores and any supplied weights stay fixed during permutations.</p>
+<p>An AUROC above <code>0.5</code> means candidate values tend to rank higher; below <code>0.5</code> means reference values tend to rank higher. The two-sided alternative counts results in either direction as extreme.</p>
+<h2 id="what-this-does-not-establish">What this does not establish<a class="headerlink" href="#what-this-does-not-establish" title="Permanent link">&para;</a></h2>
+<p>A rejection is evidence against label exchangeability. It does not establish a location shift, a median difference, or any specific distributional difference.</p>
+<p>Other packages use different nulls. SciPy and Stata describe equal distributions, R <code>stats</code> describes a location shift, and R <code>coin</code> describes a zero median difference. Those descriptions agree only under extra assumptions.</p>
+<p>A high AUROC is not evidence of harm, better outcomes, or a causal effect. The test does not estimate a decision threshold.</p>
 <h2 id="edge-cases">Edge cases<a class="headerlink" href="#edge-cases" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Ties use tie-group masses with 0.5 weight. No jitter is needed.</li>
-<li><code>extra["null"]</code> is a read-only array of evaluated statistics. It can be shorter than the requested <code>n_permutations</code> when SciPy enumerates all possible arrangements.</li>
-<li><code>extra["n_permutations"]</code> holds the requested count.</li>
-<li>The package does not implement <code>inference="asymptotic"</code>. The call raises <code>NotImplementedError</code>. Use <code>scipy.stats.mannwhitneyu(..., method="asymptotic")</code> for that null.</li>
+<li>Ties use tie-group masses with 0.5 weight. This is the same convention as average ranks (midranks) in other packages. No jitter is needed.</li>
+<li>This test runs permutation inference only. Use <code>scipy.stats.mannwhitneyu(..., method="asymptotic")</code> for asymptotic inference.</li>
 </ul>
+<h2 id="weighting">Weighting<a class="headerlink" href="#weighting" title="Permanent link">&para;</a></h2>
+<p>Use overlap weights for common support. See <a href="../weighting/">API: Weighting</a> for the formula, <code>Overlap.from_probs</code>, <code>Overlap</code>, and <code>weights.ess</code>. Pass <code>overlap_weights</code> to the constructor. Start unweighted; add weights for a defined overlap question.</p>
+<h2 id="also-known-as">Also known as<a class="headerlink" href="#also-known-as" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Mann–Whitney U test</li>
+<li>Wilcoxon rank-sum test</li>
+<li>Mann–Whitney–Wilcoxon (MWW) test</li>
+<li>Wilcoxon–Mann–Whitney (WMW) test</li>
+</ul>
+<p>The statistic has several names: probabilistic index, probability of superiority, common-language effect size, and AUROC. The symbol differs by package: <code>U</code> in SciPy and Julia; <code>W</code> in R and <code>rstatix</code>; <code>T</code> in Stata.</p>
+<h2 id="other-implementations">Other implementations<a class="headerlink" href="#other-implementations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Python <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html"><code>scipy.stats.mannwhitneyu</code></a> supports exact, asymptotic, and permutation inference and returns <code>U</code>. Its <code>method="auto"</code> uses the exact test when one sample has at most 8 values and there are no ties. The exact test does not correct for ties; SciPy recommends a permutation test for small tied samples.</li>
+<li>R <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/wilcox.test.html"><code>stats::wilcox.test</code></a> supports exact and normal-approximation inference and returns <code>W</code>. <a href="https://rdrr.io/cran/coin/man/LocationTests.html"><code>coin::wilcox_test</code></a> uses conditional inference with midranks.</li>
+<li>Stata <a href="https://www.stata.com/manuals/rranksum.pdf"><code>ranksum</code></a> reports the rank sum <code>T</code> and <code>z</code>, and <code>porder</code> reports the probability of superiority.</li>
+<li>Julia <a href="https://juliastats.org/HypothesisTests.jl/stable/nonparametric/#Mann-Whitney-U-test"><code>HypothesisTests.MannWhitneyUTest</code></a> returns <code>U</code> and selects exact or approximate inference from the sample sizes and ties.</li>
+</ul>
+<p>This package always uses permutation inference and handles ties with midranks. That makes it a useful check when another package's exact test ignores ties.</p>
 <h2 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h2>
+<p>Mann, H. B., and Whitney, D. R. (1947). On a test of whether one of two random variables is stochastically larger than the other. <em>Annals of Mathematical Statistics</em>, 18(1), 50–60.</p>
 
 
 <div class="doc doc-object doc-class">
@@ -1347,16 +1404,21 @@
 
     <div class="doc doc-contents first">
             <p class="doc doc-class-bases">
-              Bases: <code><span title="samesame._two_sample._TwoSampleBase">_TwoSampleBase</span></code></p>
+              Bases: <code><span title="samesame._two_sample._TwoSample">_TwoSample</span></code></p>
 
 
 
         <p>Test for rank separation between two groups.</p>
-<p>Its statistic is the probabilistic index: the probability that a
-<code>target</code> value exceeds a <code>source</code> value, with ties counting as
-half. The two-sided test checks whether this index differs from <code>0.5</code>.
-It can detect rank separation, but it does not test every possible
-distributional difference or say whether anyone is worse off.</p>
+<p>The statistic is the probabilistic index: the probability that a
+<code>candidate</code> value exceeds a <code>reference</code> value, with ties counting
+as half. It is also the empirical AUROC when <code>candidate</code> is labeled
+<code>1</code>. The two-sided test compares this statistic with the distribution
+from permuting group labels. The statistic describes rank separation;
+it does not test every possible distributional difference or say
+whether anyone is worse off.</p>
+<p>The test is also called the Wilcoxon rank-sum test or the
+Mann-Whitney-Wilcoxon test. The probabilistic index is also called
+the probability of superiority or the common-language effect size.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -1372,14 +1434,14 @@ distributional difference or say whether anyone is worse off.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>source</code>
+                <code>candidate</code>
             </td>
             <td>
                   <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Reference scores with shape <code>(n_source,)</code>.</p>
+                <p>Scores under review with shape <code>(n_candidate,)</code>.</p>
               </div>
             </td>
             <td>
@@ -1388,14 +1450,14 @@ distributional difference or say whether anyone is worse off.</p>
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>target</code>
+                <code>reference</code>
             </td>
             <td>
                   <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Scores under review with shape <code>(n_target,)</code>.</p>
+                <p>Baseline scores with shape <code>(n_reference,)</code>.</p>
               </div>
             </td>
             <td>
@@ -1404,21 +1466,25 @@ distributional difference or say whether anyone is worse off.</p>
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>inference</code>
+                <code>overlap_weights</code>
             </td>
             <td>
-                  <code><span title="typing.Literal">Literal</span>[&#39;permutation&#39;, &#39;asymptotic&#39;]</code>
+                  <code><a class="autorefs autorefs-internal" title="samesame.Overlap
+
+
+  
+      dataclass
+   (samesame._weighting.Overlap)" href="../weighting/#samesame.Overlap">Overlap</a> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p><code>"permutation"</code> permutes labels with scores and weights fixed.
-It is the default. <code>"asymptotic"</code> is not implemented. A call
-with it raises and points to <code>scipy.stats.mannwhitneyu</code>.
-Configure permutation randomness with :meth:<code>set_permutation</code>.</p>
+                <p>Mean-normalized overlap weights, or <code>None</code> when unweighted.
+Use <code>Overlap.from_probs</code> to build weights and check
+<code>weights.ess</code> before testing.</p>
               </div>
             </td>
             <td>
-                  <code>&#39;permutation&#39;</code>
+                  <code>None</code>
             </td>
           </tr>
       </tbody>
@@ -1427,12 +1493,19 @@ Configure permutation randomness with :meth:<code>set_permutation</code>.</p>
 
 <details class="note" open>
   <summary>Notes</summary>
-  <p>The test labels <code>source</code> as <code>0</code> and <code>target</code> as <code>1</code>. Its
-statistic is empirical AUROC, equivalent to the Mann–Whitney rank
-statistic scaled to <code>[0, 1]</code>. The permutation null assumes group
-labels are exchangeable for the pooled scores. The test checks whether
-the probabilistic index differs from <code>0.5</code>, including the weighted
-form when <code>.overlap()</code> weights exist.</p>
+  <p>Read the observed AUROC from <code>.statistic</code> before you resample.</p>
+<p>Run with <code>.permutation()</code>, for example <code>test.permutation(seed=42)</code>.
+It uses permutation inference only. The only supported alternative is
+<code>"two-sided"</code>. The package does not implement asymptotic inference;
+use <code>scipy.stats.mannwhitneyu(..., method="asymptotic")</code> for that null.</p>
+<p>The permutation null assumes group labels are exchangeable across the
+pooled scores, with group sizes fixed. This is stronger than a null
+that only says the probabilistic index equals <code>0.5</code>. Scores and
+supplied weights remain fixed during permutations. A p-value from this
+test does not apply to the weaker probability null when the group
+distributions differ.</p>
+<p>Weighting uses overlap weights. Pass <code>overlap_weights</code> to the constructor.
+Check <code>weights.ess</code> before interpreting a weighted p-value.</p>
 </details>
 
 <details class="see-also" open>
@@ -1441,14 +1514,24 @@ form when <code>.overlap()</code> weights exist.</p>
 DeLong : Paired comparison of two models' AUROCs.</p>
 </details>
 
+<details class="references" open>
+  <summary>References</summary>
+  <p>Mann, H. B., and Whitney, D. R. (1947). On a test of whether one of
+two random variables is stochastically larger than the other.
+<em>Annals of Mathematical Statistics</em>, 18(1), 50–60.</p>
+</details>
+
 <p><span class="doc-section-title">Examples:</span></p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">MannWhitneyU</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">test</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">MannWhitneyU</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">]))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">test</span><span class="o">.</span><span class="n">statistic</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">1.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">result</span><span class="o">.</span><span class="n">test_name</span>
 <span class="go">'Mann-Whitney U (permutation)'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span><span class="o">.</span><span class="n">alternative</span>
+<span class="go">'two-sided'</span>
 </code></pre></div>
 
 
@@ -1460,161 +1543,155 @@ DeLong : Paired comparison of two models' AUROCs.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/samesame/_two_sample.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">375</span>
-<span class="normal">376</span>
-<span class="normal">377</span>
-<span class="normal">378</span>
-<span class="normal">379</span>
-<span class="normal">380</span>
-<span class="normal">381</span>
-<span class="normal">382</span>
-<span class="normal">383</span>
-<span class="normal">384</span>
-<span class="normal">385</span>
-<span class="normal">386</span>
-<span class="normal">387</span>
-<span class="normal">388</span>
-<span class="normal">389</span>
-<span class="normal">390</span>
-<span class="normal">391</span>
-<span class="normal">392</span>
-<span class="normal">393</span>
-<span class="normal">394</span>
-<span class="normal">395</span>
-<span class="normal">396</span>
-<span class="normal">397</span>
-<span class="normal">398</span>
-<span class="normal">399</span>
-<span class="normal">400</span>
-<span class="normal">401</span>
-<span class="normal">402</span>
-<span class="normal">403</span>
-<span class="normal">404</span>
-<span class="normal">405</span>
-<span class="normal">406</span>
-<span class="normal">407</span>
-<span class="normal">408</span>
-<span class="normal">409</span>
-<span class="normal">410</span>
-<span class="normal">411</span>
-<span class="normal">412</span>
-<span class="normal">413</span>
-<span class="normal">414</span>
-<span class="normal">415</span>
-<span class="normal">416</span>
-<span class="normal">417</span>
-<span class="normal">418</span>
-<span class="normal">419</span>
-<span class="normal">420</span>
-<span class="normal">421</span>
-<span class="normal">422</span>
-<span class="normal">423</span>
-<span class="normal">424</span>
-<span class="normal">425</span>
-<span class="normal">426</span>
-<span class="normal">427</span>
-<span class="normal">428</span>
-<span class="normal">429</span>
-<span class="normal">430</span>
-<span class="normal">431</span>
-<span class="normal">432</span>
-<span class="normal">433</span>
-<span class="normal">434</span>
-<span class="normal">435</span>
-<span class="normal">436</span>
-<span class="normal">437</span>
-<span class="normal">438</span>
-<span class="normal">439</span>
-<span class="normal">440</span>
-<span class="normal">441</span>
-<span class="normal">442</span>
-<span class="normal">443</span>
-<span class="normal">444</span>
-<span class="normal">445</span>
-<span class="normal">446</span>
-<span class="normal">447</span>
-<span class="normal">448</span>
-<span class="normal">449</span>
-<span class="normal">450</span>
-<span class="normal">451</span>
-<span class="normal">452</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MannWhitneyU</span><span class="p">(</span><span class="n">_TwoSampleBase</span><span class="p">):</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span>
+<span class="normal">238</span>
+<span class="normal">239</span>
+<span class="normal">240</span>
+<span class="normal">241</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MannWhitneyU</span><span class="p">(</span><span class="n">_TwoSample</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Test for rank separation between two groups.</span>
 
-<span class="sd">    Its statistic is the probabilistic index: the probability that a</span>
-<span class="sd">    ``target`` value exceeds a ``source`` value, with ties counting as</span>
-<span class="sd">    half. The two-sided test checks whether this index differs from ``0.5``.</span>
-<span class="sd">    It can detect rank separation, but it does not test every possible</span>
-<span class="sd">    distributional difference or say whether anyone is worse off.</span>
+<span class="sd">    The statistic is the probabilistic index: the probability that a</span>
+<span class="sd">    ``candidate`` value exceeds a ``reference`` value, with ties counting</span>
+<span class="sd">    as half. It is also the empirical AUROC when ``candidate`` is labeled</span>
+<span class="sd">    ``1``. The two-sided test compares this statistic with the distribution</span>
+<span class="sd">    from permuting group labels. The statistic describes rank separation;</span>
+<span class="sd">    it does not test every possible distributional difference or say</span>
+<span class="sd">    whether anyone is worse off.</span>
+
+<span class="sd">    The test is also called the Wilcoxon rank-sum test or the</span>
+<span class="sd">    Mann-Whitney-Wilcoxon test. The probabilistic index is also called</span>
+<span class="sd">    the probability of superiority or the common-language effect size.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    source :</span>
-<span class="sd">        Reference scores with shape ``(n_source,)``.</span>
-<span class="sd">    target :</span>
-<span class="sd">        Scores under review with shape ``(n_target,)``.</span>
-<span class="sd">    inference :</span>
-<span class="sd">        ``"permutation"`` permutes labels with scores and weights fixed.</span>
-<span class="sd">        It is the default. ``"asymptotic"`` is not implemented. A call</span>
-<span class="sd">        with it raises and points to ``scipy.stats.mannwhitneyu``.</span>
-<span class="sd">        Configure permutation randomness with :meth:`set_permutation`.</span>
+<span class="sd">    candidate :</span>
+<span class="sd">        Scores under review with shape ``(n_candidate,)``.</span>
+<span class="sd">    reference :</span>
+<span class="sd">        Baseline scores with shape ``(n_reference,)``.</span>
+<span class="sd">    overlap_weights :</span>
+<span class="sd">        Mean-normalized overlap weights, or ``None`` when unweighted.</span>
+<span class="sd">        Use ``Overlap.from_probs`` to build weights and check</span>
+<span class="sd">        ``weights.ess`` before testing.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    The test labels ``source`` as ``0`` and ``target`` as ``1``. Its</span>
-<span class="sd">    statistic is empirical AUROC, equivalent to the Mann–Whitney rank</span>
-<span class="sd">    statistic scaled to ``[0, 1]``. The permutation null assumes group</span>
-<span class="sd">    labels are exchangeable for the pooled scores. The test checks whether</span>
-<span class="sd">    the probabilistic index differs from ``0.5``, including the weighted</span>
-<span class="sd">    form when `.overlap()` weights exist.</span>
+<span class="sd">    Read the observed AUROC from ``.statistic`` before you resample.</span>
+
+<span class="sd">    Run with ``.permutation()``, for example ``test.permutation(seed=42)``.</span>
+<span class="sd">    It uses permutation inference only. The only supported alternative is</span>
+<span class="sd">    ``"two-sided"``. The package does not implement asymptotic inference;</span>
+<span class="sd">    use ``scipy.stats.mannwhitneyu(..., method="asymptotic")`` for that null.</span>
+
+<span class="sd">    The permutation null assumes group labels are exchangeable across the</span>
+<span class="sd">    pooled scores, with group sizes fixed. This is stronger than a null</span>
+<span class="sd">    that only says the probabilistic index equals ``0.5``. Scores and</span>
+<span class="sd">    supplied weights remain fixed during permutations. A p-value from this</span>
+<span class="sd">    test does not apply to the weaker probability null when the group</span>
+<span class="sd">    distributions differ.</span>
+
+<span class="sd">    Weighting uses overlap weights. Pass ``overlap_weights`` to the constructor.</span>
+<span class="sd">    Check ``weights.ess`` before interpreting a weighted p-value.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
 <span class="sd">    Dsos : One-sided tail-weighted test in a defined harm direction.</span>
 <span class="sd">    DeLong : Paired comparison of two models' AUROCs.</span>
 
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Mann, H. B., and Whitney, D. R. (1947). On a test of whether one of</span>
+<span class="sd">    two random variables is stochastically larger than the other.</span>
+<span class="sd">    *Annals of Mathematical Statistics*, 18(1), 50–60.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">    &gt;&gt;&gt; import samesame as ss</span>
-<span class="sd">    &gt;&gt;&gt; test = ss.MannWhitneyU(np.array([0.1, 0.2]), np.array([0.4, 0.5]))</span>
-<span class="sd">    &gt;&gt;&gt; test = test.set_permutation(seed=np.random.default_rng(12345))</span>
-<span class="sd">    &gt;&gt;&gt; result = test()</span>
+<span class="sd">    &gt;&gt;&gt; test = ss.MannWhitneyU(np.array([0.4, 0.5]), np.array([0.1, 0.2]))</span>
+<span class="sd">    &gt;&gt;&gt; round(test.statistic, 3)</span>
+<span class="sd">    1.0</span>
+<span class="sd">    &gt;&gt;&gt; result = test.permutation(seed=np.random.default_rng(12345))</span>
 <span class="sd">    &gt;&gt;&gt; result.test_name</span>
 <span class="sd">    'Mann-Whitney U (permutation)'</span>
+<span class="sd">    &gt;&gt;&gt; result.alternative</span>
+<span class="sd">    'two-sided'</span>
 <span class="sd">    """</span>
 
-    <span class="n">_TEST_NAME</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"Mann-Whitney U (permutation)"</span><span class="p">,</span> <span class="s2">"D-SOS (permutation)"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="s2">"Mann-Whitney U (permutation)"</span>
-    <span class="p">)</span>
-    <span class="n">_ALTERNATIVE</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"two-sided"</span><span class="p">,</span> <span class="s2">"greater"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"two-sided"</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Run the test for the selected ``inference``.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        TestResult</span>
-<span class="sd">            It holds ``test_name="Mann-Whitney U (permutation)"`` and</span>
-<span class="sd">            ``alternative="two-sided"``. ``statistic`` equals empirical</span>
-<span class="sd">            AUROC with ``source`` labeled ``0`` and ``target`` labeled</span>
-<span class="sd">            ``1``. ``extra`` carries read-only ``"null"`` and</span>
-<span class="sd">            ``"n_permutations"``.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        NotImplementedError</span>
-<span class="sd">            If ``inference="asymptotic"``. Use</span>
-<span class="sd">            ``scipy.stats.mannwhitneyu`` with ``method="asymptotic"``</span>
-<span class="sd">            instead. This package implements only the permutation null.</span>
-<span class="sd">        """</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inference</span> <span class="o">!=</span> <span class="s2">"permutation"</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-                <span class="s2">"inference='asymptotic' is not implemented for MannWhitneyU; "</span>
-                <span class="s2">"use scipy.stats.mannwhitneyu(..., method='asymptotic') instead"</span>
-            <span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_label_permutations</span><span class="p">(</span>
-            <span class="n">_empirical_auroc</span><span class="p">,</span> <span class="n">_ascending_order</span><span class="p">,</span> <span class="n">_mann_whitney_null</span>
-        <span class="p">)</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">_test_name</span> <span class="o">=</span> <span class="s2">"Mann-Whitney U (permutation)"</span>
+    <span class="n">_alternative</span> <span class="o">=</span> <span class="n">Alternative</span><span class="o">.</span><span class="n">TWO_SIDED</span>
+    <span class="n">_descending</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">_null_factory</span> <span class="o">=</span> <span class="n">_mann_whitney_null</span>
 </code></pre></div></td></tr></table></div>
               </details>
 
@@ -1628,140 +1705,30 @@ DeLong : Paired comparison of two models' AUROCs.</p>
 
 
 
+<div class="doc doc-object doc-attribute">
 
 
 
-<div class="doc doc-object doc-function">
+<h4 id="samesame.MannWhitneyU.statistic" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">statistic</span></code>
 
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
 
-<h4 id="samesame.MannWhitneyU.__call__" class="doc doc-heading">
-            <code class="highlight language-python"><span class="fm">__call__</span><span class="p">()</span></code>
-
-<a href="#samesame.MannWhitneyU.__call__" class="headerlink" title="Permanent link">&para;</a></h4>
+<a href="#samesame.MannWhitneyU.statistic" class="headerlink" title="Permanent link">&para;</a></h4>
 
 
     <div class="doc doc-contents ">
 
-        <p>Run the test for the selected <code>inference</code>.</p>
+        <p>Return the observed statistic without resampling.</p>
 
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><a class="autorefs autorefs-internal" title="samesame.TestResult
-
-
-  
-      dataclass
-   (samesame._common.TestResult)" href="../testing/#samesame.TestResult">TestResult</a></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>It holds <code>test_name="Mann-Whitney U (permutation)"</code> and
-<code>alternative="two-sided"</code>. <code>statistic</code> equals empirical
-AUROC with <code>source</code> labeled <code>0</code> and <code>target</code> labeled
-<code>1</code>. <code>extra</code> carries read-only <code>"null"</code> and
-<code>"n_permutations"</code>.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-<p><span class="doc-section-title">Raises:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="NotImplementedError">NotImplementedError</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>If <code>inference="asymptotic"</code>. Use
-<code>scipy.stats.mannwhitneyu</code> with <code>method="asymptotic"</code>
-instead. This package implements only the permutation null.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-            <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/samesame/_two_sample.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">426</span>
-<span class="normal">427</span>
-<span class="normal">428</span>
-<span class="normal">429</span>
-<span class="normal">430</span>
-<span class="normal">431</span>
-<span class="normal">432</span>
-<span class="normal">433</span>
-<span class="normal">434</span>
-<span class="normal">435</span>
-<span class="normal">436</span>
-<span class="normal">437</span>
-<span class="normal">438</span>
-<span class="normal">439</span>
-<span class="normal">440</span>
-<span class="normal">441</span>
-<span class="normal">442</span>
-<span class="normal">443</span>
-<span class="normal">444</span>
-<span class="normal">445</span>
-<span class="normal">446</span>
-<span class="normal">447</span>
-<span class="normal">448</span>
-<span class="normal">449</span>
-<span class="normal">450</span>
-<span class="normal">451</span>
-<span class="normal">452</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Run the test for the selected ``inference``.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    TestResult</span>
-<span class="sd">        It holds ``test_name="Mann-Whitney U (permutation)"`` and</span>
-<span class="sd">        ``alternative="two-sided"``. ``statistic`` equals empirical</span>
-<span class="sd">        AUROC with ``source`` labeled ``0`` and ``target`` labeled</span>
-<span class="sd">        ``1``. ``extra`` carries read-only ``"null"`` and</span>
-<span class="sd">        ``"n_permutations"``.</span>
-
-<span class="sd">    Raises</span>
-<span class="sd">    ------</span>
-<span class="sd">    NotImplementedError</span>
-<span class="sd">        If ``inference="asymptotic"``. Use</span>
-<span class="sd">        ``scipy.stats.mannwhitneyu`` with ``method="asymptotic"``</span>
-<span class="sd">        instead. This package implements only the permutation null.</span>
-<span class="sd">    """</span>
-    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inference</span> <span class="o">!=</span> <span class="s2">"permutation"</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-            <span class="s2">"inference='asymptotic' is not implemented for MannWhitneyU; "</span>
-            <span class="s2">"use scipy.stats.mannwhitneyu(..., method='asymptotic') instead"</span>
-        <span class="p">)</span>
-    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_label_permutations</span><span class="p">(</span>
-        <span class="n">_empirical_auroc</span><span class="p">,</span> <span class="n">_ascending_order</span><span class="p">,</span> <span class="n">_mann_whitney_null</span>
-    <span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-            </details>
     </div>
 
 </div>
+
+
+
 
 
 
@@ -1769,7 +1736,12 @@ instead. This package implements only the permutation null.</p>
 
     </div>
 
-</div>
+</div><h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Use <a href="../../explanation/test-choice/">Choose a test</a> to compare it with the other tests.</li>
+<li>Follow the <a href="../../tutorials/quickstart/">Quickstart</a>.</li>
+<li>See <a href="../testing/">API: Testing</a> for reproducibility settings.</li>
+</ul>
 
 
 
@@ -1892,7 +1864,7 @@ instead. This package implements only the permutation null.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.5.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.6.0"}</script>
     
     
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>

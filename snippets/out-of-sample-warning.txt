@@ -1,0 +1,3 @@
+!!! warning "Use out-of-sample scores"
+
+    A D-SOS p-value is valid only when the scores reflect out-of-sample behaviour. In-sample scores are overfitted, and mixing them with out-of-sample scores voids the test. The R `dsos` manual states the same rule. A fresh validation set is the simplest fix.

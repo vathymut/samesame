@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Flag harmful shift in model scores with AUROC tests.">
+        <meta name="description" content="Statistical tests for score groups, adverse shift, and paired model comparison.">
       
       
         <meta name="author" content="Vathy M. Kamulete">
@@ -18,7 +18,7 @@
         <link rel="prev" href="../monitor-credit/">
       
       
-        <link rel="next" href="../../how-to/weight-for-common-support/">
+        <link rel="next" href="../weight-for-common-support/">
       
       
         
@@ -274,28 +274,6 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../how-to/weight-for-common-support/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  How-to guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
         <a href="../../explanation/test-choice/" class="md-tabs__link">
           
   
@@ -422,6 +400,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -630,10 +612,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-load-data-and-create-the-split" class="md-nav__link">
+  <a href="#1-split-the-applications" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Load data and create the split
+        1. Split the applications
       
     </span>
   </a>
@@ -652,10 +634,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-compare-the-full-model-with-the-feature-only-baseline" class="md-nav__link">
+  <a href="#3-compare-the-full-model-with-the-credit-bureau-score" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Compare the full model with the feature-only baseline
+        3. Compare the full model with the credit bureau score
       
     </span>
   </a>
@@ -671,50 +653,21 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
+              
+                
   
   
   
   
-    
-    
-      
+    <li class="md-nav__item">
+      <a href="../weight-for-common-support/" class="md-nav__link">
         
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
   
   
   <span class="md-ellipsis">
     
   
-    How-to guides
+    Weight for common support
   
 
     
@@ -722,19 +675,11 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    How-to guides
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+              
             
               
                 
@@ -743,14 +688,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how-to/weight-for-common-support/" class="md-nav__link">
+      <a href="../test-with-overlap-weights/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Weight for common support
+    Test with overlap weights
   
 
     
@@ -786,6 +731,8 @@
       
         
       
+        
+      
     
     
     
@@ -801,10 +748,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -822,8 +769,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -876,6 +823,34 @@
     
   
     Benign vs harmful shift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/same-data-different-null/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Same data, different null
   
 
     
@@ -960,10 +935,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
             
   
   
@@ -981,8 +956,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1244,27 +1219,26 @@
 
 
 <h1 id="tutorial-compare-models">Tutorial: Compare models<a class="headerlink" href="#tutorial-compare-models" title="Permanent link">&para;</a></h1>
-<p>Suppose you want to see how a full model compares with a simple feature score. This example uses the same credit-risk data as <a href="../monitor-credit/">Monitor model scores</a>.</p>
-<h2 id="1-load-data-and-create-the-split">1. Load data and create the split<a class="headerlink" href="#1-load-data-and-create-the-split" title="Permanent link">&para;</a></h2>
-<p>The tutorial uses HELOC applications from the FICO Challenge. The source is OpenML 45554. The set holds 9,871 rows. The label marks 90+ days past due. Load with <code>sklearn.datasets.fetch_openml(data_id=45554, as_frame=False, parser="liac-arff")</code>. You need <code>scikit-learn &gt;= 1.4</code>, <code>numpy</code>, <code>scipy</code>, and <code>samesame</code>. The split uses 63 on <code>ExternalRiskEstimate</code>. <code>source</code> holds 7,683 applications above 63 with 43.5% bad rate. <code>target</code> holds 2,188 applications at or below 63 with 81.9% bad rate. Expect these counts after the split. Models use 500 trees with <code>random_state=12345</code> and <code>min_samples_leaf=10</code>. Reports use <code>seed=np.random.default_rng(12345)</code>.</p>
-<p>The example uses the same split as the monitoring tutorial: applications above a risk-estimate value of 63 are the reference group, and the remaining applications are under review.</p>
+<p>Suppose you want to see how a full model compares with a single credit bureau score. This example uses the same credit-risk data as <a href="../monitor-credit/">Monitor model scores</a>.</p>
+<h2 id="1-split-the-applications">1. Split the applications<a class="headerlink" href="#1-split-the-applications" title="Permanent link">&para;</a></h2>
+<p>The data is HELOC applications from the FICO Challenge: OpenML dataset 45554, with 9,871 rows. The label marks 90+ days past due. <code>ExternalRiskEstimate</code> is a credit bureau risk score, and higher values mean lower risk. The example splits the applications at a value of 63 on it: values above 63 form the baseline (<code>reference</code>), and the rest form the group under review (<code>candidate</code>). <code>reference</code> holds 7,683 applications with a 43.5% bad rate, and <code>candidate</code> holds 2,188 with an 81.9% bad rate.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">fetch_openml</span>
 
 <span class="n">fico</span> <span class="o">=</span> <span class="n">fetch_openml</span><span class="p">(</span><span class="n">data_id</span><span class="o">=</span><span class="mi">45554</span><span class="p">,</span> <span class="n">as_frame</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">parser</span><span class="o">=</span><span class="s2">"liac-arff"</span><span class="p">)</span>
 <span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">fico</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="n">fico</span><span class="o">.</span><span class="n">target</span> <span class="o">==</span> <span class="s2">"Bad"</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-<span class="n">col_split</span> <span class="o">=</span> <span class="n">fico</span><span class="o">.</span><span class="n">feature_names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"ExternalRiskEstimate"</span><span class="p">)</span>
-<span class="n">mask_high</span> <span class="o">=</span> <span class="n">X</span><span class="p">[:,</span> <span class="n">col_split</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">63</span>
 
-<span class="n">X_source</span><span class="p">,</span> <span class="n">y_source</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">mask_high</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">mask_high</span><span class="p">]</span>
-<span class="n">X_target</span><span class="p">,</span> <span class="n">y_target</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="o">~</span><span class="n">mask_high</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="o">~</span><span class="n">mask_high</span><span class="p">]</span>
+<span class="c1"># Credit bureau risk score: higher values mean lower risk.</span>
+<span class="n">bureau_col</span> <span class="o">=</span> <span class="n">fico</span><span class="o">.</span><span class="n">feature_names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"ExternalRiskEstimate"</span><span class="p">)</span>
+<span class="n">bureau</span> <span class="o">=</span> <span class="n">X</span><span class="p">[:,</span> <span class="n">bureau_col</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">above_63</span> <span class="o">=</span> <span class="n">bureau</span> <span class="o">&gt;</span> <span class="mi">63</span>
+
+<span class="n">X_reference</span><span class="p">,</span> <span class="n">y_reference</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">above_63</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">above_63</span><span class="p">]</span>
+<span class="n">X_candidate</span><span class="p">,</span> <span class="n">y_candidate</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="o">~</span><span class="n">above_63</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="o">~</span><span class="n">above_63</span><span class="p">]</span>
 </code></pre></div>
-<p>Run the full script. The first run downloads the dataset; later runs use the cached copy.</p>
-<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>docs/code/credit/compare_scorers_heloc.py
-</code></pre></div>
-<p>The split gives 7,683 reference applications and 2,188 applications under review.</p>
+<p>Run the full script for the same split: <code>uv run docs/code/credit/compare_scorers_heloc.py</code>.</p>
 <h2 id="2-prepare-scores-for-the-same-cases">2. Prepare scores for the same cases<a class="headerlink" href="#2-prepare-scores-for-the-same-cases" title="Permanent link">&para;</a></h2>
-<p>Train the full model using only the reference group, then score the group under review. Compare those predictions with the reversed split feature on the same cases with known outcomes; inputs are matched by row position.</p>
+<p>Train the full model on the reference group, then score the group under review. Compare those predictions with the bureau score on the same cases, in the same row order. A higher bureau score means lower risk, so the example negates it to match the label.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span>
 
 <span class="n">rf_bad</span> <span class="o">=</span> <span class="n">RandomForestClassifier</span><span class="p">(</span>
@@ -1273,34 +1247,51 @@
     <span class="n">random_state</span><span class="o">=</span><span class="mi">12345</span><span class="p">,</span>
     <span class="n">min_samples_leaf</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">rf_bad</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_source</span><span class="p">,</span> <span class="n">y_source</span><span class="p">)</span>
+<span class="n">rf_bad</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_reference</span><span class="p">,</span> <span class="n">y_reference</span><span class="p">)</span>
 
-<span class="n">source_risk</span> <span class="o">=</span> <span class="n">rf_bad</span><span class="o">.</span><span class="n">oob_decision_function_</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
-<span class="n">target_risk</span> <span class="o">=</span> <span class="n">rf_bad</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_target</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+<span class="n">reference_risk</span> <span class="o">=</span> <span class="n">rf_bad</span><span class="o">.</span><span class="n">oob_decision_function_</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+<span class="n">candidate_risk</span> <span class="o">=</span> <span class="n">rf_bad</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_candidate</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="n">ext_target</span> <span class="o">=</span> <span class="n">X_target</span><span class="p">[:,</span> <span class="n">col_split</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
-<span class="n">keep</span> <span class="o">=</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">ext_target</span><span class="p">)</span>
-<span class="n">y_ext</span> <span class="o">=</span> <span class="n">y_target</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span>
-<span class="n">risk_ext</span> <span class="o">=</span> <span class="n">target_risk</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span>
-<span class="n">ref_ext</span> <span class="o">=</span> <span class="o">-</span><span class="n">ext_target</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># The bureau score is the benchmark. Negate it so higher values mean higher risk.</span>
+<span class="n">known</span> <span class="o">=</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">X_candidate</span><span class="p">[:,</span> <span class="n">bureau_col</span><span class="p">])</span>
+<span class="n">y_benchmark</span> <span class="o">=</span> <span class="n">y_candidate</span><span class="p">[</span><span class="n">known</span><span class="p">]</span>
+<span class="n">model_risk</span> <span class="o">=</span> <span class="n">candidate_risk</span><span class="p">[</span><span class="n">known</span><span class="p">]</span>
+<span class="n">bureau_risk</span> <span class="o">=</span> <span class="o">-</span><span class="n">X_candidate</span><span class="p">[</span><span class="n">known</span><span class="p">,</span> <span class="n">bureau_col</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
 </code></pre></div>
-<h2 id="3-compare-the-full-model-with-the-feature-only-baseline">3. Compare the full model with the feature-only baseline<a class="headerlink" href="#3-compare-the-full-model-with-the-feature-only-baseline" title="Permanent link">&para;</a></h2>
-<p><strong>Question:</strong> Does the full model rank cases with the outcome better than the reversed split-feature score?
-<strong>Candidate:</strong> full model risk predictions.
-<strong>Reference:</strong> the reversed <code>ExternalRiskEstimate</code> score, not a fitted model.</p>
+<h2 id="3-compare-the-full-model-with-the-credit-bureau-score">3. Compare the full model with the credit bureau score<a class="headerlink" href="#3-compare-the-full-model-with-the-credit-bureau-score" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Question:</strong> Does the full model rank cases with the outcome better than the credit bureau score?</li>
+<li><strong>Candidate:</strong> full model risk predictions.</li>
+<li><strong>Reference:</strong> the credit bureau score, used as the benchmark model.</li>
+</ul>
+<p><code>DeLong</code> compares the two AUROC values. An AUROC is the probability that a score ranks a bad case above a good one, so a higher AUROC means better overall ranking. The example uses its asymptotic test and the <code>greater</code> alternative, which asks whether the model has the higher AUROC.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
 
-<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">DeLong</span><span class="p">(</span><span class="n">y_ext</span><span class="p">,</span> <span class="n">risk_ext</span><span class="p">,</span> <span class="n">ref_ext</span><span class="p">)</span>
-<span class="n">win_auc</span> <span class="o">=</span> <span class="n">test</span><span class="p">(</span><span class="n">alternative</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">roc_auc_score</span>
+
+<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">DeLong</span><span class="p">(</span><span class="n">y_benchmark</span><span class="p">,</span> <span class="n">model_risk</span><span class="p">,</span> <span class="n">bureau_risk</span><span class="p">)</span>
+<span class="n">win_auc</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">asymptotic</span><span class="p">(</span><span class="n">alternative</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"DeLong, model vs bureau score: p-value </span><span class="si">{</span><span class="n">win_auc</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"AUROC: model=</span><span class="si">{</span><span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_benchmark</span><span class="p">,</span><span class="w"> </span><span class="n">model_risk</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, "</span>
+    <span class="sa">f</span><span class="s2">"bureau score=</span><span class="si">{</span><span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_benchmark</span><span class="p">,</span><span class="w"> </span><span class="n">bureau_risk</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span>
+<span class="p">)</span>
 </code></pre></div>
-<p><code>DeLong</code> compares the scores' overall ranking of cases with and without the outcome. By default, it uses an asymptotic test. Set <code>alternative="greater"</code> to test whether the candidate ranks better, <code>"less"</code> if it ranks worse, or <code>"two-sided"</code> for either direction. To use permutations, construct the test with <code>inference="permutation"</code> and configure it with <code>.set_permutation(...)</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Venkatraman</span><span class="p">(</span><span class="n">y_ext</span><span class="p">,</span> <span class="n">risk_ext</span><span class="p">,</span> <span class="n">ref_ext</span><span class="p">)</span>
-<span class="n">test</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">set_permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">))</span>
-<span class="n">win_shape</span> <span class="o">=</span> <span class="n">test</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code>DeLong, model vs bureau score: p-value 0.0000
+AUROC: model=0.65, bureau score=0.54
 </code></pre></div>
-<p>On these cases, the full model has a higher AUROC than the feature-only baseline (0.65 versus 0.54; <code>DeLong</code>, <code>p &lt; 0.0001</code>). The <code>Venkatraman</code> test also finds that their curves differ (<code>p = 0.0002</code>), but does not say which score is better at every cutoff.</p>
-<p>Use <a href="../../explanation/paired-auroc-vs-shape/">Paired AUROC versus shape</a> to choose between the ranking and curve comparisons.</p>
+<p>The full model ranks these cases better than the bureau score alone.</p>
+<p><code>Venkatraman</code> compares the ROC curves across cutoffs, with within-case permutations. It asks whether the curves differ, not which of them is higher.</p>
+<div class="highlight"><pre><span></span><code><span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Venkatraman</span><span class="p">(</span><span class="n">y_benchmark</span><span class="p">,</span> <span class="n">model_risk</span><span class="p">,</span> <span class="n">bureau_risk</span><span class="p">)</span>
+<span class="n">win_shape</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span> <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Venkatraman, model vs bureau score: p-value </span><span class="si">{</span><span class="n">win_shape</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Venkatraman, model vs bureau score: p-value 0.0002
+</code></pre></div>
+<p>The curves differ, so the two scores trade off differently at some cutoffs. The test does not say which score is better at every cutoff.</p>
+<p>The two tests can disagree, and that is information, not a contradiction. <code>DeLong</code> asks about overall ranking. <code>Venkatraman</code> asks whether the curves differ at one or more operating points. See <a href="../../explanation/paired-auroc-vs-shape/">Paired AUROC versus shape</a> for what each comparison can establish.</p>
+<p>Next, <a href="../weight-for-common-support/">weight for common support</a> when the two groups have different mixes of applicants.</p>
 
 
 
@@ -1355,7 +1346,7 @@
         
         
           
-          <a href="../../how-to/weight-for-common-support/" class="md-footer__link md-footer__link--next" aria-label="Next: Weight for common support">
+          <a href="../weight-for-common-support/" class="md-footer__link md-footer__link--next" aria-label="Next: Weight for common support">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
@@ -1423,7 +1414,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.5.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.6.0"}</script>
     
     
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
