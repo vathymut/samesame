@@ -9,22 +9,18 @@ from typing import Self
 import numpy as np
 from numpy.typing import NDArray
 
-from ._validation import finite_1d, freeze_array
+from ._validation import finite_1d
 
 _DEFAULT_EPS = 1e-6
 
 
-def _clipped_probability(
-    name: str, values: NDArray, *, eps: float = _DEFAULT_EPS
-) -> NDArray[np.float64]:
-    """Coerce probabilities to a frozen array clipped away from 0 and 1.
+def _clipped_probability(name: str, values: NDArray, eps: float) -> NDArray[np.float64]:
+    """Coerce probabilities to an array clipped away from 0 and 1.
 
     Reject values outside ``[0, 1]``. Warn and clip values that lie in
     ``[0, 1]`` but within ``eps`` of a bound. Provide calibrated
     probabilities away from the bounds.
     """
-    if not 0.0 < eps < 0.5:
-        raise ValueError(f"eps must be in (0, 0.5), got {eps}")
     arr = finite_1d(name, values)
     if ((arr < 0.0) | (arr > 1.0)).any():
         raise ValueError(f"{name} must contain only values in [0, 1]")
@@ -36,30 +32,30 @@ def _clipped_probability(
             UserWarning,
             stacklevel=3,
         )
-    return freeze_array(clipped)
+    return clipped
 
 
 def _normalized_weights(name: str, values: NDArray) -> NDArray[np.float64]:
-    """Coerce user weights to a frozen mean-normalized array."""
+    """Coerce user weights to a mean-normalized array."""
     arr = finite_1d(name, values)
     if (arr < 0.0).any():
         raise ValueError(f"{name} must contain only non-negative values")
     if not (arr > 0.0).any():
         raise ValueError(f"{name} must contain at least one positive weight")
-    return freeze_array(arr / arr.mean())
+    return arr / arr.mean()
 
 
 @dataclass(frozen=True, slots=True, eq=False)
-class Overlap:
-    """Mean-normalized overlap weights for each group.
+class OverlapWeights:
+    """Overlap weights for each group.
 
-    Construction validates both arrays and normalizes each to mean one.
+    The constructor validates both arrays and normalizes each group to
+    mean one. Use ``OverlapWeights.from_probs`` to build mean-normalized
+    weights from calibrated group-membership probabilities, then pass the
+    result to a two-sample function with ``overlap_weights=``. Check
+    ``weights.ess`` before you interpret a weighted p-value.
+
     The class is intentionally unhashable because it holds arrays.
-
-    Use ``Overlap.from_probs`` to build weights from calibrated
-    group-membership probabilities, then pass the result to a two-sample
-    holder with ``overlap_weights=``. Check ``ess`` before you interpret a
-    weighted p-value.
 
     References
     ----------
@@ -75,7 +71,7 @@ class Overlap:
     --------
     >>> import numpy as np
     >>> import samesame as ss
-    >>> weights = ss.Overlap.from_probs(
+    >>> weights = ss.OverlapWeights.from_probs(
     ...     np.array([0.5, 0.6, 0.7, 0.8]),
     ...     np.array([0.2, 0.3, 0.4, 0.5]),
     ... )
@@ -100,7 +96,7 @@ class Overlap:
         )
 
     def __eq__(self, other: object) -> bool:
-        if not isinstance(other, Overlap):
+        if not isinstance(other, OverlapWeights):
             return NotImplemented
         return np.array_equal(self.candidate, other.candidate) and np.array_equal(
             self.reference, other.reference
@@ -110,7 +106,7 @@ class Overlap:
 
     def __repr__(self) -> str:
         return (
-            f"Overlap(candidate=array(shape={self.candidate.shape}), "
+            f"OverlapWeights(candidate=array(shape={self.candidate.shape}), "
             f"reference=array(shape={self.reference.shape}))"
         )
 
@@ -128,13 +124,13 @@ class Overlap:
         Parameters
         ----------
         p_candidate :
-            Calibrated probability that each `candidate` profile is
-            classified as `candidate`. Values must lie in ``[0, 1]``.
-            Values within ``eps`` of a bound are clipped with a warning.
+            Calibrated ``P(candidate | x)`` for each profile in the
+            `candidate` group. Values must lie in ``[0, 1]``. Values
+            within ``eps`` of a bound are clipped with a warning.
         p_reference :
-            Calibrated probability that each `reference` profile is
-            classified as `candidate`. Values must lie in ``[0, 1]``.
-            Values within ``eps`` of a bound are clipped with a warning.
+            Calibrated ``P(candidate | x)`` for each profile in the
+            `reference` group. Values must lie in ``[0, 1]``. Values
+            within ``eps`` of a bound are clipped with a warning.
         shrinkage :
             Blend toward equal weights in ``[0, 1]``. ``0.5`` gives
             symmetric overlap weights. ``0.0`` applies the full density
@@ -145,10 +141,10 @@ class Overlap:
 
         Returns
         -------
-        Overlap
+        OverlapWeights
             Mean-normalized weights with ``candidate`` and ``reference``
-            arrays. Pass them to the ``overlap_weights`` constructor
-            argument and check ``weights.ess`` before testing.
+            arrays. Pass them to a two-sample function as
+            ``overlap_weights=`` and check ``weights.ess`` before testing.
 
         Notes
         -----
@@ -163,8 +159,10 @@ class Overlap:
         """
         if not 0.0 <= shrinkage <= 1.0:
             raise ValueError(f"shrinkage must be in [0, 1], got {shrinkage}")
-        p_c = _clipped_probability("p_candidate", p_candidate, eps=eps)
-        p_r = _clipped_probability("p_reference", p_reference, eps=eps)
+        if not 0.0 < eps < 0.5:
+            raise ValueError(f"eps must be in (0, 0.5), got {eps}")
+        p_c = _clipped_probability("p_candidate", p_candidate, eps)
+        p_r = _clipped_probability("p_reference", p_reference, eps)
         ratio_c = (1.0 - p_c) / p_c * (p_c.size / p_r.size)
         ratio_r = p_r / (1.0 - p_r) * (p_r.size / p_c.size)
         w_candidate = 1.0 / (shrinkage + (1.0 - shrinkage) / ratio_c)

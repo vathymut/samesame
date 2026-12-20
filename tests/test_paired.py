@@ -3,7 +3,6 @@ from __future__ import annotations
 import numpy as np
 import pytest
 from conftest import (
-    PAIRED_HOLDERS,
     assert_permutation_option_guards,
     bad_scores,
     good_scores,
@@ -16,7 +15,7 @@ from sklearn.metrics import roc_auc_score
 import samesame as ss
 
 
-def test_delong_agrees_with_sklearn() -> None:
+def test_auroc_difference_agrees_with_sklearn() -> None:
     labels, s1, s2 = model_scores(size=60)
     # Ensure both classes exist for the fixed seed path.
     labels[:2] = [0, 1]
@@ -24,101 +23,203 @@ def test_delong_agrees_with_sklearn() -> None:
     s2[::20] = 0.5
     a1, a2 = roc_auc_score(labels, s1), roc_auc_score(labels, s2)
     assert 0.0 < a1 < 1.0 and 0.0 < a2 < 1.0 and a1 != a2
-    test = ss.DeLong(labels, s1, s2)
-    r = test.asymptotic()
+    r = ss.auroc_difference(labels=labels, candidate=s1, reference=s2)
     assert isinstance(r, ss.TestResult)
-    assert r.test_name == "DeLong (asymptotic)"
+    assert r.test_id == "auroc_difference"
+    assert r.method == "asymptotic"
     assert r.statistic == pytest.approx(a1 - a2)
     assert r.alternative == "two-sided"
     assert 0.0 <= r.pvalue <= 1.0
 
 
-def test_delong_tails_and_degenerate() -> None:
+def test_auroc_difference_tails_and_degenerate() -> None:
     labels = labels_array()
     good = good_scores()
     bad = bad_scores()
     a_good, a_bad = roc_auc_score(labels, good), roc_auc_score(labels, bad)
-    r = ss.DeLong(labels, good, bad).asymptotic()
+    r = ss.auroc_difference(labels=labels, candidate=good, reference=bad)
     assert 0.0 <= r.pvalue <= 1.0
     assert r.statistic == pytest.approx(a_good - a_bad)
-    assert ss.DeLong(labels, bad, good).asymptotic().statistic == pytest.approx(
-        -r.statistic
+    assert ss.auroc_difference(
+        labels=labels, candidate=bad, reference=good
+    ).statistic == pytest.approx(-r.statistic)
+    assert (
+        ss.auroc_difference(labels=labels, candidate=good, reference=good).pvalue == 1.0
     )
-    assert ss.DeLong(labels, good, good).asymptotic().pvalue == 1.0
-    assert ss.DeLong(labels, np.ones(6), np.ones(6)).asymptotic().pvalue == 1.0
-    assert ss.DeLong(labels, good, np.full(6, 0.5)).asymptotic().pvalue == 0.0
-    r_greater = ss.DeLong(labels, good, bad).asymptotic(alternative="greater")
-    r_less = ss.DeLong(labels, good, bad).asymptotic(alternative="less")
+    assert (
+        ss.auroc_difference(
+            labels=labels, candidate=np.ones(6), reference=np.ones(6)
+        ).pvalue
+        == 1.0
+    )
+    assert (
+        ss.auroc_difference(
+            labels=labels, candidate=good, reference=np.full(6, 0.5)
+        ).pvalue
+        == 0.0
+    )
+    r_greater = ss.auroc_difference(
+        labels=labels, candidate=good, reference=bad, alternative="greater"
+    )
+    r_less = ss.auroc_difference(
+        labels=labels, candidate=good, reference=bad, alternative="less"
+    )
     assert r_greater.pvalue == pytest.approx(r.pvalue / 2)
     assert r_greater.pvalue + r_less.pvalue == pytest.approx(1.0)
-    assert ss.DeLong(labels, good, bad).asymptotic() == r
-    assert ss.DeLong(labels, good, bad).asymptotic(alternative="greater") == r_greater
+    assert ss.auroc_difference(labels=labels, candidate=good, reference=bad) == r
+    assert (
+        ss.auroc_difference(
+            labels=labels, candidate=good, reference=bad, alternative="greater"
+        )
+        == r_greater
+    )
 
 
-def test_delong_permutation() -> None:
+def test_auroc_difference_permutation() -> None:
     labels, s1, s2 = model_scores()
     a1, a2 = roc_auc_score(labels, s1), roc_auc_score(labels, s2)
-    test = ss.DeLong(labels, s1, s2)
-    r = test.permutation(seed=42, n_permutations=64)
+    r = ss.auroc_difference(
+        labels=labels,
+        candidate=s1,
+        reference=s2,
+        method="permutation",
+        seed=42,
+        n_permutations=64,
+    )
     assert isinstance(r, ss.TestResult)
-    assert r.test_name == "DeLong (permutation)"
+    assert r.test_id == "auroc_difference"
+    assert r.method == "permutation"
     assert r.alternative == "two-sided"
     assert r.statistic == pytest.approx(a1 - a2)
     assert r.statistic == pytest.approx(
-        ss.DeLong(labels, s1, s2).asymptotic().statistic
+        ss.auroc_difference(labels=labels, candidate=s1, reference=s2).statistic
     )
     assert 0.0 < r.pvalue <= 1.0
     # Deterministic by default (seed=0); explicit seeds still work.
-    assert ss.DeLong(labels, s1, s2).permutation(n_permutations=64) == ss.DeLong(
-        labels, s1, s2
-    ).permutation(seed=0, n_permutations=64)
+    assert ss.auroc_difference(
+        labels=labels,
+        candidate=s1,
+        reference=s2,
+        method="permutation",
+        n_permutations=64,
+    ) == ss.auroc_difference(
+        labels=labels,
+        candidate=s1,
+        reference=s2,
+        method="permutation",
+        seed=0,
+        n_permutations=64,
+    )
     # Deterministic given the same seed.
-    assert ss.DeLong(labels, s1, s2).permutation(seed=42, n_permutations=64) == r
-    r43 = ss.DeLong(labels, s1, s2).permutation(seed=43, n_permutations=64)
+    assert (
+        ss.auroc_difference(
+            labels=labels,
+            candidate=s1,
+            reference=s2,
+            method="permutation",
+            seed=42,
+            n_permutations=64,
+        )
+        == r
+    )
+    r43 = ss.auroc_difference(
+        labels=labels,
+        candidate=s1,
+        reference=s2,
+        method="permutation",
+        seed=43,
+        n_permutations=64,
+    )
     assert r.statistic == r43.statistic
     # Batching does not change the result.
-    batched = ss.DeLong(labels, s1, s2).permutation(
-        seed=42, n_permutations=64, batch=16
+    batched = ss.auroc_difference(
+        labels=labels,
+        candidate=s1,
+        reference=s2,
+        method="permutation",
+        seed=42,
+        n_permutations=64,
+        batch=16,
     )
     assert batched == r
     # Swapping inputs negates the statistic.
-    swapped = ss.DeLong(labels, s2, s1).permutation(seed=42, n_permutations=64)
+    swapped = ss.auroc_difference(
+        labels=labels,
+        candidate=s2,
+        reference=s1,
+        method="permutation",
+        seed=42,
+        n_permutations=64,
+    )
     assert swapped.statistic == pytest.approx(-r.statistic)
-    assert ss.DeLong(labels, s2, s1).permutation(
-        alternative="greater", seed=42, n_permutations=64
+    assert ss.auroc_difference(
+        labels=labels,
+        candidate=s2,
+        reference=s1,
+        method="permutation",
+        alternative="greater",
+        seed=42,
+        n_permutations=64,
     ).pvalue == pytest.approx(
-        ss.DeLong(labels, s1, s2)
-        .permutation(alternative="less", seed=42, n_permutations=64)
-        .pvalue
+        ss.auroc_difference(
+            labels=labels,
+            candidate=s1,
+            reference=s2,
+            method="permutation",
+            alternative="less",
+            seed=42,
+            n_permutations=64,
+        ).pvalue
     )
     # Identical scorers tie with p == 1.
-    tie = ss.DeLong(labels, s1, s1).permutation(seed=42, n_permutations=32)
+    tie = ss.auroc_difference(
+        labels=labels,
+        candidate=s1,
+        reference=s1,
+        method="permutation",
+        seed=42,
+        n_permutations=32,
+    )
     assert tie.statistic == pytest.approx(0.0)
     assert tie.pvalue == 1.0
 
 
-def test_venkatraman_permutation() -> None:
+def test_roc_curve_difference_permutation() -> None:
     labels, s1, s2 = model_scores()
-    r = ss.Venkatraman(labels, s1, s2).permutation(seed=42, n_permutations=64)
+    r = ss.roc_curve_difference(
+        labels=labels, candidate=s1, reference=s2, seed=42, n_permutations=64
+    )
     assert isinstance(r, ss.TestResult)
-    assert r.test_name == "Venkatraman (permutation)"
+    assert r.test_id == "roc_curve_difference"
+    assert r.method == "permutation"
     assert r.alternative == "greater"
     assert r.statistic >= 0.0
     assert 0.0 < r.pvalue <= 1.0
     # Deterministic given the same seed.
-    assert ss.Venkatraman(labels, s1, s2).permutation(seed=42, n_permutations=64) == r
-    other = ss.Venkatraman(labels, s1, s2).permutation(seed=43, n_permutations=64)
+    assert (
+        ss.roc_curve_difference(
+            labels=labels, candidate=s1, reference=s2, seed=42, n_permutations=64
+        )
+        == r
+    )
+    other = ss.roc_curve_difference(
+        labels=labels, candidate=s1, reference=s2, seed=43, n_permutations=64
+    )
     assert other.statistic == pytest.approx(r.statistic)
     # Batching does not change the result.
-    batched = ss.Venkatraman(labels, s1, s2).permutation(
-        seed=42, n_permutations=64, batch=16
+    batched = ss.roc_curve_difference(
+        labels=labels, candidate=s1, reference=s2, seed=42, n_permutations=64, batch=16
     )
     assert batched == r
     # Symmetric: swapping scorers keeps the statistic.
-    swapped = ss.Venkatraman(labels, s2, s1).permutation(seed=42, n_permutations=64)
+    swapped = ss.roc_curve_difference(
+        labels=labels, candidate=s2, reference=s1, seed=42, n_permutations=64
+    )
     assert swapped.statistic == pytest.approx(r.statistic)
     # Identical scorers tie with p == 1.
-    tie = ss.Venkatraman(labels, s1, s1).permutation(seed=42, n_permutations=32)
+    tie = ss.roc_curve_difference(
+        labels=labels, candidate=s1, reference=s1, seed=42, n_permutations=32
+    )
     assert tie.statistic == pytest.approx(0.0)
     assert tie.pvalue == 1.0
     # Crossing curves with near-equal AUCs: DeLong sees no gap, Venkatraman does.
@@ -126,100 +227,184 @@ def test_venkatraman_permutation() -> None:
     cross_cand = np.concatenate([ctrl, np.array([0.99] * 15 + [0.35] * 15)])
     cross_ref = np.concatenate([ctrl, np.full(30, 0.65)])
     labels_cross = np.array([0] * 30 + [1] * 30)
-    assert ss.DeLong(labels_cross, cross_cand, cross_ref).asymptotic().pvalue > 0.5
     assert (
-        ss.DeLong(labels_cross, cross_cand, cross_ref)
-        .permutation(seed=0, n_permutations=256)
-        .pvalue
+        ss.auroc_difference(
+            labels=labels_cross, candidate=cross_cand, reference=cross_ref
+        ).pvalue
+        > 0.5
+    )
+    assert (
+        ss.auroc_difference(
+            labels=labels_cross,
+            candidate=cross_cand,
+            reference=cross_ref,
+            method="permutation",
+            seed=0,
+            n_permutations=256,
+        ).pvalue
         > 0.2
     )
-    cross = ss.Venkatraman(labels_cross, cross_cand, cross_ref).permutation(
-        seed=0, n_permutations=256
+    cross = ss.roc_curve_difference(
+        labels=labels_cross,
+        candidate=cross_cand,
+        reference=cross_ref,
+        seed=0,
+        n_permutations=256,
     )
     assert cross.statistic == pytest.approx(765.0)
     assert cross.pvalue < 0.05
 
 
-@pytest.mark.parametrize("cls", PAIRED_HOLDERS)
-def test_invalid_inputs_paired(cls: type) -> None:
+@pytest.mark.parametrize("func", [ss.auroc_difference, ss.roc_curve_difference])
+def test_invalid_inputs_paired(func) -> None:
     labels, good, bad = tiny_paired()
     # Binary labels with both classes and matching finite scores.
     with pytest.raises(ValueError):
-        cls(np.array([0, 2, 1]), good, good)
+        func(labels=np.array([0, 2, 1]), candidate=good, reference=good)
     with pytest.raises(ValueError):
-        cls(np.array([1, 1, 1]), good, good)
+        func(labels=np.array([1, 1, 1]), candidate=good, reference=good)
     with pytest.raises(ValueError):
-        cls(labels, np.array([0.1, 0.2]), good)
+        func(labels=labels, candidate=np.array([0.1, 0.2]), reference=good)
     with pytest.raises(ValueError):
-        cls(labels, good, np.array([0.1, 0.2]))
+        func(labels=labels, candidate=good, reference=np.array([0.1, 0.2]))
     with pytest.raises(ValueError):
-        cls(labels, good, np.array([0.1, np.nan, 0.3]))
+        func(labels=labels, candidate=good, reference=np.array([0.1, np.nan, 0.3]))
     with pytest.raises(TypeError):
-        cls(labels, {"a": 1}, good)  # type: ignore[arg-type]
+        func(labels=labels, candidate={"a": 1}, reference=good)  # type: ignore[arg-type]
     with pytest.raises(ValueError):
-        cls([[0], [1, 1]], good, good)  # type: ignore[arg-type]
+        func(labels=[[0], [1, 1]], candidate=good, reference=good)  # type: ignore[arg-type]
     with pytest.raises(ValueError):
-        cls(np.array([[0, 1], [0, 1]]), good, good)
+        func(labels=np.array([[0, 1], [0, 1]]), candidate=good, reference=good)
     with pytest.raises(ValueError, match="both classes"):
-        cls(np.array([]), np.array([]), np.array([]))
+        func(labels=np.array([]), candidate=np.array([]), reference=np.array([]))
     with pytest.raises(ValueError, match="must not be empty"):
-        cls(labels, np.array([]), good)
+        func(labels=labels, candidate=np.array([]), reference=good)
     with pytest.raises(ValueError, match="must not be empty"):
-        cls(labels, good, np.array([]))
+        func(labels=labels, candidate=good, reference=np.array([]))
     with pytest.raises(ValueError):
-        cls(labels, "abc", good)  # type: ignore[arg-type]
-    # Constructors accept data only.
-    with pytest.raises(TypeError):
-        cls(labels, good, bad, seed=42)  # type: ignore[call-arg]
+        func(labels=labels, candidate="abc", reference=good)  # type: ignore[arg-type]
     # Permutation options are validated on run.
-    holder = cls(labels, good, bad)
-    assert_permutation_option_guards(holder)
+    assert_permutation_option_guards(
+        lambda **kwargs: (
+            func(labels=labels, candidate=good, reference=bad, **kwargs)
+            if func is ss.roc_curve_difference
+            else func(
+                labels=labels,
+                candidate=good,
+                reference=bad,
+                method="permutation",
+                **kwargs,
+            )
+        )
+    )
 
 
-def test_invalid_inputs_delong_options() -> None:
+def test_invalid_inputs_auroc_difference_options() -> None:
     labels, good, bad = tiny_paired()
-    three = ss.DeLong(labels, good, bad)
     with pytest.raises(ValueError):
-        three.asymptotic(alternative="bogus")  # type: ignore[arg-type]
+        ss.auroc_difference(
+            labels=labels, candidate=good, reference=bad, alternative="bogus"
+        )  # type: ignore[arg-type]
     with pytest.raises(ValueError):
-        three.asymptotic(alternative=None)  # type: ignore[arg-type]
-    with pytest.raises(ValueError):
-        three.permutation(alternative="bogus")  # type: ignore[arg-type]
-    with pytest.raises(ValueError):
-        three.permutation(alternative=None)  # type: ignore[arg-type]
+        ss.auroc_difference(
+            labels=labels,
+            candidate=good,
+            reference=bad,
+            method="permutation",
+            alternative="bogus",  # type: ignore[arg-type]
+        )
+    with pytest.raises(TypeError, match="must be str"):
+        ss.auroc_difference(
+            labels=labels, candidate=good, reference=bad, alternative=None
+        )  # type: ignore[arg-type]
+    with pytest.raises(TypeError, match="must be str"):
+        ss.auroc_difference(
+            labels=labels,
+            candidate=good,
+            reference=bad,
+            method="permutation",
+            alternative=None,  # type: ignore[arg-type]
+        )
     with pytest.raises(TypeError):
-        three.asymptotic(seed=42)  # type: ignore[call-arg]
-    with pytest.raises(TypeError):
-        three.permutation(alternative="greater", method=object())  # type: ignore[call-arg]
-    configured = three.permutation(seed=42, n_permutations=16)
+        ss.auroc_difference(
+            labels=labels,
+            candidate=good,
+            reference=bad,
+            method="permutation",
+            alternative="greater",
+            method2=object(),  # type: ignore[call-arg]
+        )
+    configured = ss.auroc_difference(
+        labels=labels,
+        candidate=good,
+        reference=bad,
+        method="permutation",
+        seed=42,
+        n_permutations=16,
+    )
     assert isinstance(configured, ss.TestResult)
-    assert configured.test_name == "DeLong (permutation)"
+    assert configured.test_id == "auroc_difference"
+    assert configured.method == "permutation"
+    # Asymptotic ignores resampling options.
+    assert ss.auroc_difference(
+        labels=labels, candidate=good, reference=bad, seed=42
+    ) == ss.auroc_difference(labels=labels, candidate=good, reference=bad)
 
 
-def test_venkatraman_fixed_direction() -> None:
+def test_roc_curve_difference_fixed_direction() -> None:
     labels, candidate, reference = tiny_paired()
-    holder = ss.Venkatraman(labels, candidate, reference)
-    assert holder.permutation(n_permutations=16).alternative == "greater"
+    assert (
+        ss.roc_curve_difference(
+            labels=labels, candidate=candidate, reference=reference, n_permutations=16
+        ).alternative
+        == "greater"
+    )
+    # No alternative parameter: one-sided by design.
     with pytest.raises(TypeError):
-        holder.permutation(alternative="greater")  # type: ignore[call-arg]
+        ss.roc_curve_difference(
+            labels=labels,
+            candidate=candidate,
+            reference=reference,
+            alternative="greater",
+            n_permutations=16,  # type: ignore[call-arg]
+        )
 
 
 def _manual_pvalue(
-    test_type: type,
+    test_func,
     labels: np.ndarray,
     candidate: np.ndarray,
     reference: np.ndarray,
     alternative: str,
 ) -> float:
     """Return the exact p-value from all within-case swaps."""
+
+    def statistic(c: np.ndarray, r: np.ndarray) -> float:
+        if test_func is ss.auroc_difference:
+            return ss.auroc_difference(
+                labels=labels,
+                candidate=c,
+                reference=r,
+                method="permutation",
+                seed=0,
+                n_permutations=1,
+            ).statistic
+        return ss.roc_curve_difference(
+            labels=labels,
+            candidate=c,
+            reference=r,
+            seed=0,
+            n_permutations=1,
+        ).statistic
+
     values = []
     for mask in np.ndindex(*(2,) * labels.size):
         swap = np.array(mask, dtype=bool)
         c = np.where(swap, reference, candidate)
         r = np.where(swap, candidate, reference)
-        values.append(test_type(labels, c, r).statistic)
+        values.append(statistic(c, r))
     values = np.asarray(values)
-    observed = test_type(labels, candidate, reference).statistic
+    observed = statistic(candidate, reference)
     gamma = np.finfo(float).eps * 100 * abs(observed)
     p_less = np.count_nonzero(values <= observed + gamma) / values.size
     p_greater = np.count_nonzero(values >= observed - gamma) / values.size
@@ -233,16 +418,25 @@ def test_paired_null_uses_within_case_swaps() -> None:
     candidate = np.array([0.1, 0.2, 0.7, 0.9])
     reference = np.array([0.8, 0.4, 0.6, 0.3])
 
-    delong = ss.DeLong(labels, candidate, reference).permutation(
-        seed=0, n_permutations=100
+    auroc = ss.auroc_difference(
+        labels=labels,
+        candidate=candidate,
+        reference=reference,
+        method="permutation",
+        seed=0,
+        n_permutations=100,
     )
-    assert delong.pvalue == pytest.approx(
-        _manual_pvalue(ss.DeLong, labels, candidate, reference, "two-sided")
+    assert auroc.pvalue == pytest.approx(
+        _manual_pvalue(ss.auroc_difference, labels, candidate, reference, "two-sided")
     )
 
-    venk = ss.Venkatraman(labels, candidate, reference).permutation(
-        seed=0, n_permutations=100
+    venk = ss.roc_curve_difference(
+        labels=labels,
+        candidate=candidate,
+        reference=reference,
+        seed=0,
+        n_permutations=100,
     )
     assert venk.pvalue == pytest.approx(
-        _manual_pvalue(ss.Venkatraman, labels, candidate, reference, "greater")
+        _manual_pvalue(ss.roc_curve_difference, labels, candidate, reference, "greater")
     )

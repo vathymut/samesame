@@ -21,24 +21,28 @@ DOCS = Path(__file__).resolve().parents[1] / "docs"
 # expected output.
 EXAMPLES: dict[str, tuple[str, ...]] = {
     "index.md": ("0.056 0.9375",),
-    "reference/mann-whitney-u.md": ("0.056 0.9375",),
+    "reference/rank-shift.md": ("0.056 0.9375",),
     "reference/dsos.md": ("0.028 0.2949",),
     "reference/delong.md": ("0.1425 0.2222",),
     "reference/venkatraman.md": ("0.250 4.0",),
+    "reference/cif-band.md": (
+        "p-value=0.001, statistic=4.366",
+        "last grid: lower=0.248, upper=0.932",
+        "(15, 7)",
+    ),
     "reference/weighting.md": (
-        "(3.6296296296296293, 3.62962962962963)",
         "(3.63, 3.63)",
         "0.0578 0.2568",
     ),
     "reference/testing.md": (),
     "tutorials/quickstart.md": ("0.056 0.9375", "0.028"),
     "tutorials/check-drug-efficacy.md": (
-        "MannWhitneyU p-value: 0.25",
-        "Dsos p-value: 0.15",
+        "rank_shift p-value: 0.25",
+        "adverse_shift p-value: 0.15",
     ),
     "explanation/same-data-different-null.md": (
-        "MannWhitneyU: p=0.0166, AUROC=0.0200",
-        "Dsos: p=1.0000, statistic=0.0000",
+        "rank_shift: p=0.0166, AUROC=0.0200",
+        "adverse_shift: p=1.0000, statistic=0.0000",
     ),
 }
 

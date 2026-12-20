@@ -38,16 +38,22 @@ Repository = "https://github.com/vathymut/samesame"
 Issues = "https://github.com/vathymut/samesame/issues"
 Changelog = "https://github.com/vathymut/samesame/blob/main/CHANGELOG.md"
 
+[project.optional-dependencies]
+frames = ["polars>=1.0"]
+
 [build-system]
 requires = ["uv_build>=0.11.14,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
-test = ["pytest>=7", "pytest-cov", "scikit-learn >= 1.4"]
+test = ["pytest>=7", "pytest-cov", "polars>=1.0", "scikit-learn >= 1.4"]
 docs = [
+  "hazardous>=0.2.0",
+  "matplotlib>=3.11.2",
   "mkdocs-material",
   "mkdocs-redirects>=1.2.2,<1.2.3",
   "mkdocstrings-python",
+  "polars>=1.0",
   "scikit-learn >= 1.4",
 ]
 dev = [

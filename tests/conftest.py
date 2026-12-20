@@ -1,12 +1,9 @@
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import numpy as np
 import pytest
-
-import samesame as ss
-
-TWO_SAMPLE_HOLDERS = (ss.MannWhitneyU, ss.Dsos)
-PAIRED_HOLDERS = (ss.DeLong, ss.Venkatraman)
 
 
 def labels_array() -> np.ndarray:
@@ -53,13 +50,13 @@ def model_scores(size: int = 60) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return labels, rng.normal(size=size), rng.normal(size=size)
 
 
-def assert_permutation_option_guards(holder) -> None:
+def assert_permutation_option_guards(run: Callable[..., object]) -> None:
     """Check that permutation options are validated on run."""
     with pytest.raises(ValueError, match="n_permutations"):
-        holder.permutation(n_permutations=0)
+        run(n_permutations=0)
     with pytest.raises(ValueError, match="n_permutations"):
-        holder.permutation(n_permutations=-5)
+        run(n_permutations=-5)
     with pytest.raises(ValueError, match="batch"):
-        holder.permutation(batch=0)
+        run(batch=0)
     with pytest.raises(ValueError, match="batch"):
-        holder.permutation(batch=-1)
+        run(batch=-1)
