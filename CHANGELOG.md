@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-20
+
 ### Added
 
 - `CIF` holds competing-risks `times` and `events` as read-only arrays. `CIF.band(...)` builds a frozen simultaneous Aalen-Johansen confidence band for one required `cause` with the log-log transformed `Poisson(1) - 1` multiplier wild bootstrap (`n_bootstrap` defaults to `1999`). The `weighting` option selects `"equal_precision"` (default) or `"hall_wellner"` weights. Its public `evaluated` mask marks grid points with positive standard error, `boundary_margin < estimate < 1 - boundary_margin`, and at least `min_at_risk` subjects at risk. `band.gof_test(predicted)` accepts a marginal predicted curve of shape `(grid.size,)` (strictly in `(0, 1)` at evaluated points) and tests a predicted cumulative incidence function against the observed curve with `test_id="cif_gof"` and `method="wild_bootstrap"`. `band.to_polars()` returns a long tidy Polars DataFrame when the optional `samesame[frames]` dependency is installed. `CIFBand` is factory-only and equality compares public fields.

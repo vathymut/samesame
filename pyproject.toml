@@ -1,6 +1,6 @@
 [project]
 name = "samesame"
-version = "0.6.0"
+version = "0.7.0"
 description = "Statistical tests for score groups, adverse shift, and paired model comparison."
 readme = "README.md"
 requires-python = ">=3.12"
