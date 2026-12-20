@@ -1,10 +1,14 @@
 # Tutorial: Compare outcomes
 
-When two treatments are compared, you may care about more than the typical relief score: did more people report very little relief? This example uses a patient-reported scale from 4 to 16, where higher scores mean better relief. The tests compare the groups; they cannot show that treatment caused a difference.
+You open the trial report. Two treatments. Seventy patients. One average can hide the patient who got almost no relief.
+
+That patient is the story here. If the new treatment leaves more patients at the low end, the average may still look fine. This example uses 70 patient-reported relief scores on a scale from 4 to 16. Higher scores mean better relief. It applies the same two questions as the Quickstart, now to outcomes people actually reported.
+
+**Decision:** is the treatment under review worse off where it matters — at the low-relief end?
 
 ## 1. Load the data
 
-The array contains 70 relief scores. The first 28 are from Armanaleg and the remaining 42 are from Bowl. We use Armanaleg as the baseline (`reference`) and Bowl as the group under review (`candidate`).
+The first 28 scores are from Armanaleg and the remaining 42 are from Bowl. Use Armanaleg as the baseline (`reference`) and Bowl as the group under review (`candidate`).
 
 ```python
 import numpy as np
@@ -20,50 +24,48 @@ relief = np.array([float(s) for s in datalines])
 armanaleg, bowl = relief[:28], relief[28:]  # reference: standard, candidate: under review
 ```
 
-Higher relief is better, so lower scores point toward worse outcomes. `Dsos` expects higher numbers to mean more harm. Negate the relief scores before using it.
+Higher relief is better, so lower scores point toward worse outcomes. `adverse_shift` expects higher numbers to mean more harm, so negate the relief scores before using it.
 
 ## 2. Run the tests
 
-Run both checks on the same groups. `MannWhitneyU` compares the overall ordering of the relief scores. `Dsos` checks whether the group under review has moved toward the low-relief end.
+Run both checks on the same groups. First ask the blunt question: does the overall ordering differ in either direction? Then ask the harm question: did the group under review move toward the low-relief end?
 
 ```python
 import samesame as ss
 
-test = ss.MannWhitneyU(bowl, armanaleg)
-shift = test.permutation(
+shift = ss.rank_shift(
+    bowl,
+    armanaleg,
     seed=np.random.default_rng(12345),
-    n_permutations=9999
+    n_permutations=9999,
 )
-print(f"MannWhitneyU p-value: {shift.pvalue:.2f}")
+print(f"rank_shift p-value: {shift.pvalue:.2f}")
 
-test = ss.Dsos(-bowl, -armanaleg)
-harm = test.permutation(
+harm = ss.adverse_shift(
+    -bowl,
+    -armanaleg,
     seed=np.random.default_rng(12345),
-    n_permutations=9999
+    n_permutations=9999,
 )
-print(f"Dsos p-value: {harm.pvalue:.2f}")
+print(f"adverse_shift p-value: {harm.pvalue:.2f}")
 ```
 
 Expected output:
 
 ```text
-MannWhitneyU p-value: 0.25
-Dsos p-value: 0.15
+rank_shift p-value: 0.25
+adverse_shift p-value: 0.15
 ```
 
 ## 3. Read the results
 
-For these comparisons, the tests shuffle group labels while keeping scores fixed. This is a way to compare the observed groups, not a simulation of treatment assignment. The questions stay separate:
+The tests shuffle group labels while keeping scores fixed, and the questions stay separate:
 
 --8<-- "snippets/two-sample-permutation-null.txt"
 
-- **`MannWhitneyU` (`p = 0.25`)** tests rank separation in either direction. These data give little evidence against exchangeable group labels.
-- **`Dsos` (`p = 0.15`)** tests for movement into the low-relief tail. These data do not provide clear evidence against exchangeable group labels in the harmful direction.
+- **`rank_shift` (`p = 0.25`)** checks rank separation in either direction. These data give little evidence against exchangeable group labels.
+- **`adverse_shift` (`p = 0.15`)** checks for movement into the low-relief tail. These data do not show clear evidence of an adverse shift.
 
-Read `Dsos` as a noninferiority-style check, not a test of equality. It asks whether Bowl is worse off than Armanaleg. `p = 0.15` does not provide evidence of an adverse shift. The test sets no fixed margin; it compares the candidate tail with the reference distribution. The original analysis used a fixed two-unit margin. It reached a similar conclusion about mean relief; D-SOS does not test that margin:
+**What we learn:** no alarm on either question. The low-relief tail did not move enough to convict Bowl — and silence is not proof that the treatments are equal. `adverse_shift` is a D-SOS noninferiority-style check, not a test of equality: it asks whether Bowl is worse off than Armanaleg. The original analysis used a fixed two-unit margin; D-SOS tests whether the candidate tail has moved toward harm. See [Equivalence and Noninferiority Testing Using SAS/STAT Software](https://support.sas.com/resources/papers/proceedings15/SAS1911-2015.pdf) for that margin analysis.
 
-> This suggests, as you’d hoped, that the efficacy of Bowl is not appreciably worse than that of Armanaleg—that is, the mean relief score for Bowl is at most 2 units less than that for Armanaleg.
->
-> — Castelloe and Watts (2015), [Equivalence and Noninferiority Testing Using SAS/STAT Software](https://support.sas.com/resources/papers/proceedings15/SAS1911-2015.pdf)
-
-For a model-monitoring example, see [Monitor model scores](monitor-credit.md). See [API: Testing](../reference/testing.md) for the example environment and reproducibility settings.
+Now leave the clinic. The same two questions follow you into production: [Monitor model scores](monitor-credit.md) asks them of a live credit model. See [API: Testing](../reference/testing.md) for the example environment and reproducibility settings.

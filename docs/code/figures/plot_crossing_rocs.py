@@ -1,4 +1,4 @@
-"""Plot crossing ROC curves with the same AUROC as SVG.
+"""Plot crossing ROC curves with equal AUROC values as SVG.
 
 Run with ``uv run python docs/code/figures/plot_crossing_rocs.py``.
 Uses only the standard library and ``numpy``.
@@ -36,7 +36,7 @@ def main() -> None:
     ref_pts = " ".join(_to_svg(f, t) for f, t in zip(ref_fpr, ref_tpr, strict=False))
     cross_x, cross_y = _to_svg(0.5, 0.875).split(",")
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img">
-<title>Crossing ROC curves with the same AUROC</title>
+<title>Crossing ROC curves with equal AUROC values</title>
 <line x1="56" y1="16" x2="56" y2="316" stroke="currentColor" stroke-width="1.5"/>
 <line x1="56" y1="316" x2="624" y2="316" stroke="currentColor" stroke-width="1.5"/>
 <line x1="50" y1="16.0" x2="56" y2="16.0" stroke="currentColor" stroke-width="1.5"/>

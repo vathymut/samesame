@@ -1,24 +1,35 @@
 # Tutorial: Monitor model scores
 
-Imagine a lender's model starts seeing applicants from a new channel. Their predicted risk is higher. That could mean the applicants are riskier, the model's predictions are less accurate, or both. We check predicted risk and prediction error separately so a change in one is not mistaken for a change in the other.
+You run monitoring for the lender. A new applicant channel opens overnight. The model's predicted risk jumps. Now the room splits — and everyone turns to you.
+
+One side wants to roll the channel back today. The other side wants to know what actually moved. Did the applicants change? Did the model's errors change? Did both change? Acting on the score jump alone can punish the wrong thing. Ignoring the jump can miss a real problem.
+
+This first monitoring check separates the scores from the errors. It gives the room evidence before anyone touches the model or credit policy.
+
+**Decision:** should we investigate a score shift for this new applicant channel?
 
 ## 1. Split the applications
 
 --8<-- "snippets/heloc-sample.txt"
 
+The split fixes the two groups for this check and the tutorials that follow. `reference` is the established baseline; `candidate` is the group under review.
+
 ```python
 --8<-- "code/credit/common_support_heloc.py:heloc-split"
 ```
 
-Run the full script to create this split: `uv run docs/code/credit/common_support_heloc.py`.
+Run the full script to create this split: `uv run python docs/code/credit/common_support_heloc.py`.
+
+--8<-- "snippets/dataset-script-note.txt"
 
 ## 2. Produce out-of-sample risk scores
 
-Fit the model on the reference group and score the group under review with it.
+Use scores the model did not train on. Fit the forest on the reference group and score the candidate group with it; score the reference group out of bag so each applicant is scored by trees that did not see that applicant. In-sample scores can look too good.
 
 ```python
 import numpy as np
 import samesame as ss
+from sklearn.ensemble import RandomForestClassifier
 
 --8<-- "code/credit/common_support_heloc.py:heloc-risk-model"
 ```
@@ -34,21 +45,22 @@ print(
 Mean predicted risk: reference=44%, candidate=73%
 ```
 
-These scores are out of sample: no case is scored by a model trained on that case. In-sample scores can look too good.
+The rise from 44% to 73% is the alarm. It is not yet the verdict. The next question splits the alarm in two: is the rise concentrated in the harmful high-risk tail, or does it come with larger prediction errors?
 
 ## 3. Test scores
 
-Test the risk scores and prediction errors as separate questions. `Dsos` checks the high-value tail, not the mean.
+Test predicted risk and prediction error separately. `adverse_shift` (the D-SOS test) checks whether the candidate sample moved into the high-value tail, not whether the two samples are equal. Its one-sided permutation null assumes group labels are exchangeable across pooled scores with group sizes fixed.
 
 === "Predicted risk (no labels)"
 
     **Question:** Do the new applications move into the high-risk tail? Higher risk is the concern, so use the values as-is.
 
     ```python
-    test = ss.Dsos(candidate_risk, reference_risk)
-    harm = test.permutation(
+    harm = ss.adverse_shift(
+        candidate_risk,
+        reference_risk,
         seed=np.random.default_rng(12345),
-        n_permutations=9999
+        n_permutations=9999,
     )
     print(f"Predicted-risk D-SOS p-value: {harm.pvalue:.4f}")
     ```
@@ -57,7 +69,7 @@ Test the risk scores and prediction errors as separate questions. `Dsos` checks 
     Predicted-risk D-SOS p-value: 0.0001
     ```
 
-    The mean predicted risk rose from 44% to 73%. The next tab checks whether prediction error moved with it.
+    The high-risk tail is larger in the candidate group. The next tab checks whether prediction error moved with it.
 
 === "Prediction error / Brier (labels required)"
 
@@ -69,10 +81,11 @@ Test the risk scores and prediction errors as separate questions. `Dsos` checks 
     brier_reference = (y_reference - reference_risk) ** 2
     brier_candidate = (y_candidate - candidate_risk) ** 2
 
-    test = ss.Dsos(brier_candidate, brier_reference)
-    error_check = test.permutation(
+    error_check = ss.adverse_shift(
+        brier_candidate,
+        brier_reference,
         seed=np.random.default_rng(12345),
-        n_permutations=9999
+        n_permutations=9999,
     )
     print(f"Brier-error D-SOS p-value: {error_check.pvalue:.4f}")
     ```
@@ -81,6 +94,8 @@ Test the risk scores and prediction errors as separate questions. `Dsos` checks 
     Brier-error D-SOS p-value: 1.0000
     ```
 
-The two checks can disagree. The predicted-risk check rejects the null of no adverse shift (`p = 0.0001`); the Brier-error check does not (`p = 1.0000`). The result is consistent with the first explanation: the model gives the new applicants higher risk scores, and their high-error tail does not show an adverse shift. It does not separate a riskier applicant pool from a change in how the model scores them, and it does not show that the model is equally accurate. See [`Dsos`](../reference/dsos.md) for the statistic and one-sided alternative.
+**What we learn:** scores moved; errors did not. The predicted-risk check finds evidence of an adverse shift (`p = 0.0001`). The high-error check does not (`p = 1.0000`). The result is consistent with scores moving higher for the new applicants without a corresponding high-error shift.
 
-Next, [compare models](compare-scorers.md) or [weight for common support](weight-for-common-support.md) when the groups have different mixes of applicants.
+One question stays open: are these applicants riskier, or does the model score this mix differently? This check cannot tell. The next tutorials take that question apart. See [`adverse_shift`](../reference/dsos.md) for the statistic and one-sided alternative.
+
+**Next decision:** once outcomes are known, which model ranks cases better? Continue with [Compare models](compare-scorers.md). If the concern is applicant mix, go to [Weight for common support](weight-for-common-support.md) and [Test with overlap weights](test-with-overlap-weights.md). To follow default risk over months on book, see [Monitor a default CIF](monitor-default-cif.md).

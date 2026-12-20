@@ -1,7 +1,7 @@
 """Runnable standalone script for the common-support weighting example.
 
 Run from the repository root with
-``uv run docs/code/credit/common_support_heloc.py``. The inline metadata
+``uv run python docs/code/credit/common_support_heloc.py``. The inline metadata
 declares the script's dependencies.
 """
 
@@ -12,7 +12,7 @@ declares the script's dependencies.
 #     "numpy",
 #     "scikit-learn>=1.4",
 #     "scipy",
-#     "samesame>=0.6.0",
+#     "samesame>=0.7.0",
 # ]
 # ///
 
@@ -73,9 +73,9 @@ all_features = membership_probability(X_concat, labels)
 without_bureau = membership_probability(np.delete(X_concat, bureau_col, axis=1), labels)
 # --8<-- [end:heloc-domain-probabilities]
 
-# --8<-- [start:heloc-risk-model]
 from sklearn.ensemble import RandomForestClassifier
 
+# --8<-- [start:heloc-risk-model]
 rf_bad = RandomForestClassifier(
     n_estimators=500,
     oob_score=True,
@@ -84,15 +84,17 @@ rf_bad = RandomForestClassifier(
 )
 rf_bad.fit(X_reference, y_reference)
 
+# Out-of-bag scores keep reference predictions out of sample.
 reference_risk = rf_bad.oob_decision_function_[:, 1].ravel()
+# Candidate rows were not used to fit the forest; these are out of sample too.
 candidate_risk = rf_bad.predict_proba(X_candidate)[:, 1].ravel()
 # --8<-- [end:heloc-risk-model]
 
 # --8<-- [start:heloc-weights]
-weights_all = ss.Overlap.from_probs(
+weights_all = ss.OverlapWeights.from_probs(
     all_features[labels == 1], all_features[labels == 0], shrinkage=0.5
 )
-weights_no_bureau = ss.Overlap.from_probs(
+weights_no_bureau = ss.OverlapWeights.from_probs(
     without_bureau[labels == 1], without_bureau[labels == 0], shrinkage=0.5
 )
 # --8<-- [end:heloc-weights]
@@ -110,18 +112,29 @@ for name, weights in [
 # --8<-- [end:heloc-ess]
 
 # --8<-- [start:heloc-test]
-unweighted = ss.Dsos(candidate_risk, reference_risk).permutation(
-    seed=np.random.default_rng(12345), n_permutations=9999
+unweighted = ss.adverse_shift(
+    candidate_risk,
+    reference_risk,
+    seed=np.random.default_rng(12345),
+    n_permutations=9999,
 )
 print(f"Unweighted p-value: {unweighted.pvalue:.4f}")
 
-all_weights = ss.Dsos(
-    candidate_risk, reference_risk, overlap_weights=weights_all
-).permutation(seed=np.random.default_rng(12345), n_permutations=9999)
+all_weights = ss.adverse_shift(
+    candidate_risk,
+    reference_risk,
+    overlap_weights=weights_all,
+    seed=np.random.default_rng(12345),
+    n_permutations=9999,
+)
 print(f"All features p-value: {all_weights.pvalue:.4f}")
 
-no_bureau = ss.Dsos(
-    candidate_risk, reference_risk, overlap_weights=weights_no_bureau
-).permutation(seed=np.random.default_rng(12345), n_permutations=9999)
+no_bureau = ss.adverse_shift(
+    candidate_risk,
+    reference_risk,
+    overlap_weights=weights_no_bureau,
+    seed=np.random.default_rng(12345),
+    n_permutations=9999,
+)
 print(f"Excluding the bureau score p-value: {no_bureau.pvalue:.4f}")
 # --8<-- [end:heloc-test]

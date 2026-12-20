@@ -1,6 +1,7 @@
 | Test | Use it to ask |
 |---|---|
-| `MannWhitneyU` | Do values in the candidate group tend to rank higher or lower than values in the reference group? |
-| `Dsos` | Did a score move toward the high end you chose as harmful? |
-| `DeLong` | On the same cases, does the candidate rank outcomes better than the reference model? |
-| `Venkatraman` | On the same cases, do the models make different trade-offs between catching cases and false alarms? |
+| `rank_shift` (Mann-Whitney U) | Do values in the candidate group tend to rank higher or lower than values in the reference group? |
+| `adverse_shift` (D-SOS) | Did a score move toward the high end you chose as harmful? |
+| `auroc_difference` (DeLong) | On the same cases, does the candidate rank outcomes better than the reference model? |
+| `roc_curve_difference` (Venkatraman) | On the same cases, do the models make different trade-offs between catching cases and false alarms? |
+| `CIF.band` | Does a predicted cumulative incidence curve match the observed competing-risks curve? |
