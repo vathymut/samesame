@@ -15,17 +15,22 @@ nav:
     - Compare models: tutorials/compare-scorers.md
     - Weight for common support: tutorials/weight-for-common-support.md
     - Test with overlap weights: tutorials/test-with-overlap-weights.md
+    - Monitor a default CIF: tutorials/monitor-default-cif.md
+    - Catch overprediction: tutorials/cif-overprediction.md
+    - Catch underprediction: tutorials/cif-underprediction.md
   - Explanation:
     - Choose a test: explanation/test-choice.md
+    - Confidence bands for production monitoring: explanation/confidence-band-monitoring.md
     - Benign vs harmful shift: explanation/benign-vs-harmful-shift.md
     - Same data, different null: explanation/same-data-different-null.md
     - Paired AUROC versus shape: explanation/paired-auroc-vs-shape.md
   - Reference:
     - "API: Testing": reference/testing.md
-    - "MannWhitneyU": reference/mann-whitney-u.md
-    - "Dsos": reference/dsos.md
-    - "DeLong": reference/delong.md
-    - "Venkatraman": reference/venkatraman.md
+    - "rank_shift (Mann-Whitney U)": reference/rank-shift.md
+    - "adverse_shift (D-SOS)": reference/dsos.md
+    - "auroc_difference (DeLong)": reference/delong.md
+    - "roc_curve_difference (Venkatraman)": reference/venkatraman.md
+    - "CIF.band": reference/cif-band.md
     - "API: Weighting": reference/weighting.md
 plugins:
   - search
@@ -87,6 +92,7 @@ markdown_extensions:
   - pymdownx.inlinehilite
   - pymdownx.snippets:
       base_path: docs
+      dedent_subsections: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid

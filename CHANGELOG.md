@@ -2,6 +2,41 @@
 
 ## [Unreleased]
 
+### Added
+
+- `CIF` holds competing-risks `times` and `events` as read-only arrays. `CIF.band(...)` builds a frozen simultaneous Aalen-Johansen confidence band for one required `cause` with the log-log transformed `Poisson(1) - 1` multiplier wild bootstrap (`n_bootstrap` defaults to `1999`). The `weighting` option selects `"equal_precision"` (default) or `"hall_wellner"` weights. Its public `evaluated` mask marks grid points with positive standard error, `boundary_margin < estimate < 1 - boundary_margin`, and at least `min_at_risk` subjects at risk. `band.gof_test(predicted)` accepts a marginal predicted curve of shape `(grid.size,)` (strictly in `(0, 1)` at evaluated points) and tests a predicted cumulative incidence function against the observed curve with `test_id="cif_gof"` and `method="wild_bootstrap"`. `band.to_polars()` returns a long tidy Polars DataFrame when the optional `samesame[frames]` dependency is installed. `CIFBand` is factory-only and equality compares public fields.
+- One-call functions `rank_shift`, `adverse_shift`, `auroc_difference`, and `roc_curve_difference` run one test and return one frozen `TestResult`. There are no holder objects to manage.
+- Added the three Prosper default-risk monitoring tutorials using `hazardous.SurvivalBoost`, `CIF.band`, `gof_test`, and matplotlib band plots, and added `hazardous` and `matplotlib` to the docs dependencies.
+
+### Changed
+
+- **Breaking:** The `cif_band` function is replaced by the `CIF` model object and `CIF.band(...)`. `epsilon` is renamed `boundary_margin`, `CIFBand` exposes `cause`, and `gof_test` accepts only a marginal prediction curve. Polars output is available through `CIFBand.to_polars()` with the optional `samesame[frames]` extra.
+- **Breaking:** `TestResult.test_name` is replaced by `test_id` and `method`. `test_id` is one of `"rank_shift"`, `"adverse_shift"`, `"auroc_difference"`, `"roc_curve_difference"`, or `"cif_gof"`; `method` is `"permutation"`, `"asymptotic"`, or `"wild_bootstrap"`. Equality now compares `pvalue`, `statistic`, `test_id`, `method`, and `alternative`. `statistic` must be finite.
+- **Breaking:** `dsos` is renamed `adverse_shift` (the D-SOS test), `delong` is renamed `auroc_difference` (DeLong's test), and `venkatraman` is renamed `roc_curve_difference` (the Venkatraman-Begg test). `test_id` follows each function name. Literature names remain in the documentation and "Also known as" sections for discoverability.
+- **Breaking:** Directional functions take `alternative` as an exact `str`. `rank_shift` and `auroc_difference` accept `"two-sided"` (default), `"greater"`, or `"less"`. `adverse_shift` and `roc_curve_difference` take no `alternative` parameter; they always report `"greater"`. `alternative` is never `None`: non-strings (including `None` and `Alternative` members) raise `TypeError`; unknown strings raise `ValueError`. `TestResult.alternative` is typed as one of the three strings.
+- **Breaking:** `Alternative` is no longer exported. It remains internal. Use the `"two-sided"`, `"greater"`, and `"less"` spellings.
+- **Breaking:** `Overlap` is renamed `OverlapWeights`. `OverlapWeights(candidate, reference)` validates and normalizes each group to mean one. Removed `OverlapWeights.from_weights`; build weights with `OverlapWeights.from_probs`. One type, one invariant.
+- **Breaking:** `OverlapWeights.ess` returns a plain `(candidate, reference)` tuple. `Ess` is no longer exported; unpack a pair, for example `candidate_ess, reference_ess = weights.ess`.
+- **Breaking:** `mann_whitney_u` is renamed to `rank_shift`. The function reports AUROC, not `U`, and `test_id` follows the function name (`"rank_shift"`). Update calls, `test_id` checks, and doc links.
+- **Breaking:** Public holder classes are removed. Call `rank_shift(candidate, reference, ...)`, `adverse_shift(candidate, reference, ...)`, `auroc_difference(labels, candidate, reference, ...)`, or `roc_curve_difference(labels, candidate, reference, ...)` instead.
+- **Breaking:** All functions accept their data arrays positionally or by keyword; tuning options remain keyword-only. `auroc_difference` and `roc_curve_difference` accept `labels`, `candidate`, `reference` either positionally or by keyword.
+- Internal: rank and paired numerics move to private `samesame._rank_stats` and `samesame._paired_stats`. The four one-call functions validate inputs and share one `run_permutation` SciPy seam; test ids and allowed alternatives come from `samesame._types`. Public annotations use `NDArray` inputs and inline literal option types.
+- Docs: align AUROC wording with the glossary, qualify the SciPy `alternative` claim, require `samesame` 0.7.0 or later in the dataset tutorials, and explain in the `rank_shift` docstrings how its AUROC relates to the Mann–Whitney U statistic and the renamed `mann_whitney_u` function.
+- Docs: clarify overlap-weight probability arguments and validation bounds, state the positive AUROC label in tutorials and explanations, align the optional Polars extra name, describe `seed` behavior for reused generators, and document CIF and DeLong option edge cases.
+- Docs: note that `CIF.band` uses the Lin (1997) and Beyersmann et al. (2013) plug-in standard error, not a finite-sample-corrected Aalen variance estimator, so small-sample standard errors and pointwise intervals can differ across packages.
+- Docs: add a landing-page map connecting tutorials, explanations, and reference; cross-link the credit monitoring arcs; define the predicted CIF term; and simplify the weighting example output.
+- Docs: correct the overprediction monitoring cohort, document input constraints for `n_permutations`, `n_bootstrap`, and `batch`, state the Polars row order and row count, and add the missing out-of-sample and Lin (1997) notes to docstrings.
+- Docs: connect all tutorials through a shared credit-monitoring story, focus the default-CIF tutorials on monitoring outcomes instead of model internals, and clean up snippet imports and indentation.
+- Docs: rewrite the tutorial sequence for business readers around production monitoring with 95% confidence bands, reorder the tutorial navigation and landing-page paths, and keep statistical notes for expert readers.
+- Docs: add the confidence-band production monitoring explanation page and trim the confidence-band tutorials by moving shared setup and statistical details there.
+- Docs: remove the repeated credit-monitoring story callout from the tutorials and simplify their links into the monitoring sequence.
+- Docs: tighten tutorial and explanation prose for business readers while preserving stories, code, outputs, links, and statistical caveats.
+- Docs: remove duplicate alert and recap prose, sharpen the monitoring story, and use plainer sampling-noise wording.
+- Docs: rewrite every tutorial as a decision-first story — scene, question, turn, payoff — and frame the landing page and explanation openings around the same arc. Code, outputs, links, and anchors are unchanged.
+- Docs: extend the story pass to all pages — narrative openings and subsection leads on the reference pages, full narrative rewrites of the explanation pages, and a recurring second-person thread through the tutorial arc. Code, outputs, tables, links, and anchors are unchanged.
+- Docs: change the Prosper confidence-band tutorial grid from monthly months 12–24 to quarterly months 3, 6, 9, 12, 15, 18, 21, 24. Month 3 is not evaluated (no observed defaults by month 3), so the tutorials report 7 of 8, 0 of 8, and 1 of 8 grid points inside the band. Regenerated outputs and figures.
+- Docs: note that the dataset tutorial scripts pin the unreleased `samesame` 0.7.0, and give the repository-environment run command until that release reaches PyPI.
+
 ## [0.6.0] - 2026-12-09
 
 ### Added
