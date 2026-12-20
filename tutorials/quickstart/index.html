@@ -413,6 +413,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -528,6 +534,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#install" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-set-up-the-groups" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -539,10 +556,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-set-the-options-and-run-the-test" class="md-nav__link">
+  <a href="#2-ask-whether-ranking-changed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Set the options and run the test
+        2. Ask whether ranking changed
       
     </span>
   </a>
@@ -561,10 +578,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-check-a-direction-linked-to-harm" class="md-nav__link">
+  <a href="#4-ask-whether-the-harmful-tail-moved" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Check a direction linked to harm
+        4. Ask whether the harmful tail moved
       
     </span>
   </a>
@@ -720,6 +737,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitor-default-cif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitor a default CIF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cif-overprediction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catch overprediction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cif-underprediction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catch underprediction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -735,6 +836,8 @@
   
     
     
+      
+        
       
         
       
@@ -806,6 +909,34 @@
     
   
     Choose a test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/confidence-band-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confidence bands for production monitoring
   
 
     
@@ -931,6 +1062,8 @@
       
         
       
+        
+      
     
     
     
@@ -1013,14 +1146,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../reference/mann-whitney-u/" class="md-nav__link">
+      <a href="../../reference/rank-shift/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    MannWhitneyU
+    rank_shift (Mann-Whitney U)
   
 
     
@@ -1048,7 +1181,7 @@
   <span class="md-ellipsis">
     
   
-    Dsos
+    adverse_shift (D-SOS)
   
 
     
@@ -1076,7 +1209,7 @@
   <span class="md-ellipsis">
     
   
-    DeLong
+    auroc_difference (DeLong)
   
 
     
@@ -1104,7 +1237,35 @@
   <span class="md-ellipsis">
     
   
-    Venkatraman
+    roc_curve_difference (Venkatraman)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cif-band/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CIF.band
   
 
     
@@ -1230,45 +1391,55 @@
 
 
 <h1 id="tutorial-quickstart">Tutorial: Quickstart<a class="headerlink" href="#tutorial-quickstart" title="Permanent link">&para;</a></h1>
-<p>New data can change scores without making anyone worse off. This quickstart shows two checks: whether scores tend to be higher in the group under review, and whether a measure tied to a concern has moved in the harmful direction.</p>
-<p>Install <code>samesame</code>:</p>
+<p>You are on call. Four new scores land in front of you. Three sit above every baseline score. The fourth beats three of the four. The alert asks one question: did anything harmful happen, or did the scores only move?</p>
+<p>Do not ask one test to answer both parts. <code>samesame</code> asks one question per call, and each result tells you one part of the story:</p>
+<ul>
+<li><code>rank_shift</code> asks whether candidate scores tend to rank higher or lower overall. This is the AUROC / Mann-Whitney U view.</li>
+<li><code>adverse_shift</code> (the D-SOS test) asks whether scores moved into the high-value tail that means harm.</li>
+</ul>
+<p>This quickstart uses eight predicted-risk scores. <code>candidate</code> is the group under review and <code>reference</code> is the baseline.</p>
+<p><strong>Decision:</strong> do the new scores only rank higher, or has the harmful tail moved as well?</p>
+<h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>samesame
 </code></pre></div>
 <h2 id="1-set-up-the-groups">1. Set up the groups<a class="headerlink" href="#1-set-up-the-groups" title="Permanent link">&para;</a></h2>
-<p>Each number is one application's predicted risk. <code>candidate</code> is the group under review; <code>reference</code> is the baseline. In this example, higher risk means more concern.</p>
+<p>Each number is one application's predicted risk. Higher risk means more concern. Put the two groups side by side first. The eye sees a near-clean gap. The tests will tell you how much that gap is worth.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
 
 <span class="n">candidate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.42</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.61</span><span class="p">])</span>
 <span class="n">reference</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.28</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">])</span>
-
-<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">MannWhitneyU</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
 </code></pre></div>
-<h2 id="2-set-the-options-and-run-the-test">2. Set the options and run the test<a class="headerlink" href="#2-set-the-options-and-run-the-test" title="Permanent link">&para;</a></h2>
-<p>The test keeps the scores fixed and shuffles which group each score belongs to. It compares the observed ranking with rankings from those shuffled groups. Pass <code>seed</code> and <code>n_permutations</code> to <code>.permutation()</code> to control the sampled run.</p>
-<div class="highlight"><pre><span></span><code><span class="n">shift</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
+<h2 id="2-ask-whether-ranking-changed">2. Ask whether ranking changed<a class="headerlink" href="#2-ask-whether-ranking-changed" title="Permanent link">&para;</a></h2>
+<p>The test keeps the scores fixed and shuffles which group each score belongs to. It compares the observed ranking with rankings from those shuffled groups. Pass <code>seed</code> and <code>n_permutations</code> to control the sampled run.</p>
+<div class="highlight"><pre><span></span><code><span class="n">shift</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">rank_shift</span><span class="p">(</span>
+    <span class="n">candidate</span><span class="p">,</span>
+    <span class="n">reference</span><span class="p">,</span>
     <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
-    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span>
+    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
 <h2 id="3-read-the-result">3. Read the result<a class="headerlink" href="#3-read-the-result" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">shift</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">shift</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
-<p>Expected output: <code>0.056 0.9375</code>. The candidate scores tend to rank higher than the reference scores, a cue to check whether that ranking maps to worse outcomes.</p>
-<p><code>shift.statistic</code> is the observed AUROC. Use <code>test.statistic</code> to read it before you resample.</p>
-<h2 id="4-check-a-direction-linked-to-harm">4. Check a direction linked to harm<a class="headerlink" href="#4-check-a-direction-linked-to-harm" title="Permanent link">&para;</a></h2>
-<p>Use <code>Dsos</code> when you have chosen a value that is tied to an outcome you care about. It expects higher values to mean more harm. If lower values mean worse outcomes, reverse their sign before testing.</p>
-<div class="highlight"><pre><span></span><code><span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Dsos</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
-<span class="n">harm</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
+<p>Expected output: <code>0.056 0.9375</code>. The candidate scores tend to rank higher than the reference scores. The ranking result leans one way. It does not convict.</p>
+<p>The p-value sits just above the usual 0.05 threshold, on a sample of only eight scores. Treat it as a cue to check outcomes. Do not treat it as a conclusion about harm.</p>
+<p><code>shift.statistic</code> is the observed AUROC, with <code>candidate</code> labeled 1. A value of <code>0.5</code> means neither group tends to rank above the other; <code>1.0</code> means every candidate score outranks every reference score.</p>
+<h2 id="4-ask-whether-the-harmful-tail-moved">4. Ask whether the harmful tail moved<a class="headerlink" href="#4-ask-whether-the-harmful-tail-moved" title="Permanent link">&para;</a></h2>
+<p>Now ask the sharper question. Use <code>adverse_shift</code> when you have chosen a value tied to an outcome you care about. It checks the high-value tail, not the average. Higher values must mean more harm. If lower values mean worse outcomes, reverse their sign before testing.</p>
+<div class="highlight"><pre><span></span><code><span class="n">harm</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">adverse_shift</span><span class="p">(</span>
+    <span class="n">candidate</span><span class="p">,</span>
+    <span class="n">reference</span><span class="p">,</span>
     <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
-    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span>
+    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">harm</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
-<p>Expected output: <code>0.028</code>. This check focuses on the high-risk end of the scores, not the average. A small p-value is evidence against the label-exchangeability null, and a cue to check whether the shifted scores map to worse outcomes.</p>
-<p>Both checks use the same <code>candidate</code> and <code>reference</code> scores. Only the question changed: one asks about rank separation, and the other asks about the harmful tail.</p>
+<p>Expected output: <code>0.028</code>. This p-value is below 0.05. The tail test found what the rank test only hinted at. A small p-value is evidence against the label-exchangeability null. It is a cue to check whether the shifted scores map to worse outcomes. It is not, by itself, proof of harm.</p>
+<p><strong>What we learn:</strong> same eight scores, two questions, two answers. <code>rank_shift</code> says the groups lean apart (<code>p = 0.056</code>). <code>adverse_shift</code> says the harmful tail moved (<code>p = 0.028</code>). The second question is the one the decision needs.</p>
 <p>For real model scores, use predictions from cases the model did not train on. See <a href="../../reference/testing/">API: Testing</a> for the example environment and reproducibility settings.</p>
-<p>For other questions, see <a href="../../explanation/test-choice/">Choose a test</a>. For an example using reported outcomes, see <a href="../check-drug-efficacy/">Compare outcomes</a>.</p>
+<p>For other questions, see <a href="../../explanation/test-choice/">Choose a test</a>. Next, take the same two questions to real patients: <a href="../check-drug-efficacy/">Compare outcomes</a> asks them of 70 reported relief scores.</p>
+<p>For model-monitoring questions, continue with <a href="../monitor-credit/">Monitor model scores</a>.</p>
 
 
 
@@ -1391,7 +1562,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.6.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.7.0"}</script>
     
     
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>

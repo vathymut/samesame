@@ -1,3 +1,0 @@
-1. Make a holder with your data.
-2. Call `.permutation(...)` or `.asymptotic(...)` with any non-default options.
-3. Read `pvalue` and `statistic` from the result.

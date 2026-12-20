@@ -413,6 +413,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -709,6 +715,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitor-default-cif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitor a default CIF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cif-overprediction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catch overprediction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cif-underprediction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catch underprediction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -724,6 +814,8 @@
   
     
     
+      
+        
       
         
       
@@ -795,6 +887,34 @@
     
   
     Choose a test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/confidence-band-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confidence bands for production monitoring
   
 
     
@@ -920,6 +1040,8 @@
       
         
       
+        
+      
     
     
     
@@ -1002,14 +1124,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../reference/mann-whitney-u/" class="md-nav__link">
+      <a href="../../reference/rank-shift/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    MannWhitneyU
+    rank_shift (Mann-Whitney U)
   
 
     
@@ -1037,7 +1159,7 @@
   <span class="md-ellipsis">
     
   
-    Dsos
+    adverse_shift (D-SOS)
   
 
     
@@ -1065,7 +1187,7 @@
   <span class="md-ellipsis">
     
   
-    DeLong
+    auroc_difference (DeLong)
   
 
     
@@ -1093,7 +1215,35 @@
   <span class="md-ellipsis">
     
   
-    Venkatraman
+    roc_curve_difference (Venkatraman)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cif-band/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CIF.band
   
 
     
@@ -1219,9 +1369,13 @@
 
 
 <h1 id="tutorial-monitor-model-scores">Tutorial: Monitor model scores<a class="headerlink" href="#tutorial-monitor-model-scores" title="Permanent link">&para;</a></h1>
-<p>Imagine a lender's model starts seeing applicants from a new channel. Their predicted risk is higher. That could mean the applicants are riskier, the model's predictions are less accurate, or both. We check predicted risk and prediction error separately so a change in one is not mistaken for a change in the other.</p>
+<p>You run monitoring for the lender. A new applicant channel opens overnight. The model's predicted risk jumps. Now the room splits — and everyone turns to you.</p>
+<p>One side wants to roll the channel back today. The other side wants to know what actually moved. Did the applicants change? Did the model's errors change? Did both change? Acting on the score jump alone can punish the wrong thing. Ignoring the jump can miss a real problem.</p>
+<p>This first monitoring check separates the scores from the errors. It gives the room evidence before anyone touches the model or credit policy.</p>
+<p><strong>Decision:</strong> should we investigate a score shift for this new applicant channel?</p>
 <h2 id="1-split-the-applications">1. Split the applications<a class="headerlink" href="#1-split-the-applications" title="Permanent link">&para;</a></h2>
 <p>The data is HELOC applications from the FICO Challenge: OpenML dataset 45554, with 9,871 rows. The label marks 90+ days past due. <code>ExternalRiskEstimate</code> is a credit bureau risk score, and higher values mean lower risk. The example splits the applications at a value of 63 on it: values above 63 form the baseline (<code>reference</code>), and the rest form the group under review (<code>candidate</code>). <code>reference</code> holds 7,683 applications with a 43.5% bad rate, and <code>candidate</code> holds 2,188 with an 81.9% bad rate.</p>
+<p>The split fixes the two groups for this check and the tutorials that follow. <code>reference</code> is the established baseline; <code>candidate</code> is the group under review.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">fetch_openml</span>
 
@@ -1236,12 +1390,12 @@
 <span class="n">X_reference</span><span class="p">,</span> <span class="n">y_reference</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">above_63</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">above_63</span><span class="p">]</span>
 <span class="n">X_candidate</span><span class="p">,</span> <span class="n">y_candidate</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="o">~</span><span class="n">above_63</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="o">~</span><span class="n">above_63</span><span class="p">]</span>
 </code></pre></div>
-<p>Run the full script to create this split: <code>uv run docs/code/credit/common_support_heloc.py</code>.</p>
+<p>Run the full script to create this split: <code>uv run python docs/code/credit/common_support_heloc.py</code>.</p>
+<p>The dataset scripts pin <code>samesame&gt;=0.7.0</code>. Until that release reaches PyPI, run the scripts with the repository environment (<code>uv run python ...</code>) after <code>uv sync</code>. The outputs match the documented values.</p>
 <h2 id="2-produce-out-of-sample-risk-scores">2. Produce out-of-sample risk scores<a class="headerlink" href="#2-produce-out-of-sample-risk-scores" title="Permanent link">&para;</a></h2>
-<p>Fit the model on the reference group and score the group under review with it.</p>
+<p>Use scores the model did not train on. Fit the forest on the reference group and score the candidate group with it; score the reference group out of bag so each applicant is scored by trees that did not see that applicant. In-sample scores can look too good.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
-
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span>
 
 <span class="n">rf_bad</span> <span class="o">=</span> <span class="n">RandomForestClassifier</span><span class="p">(</span>
@@ -1252,7 +1406,9 @@
 <span class="p">)</span>
 <span class="n">rf_bad</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_reference</span><span class="p">,</span> <span class="n">y_reference</span><span class="p">)</span>
 
+<span class="c1"># Out-of-bag scores keep reference predictions out of sample.</span>
 <span class="n">reference_risk</span> <span class="o">=</span> <span class="n">rf_bad</span><span class="o">.</span><span class="n">oob_decision_function_</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+<span class="c1"># Candidate rows were not used to fit the forest; these are out of sample too.</span>
 <span class="n">candidate_risk</span> <span class="o">=</span> <span class="n">rf_bad</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_candidate</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span>
@@ -1262,23 +1418,24 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>Mean predicted risk: reference=44%, candidate=73%
 </code></pre></div>
-<p>These scores are out of sample: no case is scored by a model trained on that case. In-sample scores can look too good.</p>
+<p>The rise from 44% to 73% is the alarm. It is not yet the verdict. The next question splits the alarm in two: is the rise concentrated in the harmful high-risk tail, or does it come with larger prediction errors?</p>
 <h2 id="3-test-scores">3. Test scores<a class="headerlink" href="#3-test-scores" title="Permanent link">&para;</a></h2>
-<p>Test the risk scores and prediction errors as separate questions. <code>Dsos</code> checks the high-value tail, not the mean.</p>
+<p>Test predicted risk and prediction error separately. <code>adverse_shift</code> (the D-SOS test) checks whether the candidate sample moved into the high-value tail, not whether the two samples are equal. Its one-sided permutation null assumes group labels are exchangeable across pooled scores with group sizes fixed.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Predicted risk (no labels)</label><label for="__tabbed_1_2">Prediction error / Brier (labels required)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p><strong>Question:</strong> Do the new applications move into the high-risk tail? Higher risk is the concern, so use the values as-is.</p>
-<div class="highlight"><pre><span></span><code><span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Dsos</span><span class="p">(</span><span class="n">candidate_risk</span><span class="p">,</span> <span class="n">reference_risk</span><span class="p">)</span>
-<span class="n">harm</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><span class="n">harm</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">adverse_shift</span><span class="p">(</span>
+    <span class="n">candidate_risk</span><span class="p">,</span>
+    <span class="n">reference_risk</span><span class="p">,</span>
     <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
-    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span>
+    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Predicted-risk D-SOS p-value: </span><span class="si">{</span><span class="n">harm</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>Predicted-risk D-SOS p-value: 0.0001
 </code></pre></div>
-<p>The mean predicted risk rose from 44% to 73%. The next tab checks whether prediction error moved with it.</p>
+<p>The high-risk tail is larger in the candidate group. The next tab checks whether prediction error moved with it.</p>
 </div>
 <div class="tabbed-block">
 <p><strong>Question:</strong> Does the group under review move into the high-error tail? Higher error is the concern, so use the values as-is.</p>
@@ -1286,10 +1443,11 @@
 <div class="highlight"><pre><span></span><code><span class="n">brier_reference</span> <span class="o">=</span> <span class="p">(</span><span class="n">y_reference</span> <span class="o">-</span> <span class="n">reference_risk</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
 <span class="n">brier_candidate</span> <span class="o">=</span> <span class="p">(</span><span class="n">y_candidate</span> <span class="o">-</span> <span class="n">candidate_risk</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
 
-<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Dsos</span><span class="p">(</span><span class="n">brier_candidate</span><span class="p">,</span> <span class="n">brier_reference</span><span class="p">)</span>
-<span class="n">error_check</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
+<span class="n">error_check</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">adverse_shift</span><span class="p">(</span>
+    <span class="n">brier_candidate</span><span class="p">,</span>
+    <span class="n">brier_reference</span><span class="p">,</span>
     <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
-    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span>
+    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Brier-error D-SOS p-value: </span><span class="si">{</span><span class="n">error_check</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
@@ -1298,8 +1456,9 @@
 </div>
 </div>
 </div>
-<p>The two checks can disagree. The predicted-risk check rejects the null of no adverse shift (<code>p = 0.0001</code>); the Brier-error check does not (<code>p = 1.0000</code>). The result is consistent with the first explanation: the model gives the new applicants higher risk scores, and their high-error tail does not show an adverse shift. It does not separate a riskier applicant pool from a change in how the model scores them, and it does not show that the model is equally accurate. See <a href="../../reference/dsos/"><code>Dsos</code></a> for the statistic and one-sided alternative.</p>
-<p>Next, <a href="../compare-scorers/">compare models</a> or <a href="../weight-for-common-support/">weight for common support</a> when the groups have different mixes of applicants.</p>
+<p><strong>What we learn:</strong> scores moved; errors did not. The predicted-risk check finds evidence of an adverse shift (<code>p = 0.0001</code>). The high-error check does not (<code>p = 1.0000</code>). The result is consistent with scores moving higher for the new applicants without a corresponding high-error shift.</p>
+<p>One question stays open: are these applicants riskier, or does the model score this mix differently? This check cannot tell. The next tutorials take that question apart. See <a href="../../reference/dsos/"><code>adverse_shift</code></a> for the statistic and one-sided alternative.</p>
+<p><strong>Next decision:</strong> once outcomes are known, which model ranks cases better? Continue with <a href="../compare-scorers/">Compare models</a>. If the concern is applicant mix, go to <a href="../weight-for-common-support/">Weight for common support</a> and <a href="../test-with-overlap-weights/">Test with overlap weights</a>. To follow default risk over months on book, see <a href="../monitor-default-cif/">Monitor a default CIF</a>.</p>
 
 
 
@@ -1422,7 +1581,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.6.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.7.0"}</script>
     
     
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>

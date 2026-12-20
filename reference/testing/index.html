@@ -18,7 +18,7 @@
         <link rel="prev" href="../../explanation/paired-auroc-vs-shape/">
       
       
-        <link rel="next" href="../mann-whitney-u/">
+        <link rel="next" href="../rank-shift/">
       
       
         
@@ -411,6 +411,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -626,6 +632,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/monitor-default-cif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitor a default CIF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/cif-overprediction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catch overprediction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/cif-underprediction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catch underprediction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -641,6 +731,8 @@
   
     
     
+      
+        
       
         
       
@@ -712,6 +804,34 @@
     
   
     Choose a test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/confidence-band-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confidence bands for production monitoring
   
 
     
@@ -826,6 +946,8 @@
   
     
     
+      
+        
       
         
       
@@ -1009,6 +1131,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#wild-bootstrap-p-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wild-bootstrap p-values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#options-for-large-runs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1152,14 +1296,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../mann-whitney-u/" class="md-nav__link">
+      <a href="../rank-shift/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    MannWhitneyU
+    rank_shift (Mann-Whitney U)
   
 
     
@@ -1187,7 +1331,7 @@
   <span class="md-ellipsis">
     
   
-    Dsos
+    adverse_shift (D-SOS)
   
 
     
@@ -1215,7 +1359,7 @@
   <span class="md-ellipsis">
     
   
-    DeLong
+    auroc_difference (DeLong)
   
 
     
@@ -1243,7 +1387,35 @@
   <span class="md-ellipsis">
     
   
-    Venkatraman
+    roc_curve_difference (Venkatraman)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cif-band/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CIF.band
   
 
     
@@ -1369,9 +1541,10 @@
 
 
 <h1 id="api-testing">API: Testing<a class="headerlink" href="#api-testing" title="Permanent link">&para;</a></h1>
-<p>Use this page to run a test with a holder and read its result. Start with <a href="../../explanation/test-choice/">Choose a test</a> if you need help matching a method to your decision. Exact inputs and results are on the pages for <a href="../mann-whitney-u/"><code>MannWhitneyU</code></a>, <a href="../dsos/"><code>Dsos</code></a>, <a href="../delong/"><code>DeLong</code></a>, and <a href="../venkatraman/"><code>Venkatraman</code></a>.</p>
+<p>Tutorials end with a decision. This page is the field manual for that moment. It defines the shared terms, shows one call, and reads the result fields.</p>
+<p>Start with <a href="../../explanation/test-choice/">Choose a test</a> if you need help matching a method to your decision. Exact inputs and results are on the pages for <a href="../rank-shift/"><code>rank_shift</code></a>, <a href="../dsos/"><code>adverse_shift</code></a>, <a href="../delong/"><code>auroc_difference</code></a>, <a href="../venkatraman/"><code>roc_curve_difference</code></a>, and <a href="../cif-band/"><code>CIF</code></a>.</p>
 <h2 id="terms">Terms<a class="headerlink" href="#terms" title="Permanent link">&para;</a></h2>
-<p>The examples use the same terms throughout.</p>
+<p>One cast, used on every page. Learn these names once, and every tutorial reads the same way:</p>
 <table>
 <thead>
 <tr>
@@ -1402,34 +1575,61 @@
 </tr>
 <tr>
 <td><code>overlap_weights</code></td>
-<td>Mean-normalized overlap weights for common support. Pass them to the constructor.</td>
+<td>Mean-normalized overlap weights for common support. Pass them to the function.</td>
+</tr>
+<tr>
+<td><code>events</code></td>
+<td>Integer cause codes for competing-risks data: <code>0</code> is censored; positive integers name causes.</td>
+</tr>
+<tr>
+<td>CIF</td>
+<td>Cumulative incidence function: the probability of a cause-specific event by time <code>t</code> in the presence of competing risks.</td>
+</tr>
+<tr>
+<td>Predicted CIF</td>
+<td>A marginal predicted cumulative incidence curve of shape <code>(grid.size,)</code>, for example averaged over case-level predictions, passed to <code>gof_test</code>.</td>
+</tr>
+<tr>
+<td><code>CIF.band</code></td>
+<td>Simultaneous wild-bootstrap confidence band for one cause-specific Aalen-Johansen CIF. Its <code>gof_test</code> method compares a marginal predicted CIF with the observed curve.</td>
+</tr>
+<tr>
+<td>Aalen-Johansen</td>
+<td>Non-parametric competing-risks CIF estimator. It differs from one minus the Kaplan-Meier estimator when competing events exist.</td>
+</tr>
+<tr>
+<td>Wild bootstrap</td>
+<td>Multiplier resampling with fixed data and zero-mean, variance-one weights. <code>CIF.band</code> uses <code>Poisson(1) - 1</code> weights.</td>
 </tr>
 </tbody>
 </table>
 <p>Other packages use different names for the two samples. In domain-shift work, <code>target</code> or <code>test</code> means <code>candidate</code>, and <code>source</code>, <code>control</code>, or <code>training</code> means <code>reference</code>. In supervised learning, <code>target</code> can also mean the outcome; this package calls that <code>labels</code>.</p>
-<p>All two-sample constructors take <code>candidate</code> first and <code>reference</code> second. The paired tests take <code>labels</code> first, then <code>candidate</code> and <code>reference</code> for the same cases.</p>
+<p>All test functions accept their data arrays positionally or by keyword: two-sample functions use <code>(candidate, reference)</code> order, and paired functions use <code>(labels, candidate, reference)</code> order. Tuning options and <code>CIF.band</code> arguments are keyword-only. Examples use keywords for paired inputs because three same-shape arrays are easy to swap.</p>
 <h2 id="run-a-test">Run a test<a class="headerlink" href="#run-a-test" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Make a holder with your data.</li>
-<li>Call <code>.permutation(...)</code> or <code>.asymptotic(...)</code> with any non-default options.</li>
+<li>Prepare the data or weights for your question.</li>
+<li>Call the test function for your question, or use <code>CIF</code>, <code>CIF.band</code>, and <code>band.gof_test(predicted)</code> for competing risks.</li>
+<li>Pass the test's options, such as <code>seed</code> and <code>n_permutations</code> or <code>batch</code> for permutation tests, or <code>n_bootstrap</code> for <code>CIF.band</code>.</li>
 <li>Read <code>pvalue</code> and <code>statistic</code> from the result.</li>
 </ol>
-<p>The holder keeps the input data. Read the observed measure without resampling from the holder's <code>statistic</code> property. Pass options to <code>.permutation()</code> or <code>.asymptotic()</code>; the holder does not store them.</p>
+<p>Use the one-call functions for two-sample and paired tests, and the <code>CIF</code> workflow for competing risks. Asymptotic <code>auroc_difference</code> ignores the sampling options; see <a href="#test-options">Test options</a> for the choices for each test.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
 
 <span class="n">candidate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.42</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.61</span><span class="p">])</span>
 <span class="n">reference</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.28</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">])</span>
 
-<span class="n">test</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">MannWhitneyU</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
-<span class="n">shift</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
-    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">)</span>
+<span class="n">shift</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">rank_shift</span><span class="p">(</span>
+    <span class="n">candidate</span><span class="p">,</span>
+    <span class="n">reference</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
 <span class="p">)</span>
 </code></pre></div>
-<p><code>DeLong</code> uses <code>.asymptotic(alternative=...)</code> or <code>.permutation(alternative=..., ...)</code>. <code>Dsos</code> uses <code>.permutation(...)</code> only.</p>
-<p>Two-sample holders accept <code>overlap_weights</code> in the constructor. Build them with <code>Overlap.from_probs</code> and check <code>weights.ess</code>; see <a href="../weighting/">API: Weighting</a>.</p>
+<p><code>auroc_difference(..., method="asymptotic")</code> is the default; pass <code>method="permutation"</code> to swap candidate and reference scores within each case. <code>rank_shift</code> and <code>auroc_difference</code> also accept <code>alternative</code> (<code>"two-sided"</code> default, <code>"greater"</code>, or <code>"less"</code>). <code>adverse_shift</code> and <code>roc_curve_difference</code> are one-sided by design and take no <code>alternative</code>; they always report <code>"greater"</code>.</p>
+<p>Each function validates its inputs. Permutation and asymptotic tests return one frozen <code>TestResult</code>; there are no holder objects to manage. <code>CIF.band</code> returns a frozen <code>CIFBand</code>; call <code>band.gof_test(predicted)</code> to get a <code>TestResult</code> from the same bootstrap run. Call <code>band.to_polars()</code> for a long tidy Polars DataFrame when the optional <code>samesame[frames]</code> extra is installed.</p>
+<p>Two-sample functions accept <code>overlap_weights=</code>. Build them with <code>OverlapWeights.from_probs</code> and check <code>weights.ess</code>; see <a href="../weighting/">API: Weighting</a>.</p>
 <h2 id="read-the-result">Read the result<a class="headerlink" href="#read-the-result" title="Permanent link">&para;</a></h2>
-<p>Each <code>.permutation()</code> or <code>.asymptotic()</code> call returns a frozen <a href="#samesame.TestResult"><code>TestResult</code></a>. Its fields cannot be reassigned.</p>
+<p>The call returns. Now read the verdict. Each call returns a frozen <a href="#samesame.TestResult"><code>TestResult</code></a>. Its fields cannot be reassigned.</p>
 <table>
 <thead>
 <tr>
@@ -1447,8 +1647,12 @@
 <td>Observed measure. <a href="#results-by-test">Results by test</a> gives the measure for each test.</td>
 </tr>
 <tr>
-<td><code>test_name</code></td>
-<td>Test and inference method, as plain text.</td>
+<td><code>test_id</code></td>
+<td>Test that produced the result: <code>rank_shift</code>, <code>adverse_shift</code>, <code>auroc_difference</code>, <code>roc_curve_difference</code>, or <code>cif_gof</code>.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td>Inference method: <code>permutation</code>, <code>asymptotic</code>, or <code>wild_bootstrap</code>.</td>
 </tr>
 <tr>
 <td><code>alternative</code></td>
@@ -1456,11 +1660,7 @@
 </tr>
 </tbody>
 </table>
-<p>Equality compares these four fields. <code>pvalue</code> must lie in <code>[0, 1]</code>. Asymptotic <code>DeLong</code> computes its p-value from a normal approximation internally; it does not report the standard error or z-score. Compute other summaries, such as AUROC values, from your own data.</p>
-<div class="admonition note">
-<p class="admonition-title">What a p-value is not</p>
-<p>A p-value measures how unusual the observed result would be if the test's null hypothesis were true. The selected <code>alternative</code> defines which results count as more extreme. A p-value is not the probability that the null is true, and it is not a measure of harm.</p>
-</div>
+<p>Equality compares these five fields. <code>pvalue</code> must lie in <code>[0, 1]</code>, and <code>statistic</code> must be finite. Asymptotic <code>auroc_difference</code> computes its p-value from a normal approximation internally; it does not report the standard error or z-score. Compute other summaries, such as AUROC values, from your own data.</p>
 <h2 id="results-by-test">Results by test<a class="headerlink" href="#results-by-test" title="Permanent link">&para;</a></h2>
 <p>The meaning of <code>statistic</code> depends on the test:</p>
 <table>
@@ -1468,76 +1668,109 @@
 <tr>
 <th>Test</th>
 <th><code>statistic</code></th>
-<th><code>test_name</code></th>
+<th><code>test_id</code></th>
+<th><code>method</code></th>
 <th><code>alternative</code></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>MannWhitneyU</code></td>
+<td><code>rank_shift</code></td>
 <td>AUROC with <code>candidate = 1</code> and <code>reference = 0</code></td>
-<td><code>Mann-Whitney U (permutation)</code></td>
-<td><code>two-sided</code></td>
+<td><code>rank_shift</code></td>
+<td><code>permutation</code></td>
+<td>caller selects (<code>two-sided</code>, <code>greater</code>, <code>less</code>)</td>
 </tr>
 <tr>
-<td><code>Dsos</code></td>
+<td><code>adverse_shift</code></td>
 <td>Tail-weighted AUC (related to WAUC); it is not AUROC</td>
-<td><code>D-SOS (permutation)</code></td>
-<td><code>greater</code></td>
+<td><code>adverse_shift</code></td>
+<td><code>permutation</code></td>
+<td><code>greater</code> (fixed)</td>
 </tr>
 <tr>
-<td><code>DeLong</code></td>
+<td><code>auroc_difference</code></td>
 <td><code>AUROC(candidate) - AUROC(reference)</code></td>
-<td><code>DeLong (asymptotic)</code> or <code>DeLong (permutation)</code></td>
+<td><code>auroc_difference</code></td>
+<td><code>asymptotic</code> or <code>permutation</code></td>
 <td>caller selects</td>
 </tr>
 <tr>
-<td><code>Venkatraman</code></td>
+<td><code>roc_curve_difference</code></td>
 <td>Non-negative summed difference in total errors across rank thresholds</td>
-<td><code>Venkatraman (permutation)</code></td>
-<td><code>greater</code></td>
+<td><code>roc_curve_difference</code></td>
+<td><code>permutation</code></td>
+<td><code>greater</code> (fixed)</td>
+</tr>
+<tr>
+<td><code>CIF.band(...).gof_test</code></td>
+<td>Largest weighted gap on the log-log transformed scale between the observed and predicted CIF over the evaluated grid</td>
+<td><code>cif_gof</code></td>
+<td><code>wild_bootstrap</code></td>
+<td><code>two-sided</code> (fixed)</td>
 </tr>
 </tbody>
 </table>
-<p>AUROC is the area under the receiver operating characteristic curve. <code>samesame</code> reports AUROC for <code>MannWhitneyU</code>, not <code>U</code>, and a difference in AUROC for <code>DeLong</code>, not <code>Z</code> or χ². Compare the statistic, not the field name. Each test page lists the calls and statistic names used by other software. <code>alternative</code> always matches the value passed to SciPy. <code>Venkatraman</code> uses <code>greater</code> because the gap cannot be negative.</p>
+<p>AUROC is the area under the receiver operating characteristic curve. <code>samesame</code> reports AUROC for <code>rank_shift</code>, not <code>U</code>, and a difference in AUROC for <code>auroc_difference</code>, not <code>Z</code> or χ². Compare the statistic, not the field name. Each test page lists the calls and statistic names used by other software. For permutation tests, <code>alternative</code> is the value passed to SciPy. Asymptotic <code>auroc_difference</code> uses the same direction with a normal approximation. <code>adverse_shift</code> and <code>roc_curve_difference</code> report <code>greater</code> because the former is one-sided by design and the latter's gap cannot be negative.</p>
 <h2 id="permutation-p-values">Permutation p-values<a class="headerlink" href="#permutation-p-values" title="Permanent link">&para;</a></h2>
 <p>Permutation tests compare the observed result with a permutation distribution. The observed configuration contributes to the tail count, so permutation p-values are not zero.</p>
 <p>The two-sample permutation null assumes that group labels are exchangeable across the pooled scores. Every assignment with the same group sizes must be equally valid. Scores and any supplied weights stay fixed during permutations.</p>
-<p>Paired permutation tests swap candidate and reference predictions within each case and assume that these scores are exchangeable within each case. The asymptotic <code>DeLong</code> test instead tests a zero AUROC difference against a normal reference distribution. Each test page describes its statistic and alternative.</p>
-<h2 id="options-for-large-runs">Options for large runs<a class="headerlink" href="#options-for-large-runs" title="Permanent link">&para;</a></h2>
-<p><code>.permutation()</code> accepts <code>seed</code>, <code>n_permutations</code>, and <code>batch</code>.</p>
+<p>Paired permutation tests swap candidate and reference predictions within each case and assume that these scores are exchangeable within each case. The asymptotic <code>auroc_difference</code> test instead tests a zero AUROC difference against a normal reference distribution. Each test page describes its statistic and alternative.</p>
+<h2 id="wild-bootstrap-p-values">Wild-bootstrap p-values<a class="headerlink" href="#wild-bootstrap-p-values" title="Permanent link">&para;</a></h2>
+<p><code>CIF.band(...).gof_test(predicted)</code> compares the observed weighted gap on the log-log transformed scale between the Aalen-Johansen CIF and the predicted CIF with the bootstrap distribution of the corresponding weighted transformed supremum. Each replicate keeps the data fixed and applies one <code>Poisson(1) - 1</code> multiplier per subject to the observed event contributions. The <code>weighting</code> option selects equal-precision or Hall-Wellner weights.</p>
+<p><code>pvalue</code> is <code>(1 + count) / (n_bootstrap + 1)</code>, where <code>count</code> is the number of bootstrap suprema at least as large as <code>statistic</code>. The p-value is never zero. The band is computed from the same multipliers, and <code>gof_test</code> reuses the cached bootstrap suprema; it does not resample. Grid points with <code>evaluated=False</code> (zero standard error, CIF not strictly inside <code>(boundary_margin, 1 - boundary_margin)</code>, or fewer than <code>min_at_risk</code> subjects at risk) do not enter <code>statistic</code>; the predicted CIF must be a marginal curve of shape <code>(grid.size,)</code> and lie strictly between <code>0</code> and <code>1</code> at evaluated points.</p>
+<h2 id="test-options">Test options<a class="headerlink" href="#test-options" title="Permanent link">&para;</a></h2>
+<p>Permutation tests accept <code>seed</code> and <code>n_permutations</code>, plus <code>alternative</code> on directional tests. Asymptotic <code>auroc_difference</code> ignores the sampling options. <code>CIF.band</code> accepts <code>seed</code>, <code>n_bootstrap</code>, <code>weighting</code>, <code>boundary_margin</code>, <code>min_at_risk</code>, and <code>level</code>.</p>
 <ul>
-<li><code>seed</code> defaults to <code>0</code>, so the same call repeats the same sampled run. Pass <code>seed=None</code> for a non-repeatable run. <code>seed</code> accepts <code>None</code>, an integer, <code>numpy.random.Generator</code>, or <code>numpy.random.SeedSequence</code>.</li>
-<li><code>n_permutations</code> defaults to <code>9999</code>. If it is large enough, SciPy evaluates the full index-permutation distribution: <code>n!</code> for the two-sample label permutation and <code>2**n</code> for the paired swap, where <code>n</code> is the pooled sample size or the number of cases. That is not the same as every distinct group assignment.</li>
-<li><code>batch</code> limits peak memory. The snippet below shows a starting value.</li>
-<li><code>DeLong</code> also accepts <code>alternative</code>, which defaults to <code>"two-sided"</code>. <code>"greater"</code> and <code>"less"</code> select a one-sided direction. The other tests have a fixed direction.</li>
+<li><code>alternative</code> is never <code>None</code>. <code>rank_shift</code> and <code>auroc_difference</code> (asymptotic or permutation) accept <code>"two-sided"</code> (default), <code>"greater"</code>, or <code>"less"</code>. <code>adverse_shift</code> and <code>roc_curve_difference</code> take no <code>alternative</code>. <code>cif_gof</code> is always <code>"two-sided"</code>; <code>CIF.band</code> takes no <code>alternative</code>. A non-string raises <code>TypeError</code>; a mistyped string raises <code>ValueError</code>.</li>
+<li><code>seed</code> defaults to <code>0</code>, so an integer seed repeats the same sampled run. Pass <code>seed=None</code> for a non-repeatable run. <code>seed</code> accepts <code>None</code>, an integer, <code>numpy.random.Generator</code>, or <code>numpy.random.SeedSequence</code>; a reused <code>Generator</code> advances between calls, so pass an integer or reuse a <code>SeedSequence</code> to repeat a run.</li>
+<li><code>n_permutations</code> defaults to <code>9999</code> and must be an integer at least <code>1</code>. If it is large enough, SciPy evaluates the full index-permutation distribution: <code>n!</code> for the two-sample label permutation and <code>2**n</code> for the paired swap, where <code>n</code> is the pooled sample size or the number of cases. For the two-sample test, <code>n!</code> counts all index permutations, so each distinct group assignment repeats and the count exceeds the number of distinct splits. The paired swap counts each of the <code>2**n</code> within-case assignments once.</li>
+<li><code>n_bootstrap</code> defaults to <code>1999</code> and must be an integer at least <code>1</code>; it sets the number of wild-bootstrap replicates for <code>CIF.band</code>.</li>
+<li><code>level</code> sets the simultaneous band level for <code>CIF.band</code>, lies in <code>(0, 1)</code>, and defaults to <code>0.95</code>; it does not change the <code>gof_test</code> p-value.</li>
+<li><code>weighting</code> selects <code>"equal_precision"</code> (default) or <code>"hall_wellner"</code> weights for the log-log transformed band and test.</li>
+<li><code>boundary_margin</code> lies in <code>[0, 0.5)</code>, defaults to <code>0.0</code>, and requires <code>boundary_margin &lt; estimate &lt; 1 - boundary_margin</code> for evaluated grid points.</li>
+<li><code>min_at_risk</code> must be an integer at least <code>1</code>, defaults to <code>1</code>, and requires at least that many subjects at risk for evaluated grid points.</li>
 </ul>
-<p>Use <code>batch</code> when the sample is large (<code>n &gt; 5000</code>) or you run many permutations (<code>n_permutations &gt;= 9999</code>). Try <code>batch=100</code> as a starting point. It processes permutations in chunks to limit peak memory. Keep the same seed, permutation count, and batch size when reproducing a sampled result. For <code>DeLong</code>, keep the same <code>alternative</code> too.</p>
-<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
+<h2 id="options-for-large-runs">Options for large runs<a class="headerlink" href="#options-for-large-runs" title="Permanent link">&para;</a></h2>
+<p><code>batch</code> limits peak memory for permutation tests. It must be an integer at least <code>1</code> or <code>None</code>; <code>None</code> processes all resamples at once. The snippet below shows a starting value for permutations.</p>
+<p>Use <code>batch</code> when the sample is large (<code>n &gt; 5000</code>) or you run many permutations (<code>n_permutations &gt;= 9999</code>). Try <code>batch=100</code> as a starting point. It processes permutations in chunks to limit peak memory. Keep the same seed, permutation count, and batch size when reproducing a sampled result. For <code>rank_shift</code> or <code>auroc_difference</code>, keep the same <code>alternative</code> too.</p>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">rank_shift</span><span class="p">(</span>
+    <span class="n">candidate</span><span class="p">,</span>
+    <span class="n">reference</span><span class="p">,</span>
     <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
     <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
     <span class="n">batch</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
 <h2 id="reproducibility">Reproducibility<a class="headerlink" href="#reproducibility" title="Permanent link">&para;</a></h2>
-<p>These example outputs were checked with Python 3.13.2, samesame 0.6.0, NumPy 2.5.4, SciPy 1.18.1, and scikit-learn 1.9.1. In a repository checkout, <code>uv sync</code> uses the dependency versions in <code>uv.lock</code>.</p>
-<p>To reproduce sampled permutation results, record Python and package versions, plus <code>seed</code>, <code>n_permutations</code>, and <code>batch</code>. For <code>DeLong</code>, also record <code>alternative</code>.</p>
+<p>These example outputs were checked against an unreleased development checkout of this repository with Python 3.13.2, NumPy 2.5.4, SciPy 1.18.1, and scikit-learn 1.9.1. The Prosper tutorials also use <code>hazardous</code> 0.2.0 and <code>matplotlib</code> 3.11.2, and the <code>to_polars</code> example uses Polars 2.2.0. In a repository checkout, <code>uv sync</code> uses the dependency versions in <code>uv.lock</code>.</p>
+<p>To reproduce sampled permutation results, record Python and package versions, plus <code>seed</code>, <code>n_permutations</code>, and <code>batch</code>. For <code>rank_shift</code> and <code>auroc_difference</code>, also record <code>alternative</code>; for <code>auroc_difference</code>, record <code>method</code> too. For <code>CIF.band</code>, record <code>seed</code>, <code>n_bootstrap</code>, <code>weighting</code>, <code>boundary_margin</code>, <code>min_at_risk</code>, and <code>level</code>. <code>method="asymptotic"</code> ignores <code>seed</code>, <code>n_permutations</code>, and <code>batch</code>.</p>
 <h3 id="dataset-tutorials">Dataset tutorials<a class="headerlink" href="#dataset-tutorials" title="Permanent link">&para;</a></h3>
-<p><a href="../../tutorials/monitor-credit/">Monitor model scores</a>, <a href="../../tutorials/weight-for-common-support/">Weight for common support</a>, and <a href="../../tutorials/test-with-overlap-weights/">Test with overlap weights</a> download the HELOC data from OpenML; <a href="../../tutorials/compare-scorers/">Compare models</a> downloads the same data. They are slower than the examples above, and the offline test run does not cover them. Each script declares its dependencies in a PEP 723 header. Run a script with <code>uv</code>:</p>
-<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>docs/code/credit/common_support_heloc.py
-uv<span class="w"> </span>run<span class="w"> </span>docs/code/credit/compare_scorers_heloc.py
+<p><a href="../../tutorials/monitor-credit/">Monitor model scores</a>, <a href="../../tutorials/weight-for-common-support/">Weight for common support</a>, and <a href="../../tutorials/test-with-overlap-weights/">Test with overlap weights</a> download the HELOC data from OpenML; <a href="../../tutorials/compare-scorers/">Compare models</a> downloads the same data. They are slower than the examples above, and the offline test run does not cover them. Each script declares its dependencies in a PEP 723 header.</p>
+<p>The dataset scripts pin <code>samesame&gt;=0.7.0</code>. Until that release reaches PyPI, run the scripts with the repository environment (<code>uv run python ...</code>) after <code>uv sync</code>. The outputs match the documented values.</p>
+<p>Run a script with <code>uv</code>:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>docs/code/credit/common_support_heloc.py
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>docs/code/credit/compare_scorers_heloc.py
 </code></pre></div>
-<p>The header declares Python 3.12 or later, NumPy, SciPy, scikit-learn 1.4 or later, <code>liac-arff</code>, and <code>samesame</code> 0.6.0 or later. <code>uv</code> builds a separate environment from these declarations, so the scripts do not use <code>uv.lock</code>. The note above lists the exact versions that produced the printed output.</p>
+<p>The HELOC scripts declare Python 3.12 or later, NumPy, SciPy, scikit-learn 1.4 or later, <code>liac-arff</code>, and <code>samesame</code> 0.7.0 or later. After the 0.7.0 release, the short <code>uv run &lt;script&gt;</code> form builds a separate environment from these declarations and does not use <code>uv.lock</code>; until then, use the repository environment shown above.</p>
+<p>The Prosper survival-model tutorials download the analysis-ready archive from Mendeley Data (DOI <code>10.17632/6r6c3fhxtd.4</code>). The scripts are not covered by the offline test run either. Run them from the repository root:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>docs/code/credit/prosper_within_band.py
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>docs/code/credit/prosper_overpredict.py
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>docs/code/credit/prosper_underpredict.py
+</code></pre></div>
+<p>The Prosper scripts declare Python 3.12 or later, NumPy, <code>hazardous</code>, <code>matplotlib</code>, and <code>samesame</code> 0.7.0 or later. The reproducibility note above records the versions used for the printed outputs. After the 0.7.0 release, the standalone scripts resolve their own dependencies, so pin those versions if you need to reproduce a dataset tutorial output exactly.</p>
 <h2 id="repeated-monitoring">Repeated monitoring<a class="headerlink" href="#repeated-monitoring" title="Permanent link">&para;</a></h2>
-<p>Each p-value describes one comparison. It does not control false alerts across many metrics, groups, or time windows. For ongoing monitoring, define the comparisons and alert policy in advance, and use a method that accounts for repeated testing.</p>
+<p>For ongoing monitoring across many metrics, groups, or time windows, define the comparisons and alert policy in advance, and use a method that accounts for repeated testing.</p>
 <h2 id="design-note">Design note<a class="headerlink" href="#design-note" title="Permanent link">&para;</a></h2>
-<p>The holder pattern takes inspiration from <a href="https://infer.netlify.app/">R <code>infer</code></a> for separating test steps and <a href="https://juliastats.org/HypothesisTests.jl/stable/">Julia <code>HypothesisTests.jl</code></a> for holder objects and frozen results.</p>
+<p>The frozen <code>TestResult</code> takes inspiration from <a href="https://juliastats.org/HypothesisTests.jl/stable/">Julia <code>HypothesisTests.jl</code></a> for frozen results.</p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>
 <li>DeLong, DeLong, and Clarke-Pearson, “Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach,” <em>Biometrics</em>, 1988.</li>
 <li>Sun and Xu, “Fast Implementation of DeLong’s Algorithm for Comparing the Areas Under Correlated Receiver Operating Characteristic Curves,” <em>IEEE Signal Processing Letters</em>, 2014.</li>
-<li>Mann and Whitney, “On a Test of Whether One of Two Random Variables Is Stochastically Larger than the Other,” <em>Annals of Mathematical Statistics</em>, 1947. The package does not implement asymptotic <code>MannWhitneyU</code>. Use <code>scipy.stats.mannwhitneyu(..., method="asymptotic")</code> instead.</li>
+<li>Mann and Whitney, “On a Test of Whether One of Two Random Variables Is Stochastically Larger than the Other,” <em>Annals of Mathematical Statistics</em>, 1947. The package does not implement asymptotic <code>rank_shift</code>. Use <code>scipy.stats.mannwhitneyu(..., method="asymptotic")</code> instead.</li>
 <li>Venkatraman and Begg, “A Distribution-Free Procedure for Comparing Receiver Operating Characteristic Curves from a Paired Experiment,” <em>Biometrika</em>, 1996. This package uses average midranks without jitter.</li>
+<li>Beyersmann, Di Termini, and Pauly, “Weak Convergence of the Wild Bootstrap for the Aalen–Johansen Estimator of the Cumulative Incidence Function of a Competing Risk,” <em>Scandinavian Journal of Statistics</em>, 2013.</li>
+<li>Lin, “Non-parametric Inference for Cumulative Incidence Functions in Competing Risks Studies,” <em>Statistics in Medicine</em>, 1997.</li>
 </ul>
 <h2 id="objects">Objects<a class="headerlink" href="#objects" title="Permanent link">&para;</a></h2>
 
@@ -1583,10 +1816,10 @@ uv<span class="w"> </span>run<span class="w"> </span>docs/code/credit/compare_sc
               <div class="doc-md-description">
                 <p>P-value in <code>[0, 1]</code>. Under the test's null hypothesis, it is the
 probability of a statistic at least as extreme as the observed
-statistic, using the specified alternative. It is not the
-probability that the null is true or that harm occurred. Two-sample
-tests and paired permutation tests use permutation distributions;
-asymptotic <code>DeLong</code> uses a normal approximation.</p>
+statistic, using the specified alternative.
+Two-sample tests and paired permutation tests use permutation
+distributions, asymptotic <code>auroc_difference</code> uses a normal
+approximation, and <code>cif_gof</code> uses a wild-bootstrap distribution.</p>
               </div>
             </td>
           </tr>
@@ -1597,35 +1830,52 @@ asymptotic <code>DeLong</code> uses a normal approximation.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Observed measure. <code>MannWhitneyU</code> reports AUROC. <code>Dsos</code>
-reports tail-weighted AUC. <code>DeLong</code> reports the difference
-<code>AUROC(candidate) - AUROC(reference)</code>. <code>Venkatraman</code> reports
-the summed gap in total errors across rank thresholds.</p>
+                <p>Observed measure. <code>rank_shift</code> reports AUROC. <code>adverse_shift</code>
+reports tail-weighted AUC. <code>auroc_difference</code> reports the
+difference <code>AUROC(candidate) - AUROC(reference)</code>.
+<code>roc_curve_difference</code> reports the summed gap in total errors
+across rank thresholds. <code>cif_gof</code> reports the largest weighted
+gap on the log-log transformed scale between the observed
+Aalen-Johansen CIF and the predicted CIF over the evaluation grid.</p>
               </div>
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><span title="samesame.TestResult.test_name">test_name</span></code></td>
+            <td><code><span title="samesame.TestResult.test_id">test_id</span></code></td>
             <td>
-                  <code><span title="str">str</span></code>
+                  <code><span title="typing.Literal">Literal</span>[&#39;rank_shift&#39;, &#39;adverse_shift&#39;, &#39;auroc_difference&#39;, &#39;roc_curve_difference&#39;, &#39;cif_gof&#39;]</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Test that produced the result, as plain text.</p>
+                <p>Test that produced the result: <code>"rank_shift"</code>,
+<code>"adverse_shift"</code>, <code>"auroc_difference"</code>,
+<code>"roc_curve_difference"</code>, or <code>"cif_gof"</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="samesame.TestResult.method">method</span></code></td>
+            <td>
+                  <code><span title="typing.Literal">Literal</span>[&#39;permutation&#39;, &#39;asymptotic&#39;, &#39;wild_bootstrap&#39;]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Inference method: <code>"permutation"</code>, <code>"asymptotic"</code>, or
+<code>"wild_bootstrap"</code>.</p>
               </div>
             </td>
           </tr>
           <tr class="doc-section-item">
             <td><code><span title="samesame.TestResult.alternative">alternative</span></code></td>
             <td>
-                  <code><span title="str">str</span></code>
+                  <code><span title="typing.Literal">Literal</span>[&#39;two-sided&#39;, &#39;greater&#39;, &#39;less&#39;]</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Tail or direction used to assess the statistic, as plain text.
-<code>MannWhitneyU</code> always reports <code>"two-sided"</code>. <code>Dsos</code> and
-<code>Venkatraman</code> always report <code>"greater"</code>. <code>DeLong</code> reports the
-caller-selected direction.</p>
+                <p>Tail or direction used to assess the statistic.
+<code>rank_shift</code> and <code>auroc_difference</code> report the caller-selected
+direction. <code>adverse_shift</code> and <code>roc_curve_difference</code> always
+report <code>"greater"</code>. <code>cif_gof</code> always reports <code>"two-sided"</code>.</p>
               </div>
             </td>
           </tr>
@@ -1636,7 +1886,7 @@ caller-selected direction.</p>
 <details class="note" open>
   <summary>Notes</summary>
   <p>Equality compares every field. Compute extra summaries, such as AUROC
-values, from the arrays passed to the holder or with another package.</p>
+values, from the input arrays or with another package.</p>
 </details>
 
 
@@ -1647,8 +1897,7 @@ values, from the arrays passed to the holder or with another package.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/samesame/_result.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">11</span>
-<span class="normal">12</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">12</span>
 <span class="normal">13</span>
 <span class="normal">14</span>
 <span class="normal">15</span>
@@ -1692,7 +1941,24 @@ values, from the arrays passed to the holder or with another package.</p>
 <span class="normal">53</span>
 <span class="normal">54</span>
 <span class="normal">55</span>
-<span class="normal">56</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">TestResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Fixed result returned by each test run.</span>
 
@@ -1701,43 +1967,59 @@ values, from the arrays passed to the holder or with another package.</p>
 <span class="sd">    pvalue :</span>
 <span class="sd">        P-value in ``[0, 1]``. Under the test's null hypothesis, it is the</span>
 <span class="sd">        probability of a statistic at least as extreme as the observed</span>
-<span class="sd">        statistic, using the specified alternative. It is not the</span>
-<span class="sd">        probability that the null is true or that harm occurred. Two-sample</span>
-<span class="sd">        tests and paired permutation tests use permutation distributions;</span>
-<span class="sd">        asymptotic ``DeLong`` uses a normal approximation.</span>
+<span class="sd">        statistic, using the specified alternative.</span>
+<span class="sd">        Two-sample tests and paired permutation tests use permutation</span>
+<span class="sd">        distributions, asymptotic ``auroc_difference`` uses a normal</span>
+<span class="sd">        approximation, and ``cif_gof`` uses a wild-bootstrap distribution.</span>
 <span class="sd">    statistic :</span>
-<span class="sd">        Observed measure. ``MannWhitneyU`` reports AUROC. ``Dsos``</span>
-<span class="sd">        reports tail-weighted AUC. ``DeLong`` reports the difference</span>
-<span class="sd">        ``AUROC(candidate) - AUROC(reference)``. ``Venkatraman`` reports</span>
-<span class="sd">        the summed gap in total errors across rank thresholds.</span>
-<span class="sd">    test_name :</span>
-<span class="sd">        Test that produced the result, as plain text.</span>
+<span class="sd">        Observed measure. ``rank_shift`` reports AUROC. ``adverse_shift``</span>
+<span class="sd">        reports tail-weighted AUC. ``auroc_difference`` reports the</span>
+<span class="sd">        difference ``AUROC(candidate) - AUROC(reference)``.</span>
+<span class="sd">        ``roc_curve_difference`` reports the summed gap in total errors</span>
+<span class="sd">        across rank thresholds. ``cif_gof`` reports the largest weighted</span>
+<span class="sd">        gap on the log-log transformed scale between the observed</span>
+<span class="sd">        Aalen-Johansen CIF and the predicted CIF over the evaluation grid.</span>
+<span class="sd">    test_id :</span>
+<span class="sd">        Test that produced the result: ``"rank_shift"``,</span>
+<span class="sd">        ``"adverse_shift"``, ``"auroc_difference"``,</span>
+<span class="sd">        ``"roc_curve_difference"``, or ``"cif_gof"``.</span>
+<span class="sd">    method :</span>
+<span class="sd">        Inference method: ``"permutation"``, ``"asymptotic"``, or</span>
+<span class="sd">        ``"wild_bootstrap"``.</span>
 <span class="sd">    alternative :</span>
-<span class="sd">        Tail or direction used to assess the statistic, as plain text.</span>
-<span class="sd">        ``MannWhitneyU`` always reports ``"two-sided"``. ``Dsos`` and</span>
-<span class="sd">        ``Venkatraman`` always report ``"greater"``. ``DeLong`` reports the</span>
-<span class="sd">        caller-selected direction.</span>
+<span class="sd">        Tail or direction used to assess the statistic.</span>
+<span class="sd">        ``rank_shift`` and ``auroc_difference`` report the caller-selected</span>
+<span class="sd">        direction. ``adverse_shift`` and ``roc_curve_difference`` always</span>
+<span class="sd">        report ``"greater"``. ``cif_gof`` always reports ``"two-sided"``.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
 <span class="sd">    Equality compares every field. Compute extra summaries, such as AUROC</span>
-<span class="sd">    values, from the arrays passed to the holder or with another package.</span>
+<span class="sd">    values, from the input arrays or with another package.</span>
 <span class="sd">    """</span>
 
     <span class="n">pvalue</span><span class="p">:</span> <span class="nb">float</span>
     <span class="n">statistic</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">test_name</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">alternative</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">test_id</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span>
+        <span class="s2">"rank_shift"</span><span class="p">,</span>
+        <span class="s2">"adverse_shift"</span><span class="p">,</span>
+        <span class="s2">"auroc_difference"</span><span class="p">,</span>
+        <span class="s2">"roc_curve_difference"</span><span class="p">,</span>
+        <span class="s2">"cif_gof"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"permutation"</span><span class="p">,</span> <span class="s2">"asymptotic"</span><span class="p">,</span> <span class="s2">"wild_bootstrap"</span><span class="p">]</span>
+    <span class="n">alternative</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"two-sided"</span><span class="p">,</span> <span class="s2">"greater"</span><span class="p">,</span> <span class="s2">"less"</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Validate invariants and store plain strings."""</span>
-        <span class="c1"># Alternative is a str subclass. Store plain str so repr and</span>
-        <span class="c1"># doctests show 'value' instead of an enum repr.</span>
-        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"test_name"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">test_name</span><span class="p">))</span>
-        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"alternative"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alternative</span><span class="p">))</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"test_id"</span><span class="p">,</span> <span class="n">check_test_id</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">test_id</span><span class="p">))</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="n">check_method</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">method</span><span class="p">))</span>
+        <span class="n">direction</span> <span class="o">=</span> <span class="n">check_alternative</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alternative</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"alternative"</span><span class="p">,</span> <span class="n">direction</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pvalue</span><span class="p">)</span> <span class="ow">and</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pvalue</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"pvalue must be finite and in [0, 1]"</span><span class="p">)</span>
-        <span class="n">check_alternative</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alternative</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">statistic</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"statistic must be finite"</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
               </details>
 
@@ -1770,23 +2052,25 @@ values, from the arrays passed to the holder or with another package.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/samesame/_result.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">48</span>
-<span class="normal">49</span>
-<span class="normal">50</span>
-<span class="normal">51</span>
-<span class="normal">52</span>
-<span class="normal">53</span>
-<span class="normal">54</span>
-<span class="normal">55</span>
-<span class="normal">56</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Validate invariants and store plain strings."""</span>
-    <span class="c1"># Alternative is a str subclass. Store plain str so repr and</span>
-    <span class="c1"># doctests show 'value' instead of an enum repr.</span>
-    <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"test_name"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">test_name</span><span class="p">))</span>
-    <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"alternative"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alternative</span><span class="p">))</span>
+    <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"test_id"</span><span class="p">,</span> <span class="n">check_test_id</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">test_id</span><span class="p">))</span>
+    <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="n">check_method</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">method</span><span class="p">))</span>
+    <span class="n">direction</span> <span class="o">=</span> <span class="n">check_alternative</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alternative</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span>
+    <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"alternative"</span><span class="p">,</span> <span class="n">direction</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pvalue</span><span class="p">)</span> <span class="ow">and</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pvalue</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"pvalue must be finite and in [0, 1]"</span><span class="p">)</span>
-    <span class="n">check_alternative</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alternative</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">statistic</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"statistic must be finite"</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1802,7 +2086,7 @@ values, from the arrays passed to the holder or with another package.</p>
 </div><h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Use <a href="../../explanation/test-choice/">Choose a test</a> to select a comparison.</li>
-<li>See the individual test references for inputs and test-specific results: <a href="../mann-whitney-u/"><code>MannWhitneyU</code></a>, <a href="../dsos/"><code>Dsos</code></a>, <a href="../delong/"><code>DeLong</code></a>, and <a href="../venkatraman/"><code>Venkatraman</code></a>.</li>
+<li>See the individual test references for inputs and test-specific results: <a href="../rank-shift/"><code>rank_shift</code></a>, <a href="../dsos/"><code>adverse_shift</code></a>, <a href="../delong/"><code>auroc_difference</code></a>, <a href="../venkatraman/"><code>roc_curve_difference</code></a>, and <a href="../cif-band/"><code>CIF</code></a>.</li>
 </ul>
 
 
@@ -1858,13 +2142,13 @@ values, from the arrays passed to the holder or with another package.</p>
         
         
           
-          <a href="../mann-whitney-u/" class="md-footer__link md-footer__link--next" aria-label="Next: MannWhitneyU">
+          <a href="../rank-shift/" class="md-footer__link md-footer__link--next" aria-label="Next: rank_shift (Mann-Whitney U)">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                MannWhitneyU
+                rank_shift (Mann-Whitney U)
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -1926,7 +2210,7 @@ values, from the arrays passed to the holder or with another package.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.6.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.7.0"}</script>
     
     
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>

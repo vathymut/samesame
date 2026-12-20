@@ -413,6 +413,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -709,6 +715,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitor-default-cif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitor a default CIF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cif-overprediction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catch overprediction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cif-underprediction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catch underprediction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -724,6 +814,8 @@
   
     
     
+      
+        
       
         
       
@@ -795,6 +887,34 @@
     
   
     Choose a test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/confidence-band-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confidence bands for production monitoring
   
 
     
@@ -920,6 +1040,8 @@
       
         
       
+        
+      
     
     
     
@@ -1002,14 +1124,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../reference/mann-whitney-u/" class="md-nav__link">
+      <a href="../../reference/rank-shift/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    MannWhitneyU
+    rank_shift (Mann-Whitney U)
   
 
     
@@ -1037,7 +1159,7 @@
   <span class="md-ellipsis">
     
   
-    Dsos
+    adverse_shift (D-SOS)
   
 
     
@@ -1065,7 +1187,7 @@
   <span class="md-ellipsis">
     
   
-    DeLong
+    auroc_difference (DeLong)
   
 
     
@@ -1093,7 +1215,35 @@
   <span class="md-ellipsis">
     
   
-    Venkatraman
+    roc_curve_difference (Venkatraman)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cif-band/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CIF.band
   
 
     
@@ -1219,14 +1369,18 @@
 
 
 <h1 id="tutorial-weight-for-common-support">Tutorial: Weight for common support<a class="headerlink" href="#tutorial-weight-for-common-support" title="Permanent link">&para;</a></h1>
-<p>The new channel's applicants get higher predicted risk. That could mean they are riskier, or it could mean the mix of people has changed. This tutorial builds weights that compare the two groups on common ground. The <a href="../test-with-overlap-weights/">next one</a> puts those weights to work.</p>
-<p><a href="../monitor-credit/">Monitor model scores</a> leaves the split in memory: <code>X_reference</code>, <code>X_candidate</code>, and <code>bureau_col</code>. It also leaves the out-of-sample risk scores, <code>reference_risk</code> and <code>candidate_risk</code>, which the <a href="../test-with-overlap-weights/">next tutorial</a> uses. Recall that <code>reference</code> is the baseline group and <code>candidate</code> is the group under review.</p>
+<p>You take the case back. The new channel's applicants carry higher predicted risk. Two suspects stand in the room.</p>
+<p>Suspect one: the applicants are riskier. Suspect two: the mix changed. More of the profiles now applying were always higher risk, and the model only reports that fact. The scores alone cannot separate the suspects.</p>
+<p>So compare the groups on common ground. Some profiles exist in both groups. Some exist in only one. The profiles with no counterpart are ghosts: no weight can conjure a baseline twin for them. This tutorial builds weights for the profiles that do overlap. The <a href="../test-with-overlap-weights/">next tutorial</a> then tests whether the high-risk score tail still differs on that common ground.</p>
+<p><strong>Decision:</strong> after adjusting for applicant mix, do the groups still overlap enough to compare scores?</p>
+<p>Continue from <a href="../monitor-credit/">Monitor model scores</a>. That tutorial leaves in memory the split (<code>X_reference</code>, <code>X_candidate</code>, <code>bureau_col</code>) and the out-of-sample scores <code>reference_risk</code> and <code>candidate_risk</code>. The <a href="../test-with-overlap-weights/">next tutorial</a> uses those scores. <code>reference</code> is the baseline group; <code>candidate</code> is the group under review.</p>
+<p>The dataset scripts pin <code>samesame&gt;=0.7.0</code>. Until that release reaches PyPI, run the scripts with the repository environment (<code>uv run python ...</code>) after <code>uv sync</code>. The outputs match the documented values.</p>
 <h2 id="1-ask-how-much-each-applicant-looks-like-the-new-channel">1. Ask how much each applicant looks like the new channel<a class="headerlink" href="#1-ask-how-much-each-applicant-looks-like-the-new-channel" title="Permanent link">&para;</a></h2>
-<p>You need one number per applicant: <code>P(candidate|x)</code>, the chance that a profile like this one comes from the new channel rather than the baseline. A classifier can supply it. Those chances then become the weights.</p>
-<p>Two choices keep the number honest.</p>
+<p>Give each applicant one number: <code>P(candidate|x)</code>, the estimated chance that a profile like this one comes from the new channel rather than the baseline. A classifier can supply it. Those chances then become the weights.</p>
+<p>Guard the number. Two choices keep it honest.</p>
 <ul>
-<li><strong>Score out of fold.</strong> Each probability must come from a model that did not see that applicant. A forest fitted and scored on the same rows separates the groups almost perfectly, so probabilities land near 0 or 1 and the weights react to noise. <code>cross_val_predict</code> fits the classifier on four folds and scores the fifth.</li>
-<li><strong>Calibrate the output.</strong> The weight formula uses the size of the probability, not just its order. A raw forest vote ranks profiles, but 0.8 need not mean that 80% of such profiles belong to <code>candidate</code>. <code>CalibratedClassifierCV</code> fits a sigmoid that maps the vote to a probability, so the odds mean what <code>Overlap.from_probs</code> assumes.</li>
+<li><strong>Score out of fold.</strong> Each probability must come from a model that did not see that applicant. A forest fitted and scored on the same rows separates the groups almost perfectly, so probabilities land near 0 or 1 and the weights react to noise. <code>cross_val_predict</code> fits on four folds and scores the held-out fifth.</li>
+<li><strong>Calibrate the output.</strong> The weight formula uses the size of the probability, not just its order. A raw forest vote ranks profiles, but 0.8 need not mean that 80% of such profiles belong to <code>candidate</code>. <code>CalibratedClassifierCV</code> fits a sigmoid that maps the vote to a probability, so the odds mean what <code>OverlapWeights.from_probs</code> assumes.</li>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.calibration</span><span class="w"> </span><span class="kn">import</span> <span class="n">CalibratedClassifierCV</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span>
@@ -1252,27 +1406,28 @@
         <span class="n">method</span><span class="o">=</span><span class="s2">"predict_proba"</span><span class="p">,</span>
     <span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
 </code></pre></div>
-<p>You will score two feature sets: every column, and every column except the bureau score. Build the group labels once, 0 for <code>reference</code> and 1 for <code>candidate</code>, because both runs use the same applicants. Leave out <code>ExternalRiskEstimate</code>: it defined the split, so keeping it lets the classifier rediscover the split, and the weights then describe the split itself.</p>
-<div class="highlight"><pre><span></span><code><span class="n">labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">X_reference</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">X_candidate</span><span class="p">)])</span>
+<p>Estimate probabilities for two feature sets: all columns, and all columns except the bureau score. Build group labels once, 0 for <code>reference</code> and 1 for <code>candidate</code>, because both runs use the same applicants. Leave out <code>ExternalRiskEstimate</code>: it defined the split, so keeping it lets the classifier rediscover the split rather than describe overlap.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">X_reference</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">X_candidate</span><span class="p">)])</span>
 <span class="n">X_concat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">X_reference</span><span class="p">,</span> <span class="n">X_candidate</span><span class="p">])</span>
 
 <span class="n">all_features</span> <span class="o">=</span> <span class="n">membership_probability</span><span class="p">(</span><span class="n">X_concat</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
 <span class="n">without_bureau</span> <span class="o">=</span> <span class="n">membership_probability</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">X_concat</span><span class="p">,</span> <span class="n">bureau_col</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">labels</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="2-turn-those-chances-into-weights">2. Turn those chances into weights<a class="headerlink" href="#2-turn-those-chances-into-weights" title="Permanent link">&para;</a></h2>
-<p>Give <code>Overlap.from_probs</code> the two arrays for one feature set. It estimates how much more common each profile is in one group than in the other: profiles common to both groups gain weight, profiles rare in one group lose it.</p>
-<p>The default <code>shrinkage=0.5</code> keeps the weights bounded. No single profile can dominate the result the way an inverse-probability weight can.</p>
+<p>Give <code>OverlapWeights.from_probs</code> the two probability arrays for one feature set. It estimates how much more common each profile is in one group than in the other: profiles common to both groups gain weight, while profiles rare in one group lose it. The default <code>shrinkage=0.5</code> keeps the weights bounded, so no single profile can dominate the result the way an inverse-probability weight can.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
 
-<span class="n">weights_all</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Overlap</span><span class="o">.</span><span class="n">from_probs</span><span class="p">(</span>
+<span class="n">weights_all</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">OverlapWeights</span><span class="o">.</span><span class="n">from_probs</span><span class="p">(</span>
     <span class="n">all_features</span><span class="p">[</span><span class="n">labels</span> <span class="o">==</span> <span class="mi">1</span><span class="p">],</span> <span class="n">all_features</span><span class="p">[</span><span class="n">labels</span> <span class="o">==</span> <span class="mi">0</span><span class="p">],</span> <span class="n">shrinkage</span><span class="o">=</span><span class="mf">0.5</span>
 <span class="p">)</span>
-<span class="n">weights_no_bureau</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Overlap</span><span class="o">.</span><span class="n">from_probs</span><span class="p">(</span>
+<span class="n">weights_no_bureau</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">OverlapWeights</span><span class="o">.</span><span class="n">from_probs</span><span class="p">(</span>
     <span class="n">without_bureau</span><span class="p">[</span><span class="n">labels</span> <span class="o">==</span> <span class="mi">1</span><span class="p">],</span> <span class="n">without_bureau</span><span class="p">[</span><span class="n">labels</span> <span class="o">==</span> <span class="mi">0</span><span class="p">],</span> <span class="n">shrinkage</span><span class="o">=</span><span class="mf">0.5</span>
 <span class="p">)</span>
 </code></pre></div>
 <h2 id="3-see-what-the-weights-leave">3. See what the weights leave<a class="headerlink" href="#3-see-what-the-weights-leave" title="Permanent link">&para;</a></h2>
-<p>Weighting concentrates influence: a few applicants can carry much of their group's weight. Kish's effective sample size (<code>ESS</code>) turns that spread into an equivalent equally weighted count: <code>(sum w)^2 / sum(w^2)</code>.</p>
+<p>Weighting concentrates influence: a few applicants can carry much of their group's weight. Kish's effective sample size (<code>ESS</code>) turns that spread into an equivalent equally weighted count: <code>(sum w)^2 / sum(w^2)</code>. It is a summary of usable information, not a literal count of retained applicants.</p>
 <div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">weights</span> <span class="ow">in</span> <span class="p">[</span>
     <span class="p">(</span><span class="s2">"All features"</span><span class="p">,</span> <span class="n">weights_all</span><span class="p">),</span>
     <span class="p">(</span><span class="s2">"Excluding the bureau score"</span><span class="p">,</span> <span class="n">weights_no_bureau</span><span class="p">),</span>
@@ -1286,8 +1441,11 @@
 <div class="highlight"><pre><span></span><code>All features: ESS candidate 22/2188, reference 2587/7683
 Excluding the bureau score: ESS candidate 856/2188, reference 2990/7683
 </code></pre></div>
-<p>Look at the candidate column. With every feature in place, the candidate effective sample size falls from 2,188 to 22: only a few resemble anyone in the baseline, so those few carry almost all the weight. Without the bureau score, the effective size is 856, about 39% of the group, enough to support a test.</p>
-<p>Two weight sets are ready, <code>weights_all</code> and <code>weights_no_bureau</code>. Next, <a href="../test-with-overlap-weights/">put them to the test</a>.</p>
+<p>Now the twist. Look at the candidate column.</p>
+<p>With every feature in place, the candidate effective sample size falls from 2,188 to 22. Only a few applicants resemble anyone in the baseline. Those few carry almost all the weight. The culprit hides in the feature list: the bureau score defined the split, so the classifier only rediscovers that split. It does not measure overlap.</p>
+<p>Remove the bureau score and the picture changes. The effective size is 856, about 39% of the group. Enough applicants survive to support a test.</p>
+<p><strong>What we learn:</strong> the all-features weights leave almost no usable candidate sample, so they cannot answer the overlap question. The bureau-excluded weights keep a meaningful comparison group. Two weight sets are ready, <code>weights_all</code> and <code>weights_no_bureau</code>. Only one of them can go to trial.</p>
+<p><strong>Next decision:</strong> does the high-risk tail still differ once applicant mix is accounted for? Next, <a href="../test-with-overlap-weights/">put the weights to the test</a>. To follow default risk over months on book, see <a href="../monitor-default-cif/">Monitor a default CIF</a>.</p>
 
 
 
@@ -1410,7 +1568,7 @@ Excluding the bureau score: ESS candidate 856/2188, reference 2990/7683
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.6.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.7.0"}</script>
     
     
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>

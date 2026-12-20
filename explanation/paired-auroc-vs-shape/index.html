@@ -411,6 +411,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -626,6 +632,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/monitor-default-cif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitor a default CIF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/cif-overprediction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catch overprediction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/cif-underprediction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catch underprediction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -643,6 +733,8 @@
   
     
     
+      
+        
       
         
       
@@ -715,6 +807,34 @@
     
   
     Choose a test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../confidence-band-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confidence bands for production monitoring
   
 
     
@@ -931,6 +1051,8 @@
       
         
       
+        
+      
     
     
     
@@ -1013,14 +1135,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../reference/mann-whitney-u/" class="md-nav__link">
+      <a href="../../reference/rank-shift/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    MannWhitneyU
+    rank_shift (Mann-Whitney U)
   
 
     
@@ -1048,7 +1170,7 @@
   <span class="md-ellipsis">
     
   
-    Dsos
+    adverse_shift (D-SOS)
   
 
     
@@ -1076,7 +1198,7 @@
   <span class="md-ellipsis">
     
   
-    DeLong
+    auroc_difference (DeLong)
   
 
     
@@ -1104,7 +1226,35 @@
   <span class="md-ellipsis">
     
   
-    Venkatraman
+    roc_curve_difference (Venkatraman)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cif-band/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CIF.band
   
 
     
@@ -1230,16 +1380,17 @@
 
 
 <h1 id="paired-auroc-versus-shape">Paired AUROC versus shape<a class="headerlink" href="#paired-auroc-versus-shape" title="Permanent link">&para;</a></h1>
+<p>The headline numbers tie. The models still disagree — at the exact cutoff your policy uses. A tie overall can hide a fight at the operating point.</p>
 <p>Two models can rank cases equally well overall but make different trade-offs at the cutoffs you use. Choose the comparison that matches your decision.</p>
 <h2 id="1-what-each-test-compares">1. What each test compares<a class="headerlink" href="#1-what-each-test-compares" title="Permanent link">&para;</a></h2>
-<p><code>DeLong</code> compares the models' area under the receiver operating characteristic curve (AUROC). An AUROC is the probability that a score ranks a case that has the outcome above one that does not, so it summarizes overall ranking.</p>
-<p><code>Venkatraman</code> compares the models' receiver operating characteristic (ROC) curves: the trade-offs they make across score cutoffs.</p>
+<p>Meet the two judges. <code>auroc_difference</code> (DeLong's test) compares the models' area under the receiver operating characteristic curve (AUROC). An AUROC is the probability that a score ranks a case with <code>labels = 1</code> above one with <code>labels = 0</code>, so it summarizes overall ranking. Judge one keeps one scoreboard.</p>
+<p><code>roc_curve_difference</code> (the Venkatraman-Begg test) compares the models' receiver operating characteristic (ROC) curves: the trade-offs they make across score cutoffs. Judge two replays every cutoff and asks whether the curves ever part ways.</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th><code>DeLong</code></th>
-<th><code>Venkatraman</code></th>
+<th><code>auroc_difference</code></th>
+<th><code>roc_curve_difference</code></th>
 </tr>
 </thead>
 <tbody>
@@ -1270,24 +1421,24 @@
 </tr>
 <tr>
 <td>What it may miss</td>
-<td>Curves that cross but have the same AUROC</td>
+<td>Curves that cross but have equal AUROC values</td>
 <td>Which model has the higher AUROC</td>
 </tr>
 </tbody>
 </table>
-<p><img alt="Crossing ROC curves with the same AUROC but different shapes." src="../../assets/crossing-rocs.svg" /></p>
-<p>The candidate does better at some cutoffs, while the reference does better at others. Their overall AUROCs can still be similar.</p>
+<p><img alt="Crossing ROC curves with equal AUROC values but different shapes." src="../../assets/crossing-rocs.svg" /></p>
+<p>Stare at the crossing curves. The candidate can do better at some cutoffs and the reference at others, even when overall AUROC is similar. The tie is real. So is the disagreement.</p>
 <h2 id="2-how-the-paired-comparison-works">2. How the paired comparison works<a class="headerlink" href="#2-how-the-paired-comparison-works" title="Permanent link">&para;</a></h2>
-<p>For the permutation versions, outcomes stay fixed while the two predictions are swapped within each case. The null assumes that candidate and reference predictions are exchangeable within each case.</p>
-<p>For <code>DeLong</code>, the two AUROCs are correlated because they are computed on the same cases, so the asymptotic test includes a covariance term. Some DeLong documentation calls the quantity AUC; <code>samesame</code> calls it AUROC. Two separate confidence intervals can overlap even when the difference is clearly on one side of zero; do not use that overlap as a test.</p>
+<p>Both judges share one ritual. For the permutation versions, outcomes stay fixed while the two predictions are swapped within each case. The null assumes candidate and reference predictions are exchangeable within each case.</p>
+<p>For <code>auroc_difference</code>, both AUROCs come from the same cases, so the asymptotic test includes their covariance. Two separate intervals for the AUROCs can overlap even when the difference is clearly on one side of zero. Some DeLong documentation calls the quantity AUC; <code>samesame</code> calls it AUROC.</p>
 <p>pROC reports <code>Z</code> and a confidence interval for the paired DeLong difference. Stata <code>roccomp</code> reports a chi-square statistic. This package reports the difference itself, so compare the sign and size, not the field name.</p>
-<p>For <code>Venkatraman</code>, the statistic is a non-negative curve gap, so larger gaps are more extreme. The test does not identify which model has the better curve. pROC documents <code>roc.test</code> as "Compare two ROC curves" and sets its AUC estimate to <code>NULL</code> for this method because an AUC is not relevant. This package labels the direction <code>greater</code> because the gap cannot be negative.</p>
-<p>Rejection says the curves differ somewhere, not which model is better. Do not use it to order models by AUROC; see <a href="../../reference/venkatraman/#what-this-does-not-establish"><code>Venkatraman</code></a> for the type III error caution.</p>
-<p><code>DeLong</code> offers explicit <code>.asymptotic()</code> and <code>.permutation()</code> methods; <code>Venkatraman</code> uses permutations. See <a href="../../reference/testing/">API: Testing</a> for exact inputs and results.</p>
+<p>For <code>roc_curve_difference</code>, the statistic is a non-negative curve gap, so larger gaps are more extreme. This package labels the direction <code>greater</code> because the gap cannot be negative.</p>
+<p>A rejection says the curves differ somewhere. To compare overall ranking, use <code>auroc_difference</code>; see <a href="../../reference/venkatraman/"><code>roc_curve_difference</code></a> for the curve-gap statistic and examples.</p>
+<p><code>auroc_difference</code> defaults to <code>method="asymptotic"</code> and also offers <code>method="permutation"</code>; <code>roc_curve_difference</code> uses permutations. See <a href="../../reference/testing/">API: Testing</a> for exact inputs and results.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Run both comparisons in <a href="../../tutorials/compare-scorers/">Compare models</a>.</li>
-<li>See <a href="../../reference/delong/"><code>DeLong</code></a> and <a href="../../reference/venkatraman/"><code>Venkatraman</code></a> for the paired-ROC vocabulary.</li>
+<li>See <a href="../../reference/delong/"><code>auroc_difference</code></a> and <a href="../../reference/venkatraman/"><code>roc_curve_difference</code></a> for the paired-ROC vocabulary.</li>
 </ul>
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1417,7 +1568,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.6.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.7.0"}</script>
     
     
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>

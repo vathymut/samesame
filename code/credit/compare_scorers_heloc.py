@@ -1,7 +1,7 @@
 """Runnable standalone script for the scorer comparison tutorial.
 
 Run from the repository root with
-``uv run docs/code/credit/compare_scorers_heloc.py``. The inline metadata
+``uv run python docs/code/credit/compare_scorers_heloc.py``. The inline metadata
 declares the script's dependencies.
 """
 
@@ -12,7 +12,7 @@ declares the script's dependencies.
 #     "numpy",
 #     "scikit-learn>=1.4",
 #     "scipy",
-#     "samesame>=0.6.0",
+#     "samesame>=0.7.0",
 # ]
 # ///
 
@@ -36,18 +36,17 @@ X_reference, y_reference = X[above_63], y[above_63]
 X_candidate, y_candidate = X[~above_63], y[~above_63]
 # --8<-- [end:heloc-split]
 
-# --8<-- [start:heloc-risk-model]
 from sklearn.ensemble import RandomForestClassifier
 
+# --8<-- [start:heloc-risk-model]
 rf_bad = RandomForestClassifier(
     n_estimators=500,
-    oob_score=True,
     random_state=12345,
     min_samples_leaf=10,
 )
 rf_bad.fit(X_reference, y_reference)
 
-reference_risk = rf_bad.oob_decision_function_[:, 1].ravel()
+# Candidate rows were not used to fit the forest; these predictions are out of sample.
 candidate_risk = rf_bad.predict_proba(X_candidate)[:, 1].ravel()
 # --8<-- [end:heloc-risk-model]
 
@@ -59,12 +58,16 @@ model_risk = candidate_risk[known]
 bureau_risk = -X_candidate[known, bureau_col].astype(float)
 # --8<-- [end:heloc-bureau-score]
 
-# --8<-- [start:heloc-delong]
 from sklearn.metrics import roc_auc_score
 
-test = ss.DeLong(y_benchmark, model_risk, bureau_risk)
-win_auc = test.asymptotic(alternative="greater")
-print(f"DeLong, model vs bureau score: p-value {win_auc.pvalue:.4f}")
+# --8<-- [start:heloc-delong]
+win_auc = ss.auroc_difference(
+    labels=y_benchmark,
+    candidate=model_risk,
+    reference=bureau_risk,
+    alternative="greater",
+)
+print(f"auroc_difference, model vs bureau score: p-value {win_auc.pvalue:.4f}")
 print(
     f"AUROC: model={roc_auc_score(y_benchmark, model_risk):.2f}, "
     f"bureau score={roc_auc_score(y_benchmark, bureau_risk):.2f}"
@@ -72,7 +75,12 @@ print(
 # --8<-- [end:heloc-delong]
 
 # --8<-- [start:heloc-venkatraman]
-test = ss.Venkatraman(y_benchmark, model_risk, bureau_risk)
-win_shape = test.permutation(seed=np.random.default_rng(12345), n_permutations=9999)
-print(f"Venkatraman, model vs bureau score: p-value {win_shape.pvalue:.4f}")
+win_shape = ss.roc_curve_difference(
+    labels=y_benchmark,
+    candidate=model_risk,
+    reference=bureau_risk,
+    seed=np.random.default_rng(12345),
+    n_permutations=9999,
+)
+print(f"roc_curve_difference, model vs bureau score: p-value {win_shape.pvalue:.4f}")
 # --8<-- [end:heloc-venkatraman]

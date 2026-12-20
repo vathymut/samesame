@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://vathymut.github.io/samesame/explanation/benign-vs-harmful-shift/">
       
       
-        <link rel="prev" href="../test-choice/">
+        <link rel="prev" href="../confidence-band-monitoring/">
       
       
         <link rel="next" href="../same-data-different-null/">
@@ -411,6 +411,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -626,6 +632,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/monitor-default-cif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitor a default CIF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/cif-overprediction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catch overprediction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/cif-underprediction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catch underprediction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -643,6 +733,8 @@
   
     
     
+      
+        
       
         
       
@@ -715,6 +807,34 @@
     
   
     Choose a test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../confidence-band-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confidence bands for production monitoring
   
 
     
@@ -920,6 +1040,8 @@
       
         
       
+        
+      
     
     
     
@@ -1002,14 +1124,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../reference/mann-whitney-u/" class="md-nav__link">
+      <a href="../../reference/rank-shift/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    MannWhitneyU
+    rank_shift (Mann-Whitney U)
   
 
     
@@ -1037,7 +1159,7 @@
   <span class="md-ellipsis">
     
   
-    Dsos
+    adverse_shift (D-SOS)
   
 
     
@@ -1065,7 +1187,7 @@
   <span class="md-ellipsis">
     
   
-    DeLong
+    auroc_difference (DeLong)
   
 
     
@@ -1093,7 +1215,35 @@
   <span class="md-ellipsis">
     
   
-    Venkatraman
+    roc_curve_difference (Venkatraman)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cif-band/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CIF.band
   
 
     
@@ -1219,14 +1369,15 @@
 
 
 <h1 id="benign-vs-harmful-shift">Benign vs harmful shift<a class="headerlink" href="#benign-vs-harmful-shift" title="Permanent link">&para;</a></h1>
+<p>The scores moved. Nobody is worse off — yet. A change in behavior is not a change in outcomes, and confusing the two starts false alarms.</p>
 <p>A system can behave differently without causing worse outcomes. <code>candidate</code> is the group under review; <code>reference</code> is the baseline. A change is <em>benign</em> when it does not make the group under review worse off. It is <em>adverse</em>, or <em>harmful</em>, when it does. Choose a score that reflects the problem you want to catch: no single score can reveal every kind of problem.</p>
 <div class="admonition warning">
 <p class="admonition-title">Use out-of-sample scores</p>
-<p>A D-SOS p-value is valid only when the scores reflect out-of-sample behaviour. In-sample scores are overfitted, and mixing them with out-of-sample scores voids the test. The R <code>dsos</code> manual states the same rule. A fresh validation set is the simplest fix.</p>
+<p>A D-SOS (<code>adverse_shift</code>) p-value is valid only when the scores reflect out-of-sample behaviour. In-sample scores are overfitted, and mixing them with out-of-sample scores voids the test. The R <code>dsos</code> manual states the same rule. A fresh validation set is the simplest fix.</p>
 </div>
 <h2 id="choose-a-score-linked-to-the-concern">Choose a score linked to the concern<a class="headerlink" href="#choose-a-score-linked-to-the-concern" title="Permanent link">&para;</a></h2>
-<p><code>MannWhitneyU</code> summarizes whether scores in one group tend to rank higher and tests against an exchangeable-label permutation null. <code>Dsos</code> tests the high end of a score you linked to harm. For <code>Dsos</code>, higher values must mean worse outcomes; reverse the sign if lower values are worse.</p>
-<p>The D-SOS null is that the candidate sample is not substantively worse than the reference sample. It is not a null of equal distributions. <code>Dsos</code> is one-sided by design, so a candidate sample that shifts toward lower scores does not raise an alarm.</p>
+<p>Pick the witness before you call it. <code>rank_shift</code> summarizes whether scores in one group tend to rank higher and tests against an exchangeable-label permutation null. <code>adverse_shift</code> (the D-SOS test) tests the high end of a score you linked to harm. For <code>adverse_shift</code>, higher values must mean worse outcomes; reverse the sign if lower values are worse.</p>
+<p>Cross-examine the witness. The D-SOS null is that the candidate sample is not substantively worse than the reference sample. It is not a null of equal distributions. <code>adverse_shift</code> is one-sided by design, so a candidate sample that shifts toward lower scores does not raise an alarm.</p>
 <p>The R <a href="https://cran.r-project.org/web/packages/dsos/index.html"><code>dsos</code></a> package uses the same interpretation. It describes a significant result as the test set being worse off relative to the reference (training) scores, not as evidence that the distributions differ.</p>
 <table>
 <thead>
@@ -1234,7 +1385,7 @@
 <th>Score</th>
 <th style="text-align: right;">Labels needed?</th>
 <th>Harmful direction</th>
-<th>Pass to <code>Dsos</code></th>
+<th>Pass to <code>adverse_shift</code></th>
 <th>When it helps</th>
 </tr>
 </thead>
@@ -1276,12 +1427,13 @@
 </tr>
 </tbody>
 </table>
-<p>A shift can raise one score and not another. A prediction-error check can stay quiet while a confidence check alarms, because the two scores measure different notions of harm. Test the scores that match the decision you need to make. Do not treat one non-significant result as evidence that every kind of harm is absent.</p>
+<p>Witnesses disagree, and both tell the truth. A shift can raise one score and not another. A prediction-error check can stay quiet while a confidence check alarms, because the two scores measure different notions of harm. Test the scores that match the decision you need to make.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <ul>
 <li>See <a href="../../tutorials/check-drug-efficacy/">Compare outcomes</a> for a real measure.</li>
 <li>See <a href="../../tutorials/monitor-credit/">Monitor model scores</a> for model predictions.</li>
-<li>See <a href="../same-data-different-null/">Same data, different null</a> for a worked contrast with <code>MannWhitneyU</code>.</li>
+<li>See <a href="../../tutorials/monitor-default-cif/">Monitor a default CIF</a> for tracking predicted default risk over time.</li>
+<li>See <a href="../same-data-different-null/">Same data, different null</a> for a worked contrast with <code>rank_shift</code>.</li>
 </ul>
 <h2 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1324,7 +1476,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../test-choice/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Choose a test">
+          <a href="../confidence-band-monitoring/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Confidence bands for production monitoring">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1334,7 +1486,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Choose a test
+                Confidence bands for production monitoring
               </div>
             </div>
           </a>
@@ -1409,7 +1561,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.6.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.7.0"}</script>
     
     
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>

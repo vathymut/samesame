@@ -411,6 +411,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -626,6 +632,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/monitor-default-cif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitor a default CIF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/cif-overprediction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catch overprediction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/cif-underprediction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catch underprediction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -643,6 +733,8 @@
   
     
     
+      
+        
       
         
       
@@ -715,6 +807,34 @@
     
   
     Choose a test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../confidence-band-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confidence bands for production monitoring
   
 
     
@@ -856,10 +976,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-this-does-not-mean" class="md-nav__link">
+  <a href="#reading-the-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What this does not mean
+        Reading the results
       
     </span>
   </a>
@@ -929,6 +1049,8 @@
   
     
     
+      
+        
       
         
       
@@ -1024,14 +1146,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../reference/mann-whitney-u/" class="md-nav__link">
+      <a href="../../reference/rank-shift/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    MannWhitneyU
+    rank_shift (Mann-Whitney U)
   
 
     
@@ -1059,7 +1181,7 @@
   <span class="md-ellipsis">
     
   
-    Dsos
+    adverse_shift (D-SOS)
   
 
     
@@ -1087,7 +1209,7 @@
   <span class="md-ellipsis">
     
   
-    DeLong
+    auroc_difference (DeLong)
   
 
     
@@ -1115,7 +1237,35 @@
   <span class="md-ellipsis">
     
   
-    Venkatraman
+    roc_curve_difference (Venkatraman)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cif-band/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CIF.band
   
 
     
@@ -1241,9 +1391,10 @@
 
 
 <h1 id="same-data-different-null">Same data, different null<a class="headerlink" href="#same-data-different-null" title="Permanent link">&para;</a></h1>
+<p>Same scores. Two tests. Two verdicts. One test rejects. The other shrugs. Neither test made an arithmetic error — the null picked the winner before the data spoke.</p>
 <p>A score can move in the safe direction. A test of difference rejects; a test of adverse shift does not. The null decides the question.</p>
 <h2 id="the-data">The data<a class="headerlink" href="#the-data" title="Permanent link">&para;</a></h2>
-<p>The <code>candidate</code> scores are lower than the <code>reference</code> scores. Higher scores mean more harm, so this shift is in the safe direction.</p>
+<p>The plot in one line: no <code>candidate</code> score exceeds a <code>reference</code> score, and one pair ties at 0.50. Higher scores mean more harm, so this shift walks away from danger. Watch what each test does with good news.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="n">candidate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.20</span><span class="p">,</span> <span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">])</span>
@@ -1253,24 +1404,28 @@
 <p>Run both tests on the same arrays:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
 
-<span class="n">difference</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">MannWhitneyU</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
+<span class="n">difference</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">rank_shift</span><span class="p">(</span>
+    <span class="n">candidate</span><span class="p">,</span>
+    <span class="n">reference</span><span class="p">,</span>
     <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
     <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span>
-    <span class="sa">f</span><span class="s2">"MannWhitneyU: p=</span><span class="si">{</span><span class="n">difference</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, "</span>
+    <span class="sa">f</span><span class="s2">"rank_shift: p=</span><span class="si">{</span><span class="n">difference</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, "</span>
     <span class="sa">f</span><span class="s2">"AUROC=</span><span class="si">{</span><span class="n">difference</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
 <span class="p">)</span>
 
-<span class="n">harm</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">Dsos</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span>
+<span class="n">harm</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">adverse_shift</span><span class="p">(</span>
+    <span class="n">candidate</span><span class="p">,</span>
+    <span class="n">reference</span><span class="p">,</span>
     <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
     <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Dsos: p=</span><span class="si">{</span><span class="n">harm</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, statistic=</span><span class="si">{</span><span class="n">harm</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"adverse_shift: p=</span><span class="si">{</span><span class="n">harm</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, statistic=</span><span class="si">{</span><span class="n">harm</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <p>Expected output:</p>
-<div class="highlight"><pre><span></span><code>MannWhitneyU: p=0.0166, AUROC=0.0200
-Dsos: p=1.0000, statistic=0.0000
+<div class="highlight"><pre><span></span><code>rank_shift: p=0.0166, AUROC=0.0200
+adverse_shift: p=1.0000, statistic=0.0000
 </code></pre></div>
 <table>
 <thead>
@@ -1283,13 +1438,13 @@ Dsos: p=1.0000, statistic=0.0000
 </thead>
 <tbody>
 <tr>
-<td><code>MannWhitneyU</code></td>
+<td><code>rank_shift</code></td>
 <td>Group labels are exchangeable.</td>
 <td>0.0166</td>
 <td>The groups differ.</td>
 </tr>
 <tr>
-<td><code>Dsos</code></td>
+<td><code>adverse_shift</code></td>
 <td>The candidate sample is not substantively worse.</td>
 <td>1.0000</td>
 <td>No evidence of harm.</td>
@@ -1297,13 +1452,14 @@ Dsos: p=1.0000, statistic=0.0000
 </tbody>
 </table>
 <h2 id="why-the-p-values-differ">Why the p-values differ<a class="headerlink" href="#why-the-p-values-differ" title="Permanent link">&para;</a></h2>
-<p><code>MannWhitneyU</code> is two-sided. It counts a shift in either direction as evidence against exchangeability. <code>Dsos</code> is one-sided. It asks whether the candidate sample moved into the high end of a score that you linked to harm. A lower candidate sample is evidence against adverse shift, so the one-sided p-value is 1.</p>
-<p>The same logic applies to other packages. SciPy's <code>mannwhitneyu</code> uses the same rank statistic and a null of equal distributions; its p-value is close to <code>MannWhitneyU</code> here. The difference is in the question, not the arithmetic.</p>
-<h2 id="what-this-does-not-mean">What this does not mean<a class="headerlink" href="#what-this-does-not-mean" title="Permanent link">&para;</a></h2>
+<p>Two judges, two laws. <code>rank_shift</code> is two-sided. It counts a shift in either direction as evidence against exchangeability. <code>adverse_shift</code> (the D-SOS test) is one-sided. It asks whether the candidate sample moved into the high end of a score that you linked to harm. A lower candidate sample is evidence against adverse shift, so the one-sided p-value is 1.</p>
+<p>The same logic applies to other packages. SciPy's <code>mannwhitneyu</code> uses the same rank statistic and a null of equal distributions; its p-value is close to <code>rank_shift</code> here. The difference is in the question, not the arithmetic. Same arithmetic, different law, opposite verdict.</p>
+<h2 id="reading-the-results">Reading the results<a class="headerlink" href="#reading-the-results" title="Permanent link">&para;</a></h2>
+<p>Close the case correctly:</p>
 <ul>
-<li><code>MannWhitneyU</code> rejecting does not show harm.</li>
-<li><code>Dsos</code> not rejecting does not show that the samples are equal.</li>
-<li>Neither test shows that the score is well calibrated or that outcomes are unchanged.</li>
+<li><code>rank_shift</code> rejected because the groups differ in ranking; the difference may still be harmless.</li>
+<li><code>adverse_shift</code> did not reject because this candidate sample has not shown a harmful tail shift.</li>
+<li>Both tests describe score behavior; calibration and outcomes are separate checks.</li>
 </ul>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1432,7 +1588,7 @@ Dsos: p=1.0000, statistic=0.0000
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.6.0"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.expand", "navigation.path", "navigation.indexes", "navigation.footer", "toc.follow", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.7.0"}</script>
     
     
       <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
