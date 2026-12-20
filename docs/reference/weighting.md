@@ -1,12 +1,14 @@
 # API: Weighting
 
+Some applicants have no twin in the other group. Give the profiles that exist in both groups most of the weight. Let the overlap weights quietly turn down the volume on everyone else.
+
 Use overlap weighting when the groups have some feature profiles in common and you want to check whether a result remains among those comparable profiles. Overlap weights give less influence to profiles that are rare in the other group. They cannot create overlap where none exists.
 
 The method implements the overlap weights of Li, Morgan, and Zaslavsky (2018) at its default `shrinkage=0.5`. The `shrinkage` option blends toward equal weights.
 
 `reference` is the baseline group; `candidate` is the group under review.
 
-Build weights with `Overlap.from_probs(p_candidate, p_reference)`, then pass them to `MannWhitneyU` or `Dsos` with `overlap_weights=`. The probabilities are group-membership probabilities (`p_candidate`, `p_reference`), not the scores being tested.
+Build weights with `OverlapWeights.from_probs(p_candidate, p_reference)`, then pass them to `rank_shift` or `adverse_shift` with `overlap_weights=`. The probabilities are group-membership probabilities `P(candidate | x)`: `p_candidate` for the `candidate` rows and `p_reference` for the `reference` rows, not the scores being tested.
 
 ```python
 import numpy as np
@@ -17,13 +19,14 @@ candidate = np.array([0.30, 0.42, 0.55, 0.61])
 p_candidate = np.array([0.5, 0.6, 0.7, 0.8])
 p_reference = np.array([0.2, 0.3, 0.4, 0.5])
 
-weights = ss.Overlap.from_probs(p_candidate, p_reference, shrinkage=0.5)
-print(weights.ess)
+weights = ss.OverlapWeights.from_probs(p_candidate, p_reference, shrinkage=0.5)
 
-test = ss.Dsos(candidate, reference, overlap_weights=weights)
-result = test.permutation(
+result = ss.adverse_shift(
+    candidate,
+    reference,
+    overlap_weights=weights,
     seed=np.random.default_rng(12345),
-    n_permutations=9999
+    n_permutations=9999,
 )
 print(tuple(round(value, 2) for value in weights.ess))
 print(f"{result.pvalue:.4f} {result.statistic:.4f}")
@@ -32,27 +35,27 @@ print(f"{result.pvalue:.4f} {result.statistic:.4f}")
 Expected output:
 
 ```text
-(3.6296296296296293, 3.62962962962963)
 (3.63, 3.63)
 0.0578 0.2568
 ```
 
 For real data, estimate group probabilities out of fold with `cross_val_predict` and `CalibratedClassifierCV`. See [Weight for common support](../tutorials/weight-for-common-support.md) for an example.
 
-The holder validates the `Overlap` object at construction. Keep the object you passed and read `weights.ess` for Kish effective sizes as a `(candidate, reference)` tuple. The object normalizes each group to mean one, so its arrays are always mean-normalized. An unweighted holder has no weights; its effective sizes are the group sizes. Check `weights.ess` before interpreting a weighted p-value.
+Each two-sample function validates the `OverlapWeights` object. Keep the object you passed and read `weights.ess` for Kish effective sizes as a `(candidate, reference)` tuple. Unpack them with `candidate_ess, reference_ess = weights.ess`. The `OverlapWeights(candidate, reference)` constructor and `OverlapWeights.from_probs` both normalize each group to mean one. Without `overlap_weights`, the effective sizes are the group sizes. Check `weights.ess` before interpreting a weighted p-value.
 
-Pass `seed`, `n_permutations`, and `batch` to `.permutation()`. `DeLong.permutation()` also accepts `alternative`. See [API: Testing](testing.md) for `alternative` and `batch`.
+Pass `seed`, `n_permutations`, and `batch` to the function, plus `alternative` on directional tests. See [API: Testing](testing.md) for `alternative` and `batch`.
 
 --8<-- "snippets/overlap-pvalue-caveat.txt"
 
 ## Rules
 
-- Pass `overlap_weights` to the constructor. There is no `.overlap()` method and no `sample_weight` argument. Build weights with `Overlap.from_probs`.
-- `overlap_weights` must be an `Overlap` object. Tuples are not accepted.
-- The `Overlap` object validates both arrays at construction: 1-D, non-empty, finite, non-negative, and at least one positive value per group. It then normalizes each group to mean one. It is unhashable because it holds arrays.
+- Pass `overlap_weights=` to the function. There is no `sample_weight` argument. Build weights with `OverlapWeights.from_probs` or `OverlapWeights(...)`; both normalize each group to mean one.
+- `overlap_weights` must be an `OverlapWeights` object. Tuples are not accepted.
+- `OverlapWeights` validates both arrays at construction: 1-D, non-empty, finite, non-negative, and at least one positive value per group. It mean-normalizes the arrays. `OverlapWeights` is unhashable because it holds arrays.
+- `OverlapWeights.candidate` must match the `candidate` sample length, and `OverlapWeights.reference` must match the `reference` sample length. A mismatch raises `ValueError`.
+- `OverlapWeights.ess` reports a `(candidate, reference)` tuple with Kish's effective sample size: `(sum w)^2 / sum(w^2)`. This summarizes weight concentration as an equivalent equally weighted sample size; it is not a literal number of retained observations.
 - Probabilities must lie in `[0, 1]`. Values outside that range raise `ValueError`. Values within `eps` of a bound are clipped to `[eps, 1 - eps]` with a warning; provide calibrated values away from 0 and 1.
-- `shrinkage` defaults to `0.5`. `eps` defaults to `1e-6`.
-- `Overlap.ess` reports Kish's effective sample size: `(sum w)^2 / sum(w^2)`. This summarizes weight concentration as an equivalent equally weighted sample size; it is not a literal number of retained observations.
+- `shrinkage` lies in `[0, 1]` and defaults to `0.5`. `eps` lies in `(0, 0.5)` and defaults to `1e-6`.
 
 ## Formula
 
@@ -73,15 +76,17 @@ For `shrinkage` `s`, the unnormalized weight equals `1 / (s + (1 - s) / r)`. The
 
 At the default `shrinkage=0.5`, overlap weights are bounded, unlike inverse-probability weights, so a profile with a probability near 0 or 1 does not dominate the result. The formula is bounded for any `shrinkage > 0`; only `shrinkage=0.0` gives the unbounded full density ratio.
 
-Check `weights.ess` before interpreting the p-value. Treat `ESS/n` below `0.1`, or a collapse in either group, as a warning that the result has low precision; this is a practical warning threshold, not a universal validity cutoff. A larger p-value after ESS collapses is not reassurance.
+Check `weights.ess` before interpreting the p-value. Treat `ESS/n` below `0.1`, or a collapse in either group, as a warning that the result has low precision; this is a practical warning threshold, not a universal validity cutoff.
 
 Unpack the pair as `ess_candidate, ess_reference = weights.ess`, then divide each value by its group size for the fractions. Use `min(weights.ess)` and `max(weights.ess)` for a quick summary.
 
-Calibrate probabilities using the candidate-group share implied by the array sizes, `n_c / (n_c + n_r)`. If calibration used a different group share, adjust the odds before calling `Overlap.from_probs()`.
+Calibrate probabilities using the candidate-group share implied by the array sizes, `n_c / (n_c + n_r)`. If calibration used a different group share, adjust the odds before calling `OverlapWeights.from_probs()`.
 
 Use out-of-fold group probabilities and keep them separate from the scores being tested. Start unweighted; add weights for a defined overlap question. Overlap weights cannot create overlap where none exists.
 
 ## When not to use weights
+
+Know when to walk away from the comparison. Overlap weights have hard limits:
 
 - The groups have no shared profiles. Overlap weights cannot make a comparison valid where the data have no common support.
 - The probabilities are in-sample or uncalibrated. Estimation error and overfitting can distort the weights.
@@ -94,7 +99,7 @@ Use out-of-fold group probabilities and keep them separate from the scores being
 
 ## Objects
 
-::: samesame.Overlap
+::: samesame.OverlapWeights
     options:
       show_root_heading: true
       heading_level: 3
