@@ -24,7 +24,7 @@
         
       
       
-      <link rel="icon" href="../../assets/images/favicon.png">
+      <link rel="icon" href="../../assets/logo.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -104,8 +106,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="samesame" class="md-header__button md-logo" aria-label="samesame" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M249.9 66.8c10.4-14.3 7.2-34.3-7.1-44.7s-34.3-7.2-44.7 7.1l-106 145.7-37.5-37.5c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l64 64c6.6 6.6 15.8 10 25.1 9.3s17.9-5.5 23.4-13.1l128-176zm128 136c10.4-14.3 7.2-34.3-7.1-44.7s-34.3-7.2-44.7 7.1l-170 233.7-69.5-69.5c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l96 96c6.6 6.6 15.8 10 25.1 9.3s17.9-5.5 23.4-13.1l192-264z"/></svg>
+  <img src="../../assets/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -361,8 +362,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="samesame" class="md-nav__button md-logo" aria-label="samesame" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M249.9 66.8c10.4-14.3 7.2-34.3-7.1-44.7s-34.3-7.2-44.7 7.1l-106 145.7-37.5-37.5c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l64 64c6.6 6.6 15.8 10 25.1 9.3s17.9-5.5 23.4-13.1l128-176zm128 136c10.4-14.3 7.2-34.3-7.1-44.7s-34.3-7.2-44.7 7.1l-170 233.7-69.5-69.5c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l96 96c6.6 6.6 15.8 10 25.1 9.3s17.9-5.5 23.4-13.1l192-264z"/></svg>
+  <img src="../../assets/logo.svg" alt="logo">
 
     </a>
     samesame
@@ -788,10 +788,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-the-p-value-counts" class="md-nav__link">
+  <a href="#what-the-p-value-is-counting" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What the p-value counts
+        What the p-value is counting
       
     </span>
   </a>
@@ -810,10 +810,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-it-in-the-examples" class="md-nav__link">
+  <a href="#see-it-in-action" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See it in the examples
+        See it in action
       
     </span>
   </a>
@@ -1088,7 +1088,7 @@ change caused harm. Each test in <code>samesame</code> has a different null.</p>
 <p>These questions agree only under extra assumptions. Group labels can be
 non-exchangeable because the groups differ in rank order, without any movement
 toward harm.</p>
-<h2 id="what-the-p-value-counts">What the p-value counts<a class="headerlink" href="#what-the-p-value-counts" title="Permanent link">&para;</a></h2>
+<h2 id="what-the-p-value-is-counting">What the p-value is counting<a class="headerlink" href="#what-the-p-value-is-counting" title="Permanent link">&para;</a></h2>
 <p>Permutation tests compare the observed statistic with shuffled data; the
 observed configuration contributes to the tail count, so a permutation p-value
 is never zero. <code>auroc_difference</code> uses a normal approximation by default and
@@ -1111,7 +1111,7 @@ or absence of harm.</p>
 </ul>
 <p>Scores, calibration, and outcomes are separate checks. A test describes score
 behavior under a stated null. It does not replace a check against outcomes.</p>
-<h2 id="see-it-in-the-examples">See it in the examples<a class="headerlink" href="#see-it-in-the-examples" title="Permanent link">&para;</a></h2>
+<h2 id="see-it-in-action">See it in action<a class="headerlink" href="#see-it-in-action" title="Permanent link">&para;</a></h2>
 <p>Run both two-sample tests on the <a href="../../guides/compare-score-groups/">drug-relief data</a>,
 or see a rank shift without a harm signal in <a href="../../tutorials/prosper-credit-case-study/#score-shift">tutorial Act 1</a>.
 Exact rules are in the <a href="../../reference/api/">API reference</a>.</p>
