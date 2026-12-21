@@ -964,18 +964,18 @@
 
 
 <h1 id="weight-for-overlap">Weight for overlap<a class="headerlink" href="#weight-for-overlap" title="Permanent link">&para;</a></h1>
-<p>Use overlap weights when two groups have some feature profiles in common and
-you want to compare scores over that shared support. Weights give less
-influence to profiles that are rare in the other group. They cannot create
-overlap where none exists.</p>
+<p>Use overlap weights when two groups share some feature profiles and you want to
+compare scores over that shared support. Weights give less influence to
+profiles that are rare in the other group. They cannot create overlap where
+none exists.</p>
 <p>Estimate calibrated group probabilities out of fold. Pass
 <code>P(candidate | x)</code> for the candidate rows as <code>p_candidate</code> and for the
 reference rows as <code>p_reference</code>. These probabilities are not the scores under
 test.</p>
 <p>Build weights with
 <code>OverlapWeights.from_probs(p_candidate, p_reference, shrinkage=0.5)</code>. The
-default shrinkage gives symmetric overlap weights; <code>0.0</code> uses the full density
-ratio, and <code>1.0</code> gives equal weights.</p>
+default gives symmetric overlap weights; <code>0.0</code> uses the full density ratio, and
+<code>1.0</code> gives equal weights.</p>
 <p>Check <code>weights.ess</code> before you interpret a weighted p-value. It returns Kish
 effective sizes as <code>(candidate, reference)</code>. A small effective size means that
 few profiles carry most of the weight, so the comparison has little support.</p>
@@ -983,8 +983,7 @@ few profiles carry most of the weight, so the comparison has little support.</p>
 test keeps the weights fixed during permutation. The p-value does not account
 for uncertainty in the estimated probabilities. It is not a test of covariate
 balance and not a causal effect estimate.</p>
-<p>Run the overlap check on the Prosper cohorts in <a href="../../tutorials/prosper-credit-case-study/#act-2">tutorial Act 2</a>.
-See the <a href="../../reference/api/#samesame.OverlapWeights"><code>OverlapWeights</code></a> API entry
+<p>See the <a href="../../reference/api/#samesame.OverlapWeights"><code>OverlapWeights</code></a> API entry
 for the formula and validation rules.</p>
 
 

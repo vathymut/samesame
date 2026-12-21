@@ -966,44 +966,37 @@
 <h1 id="compare-models">Compare models<a class="headerlink" href="#compare-models" title="Permanent link">&para;</a></h1>
 <p>Use paired tests when both models score the same cases and you know each case's
 binary outcome. Put the outcomes in <code>labels</code>, the model under review in
-<code>candidate</code>, and the baseline in <code>reference</code>. Keep the three arrays aligned by
-case.</p>
+<code>candidate</code>, and the baseline in <code>reference</code>. Keep the arrays aligned by case.</p>
 <table>
 <thead>
 <tr>
 <th>Test</th>
 <th>Question</th>
-<th>Statistic</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>auroc_difference</code></td>
 <td>Do the models rank cases differently overall?</td>
-<td><code>AUROC(candidate) - AUROC(reference)</code></td>
 </tr>
 <tr>
 <td><code>roc_curve_difference</code></td>
 <td>Do the models make different trade-offs across operating points?</td>
-<td>Sum of absolute gaps in total errors across rank thresholds</td>
 </tr>
 </tbody>
 </table>
-<p><code>auroc_difference</code> is DeLong's test. Its default <code>method="asymptotic"</code> ignores
-<code>seed</code>, <code>n_permutations</code>, and <code>batch</code>. Use <code>method="permutation"</code> for small
-samples or AUROCs near 0 or 1. Pick <code>alternative</code> before you see the result.</p>
-<p><code>roc_curve_difference</code> is the Venkatraman-Begg test. The null is that the two
-ROC curves are identical at every operating point. The statistic is a sum over
-rank thresholds, not an integral. The test is one-sided by design and always
+<p><code>auroc_difference</code> is DeLong's test. Use its default asymptotic method for
+routine comparisons. Use <code>method="permutation"</code> for small samples or AUROCs
+near 0 or 1. Pick <code>alternative</code> before you see the result.</p>
+<p><code>roc_curve_difference</code> is the Venkatraman-Begg test. It asks whether the two
+ROC curves are identical at every operating point. It is one-sided and always
 reports <code>"greater"</code>.</p>
-<p><img alt="Two ROC curves cross while their AUROC values are equal" src="../../assets/crossing-rocs.svg" width="420" /></p>
 <p>Equal AUROC values do not imply identical curves. Both tests account for the
 pairing because they use the same cases. A test for independent groups does not
 fit this design.</p>
-<p>Run both tests on the Prosper holdout in <a href="../../tutorials/prosper-credit-case-study/#act-3">tutorial Act 3</a>.
-For exact inputs and options, see the <a href="../../reference/api/#samesame.auroc_difference"><code>auroc_difference</code></a>
-and <a href="../../reference/api/#samesame.roc_curve_difference"><code>roc_curve_difference</code></a>
-API entries.</p>
+<p>See the <a href="../../reference/api/#samesame.auroc_difference"><code>auroc_difference</code></a> and
+<a href="../../reference/api/#samesame.roc_curve_difference"><code>roc_curve_difference</code></a> API
+entries for exact options.</p>
 
 
 

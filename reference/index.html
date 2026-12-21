@@ -1108,22 +1108,13 @@ or by keyword; tuning options and <code>CIF.band</code> arguments are keyword-on
 </tr>
 </tbody>
 </table>
-<h2 id="p-values-and-resampling">P-values and resampling<a class="headerlink" href="#p-values-and-resampling" title="Permanent link">&para;</a></h2>
-<p>The observed configuration contributes to the permutation tail count, so a
-permutation p-value is never zero. When <code>n_permutations</code> is large enough, SciPy
-enumerates the full permutation distribution. Asymptotic <code>auroc_difference</code>
-uses a normal approximation and ignores the resampling options; a boundary
-case, such as equal AUROCs of 1, can report a boundary p-value.</p>
-<p>Wild-bootstrap <code>gof_test</code> uses <code>(1 + count) / (n_bootstrap + 1)</code>, where <code>count</code>
-is the number of cached bootstrap suprema at least as large as the observed
-statistic. The p-value is never zero. The band and test use the same
-multipliers, and <code>gof_test</code> does not resample.</p>
-<p><code>seed</code> defaults to <code>0</code> and accepts <code>None</code>, an integer, a
-<code>numpy.random.Generator</code>, or a <code>numpy.random.SeedSequence</code>. Pass <code>None</code> for a
-non-repeatable run. A reused <code>Generator</code> advances between calls. Pass an integer
-or reuse a <code>SeedSequence</code> to repeat a run. <code>n_permutations</code> defaults to <code>9999</code>;
-<code>n_bootstrap</code> defaults to <code>1999</code>. <code>batch</code> limits peak memory for permutation
-tests; <code>None</code> processes all resamples at once.</p>
+<h2 id="shared-rules">Shared rules<a class="headerlink" href="#shared-rules" title="Permanent link">&para;</a></h2>
+<p>Permutation and wild-bootstrap p-values count the observed configuration and
+are never zero. Asymptotic <code>auroc_difference</code> uses a normal approximation and
+ignores the resampling options; a boundary case can report a boundary p-value.
+<code>seed</code> defaults to <code>0</code>, and a reused <code>Generator</code> advances between calls. Exact
+defaults for <code>seed</code>, <code>n_permutations</code>, <code>n_bootstrap</code>, and <code>batch</code> are in the
+API signatures.</p>
 
 
 

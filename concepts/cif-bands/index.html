@@ -838,10 +838,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#next-steps" class="md-nav__link">
+  <a href="#see-it-in-the-examples" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Next steps
+        See it in the examples
       
     </span>
   </a>
@@ -1050,47 +1050,38 @@ event by time <code>t</code> when other events compete with it. Monitoring one t
 horizon can miss a curve that stays in range early and leaves it later.</p>
 <h2 id="competing-risks">Competing risks<a class="headerlink" href="#competing-risks" title="Permanent link">&para;</a></h2>
 <p>With right-censored competing-risks data, each subject has a follow-up time and
-an event code. Code <code>0</code> means censored, and positive integers name competing
-causes. A subject who has a different event is no longer at risk for the cause
-under review.</p>
-<p>The observed curve is the Aalen-Johansen estimator. One minus the
-Kaplan-Meier estimator is not a competing-risks CIF: it treats competing events
-as censored and can overestimate the cause-specific risk. <code>CIF.band</code> uses
-independent right-censoring and does not support left-truncation.</p>
+an event code. Code <code>0</code> means censored, and positive integers name causes. A
+subject who has a different event is no longer at risk for the cause under
+review.</p>
+<p>The observed curve is the Aalen-Johansen estimator. One minus Kaplan-Meier is
+not a competing-risks CIF: it treats competing events as censored and can
+overestimate cause-specific risk. <code>CIF.band</code> uses independent right-censoring
+and does not support left-truncation.</p>
 <h2 id="a-simultaneous-band-over-time">A simultaneous band over time<a class="headerlink" href="#a-simultaneous-band-over-time" title="Permanent link">&para;</a></h2>
 <p>A pointwise interval at each time gives less than 95% coverage when you look at
 many times at once. A simultaneous band uses one critical value for the whole
 grid, so all grid points are covered together at the requested <code>level</code>.</p>
-<p>The band covers the observed CIF, not a predicted curve. A predicted marginal CIF
-is compared with the observed curve through <code>band.gof_test(predicted)</code>. Only
-grid points marked in <code>band.evaluated</code> enter the band and the test. A point
-needs a positive standard error, an interior estimate, and enough subjects at
-risk. To find the direction of a gap, compare the prediction with
-<code>band.estimate</code>, <code>band.lower</code>, and <code>band.upper</code>.</p>
+<p>The band covers the observed CIF, not a predicted curve. <code>band.gof_test(predicted)</code>
+compares a marginal predicted CIF with the observed curve over evaluated grid
+points. A point enters only with a positive standard error, an interior estimate,
+and enough subjects at risk. Compare the prediction with <code>band.estimate</code>,
+<code>band.lower</code>, and <code>band.upper</code> to see the direction of a gap.</p>
 <h2 id="how-the-test-works">How the test works<a class="headerlink" href="#how-the-test-works" title="Permanent link">&para;</a></h2>
-<p>The band and test work on the log-log scale, <code>log(-log(1 - F(t)))</code>, which
-stabilizes the variance and keeps limits inside <code>[0, 1]</code>. A wild bootstrap keeps
-the data fixed and applies one <code>Poisson(1) - 1</code> multiplier per subject to the
-observed event contributions. The band critical value is the empirical
-quantile of the weighted bootstrap supremum.</p>
-<p><code>gof_test</code> computes the largest absolute weighted gap between the observed and
-predicted curves over the evaluated grid. It compares that value with the cached
-bootstrap suprema. The p-value is <code>(1 + count) / (n_bootstrap + 1)</code>, where
-<code>count</code> is the number of suprema at least as large as the observed gap. It is
-never zero.</p>
-<p>The test is two-sided. <code>level</code> changes the band, not the p-value. The bootstrap
-does not depend on the predicted curve, so one band can test several predicted
-marginal curves without resampling.</p>
-<p>The test compares one portfolio-level predicted CIF with the observed curve. It
-does not test individual-level calibration. If you repeat a check across many
-times, groups, or causes, define the comparisons and alert policy in advance.</p>
-<h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
+<p>A wild bootstrap keeps the data fixed and measures ordinary variation in the
+observed curve. The test compares the largest weighted gap between the observed
+and predicted curves with that variation. It is two-sided. The p-value is never
+zero, and <code>level</code> changes the band, not the p-value.</p>
+<p>One band can test several predicted curves without resampling. The test
+compares one portfolio-level predicted CIF with the observed curve, not
+individual calibration. For repeated monitoring, define the grid, comparisons,
+and alert policy in advance.</p>
+<h2 id="see-it-in-the-examples">See it in the examples<a class="headerlink" href="#see-it-in-the-examples" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Run the workflow in <a href="../../guides/monitor-cif/">Monitor a CIF</a> and see the
-  three Prosper outcomes in <a href="../../tutorials/prosper-credit-case-study/#act-4">tutorial Act 4</a>.</li>
-<li>See the <a href="../../reference/api/#samesame.CIF"><code>CIF</code></a> and
-  <a href="../../reference/api/#samesame.CIFBand.gof_test"><code>CIFBand.gof_test</code></a> API entries
-  for the bootstrap details and grid rules.</li>
+<li>The <a href="../../tutorials/prosper-credit-case-study/#forecast-band">tutorial forecast check</a>
+  shows a forecast inside the band, one too high, and one too low.</li>
+<li><a href="../../guides/monitor-cif/">Monitor a CIF</a> gives the task checklist.</li>
+<li>The <a href="../../reference/api/#samesame.CIF"><code>CIF</code></a> API entry gives exact inputs,
+  grid rules, and bootstrap details.</li>
 </ul>
 
 

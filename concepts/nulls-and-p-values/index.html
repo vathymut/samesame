@@ -799,17 +799,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#same-data-different-null" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Same data, different null
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#a-score-change-is-not-harm" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -821,10 +810,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#next-steps" class="md-nav__link">
+  <a href="#see-it-in-the-examples" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Next steps
+        See it in the examples
       
     </span>
   </a>
@@ -1098,58 +1087,18 @@ change caused harm. Each test in <code>samesame</code> has a different null.</p>
 </table>
 <p>These questions agree only under extra assumptions. Group labels can be
 non-exchangeable because the groups differ in rank order, without any movement
-toward harm. See <a href="../../guides/choose-a-test/">Choose a test</a> for the routing
-table.</p>
+toward harm.</p>
 <h2 id="what-the-p-value-counts">What the p-value counts<a class="headerlink" href="#what-the-p-value-counts" title="Permanent link">&para;</a></h2>
-<p><strong>Permutation tests</strong> compare the observed statistic with statistics from
-shuffled data. Two-sample tests shuffle group labels across the pooled scores.
-Paired tests swap candidate and reference scores within each case. The observed
-configuration contributes to the tail count, so a permutation p-value is never
-zero.</p>
-<p><strong>Asymptotic inference</strong> is the default for <code>auroc_difference</code>. It uses a
-normal approximation, does not resample, and ignores <code>seed</code>, <code>n_permutations</code>,
-and <code>batch</code>. At a boundary, such as equal AUROCs of 1, it reports a boundary
-p-value. Do not read that value as strong evidence.</p>
-<p><strong>Wild bootstrap</strong> is used by <code>CIF.band(...).gof_test</code>. Its p-value is
-<code>(1 + count) / (n_bootstrap + 1)</code>, so it is never zero. <code>level</code> changes the
-band, not the p-value.</p>
+<p>Permutation tests compare the observed statistic with shuffled data; the
+observed configuration contributes to the tail count, so a permutation p-value
+is never zero. <code>auroc_difference</code> uses a normal approximation by default and
+does not resample; a boundary case can report a boundary p-value, which is not
+strong evidence.</p>
+<p><code>CIF.band(...).gof_test</code> uses a wild-bootstrap p-value that is never zero.
+<code>level</code> changes the band, not the p-value.</p>
 <p>A small p-value is evidence against the null. A large p-value means the data do
 not show enough evidence against the null. It does not prove equality, safety,
 or absence of harm.</p>
-<h2 id="same-data-different-null">Same data, different null<a class="headerlink" href="#same-data-different-null" title="Permanent link">&para;</a></h2>
-<p>The same scores can reject one null and support another. Here every candidate
-score is at or below every reference score, and higher values mean more harm.
-The candidate group is safer.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">candidate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.20</span><span class="p">,</span> <span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">])</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">reference</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">,</span> <span class="mf">0.70</span><span class="p">,</span> <span class="mf">0.80</span><span class="p">,</span> <span class="mf">0.90</span><span class="p">])</span>
-</span></code></pre></div>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">difference</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">rank_shift</span><span class="p">(</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">candidate</span><span class="p">,</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">reference</span><span class="p">,</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"rank_shift: p=</span><span class="si">{</span><span class="n">difference</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, AUROC=</span><span class="si">{</span><span class="n">difference</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">harm</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">adverse_shift</span><span class="p">(</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">candidate</span><span class="p">,</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="n">reference</span><span class="p">,</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="p">)</span>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"adverse_shift: p=</span><span class="si">{</span><span class="n">harm</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, statistic=</span><span class="si">{</span><span class="n">harm</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>rank_shift: p=0.0166, AUROC=0.0200
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>adverse_shift: p=1.0000, statistic=0.0000
-</span></code></pre></div>
-<p><code>rank_shift</code> is two-sided, so the lower candidate scores produce a small
-p-value. <code>adverse_shift</code> is one-sided and looks for movement toward the harmful
-high end. Lower candidate scores are evidence against adverse shift, so its
-p-value is 1. The tests ask different questions.</p>
 <h2 id="a-score-change-is-not-harm">A score change is not harm<a class="headerlink" href="#a-score-change-is-not-harm" title="Permanent link">&para;</a></h2>
 <p>Before you run an adverse-shift test:</p>
 <ul>
@@ -1162,12 +1111,10 @@ p-value is 1. The tests ask different questions.</p>
 </ul>
 <p>Scores, calibration, and outcomes are separate checks. A test describes score
 behavior under a stated null. It does not replace a check against outcomes.</p>
-<h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Run both tests on the drug-relief data in <a href="../../guides/compare-score-groups/">Compare score groups</a>
-  and on the Prosper cohorts in <a href="../../tutorials/prosper-credit-case-study/#act-1">tutorial Act 1</a>.</li>
-<li>See the <a href="../../reference/api/">API reference</a> for exact rules.</li>
-</ul>
+<h2 id="see-it-in-the-examples">See it in the examples<a class="headerlink" href="#see-it-in-the-examples" title="Permanent link">&para;</a></h2>
+<p>Run both two-sample tests on the <a href="../../guides/compare-score-groups/">drug-relief data</a>,
+or see a rank shift without a harm signal in <a href="../../tutorials/prosper-credit-case-study/#score-shift">tutorial Act 1</a>.
+Exact rules are in the <a href="../../reference/api/">API reference</a>.</p>
 
 
 

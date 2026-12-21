@@ -476,10 +476,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-portfolio-and-the-split-plan" class="md-nav__link">
+  <a href="#score-shift" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The portfolio and the split plan
+        1. Did the scores move toward harm?
       
     </span>
   </a>
@@ -487,10 +487,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#act-1" class="md-nav__link">
+  <a href="#forecast-band" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Did the scores move?
+        2. Did the better model forecast the book?
       
     </span>
   </a>
@@ -498,10 +498,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#act-2" class="md-nav__link">
+  <a href="#deploy-the-better-model-then-watch-the-band" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Is the shift just loan mix?
+        Deploy the better model, then watch the band
       
     </span>
   </a>
@@ -509,43 +509,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#act-3" class="md-nav__link">
+  <a href="#run-it" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. When outcomes mature, which model ranks better?
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#act-4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Does the forecast still match the book?
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-the-case-study-shows" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What the case study shows
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#run-the-case-study" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Run the case study
+        Run it
       
     </span>
   </a>
@@ -1033,317 +1000,154 @@
 
 
 <h1 id="tutorial-prosper-credit-case-study">Tutorial: Prosper credit case study<a class="headerlink" href="#tutorial-prosper-credit-case-study" title="Permanent link">&para;</a></h1>
-<p>Follow one portfolio of 36-month Prosper loans from new-vintage scores to
-observed defaults. Each act uses a different question from <code>samesame</code> on the
-same dataset.</p>
-<p><strong>Decision:</strong> when scores move or forecasts drift, is the change harm, loan
-mix, model ranking, or calibration?</p>
-<p>The analysis-ready data come from Mendeley Data (DOI
-<a href="https://doi.org/10.17632/6r6c3fhxtd.4">10.17632/6r6c3fhxtd.4</a>). The full
-script is
-<a href="https://github.com/vathymut/samesame/blob/main/docs/code/tutorials/prosper_case_study.py"><code>prosper_case_study.py</code></a>.</p>
-<h2 id="the-portfolio-and-the-split-plan">The portfolio and the split plan<a class="headerlink" href="#the-portfolio-and-the-split-plan" title="Permanent link">&para;</a></h2>
-<p>Use only 36-month loans. Higher predicted default risk means more harm.</p>
+<p>A new loan cohort arrives and scores move. A challenger model beats the
+incumbent. Neither result answers the lender's question: is the default
+forecast still right for the loans on the book?</p>
+<p>This case study follows the score shift and the default forecast on one
+portfolio of 36-month Prosper loans. The two checks answer different questions.</p>
+<p>The analysis uses 5,741 loans from 2009–2010 to fit a calm model and 1,914
+holdout loans. A 9,651-loan cohort from 2011 is the candidate; a 9,000-loan
+sample from 2007 fits a stress-era model.</p>
+<h2 id="score-shift">1. Did the scores move toward harm?<a class="headerlink" href="#score-shift" title="Permanent link">&para;</a></h2>
+<p>The calm model scores the 2009–2010 holdout and the 2011 cohort out of sample.
+The risk score is the predicted default probability by month 24.</p>
+<details class="example">
+<summary>Show the code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">model_calm</span> <span class="o">=</span> <span class="n">fit_survival_model</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">calm_development</span><span class="p">)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">reference_risk</span> <span class="o">=</span> <span class="n">predict_default_risk</span><span class="p">(</span><span class="n">model_calm</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">calm_holdout</span><span class="p">)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">candidate_risk</span> <span class="o">=</span> <span class="n">predict_default_risk</span><span class="p">(</span><span class="n">model_calm</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">candidate</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">rank</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">rank_shift</span><span class="p">(</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">candidate_risk</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">reference_risk</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">harm</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">adverse_shift</span><span class="p">(</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">candidate_risk</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">reference_risk</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">)</span>
+</span></code></pre></div>
+</details>
 <table>
 <thead>
 <tr>
-<th>Cohort</th>
-<th>Use</th>
+<th>Check</th>
+<th style="text-align: right;">p-value</th>
+<th>Read</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>2007</td>
-<td>Sample 9,000 loans to fit the stress-era model for the overprediction check.</td>
+<td><code>rank_shift</code> (any rank difference)</td>
+<td style="text-align: right;">0.0002</td>
+<td>Candidate scores differ from reference.</td>
 </tr>
 <tr>
-<td>2009–2010</td>
-<td>Split into 75% development and 25% holdout with seed 2026. Fit the calm model on development. Use the holdout as the reference group, the paired model holdout, and the within-band check.</td>
-</tr>
-<tr>
-<td>2011</td>
-<td>Candidate cohort for Acts 1 and 2, and the monitoring cohort for Act 4.</td>
+<td><code>adverse_shift</code> (harmful high-risk tail)</td>
+<td style="text-align: right;">0.3232</td>
+<td>No evidence of harm.</td>
 </tr>
 </tbody>
 </table>
-<p>All models use the same survival-model family: <code>hazardous.SurvivalBoost</code> with
-cause 1 (default) as the cause of interest. The features are <code>amount</code>, <code>rate</code>,
-<code>dti</code>, and <code>cscore</code>; missing values stay missing. The script uses
-<code>ipcw_strategy="kaplan-meier"</code> for speed. For production monitoring, the
-<code>SurvivalBoost</code> default <code>"alternating"</code> supports censoring that depends on
-covariates.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">build_splits</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">"""Build the fixed cohorts used by all four acts."""</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">term36</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"term"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">36</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">calm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="n">term36</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"vintage"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">2009</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"vintage"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">2010</span><span class="p">)</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="p">)</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2026</span><span class="p">)</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">calm</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">cut</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">0.75</span> <span class="o">*</span> <span class="n">calm</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">stress</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">term36</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"vintage"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2007</span><span class="p">))</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">stress_sample</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2027</span><span class="p">)</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">stress</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">9_000</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="p">)</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="k">return</span> <span class="p">{</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="s2">"calm_all"</span><span class="p">:</span> <span class="n">calm</span><span class="p">,</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        <span class="s2">"calm_development"</span><span class="p">:</span> <span class="n">calm</span><span class="p">[</span><span class="n">order</span><span class="p">[:</span><span class="n">cut</span><span class="p">]],</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="s2">"calm_holdout"</span><span class="p">:</span> <span class="n">calm</span><span class="p">[</span><span class="n">order</span><span class="p">[</span><span class="n">cut</span><span class="p">:]],</span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        <span class="s2">"candidate"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">term36</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"vintage"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2011</span><span class="p">)),</span>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        <span class="s2">"stress_sample"</span><span class="p">:</span> <span class="n">stress_sample</span><span class="p">,</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="p">}</span>
-</span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Calm development loans: 5741
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Calm holdout loans: 1914
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>2011 candidate loans: 9651
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>2007 stress sample: 9000
-</span></code></pre></div>
-<p>The model settings are fixed:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">model</span> <span class="o">=</span> <span class="n">SurvivalBoost</span><span class="p">(</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">n_iter</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.06</span><span class="p">,</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">max_leaf_nodes</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">min_samples_leaf</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">n_horizons_per_observation</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">n_time_grid_steps</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">ipcw_strategy</span><span class="o">=</span><span class="s2">"kaplan-meier"</span><span class="p">,</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">show_progressbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="p">)</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="n">feature_matrix</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">names</span><span class="p">),</span>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="p">{</span><span class="s2">"event"</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="s2">"cause"</span><span class="p">][</span><span class="n">rows</span><span class="p">],</span> <span class="s2">"duration"</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">][</span><span class="n">rows</span><span class="p">]},</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="p">)</span>
-</span></code></pre></div>
-<h2 id="act-1">1. Did the scores move?<a class="headerlink" href="#act-1" title="Permanent link">&para;</a></h2>
-<p>Score the 2009–2010 holdout and the 2011 cohort with the calm model. Both are
-out-of-sample predictions from the model fit on 2009–2010 development. The
-risk score is each loan's predicted default probability by month 24.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">model_calm</span> <span class="o">=</span> <span class="n">fit_survival_model</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">calm_development</span><span class="p">)</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">reference_risk</span> <span class="o">=</span> <span class="n">predict_default_risk</span><span class="p">(</span><span class="n">model_calm</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">calm_holdout</span><span class="p">)</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">candidate_risk</span> <span class="o">=</span> <span class="n">predict_default_risk</span><span class="p">(</span><span class="n">model_calm</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">candidate</span><span class="p">)</span>
-</span></code></pre></div>
-<p>Run <code>rank_shift</code> for any rank difference and <code>adverse_shift</code> for movement into
-the high-risk tail:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">rank</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">rank_shift</span><span class="p">(</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">candidate_risk</span><span class="p">,</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">reference_risk</span><span class="p">,</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">)</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">harm</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">adverse_shift</span><span class="p">(</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">candidate_risk</span><span class="p">,</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="n">reference_risk</span><span class="p">,</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="p">)</span>
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"rank_shift: p-value=</span><span class="si">{</span><span class="n">rank</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, AUROC=</span><span class="si">{</span><span class="n">rank</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"adverse_shift: p-value=</span><span class="si">{</span><span class="n">harm</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, statistic=</span><span class="si">{</span><span class="n">harm</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>rank_shift: p-value=0.0002, AUROC=0.5456
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>adverse_shift: p-value=0.3232, statistic=0.0844
-</span></code></pre></div>
-<p><code>rank_shift</code> rejects exchangeable labels. Candidate scores tend to rank above
-reference scores, with AUROC 0.5456. <code>adverse_shift</code> does not reject: p = 0.3232
-and the tail-weighted AUC is 0.0844. The data show a rank difference, but not
-clear movement into the harmful high-risk tail.</p>
-<p>The two tests ask different questions. See <a href="../../guides/compare-score-groups/">Compare score groups</a>
-for the same contrast on the smaller drug-relief data.</p>
-<h2 id="act-2">2. Is the shift just loan mix?<a class="headerlink" href="#act-2" title="Permanent link">&para;</a></h2>
-<p>The two cohorts differ in loan amount, rate, debt-to-income ratio, and credit
-score. Estimate calibrated out-of-fold probabilities <code>P(2011 | x)</code> with a
-logistic regression on those features, then build overlap weights.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">p_candidate</span><span class="p">,</span> <span class="n">p_reference</span> <span class="o">=</span> <span class="n">predict_group_probabilities</span><span class="p">(</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">data</span><span class="p">,</span> <span class="n">calm_holdout</span><span class="p">,</span> <span class="n">candidate</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">weights</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">OverlapWeights</span><span class="o">.</span><span class="n">from_probs</span><span class="p">(</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">p_candidate</span><span class="p">,</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">p_reference</span><span class="p">,</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">shrinkage</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="p">)</span>
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">candidate_ess</span><span class="p">,</span> <span class="n">reference_ess</span> <span class="o">=</span> <span class="n">weights</span><span class="o">.</span><span class="n">ess</span>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Weight ESS: candidate=</span><span class="si">{</span><span class="n">candidate_ess</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, reference=</span><span class="si">{</span><span class="n">reference_ess</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Weight ESS: candidate=8648.32, reference=1664.24
-</span></code></pre></div>
-<p>Most of each cohort remains after weighting: 8,648 of 9,651 candidate loans and
-1,664 of 1,914 reference loans. The two groups have usable common support.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">weighted_rank</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">rank_shift</span><span class="p">(</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">candidate_risk</span><span class="p">,</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">reference_risk</span><span class="p">,</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">overlap_weights</span><span class="o">=</span><span class="n">weights</span><span class="p">,</span>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="p">)</span>
-</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="n">weighted_harm</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">adverse_shift</span><span class="p">(</span>
-</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    <span class="n">candidate_risk</span><span class="p">,</span>
-</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="n">reference_risk</span><span class="p">,</span>
-</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    <span class="n">overlap_weights</span><span class="o">=</span><span class="n">weights</span><span class="p">,</span>
-</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
-</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
-</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="p">)</span>
-</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="nb">print</span><span class="p">(</span>
-</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>    <span class="sa">f</span><span class="s2">"Weighted rank_shift: p-value=</span><span class="si">{</span><span class="n">weighted_rank</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, "</span>
-</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>    <span class="sa">f</span><span class="s2">"AUROC=</span><span class="si">{</span><span class="n">weighted_rank</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
-</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="p">)</span>
-</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="nb">print</span><span class="p">(</span>
-</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>    <span class="sa">f</span><span class="s2">"Weighted adverse_shift: p-value=</span><span class="si">{</span><span class="n">weighted_harm</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, "</span>
-</span><span id="__span-8-21"><a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>    <span class="sa">f</span><span class="s2">"statistic=</span><span class="si">{</span><span class="n">weighted_harm</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
-</span><span id="__span-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a><span class="p">)</span>
-</span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Weighted rank_shift: p-value=0.0002, AUROC=0.4571
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>Weighted adverse_shift: p-value=1.0000, statistic=0.0587
-</span></code></pre></div>
-<p>The rank difference remains after weighting. The weighted AUROC is 0.4571,
-below 0.5, while the unweighted AUROC was 0.5456. Weighted and unweighted
-statistics describe different populations, so the change in direction does not
-mean the tests disagree. It shows that the rank difference depends on the loan
-mix.</p>
-<p>The weighted adverse-shift test gives p = 1.0000. After adjusting for mix,
-there is still no evidence of movement into the harmful tail.</p>
-<p>The p-value treats the estimated probabilities as fixed. It does not account
-for uncertainty in the weights, and it is not a test of balance or a causal
-effect. See <a href="../../guides/weight-for-overlap/">Weight for overlap</a>.</p>
-<p>These tests compare score distributions. They do not test whether the model
-predicts the right default level. Act 4 checks that.</p>
-<h2 id="act-3">3. When outcomes mature, which model ranks better?<a class="headerlink" href="#act-3" title="Permanent link">&para;</a></h2>
-<p>All 1,914 holdout loans have an observed 24-month status. Of these, 208
-defaulted by month 24.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">status_observed</span> <span class="o">=</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">][</span><span class="n">calm_holdout</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">HORIZON</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">data</span><span class="p">[</span><span class="s2">"cause"</span><span class="p">][</span><span class="n">calm_holdout</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">paired_rows</span> <span class="o">=</span> <span class="n">calm_holdout</span><span class="p">[</span><span class="n">status_observed</span><span class="p">]</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">labels</span> <span class="o">=</span> <span class="p">(</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"cause"</span><span class="p">][</span><span class="n">paired_rows</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">][</span><span class="n">paired_rows</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">HORIZON</span><span class="p">)</span>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="nb">print</span><span class="p">(</span>
-</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    <span class="sa">f</span><span class="s2">"Paired holdout loans: </span><span class="si">{</span><span class="n">paired_rows</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2">, defaults by 24 months: </span><span class="si">{</span><span class="n">labels</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
-</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="p">)</span>
-</span></code></pre></div>
-<p>Fit two models on the same development rows. The incumbent uses only
-<code>cscore</code>. The challenger uses all four features. Score the same holdout loans
-with both models.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">model_incumbent</span> <span class="o">=</span> <span class="n">fit_survival_model</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">calm_development</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s2">"cscore"</span><span class="p">,))</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">incumbent_risk</span> <span class="o">=</span> <span class="n">predict_default_risk</span><span class="p">(</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">model_incumbent</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">paired_rows</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="p">(</span><span class="s2">"cscore"</span><span class="p">,)</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="p">)</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="n">challenger_risk</span> <span class="o">=</span> <span class="n">predict_default_risk</span><span class="p">(</span><span class="n">model_calm</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">paired_rows</span><span class="p">)</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">ranking</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">auroc_difference</span><span class="p">(</span>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    <span class="n">labels</span><span class="p">,</span>
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    <span class="n">challenger_risk</span><span class="p">,</span>
-</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>    <span class="n">incumbent_risk</span><span class="p">,</span>
-</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="p">)</span>
-</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="n">shape</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">roc_curve_difference</span><span class="p">(</span>
-</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>    <span class="n">labels</span><span class="p">,</span>
-</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>    <span class="n">challenger_risk</span><span class="p">,</span>
-</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>    <span class="n">incumbent_risk</span><span class="p">,</span>
-</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
-</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
-</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a><span class="p">)</span>
-</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a><span class="n">incumbent_auc</span> <span class="o">=</span> <span class="n">roc_auc_score</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">incumbent_risk</span><span class="p">)</span>
-</span><span id="__span-11-19"><a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a><span class="n">challenger_auc</span> <span class="o">=</span> <span class="n">roc_auc_score</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">challenger_risk</span><span class="p">)</span>
-</span><span id="__span-11-20"><a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Incumbent AUROC: </span><span class="si">{</span><span class="n">incumbent_auc</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-11-21"><a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Challenger AUROC: </span><span class="si">{</span><span class="n">challenger_auc</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-11-22"><a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a><span class="nb">print</span><span class="p">(</span>
-</span><span id="__span-11-23"><a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a>    <span class="sa">f</span><span class="s2">"auroc_difference: p-value=</span><span class="si">{</span><span class="n">ranking</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, "</span>
-</span><span id="__span-11-24"><a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a>    <span class="sa">f</span><span class="s2">"difference=</span><span class="si">{</span><span class="n">ranking</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
-</span><span id="__span-11-25"><a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a><span class="p">)</span>
-</span><span id="__span-11-26"><a id="__codelineno-11-26" name="__codelineno-11-26" href="#__codelineno-11-26"></a><span class="nb">print</span><span class="p">(</span>
-</span><span id="__span-11-27"><a id="__codelineno-11-27" name="__codelineno-11-27" href="#__codelineno-11-27"></a>    <span class="sa">f</span><span class="s2">"roc_curve_difference: p-value=</span><span class="si">{</span><span class="n">shape</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, gap=</span><span class="si">{</span><span class="n">shape</span><span class="o">.</span><span class="n">statistic</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
-</span><span id="__span-11-28"><a id="__codelineno-11-28" name="__codelineno-11-28" href="#__codelineno-11-28"></a><span class="p">)</span>
-</span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Incumbent AUROC: 0.5908
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>Challenger AUROC: 0.6447
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>auroc_difference: p-value=0.0025, difference=0.0538
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>roc_curve_difference: p-value=0.0001, gap=77643.0000
-</span></code></pre></div>
-<p>The challenger AUROC is 0.0538 higher. The default two-sided DeLong test gives
-p = 0.0025, so the data show evidence that the challenger ranks cases better
-overall. The Venkatraman-Begg test gives p = 0.0001: the curves differ across
-operating points.</p>
-<p>The ROC gap is a raw sum over rank thresholds. Its scale grows with the sample
-size, so do not compare <code>77643.0</code> with values from another dataset or package.
-The p-value is the evidence. In general, one test can reject while the other
-does not: equal AUROC values do not imply identical curves.</p>
-<p><img alt="ROC curves for the incumbent and challenger on the paired 24-month holdout" src="../../assets/prosper_model_roc.svg" /></p>
-<p>See <a href="../../guides/compare-models/">Compare models</a> for the two questions and the
-<a href="../../reference/api/#samesame.auroc_difference"><code>auroc_difference</code></a> and
-<a href="../../reference/api/#samesame.roc_curve_difference"><code>roc_curve_difference</code></a> API
-entries for exact options.</p>
-<h2 id="act-4">4. Does the forecast still match the book?<a class="headerlink" href="#act-4" title="Permanent link">&para;</a></h2>
-<p>Build an observed default CIF band on quarterly months 3 to 24. Month 3 is not
-evaluated because no loan has defaulted by then, so the observed estimate is 0
-and is not an interior point. All three checks evaluate 7 of 8 grid points.
-<code>gof_test</code> warns that the non-evaluated point is omitted; this is expected.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">within_band</span> <span class="o">=</span> <span class="n">observed_cif_band</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">calm_holdout</span><span class="p">)</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">within_predicted</span> <span class="o">=</span> <span class="n">predict_default_cif</span><span class="p">(</span><span class="n">model_calm</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">calm_holdout</span><span class="p">,</span> <span class="n">GRID</span><span class="p">)</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">within_result</span> <span class="o">=</span> <span class="n">within_band</span><span class="o">.</span><span class="n">gof_test</span><span class="p">(</span><span class="n">within_predicted</span><span class="p">)</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">report_scenario</span><span class="p">(</span><span class="s2">"Within band"</span><span class="p">,</span> <span class="n">within_band</span><span class="p">,</span> <span class="n">within_predicted</span><span class="p">,</span> <span class="n">within_result</span><span class="p">)</span>
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="n">model_stress</span> <span class="o">=</span> <span class="n">fit_survival_model</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">splits</span><span class="p">[</span><span class="s2">"stress_sample"</span><span class="p">])</span>
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="n">calm_band</span> <span class="o">=</span> <span class="n">observed_cif_band</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">calm_all</span><span class="p">)</span>
-</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="n">calm_predicted</span> <span class="o">=</span> <span class="n">predict_default_cif</span><span class="p">(</span><span class="n">model_stress</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">calm_all</span><span class="p">,</span> <span class="n">GRID</span><span class="p">)</span>
-</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="n">over_result</span> <span class="o">=</span> <span class="n">calm_band</span><span class="o">.</span><span class="n">gof_test</span><span class="p">(</span><span class="n">calm_predicted</span><span class="p">)</span>
-</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="n">report_scenario</span><span class="p">(</span><span class="s2">"Overprediction"</span><span class="p">,</span> <span class="n">calm_band</span><span class="p">,</span> <span class="n">calm_predicted</span><span class="p">,</span> <span class="n">over_result</span><span class="p">)</span>
-</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>
-</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="n">candidate_band</span> <span class="o">=</span> <span class="n">observed_cif_band</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">candidate</span><span class="p">)</span>
-</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="n">candidate_predicted</span> <span class="o">=</span> <span class="n">predict_default_cif</span><span class="p">(</span><span class="n">model_calm</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">candidate</span><span class="p">,</span> <span class="n">GRID</span><span class="p">)</span>
-</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="n">under_result</span> <span class="o">=</span> <span class="n">candidate_band</span><span class="o">.</span><span class="n">gof_test</span><span class="p">(</span><span class="n">candidate_predicted</span><span class="p">)</span>
-</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="n">report_scenario</span><span class="p">(</span>
-</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>    <span class="s2">"Underprediction"</span><span class="p">,</span> <span class="n">candidate_band</span><span class="p">,</span> <span class="n">candidate_predicted</span><span class="p">,</span> <span class="n">under_result</span>
-</span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a><span class="p">)</span>
-</span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Within band: p-value=0.2710, statistic=1.72, evaluated=7/8, inside=7/7
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>Within band at 12 months: observed=0.052, predicted=0.048
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>Within band at 24 months: observed=0.109, predicted=0.120
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>Overprediction: p-value=0.0010, statistic=31.92, evaluated=7/8, inside=0/7
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>Overprediction at 12 months: observed=0.047, predicted=0.145
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>Overprediction at 24 months: observed=0.110, predicted=0.295
-</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>Underprediction: p-value=0.0010, statistic=14.11, evaluated=7/8, inside=1/7
-</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>Underprediction at 12 months: observed=0.075, predicted=0.051
-</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>Underprediction at 24 months: observed=0.164, predicted=0.129
-</span></code></pre></div>
-<p><strong>Within band.</strong> The calm model is fit on 2009–2010 development and tested on
-its holdout. All seven evaluated points sit inside the band. At 24 months, the
-observed default CIF is 0.109 and the predicted value is 0.120. The goodness-of-fit
-p-value is 0.2710. The forecast is consistent with this portfolio.</p>
-<p><strong>Overprediction.</strong> Fit on 2007 stress-era loans and monitor 2009–2010. None of
-the seven evaluated points sits inside the band. At 24 months, the observed
-value is 0.110 and the predicted value is 0.295. The forecast is too high.</p>
-<p><strong>Underprediction.</strong> Fit on 2009–2010 development and monitor 2011. One of the
-seven evaluated points sits inside the band. At 24 months, the observed value is
-0.164 and the predicted value is 0.129. The forecast is too low.</p>
+<p><strong>Verdict:</strong> a score shift, not a harm signal.</p>
+<p>The first test counts a change in either direction; the second looks only at
+the harmful high-risk tail. A p-value above 0.05 is not proof of safety: these
+data do not show enough evidence of an adverse shift. See
+<a href="../../concepts/nulls-and-p-values/">Nulls and p-values</a> and
+<a href="../../guides/compare-score-groups/">Compare score groups</a>.</p>
+<h2 id="forecast-band">2. Did the better model forecast the book?<a class="headerlink" href="#forecast-band" title="Permanent link">&para;</a></h2>
+<p>The challenger beats the incumbent on the 1,914-loan holdout: AUROC rises from
+0.59 to 0.64 (p = 0.0025), and the ROC curves differ (p = 0.0001). That settles
+ranking, not the level of defaults.</p>
 <p><img alt="Three CIF monitoring checks: within band, overprediction, and underprediction" src="../../assets/prosper_cif_monitoring.svg" /></p>
-<p>Act 1 compared score distributions across cohorts. Act 4 compares the predicted
-default curve with observed outcomes. A model can show no adverse score shift
-and still miss the level of defaults in a new cohort.</p>
-<p>The band covers the observed CIF, not a prediction interval for future loans.
-<code>gof_test</code> holds the forecast fixed and does not include uncertainty from model
-fitting. The test checks one marginal predicted CIF, not individual-level
-calibration. For repeated monitoring, define the grid, comparisons, and alert
-policy in advance.</p>
-<p>See <a href="../../guides/monitor-cif/">Monitor a CIF</a>, <a href="../../concepts/cif-bands/">CIF bands</a>,
-and the <a href="../../reference/api/#samesame.CIF"><code>CIF</code></a> API entry.</p>
-<h2 id="what-the-case-study-shows">What the case study shows<a class="headerlink" href="#what-the-case-study-shows" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>rank_shift</code> found a rank difference between cohorts.</li>
-<li><code>adverse_shift</code> found no clear movement into the high-risk tail.</li>
-<li><code>OverlapWeights</code> changed the population of the comparison and confirmed that
-  the rank difference remained while the harm question stayed quiet.</li>
-<li><code>auroc_difference</code> and <code>roc_curve_difference</code> showed that the challenger
-  ranked better and that the two curves differed.</li>
-<li><code>CIF.band</code> and <code>gof_test</code> found a forecast inside the band, one too high, and
-  one too low as the portfolio changed.</li>
-</ul>
-<h2 id="run-the-case-study">Run the case study<a class="headerlink" href="#run-the-case-study" title="Permanent link">&para;</a></h2>
-<p>The tutorial has its own dependency group so the docs build stays small:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--group<span class="w"> </span>tutorial
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>uv<span class="w"> </span>run<span class="w"> </span>--group<span class="w"> </span>tutorial<span class="w"> </span>python<span class="w"> </span>docs/code/tutorials/prosper_case_study.py
+<p>Build an observed default CIF band on quarterly months 3 to 24. Month 3 is
+omitted because the observed estimate is 0, so each check evaluates 7 of 8
+points; the warning is expected.</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Fit → monitor</th>
+<th style="text-align: right;">p-value</th>
+<th style="text-align: right;">Inside band</th>
+<th>At 24 months observed / predicted</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Holdout</td>
+<td>2009–2010 development → holdout</td>
+<td style="text-align: right;">0.2710</td>
+<td style="text-align: right;">7/7</td>
+<td>0.109 / 0.120</td>
+<td>Matches</td>
+</tr>
+<tr>
+<td>Overprediction</td>
+<td>2007 stress → 2009–2010</td>
+<td style="text-align: right;">0.0010</td>
+<td style="text-align: right;">0/7</td>
+<td>0.110 / 0.295</td>
+<td>Too high</td>
+</tr>
+<tr>
+<td>Underprediction</td>
+<td>2009–2010 development → 2011</td>
+<td style="text-align: right;">0.0010</td>
+<td style="text-align: right;">1/7</td>
+<td>0.164 / 0.129</td>
+<td>Too low</td>
+</tr>
+</tbody>
+</table>
+<details class="example">
+<summary>Show the code</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">within_band</span> <span class="o">=</span> <span class="n">observed_cif_band</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">calm_holdout</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">within_predicted</span> <span class="o">=</span> <span class="n">predict_default_cif</span><span class="p">(</span><span class="n">model_calm</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">calm_holdout</span><span class="p">,</span> <span class="n">GRID</span><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">within_result</span> <span class="o">=</span> <span class="n">within_band</span><span class="o">.</span><span class="n">gof_test</span><span class="p">(</span><span class="n">within_predicted</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">model_stress</span> <span class="o">=</span> <span class="n">fit_survival_model</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">splits</span><span class="p">[</span><span class="s2">"stress_sample"</span><span class="p">])</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">calm_band</span> <span class="o">=</span> <span class="n">observed_cif_band</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">calm_all</span><span class="p">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">calm_predicted</span> <span class="o">=</span> <span class="n">predict_default_cif</span><span class="p">(</span><span class="n">model_stress</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">calm_all</span><span class="p">,</span> <span class="n">GRID</span><span class="p">)</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">over_result</span> <span class="o">=</span> <span class="n">calm_band</span><span class="o">.</span><span class="n">gof_test</span><span class="p">(</span><span class="n">calm_predicted</span><span class="p">)</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">candidate_band</span> <span class="o">=</span> <span class="n">observed_cif_band</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">candidate</span><span class="p">)</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">candidate_predicted</span> <span class="o">=</span> <span class="n">predict_default_cif</span><span class="p">(</span><span class="n">model_calm</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">candidate</span><span class="p">,</span> <span class="n">GRID</span><span class="p">)</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">under_result</span> <span class="o">=</span> <span class="n">candidate_band</span><span class="o">.</span><span class="n">gof_test</span><span class="p">(</span><span class="n">candidate_predicted</span><span class="p">)</span>
 </span></code></pre></div>
-<p>The script downloads and caches the CSV at
-<code>~/.cache/samesame/prosper_analysis.csv</code>. Set <code>PROSPER_DATA</code> to use another
-path. It prints the results above and writes the two figures to <code>docs/assets/</code>.
-The data download and model fits are not part of the fast docs tests. Package
-versions and the fixed seeds control the recorded values.</p>
+</details>
+<p><strong>Verdict:</strong> the forecast matched its holdout, then missed in both directions
+when the book changed.</p>
+<p>On the holdout, every evaluated point sits inside the band. The stress-era
+model is far too high for the calmer 2009–2010 book, and the calm model is too
+low for 2011. The figure shows the direction; the table gives the size.</p>
+<p>The band covers the observed CIF, not a prediction interval, and treats the
+forecast as fixed. It tests a marginal curve, not individual calibration;
+define repeated-monitoring rules in advance. See <a href="../../guides/monitor-cif/">Monitor a CIF</a>,
+<a href="../../concepts/cif-bands/">CIF bands</a>, and the <a href="../../reference/api/#samesame.CIF"><code>CIF</code></a>
+API entry.</p>
+<h2 id="deploy-the-better-model-then-watch-the-band">Deploy the better model, then watch the band<a class="headerlink" href="#deploy-the-better-model-then-watch-the-band" title="Permanent link">&para;</a></h2>
+<p>The challenger wins on ranking. That is the model to deploy. The band does not
+argue for keeping the incumbent. It shows what the ranking test cannot: where
+the better model's predicted default curve stops matching the book.</p>
+<p>On the calm holdout, the forecast matches. In 2011, the challenger predicts a
+12.9% default CIF at month 24; 16.4% is observed. The adverse-shift test on
+that cohort had shown no harm signal.</p>
+<p>Use the band as a monitoring control. Run it by cohort and by key segment, such
+as credit-score band or loan size. Predefine the alert policy, and investigate
+or recalibrate where the forecast leaves the band.</p>
+<blockquote>
+<p>Deploy the better model. Do not treat ranking as calibration. Monitor the
+default curve by cohort and segment.</p>
+</blockquote>
+<h2 id="run-it">Run it<a class="headerlink" href="#run-it" title="Permanent link">&para;</a></h2>
+<p>Run <code>uv run --group tutorial python docs/code/tutorials/prosper_case_study.py</code>.
+The <a href="https://github.com/vathymut/samesame/blob/main/docs/code/tutorials/prosper_case_study.py">script</a>
+downloads the <a href="https://doi.org/10.17632/6r6c3fhxtd.4">Prosper data</a> and fixes
+the splits, seeds, and settings.</p>
 
 
 

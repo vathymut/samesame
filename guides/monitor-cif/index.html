@@ -970,27 +970,20 @@ integers name causes. Independent right-censoring is allowed; left-truncation
 is not supported.</p>
 <p>Choose a strictly increasing grid of positive times no larger than the largest
 observed time. Call <code>CIF(times, events).band(grid=grid, cause=cause)</code> with a
-positive cause that occurs in <code>events</code>. The band covers the observed
-Aalen-Johansen CIF for that cause. Use <code>weighting="equal_precision"</code> (default)
-or <code>"hall_wellner"</code>.</p>
-<p>Inspect <code>band.evaluated</code>. A grid point enters the band and the test only when
-it has a positive standard error, an interior estimate, and enough subjects at
-risk. If some points are excluded, <code>gof_test</code> warns when the prediction or
-estimate is non-zero at those points.</p>
+positive cause that occurs in <code>events</code>. Use <code>weighting="equal_precision"</code>
+(default) or <code>"hall_wellner"</code>.</p>
+<p>Inspect <code>band.evaluated</code>. A grid point enters only when it has a positive
+standard error, an interior estimate, and enough subjects at risk. <code>gof_test</code>
+warns when a prediction or estimate is non-zero at an excluded point.</p>
 <p>Pass one marginal predicted CIF with shape <code>(grid.size,)</code> to
 <code>band.gof_test(predicted)</code>. Values must lie in <code>[0, 1]</code> and strictly between 0
-and 1 at evaluated points. The test is two-sided. The statistic is the largest
-absolute weighted gap on the log-log scale. Read the gap direction by comparing
-<code>predicted</code> with <code>band.estimate</code>, <code>band.lower</code>, and <code>band.upper</code>.</p>
-<p>The p-value is <code>(1 + count) / (n_bootstrap + 1)</code> and is never zero. <code>level</code>
-changes the band, not the p-value. The test reuses the band's bootstrap, so one
-band can test several predicted curves.</p>
-<p>Use <code>band.to_polars()</code> for tidy plotting rows when the optional
-<code>samesame[frames]</code> extra is installed. The test compares one marginal predicted
-CIF with the observed curve; it does not test individual-level calibration.
-Define a repeated-monitoring policy in advance.</p>
-<p>Run the workflow on Prosper in <a href="../../tutorials/prosper-credit-case-study/#act-4">tutorial Act 4</a>.
-Read <a href="../../concepts/cif-bands/">CIF bands</a> for the method, and see the
+and 1 at evaluated points. Use <code>band.to_polars()</code> for tidy plotting rows when
+the optional <code>samesame[frames]</code> extra is installed.</p>
+<p>The test treats the forecast as fixed and compares one marginal predicted CIF
+with the observed curve, not individual calibration. Define a
+repeated-monitoring policy in advance.</p>
+<p>Run the three scenarios in the <a href="../../tutorials/prosper-credit-case-study/#forecast-band">tutorial forecast check</a>.
+Read <a href="../../concepts/cif-bands/">CIF bands</a> and see the
 <a href="../../reference/api/#samesame.CIF"><code>CIF</code></a> API entry.</p>
 
 
