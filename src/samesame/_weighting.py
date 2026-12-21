@@ -57,6 +57,15 @@ class OverlapWeights:
 
     The class is intentionally unhashable because it holds arrays.
 
+    Attributes
+    ----------
+    candidate :
+        Mean-normalized weights for the ``candidate`` group, with one
+        weight for each observation in that group.
+    reference :
+        Mean-normalized weights for the ``reference`` group, with one
+        weight for each observation in that group.
+
     References
     ----------
     Li, F., Morgan, K. L., and Zaslavsky, A. M. (2018). Balancing

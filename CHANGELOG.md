@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **Docs:** Rebuilt the documentation around one end-to-end Prosper credit case study, five short task guides, two concept pages, a shared reference page, and a generated API page. The tutorial runs in the separate `tutorial` dependency group. Removed the HELOC scripts, the old story tutorials, the synthetic guide scripts, and hand-written per-test reference pages. Kept the drug-relief example as an offline guide example. Updated the docs navigation, tests, and dependencies. The old docs URLs changed; the 0.7 docs remain at the `v0.7.0` tag.
+
 ## [0.7.0] - 2026-12-20
 
 ### Added

@@ -36,18 +36,20 @@ Update each tool with its own command. Review the diff before commit.
 
 Preview with `uv run mkdocs serve` at `http://localhost:8000`. Push to `main` to deploy with the `deploy` workflow.
 
-`README.md` links to `docs/index.md`. Do not change the link target path. Edit landing content in `docs/index.md`.
+`README.md` is a symlink to `docs/index.md`. That page is the docs home and the PyPI and GitHub README. Keep it short. PyPI does not expand snippets or resolve relative repository links, so use no snippet directives and absolute site URLs in `docs/index.md`. Tests run its Python example.
 
-Share text through `docs/snippets/`. Keep the Diataxis layout. Keep the nav in `mkdocs.yml` in sync with the files.
+The docs have four sections: Tutorial, Guides, Concepts, and Reference. Give each page one job. Put the end-to-end story in the tutorial, task recipes in guides, interpretation in concepts, and exact contracts in public docstrings. The API page renders those docstrings. Do not copy signatures, defaults, or result rules into guides. Keep the nav in `mkdocs.yml` in sync with the files.
 
-`docs/index.md` is also the PyPI README, and PyPI does not expand snippets. It inlines the test-choice table. Keep that table in sync with `docs/snippets/test-choice-table.txt`.
+The Prosper tutorial uses the `tutorial` dependency group. Run it with `uv run --group tutorial python docs/code/tutorials/prosper_case_study.py`. It downloads the data and fits models, so it is not part of the fast docs checks. Record its output when its dependencies, seeds, or data change.
+
+The drug-relief and nulls examples are offline scripts under `docs/code/`. Pages include marked sections from scripts. `tests/test_docs_examples.py` runs each offline script and checks its output. Do not add shared prose snippets or downloaded datasets to the fast checks. Keep offline examples short and deterministic.
 
 Before you push a docs change:
 
 1. Run each changed example and update its output.
 2. Run `uv run mkdocs build --strict`.
 3. Check internal links and anchors. The pre-push `docs links` hook runs this check after the build.
-4. If you move a page, add a redirect and update the nav.
+4. Add a redirect only when a published link must keep working. Do not keep retired pages in the current docs.
 5. Add an entry to `CHANGELOG.md`.
 
 ## Terminology

@@ -48,17 +48,19 @@ build-backend = "uv_build"
 [dependency-groups]
 test = ["pytest>=7", "pytest-cov", "polars>=1.0", "scikit-learn >= 1.4"]
 docs = [
-  "hazardous>=0.2.0",
-  "matplotlib>=3.11.2",
   "mkdocs-material",
-  "mkdocs-redirects>=1.2.2,<1.2.3",
   "mkdocstrings-python",
   "polars>=1.0",
-  "scikit-learn >= 1.4",
+]
+tutorial = [
+  "hazardous>=0.2.0",
+  "matplotlib>=3.11.2",
+  "scikit-learn>=1.4",
 ]
 dev = [
   { include-group = "test" },
   { include-group = "docs" },
+  { include-group = "tutorial" },
   "prek",
   "ruff",
   "ty>=0.0.93",

@@ -1,3 +1,0 @@
-These example outputs were checked against an unreleased development checkout of this repository with Python 3.13.2, NumPy 2.5.4, SciPy 1.18.1, and scikit-learn 1.9.1. The Prosper tutorials also use `hazardous` 0.2.0 and `matplotlib` 3.11.2, and the `to_polars` example uses Polars 2.2.0. In a repository checkout, `uv sync` uses the dependency versions in `uv.lock`.
-
-To reproduce sampled permutation results, record Python and package versions, plus `seed`, `n_permutations`, and `batch`. For `rank_shift` and `auroc_difference`, also record `alternative`; for `auroc_difference`, record `method` too. For `CIF.band`, record `seed`, `n_bootstrap`, `weighting`, `boundary_margin`, `min_at_risk`, and `level`. `method="asymptotic"` ignores `seed`, `n_permutations`, and `batch`.

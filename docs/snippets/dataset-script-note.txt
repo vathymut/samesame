@@ -1,1 +1,0 @@
-The dataset scripts pin `samesame>=0.7.0`. Until that release reaches PyPI, run the scripts with the repository environment (`uv run python ...`) after `uv sync`. The outputs match the documented values.

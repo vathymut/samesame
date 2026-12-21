@@ -162,7 +162,9 @@ def rank_shift(
     The permutation null assumes group labels are exchangeable across
     the pooled scores, with group sizes fixed. This is stronger than a
     null that only says the probability that a ``candidate`` value ranks
-    above a ``reference`` value is ``0.5``.
+    above a ``reference`` value is ``0.5``. The observed configuration
+    contributes to the permutation tail count, so the p-value is never
+    zero.
 
     This function runs permutation inference only. For asymptotic inference,
     use ``scipy.stats.mannwhitneyu(..., method="asymptotic")``, which
@@ -240,9 +242,16 @@ def adverse_shift(
 
     Notes
     -----
-    The statistic integrates ``TPR * (1 - FPR)^2`` over the empirical
-    ROC curve. The permutation null assumes group labels are
-    exchangeable across the pooled scores, with group sizes fixed.
+    The null is that the ``candidate`` sample is not substantively worse
+    than the ``reference`` sample. The test is one-sided and reports the
+    ``greater`` alternative, so a lower candidate sample is not evidence
+    of adverse shift. The permutation reference assumes group labels are
+    exchangeable across the pooled scores, with group sizes fixed. The
+    observed configuration contributes to the tail count, so the p-value
+    is never zero.
+
+    The statistic is a tail-weighted AUC, not AUROC. It integrates
+    ``TPR * (1 - FPR)^2`` over the empirical ROC curve.
 
     The p-value is valid only when the scores reflect out-of-sample
     predictions. In-sample scores are overfitted, and mixing in-sample

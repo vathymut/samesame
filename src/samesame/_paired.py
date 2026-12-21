@@ -136,7 +136,10 @@ def auroc_difference(
     ``1.0`` for equal AUROCs and ``0.0`` for unequal AUROCs. With a
     one-sided alternative, it reports ``0.5`` for equal AUROCs and
     ``0.0`` or ``1.0`` for an unequal difference. Do not read these
-    boundary values as strong evidence.
+    boundary values as strong evidence. The asymptotic p-value comes from
+    a normal tail probability. With ``method="permutation"``, the observed
+    configuration contributes to the tail count, so the p-value is never
+    zero.
 
     The result reports the AUROC difference. Use ``roc_curve_difference``
     when the question is curve shape across cutoffs.
@@ -254,9 +257,15 @@ def roc_curve_difference(
 
     Notes
     -----
-    The statistic is the summed gap in total errors across rank
-    thresholds. The permutation null swaps candidate and reference
-    scores within each case.
+    The null is that the two ROC curves are identical at every operating
+    point. The permutation reference swaps candidate and reference scores
+    within each case and assumes that the two scores are exchangeable
+    within each case. The observed configuration contributes to the tail
+    count, so the p-value is never zero.
+
+    The statistic is the sum of absolute gaps in total errors across rank
+    thresholds. It is not an integral, and it is zero for identical
+    curves. Ties receive average midranks without jitter.
 
     Examples
     --------

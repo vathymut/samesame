@@ -8,36 +8,21 @@ copyright: Copyright &copy; Vathy M. Kamulete
 
 nav:
   - Home: index.md
-  - Tutorials:
-    - Quickstart: tutorials/quickstart.md
-    - Compare outcomes: tutorials/check-drug-efficacy.md
-    - Monitor model scores: tutorials/monitor-credit.md
-    - Compare models: tutorials/compare-scorers.md
-    - Weight for common support: tutorials/weight-for-common-support.md
-    - Test with overlap weights: tutorials/test-with-overlap-weights.md
-    - Monitor a default CIF: tutorials/monitor-default-cif.md
-    - Catch overprediction: tutorials/cif-overprediction.md
-    - Catch underprediction: tutorials/cif-underprediction.md
-  - Explanation:
-    - Choose a test: explanation/test-choice.md
-    - Confidence bands for production monitoring: explanation/confidence-band-monitoring.md
-    - Benign vs harmful shift: explanation/benign-vs-harmful-shift.md
-    - Same data, different null: explanation/same-data-different-null.md
-    - Paired AUROC versus shape: explanation/paired-auroc-vs-shape.md
+  - Tutorial: tutorials/prosper-credit-case-study.md
+  - Guides:
+    - Choose a test: guides/choose-a-test.md
+    - Compare score groups: guides/compare-score-groups.md
+    - Compare models: guides/compare-models.md
+    - Weight for overlap: guides/weight-for-overlap.md
+    - Monitor a CIF: guides/monitor-cif.md
+  - Concepts:
+    - Nulls and p-values: concepts/nulls-and-p-values.md
+    - CIF bands: concepts/cif-bands.md
   - Reference:
-    - "API: Testing": reference/testing.md
-    - "rank_shift (Mann-Whitney U)": reference/rank-shift.md
-    - "adverse_shift (D-SOS)": reference/dsos.md
-    - "auroc_difference (DeLong)": reference/delong.md
-    - "roc_curve_difference (Venkatraman)": reference/venkatraman.md
-    - "CIF.band": reference/cif-band.md
-    - "API: Weighting": reference/weighting.md
+    - Conventions: reference/index.md
+    - API: reference/api.md
 plugins:
   - search
-  - redirects:
-      redirect_maps:
-        "reference/terminology.md": "reference/testing.md#terms"
-        "how-to/weight-for-common-support.md": "tutorials/weight-for-common-support.md"
   - autorefs
   - mkdocstrings:
       handlers:
@@ -58,7 +43,6 @@ theme:
     - navigation.tabs.sticky
     - navigation.sections
     - navigation.top
-    - navigation.expand
     - navigation.path
     - navigation.indexes
     - navigation.footer
@@ -67,7 +51,6 @@ theme:
     - search.suggest
     - search.highlight
     - content.code.copy
-    - content.tabs.link
     - content.action.view
   palette:
     - scheme: default
@@ -84,24 +67,17 @@ theme:
         name: Switch to light mode
 markdown_extensions:
   - attr_list
-  - abbr
   - toc:
       permalink: true
-  - pymdownx.arithmatex:
-      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
   - pymdownx.inlinehilite
   - pymdownx.snippets:
       base_path: docs
       dedent_subsections: true
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.tabbed:
-      alternate_style: true
-  - admonition
-  - pymdownx.details
+  - pymdownx.superfences
 extra:
   version: 0.7.0
   social:
@@ -111,7 +87,3 @@ extra:
     - icon: fontawesome/brands/python
       link: https://pypi.org/project/samesame/
       name: PyPI
-extra_javascript:
-  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
-  - https://unpkg.com/mermaid@10/dist/mermaid.min.js
-  - javascripts/mermaid-init.js
