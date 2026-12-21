@@ -16,7 +16,7 @@ sample from 2007 fits a stress-era model.
 The calm model scores the 2009–2010 holdout and the 2011 cohort out of sample.
 The risk score is the predicted default probability by month 24.
 
-??? example "Show the code"
+??? example "Peek under the hood"
 
     ```python
     --8<-- "code/tutorials/prosper_case_study.py:score-shift"
@@ -27,7 +27,8 @@ The risk score is the predicted default probability by month 24.
 | `rank_shift` (any rank difference) | 0.0002 | Candidate scores differ from reference. |
 | `adverse_shift` (harmful high-risk tail) | 0.3232 | No evidence of harm. |
 
-**Verdict:** a score shift, not a harm signal.
+!!! success "Verdict"
+    A score shift, not a harm signal.
 
 The first test counts a change in either direction; the second looks only at
 the harmful high-risk tail. A p-value above 0.05 is not proof of safety: these
@@ -43,24 +44,27 @@ ranking, not the level of defaults.
 
 ![Three CIF monitoring checks: within band, overprediction, and underprediction](../assets/prosper_cif_monitoring.svg)
 
+<p class="ss-caption"><em>Left: the forecast behaves. Middle: it runs hot. Right: it runs cold.</em></p>
+
 Build an observed default CIF band on quarterly months 3 to 24. Month 3 is
 omitted because the observed estimate is 0, so each check evaluates 7 of 8
 points; the warning is expected.
 
 | Scenario | Fit → monitor | p-value | Inside band | At 24 months observed / predicted | Read |
 |---|---|---:|---:|---|---|
-| Holdout | 2009–2010 development → holdout | 0.2710 | 7/7 | 0.109 / 0.120 | Matches |
-| Overprediction | 2007 stress → 2009–2010 | 0.0010 | 0/7 | 0.110 / 0.295 | Too high |
-| Underprediction | 2009–2010 development → 2011 | 0.0010 | 1/7 | 0.164 / 0.129 | Too low |
+| Holdout | 2009–2010 development → holdout | 0.2710 | 7/7 | 0.109 / 0.120 | <span class="ss-chip ss-chip--match">Matches</span> |
+| Overprediction | 2007 stress → 2009–2010 | 0.0010 | 0/7 | 0.110 / 0.295 | <span class="ss-chip ss-chip--high">Too high</span> |
+| Underprediction | 2009–2010 development → 2011 | 0.0010 | 1/7 | 0.164 / 0.129 | <span class="ss-chip ss-chip--low">Too low</span> |
 
-??? example "Show the code"
+??? example "Peek under the hood"
 
     ```python
     --8<-- "code/tutorials/prosper_case_study.py:forecast-band"
     ```
 
-**Verdict:** the forecast matched its holdout, then missed in both directions
-when the book changed.
+!!! warning "Verdict"
+    The forecast matched its holdout, then missed in both directions when the
+    book changed.
 
 On the holdout, every evaluated point sits inside the band. The stress-era
 model is far too high for the calmer 2009–2010 book, and the calm model is too
@@ -86,10 +90,11 @@ Use the band as a monitoring control. Run it by cohort and by key segment, such
 as credit-score band or loan size. Predefine the alert policy, and investigate
 or recalibrate where the forecast leaves the band.
 
-> Deploy the better model. Do not treat ranking as calibration. Monitor the
-> default curve by cohort and segment.
+!!! quote "Deploy the better model"
+    Do not treat ranking as calibration. Monitor the default curve by cohort
+    and segment.
 
-## Run it
+## Run it yourself
 
 Run `uv run --group tutorial python docs/code/tutorials/prosper_case_study.py`.
 The [script](https://github.com/vathymut/samesame/blob/main/docs/code/tutorials/prosper_case_study.py)

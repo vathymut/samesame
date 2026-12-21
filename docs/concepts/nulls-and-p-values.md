@@ -18,7 +18,7 @@ These questions agree only under extra assumptions. Group labels can be
 non-exchangeable because the groups differ in rank order, without any movement
 toward harm.
 
-## What the p-value counts
+## What the p-value is counting
 
 Permutation tests compare the observed statistic with shuffled data; the
 observed configuration contributes to the tail count, so a permutation p-value
@@ -47,7 +47,7 @@ Before you run an adverse-shift test:
 Scores, calibration, and outcomes are separate checks. A test describes score
 behavior under a stated null. It does not replace a check against outcomes.
 
-## See it in the examples
+## See it in action
 
 Run both two-sample tests on the [drug-relief data](../guides/compare-score-groups.md),
 or see a rank shift without a harm signal in [tutorial Act 1](../tutorials/prosper-credit-case-study.md#score-shift).

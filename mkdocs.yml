@@ -32,9 +32,9 @@ plugins:
             docstring_style: numpy
 theme:
   name: material
-  icon:
-    logo: fontawesome/solid/check-double
-    favicon: fontawesome/solid/check-double
+  custom_dir: overrides
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
   font:
     text: Inter
     code: JetBrains Mono
@@ -80,6 +80,8 @@ markdown_extensions:
       base_path: docs
       dedent_subsections: true
   - pymdownx.superfences
+extra_css:
+  - stylesheets/extra.css
 extra:
   version: 0.7.0
   social:

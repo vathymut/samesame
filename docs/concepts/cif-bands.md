@@ -40,7 +40,7 @@ compares one portfolio-level predicted CIF with the observed curve, not
 individual calibration. For repeated monitoring, define the grid, comparisons,
 and alert policy in advance.
 
-## See it in the examples
+## See it in action
 
 - The [tutorial forecast check](../tutorials/prosper-credit-case-study.md#forecast-band)
   shows a forecast inside the band, one too high, and one too low.
