@@ -20,12 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 SCRIPT_OUTPUTS: dict[str, tuple[str, ...]] = {
     "docs/code/compare_score_groups.py": (
-        "rank_shift: p-value=0.25, AUROC=0.4171",
-        "adverse_shift: p-value=0.15, statistic=0.1110",
-    ),
-    "docs/code/nulls_and_p_values.py": (
-        "rank_shift: p=0.0166, AUROC=0.0200",
-        "adverse_shift: p=1.0000, statistic=0.0000",
+        "rank_shift: p-value=0.25",
+        "adverse_shift: p-value=0.15",
     ),
 }
 
@@ -40,8 +36,8 @@ def _python_blocks(path: Path) -> list[str]:
 
 
 def test_snippet_directives_are_fenced() -> None:
-    """Each guide code include must render as a Python code block."""
-    snippet = re.compile(r'^--8<-- "([^"]+)"$')
+    """Each code include must render as a fenced Python code block."""
+    snippet = re.compile(r'^(\s*)--8<-- "([^"]+)"$')
     for path in sorted((ROOT / "docs").rglob("*.md")):
         lines = path.read_text().splitlines()
         for index, line in enumerate(lines):
@@ -49,13 +45,13 @@ def test_snippet_directives_are_fenced() -> None:
             if match is None:
                 continue
             where = f"{path.relative_to(ROOT)}:{index + 1}"
-            assert index > 0 and lines[index - 1] == "```python", (
+            indent, target = match.groups()
+            assert index > 0 and lines[index - 1] == f"{indent}```python", (
                 f"{where} is not inside a Python code fence"
             )
-            assert index + 1 < len(lines) and lines[index + 1] == "```", (
+            assert index + 1 < len(lines) and lines[index + 1] == f"{indent}```", (
                 f"{where} is not closed by a code fence"
             )
-            target = match.group(1)
             relpath, _, section = target.partition(":")
             source = ROOT / "docs" / relpath
             assert source.is_file(), f"{where} points to missing {relpath}"

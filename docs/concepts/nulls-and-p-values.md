@@ -16,53 +16,22 @@ change caused harm. Each test in `samesame` has a different null.
 
 These questions agree only under extra assumptions. Group labels can be
 non-exchangeable because the groups differ in rank order, without any movement
-toward harm. See [Choose a test](../guides/choose-a-test.md) for the routing
-table.
+toward harm.
 
 ## What the p-value counts
 
-**Permutation tests** compare the observed statistic with statistics from
-shuffled data. Two-sample tests shuffle group labels across the pooled scores.
-Paired tests swap candidate and reference scores within each case. The observed
-configuration contributes to the tail count, so a permutation p-value is never
-zero.
+Permutation tests compare the observed statistic with shuffled data; the
+observed configuration contributes to the tail count, so a permutation p-value
+is never zero. `auroc_difference` uses a normal approximation by default and
+does not resample; a boundary case can report a boundary p-value, which is not
+strong evidence.
 
-**Asymptotic inference** is the default for `auroc_difference`. It uses a
-normal approximation, does not resample, and ignores `seed`, `n_permutations`,
-and `batch`. At a boundary, such as equal AUROCs of 1, it reports a boundary
-p-value. Do not read that value as strong evidence.
-
-**Wild bootstrap** is used by `CIF.band(...).gof_test`. Its p-value is
-`(1 + count) / (n_bootstrap + 1)`, so it is never zero. `level` changes the
-band, not the p-value.
+`CIF.band(...).gof_test` uses a wild-bootstrap p-value that is never zero.
+`level` changes the band, not the p-value.
 
 A small p-value is evidence against the null. A large p-value means the data do
 not show enough evidence against the null. It does not prove equality, safety,
 or absence of harm.
-
-## Same data, different null
-
-The same scores can reject one null and support another. Here every candidate
-score is at or below every reference score, and higher values mean more harm.
-The candidate group is safer.
-
-```python
---8<-- "code/nulls_and_p_values.py:setup"
-```
-
-```python
---8<-- "code/nulls_and_p_values.py:tests"
-```
-
-```text
-rank_shift: p=0.0166, AUROC=0.0200
-adverse_shift: p=1.0000, statistic=0.0000
-```
-
-`rank_shift` is two-sided, so the lower candidate scores produce a small
-p-value. `adverse_shift` is one-sided and looks for movement toward the harmful
-high end. Lower candidate scores are evidence against adverse shift, so its
-p-value is 1. The tests ask different questions.
 
 ## A score change is not harm
 
@@ -78,8 +47,8 @@ Before you run an adverse-shift test:
 Scores, calibration, and outcomes are separate checks. A test describes score
 behavior under a stated null. It does not replace a check against outcomes.
 
-## Next steps
+## See it in the examples
 
-- Run both tests on the drug-relief data in [Compare score groups](../guides/compare-score-groups.md)
-  and on the Prosper cohorts in [tutorial Act 1](../tutorials/prosper-credit-case-study.md#act-1).
-- See the [API reference](../reference/api.md) for exact rules.
+Run both two-sample tests on the [drug-relief data](../guides/compare-score-groups.md),
+or see a rank shift without a harm signal in [tutorial Act 1](../tutorials/prosper-credit-case-study.md#score-shift).
+Exact rules are in the [API reference](../reference/api.md).

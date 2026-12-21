@@ -42,7 +42,7 @@ The docs have four sections: Tutorial, Guides, Concepts, and Reference. Give eac
 
 The Prosper tutorial uses the `tutorial` dependency group. Run it with `uv run --group tutorial python docs/code/tutorials/prosper_case_study.py`. It downloads the data and fits models, so it is not part of the fast docs checks. Record its output when its dependencies, seeds, or data change.
 
-The drug-relief and nulls examples are offline scripts under `docs/code/`. Pages include marked sections from scripts. `tests/test_docs_examples.py` runs each offline script and checks its output. Do not add shared prose snippets or downloaded datasets to the fast checks. Keep offline examples short and deterministic.
+The drug-relief example is an offline script under `docs/code/`. Pages include marked sections from scripts. `tests/test_docs_examples.py` runs each offline script and checks its output. Do not add shared prose snippets or downloaded datasets to the fast checks. Keep offline examples short and deterministic.
 
 Before you push a docs change:
 

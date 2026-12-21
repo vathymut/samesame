@@ -58,22 +58,11 @@ Equality compares all five fields.
 | `roc_curve_difference` | Non-negative sum of absolute gaps in total errors across rank thresholds | `roc_curve_difference` | `permutation` | `greater` fixed |
 | `CIF.band(...).gof_test` | Largest absolute weighted gap on the log-log scale over evaluated grid points | `cif_gof` | `wild_bootstrap` | `two-sided` fixed |
 
-## P-values and resampling
+## Shared rules
 
-The observed configuration contributes to the permutation tail count, so a
-permutation p-value is never zero. When `n_permutations` is large enough, SciPy
-enumerates the full permutation distribution. Asymptotic `auroc_difference`
-uses a normal approximation and ignores the resampling options; a boundary
-case, such as equal AUROCs of 1, can report a boundary p-value.
-
-Wild-bootstrap `gof_test` uses `(1 + count) / (n_bootstrap + 1)`, where `count`
-is the number of cached bootstrap suprema at least as large as the observed
-statistic. The p-value is never zero. The band and test use the same
-multipliers, and `gof_test` does not resample.
-
-`seed` defaults to `0` and accepts `None`, an integer, a
-`numpy.random.Generator`, or a `numpy.random.SeedSequence`. Pass `None` for a
-non-repeatable run. A reused `Generator` advances between calls. Pass an integer
-or reuse a `SeedSequence` to repeat a run. `n_permutations` defaults to `9999`;
-`n_bootstrap` defaults to `1999`. `batch` limits peak memory for permutation
-tests; `None` processes all resamples at once.
+Permutation and wild-bootstrap p-values count the observed configuration and
+are never zero. Asymptotic `auroc_difference` uses a normal approximation and
+ignores the resampling options; a boundary case can report a boundary p-value.
+`seed` defaults to `0`, and a reused `Generator` advances between calls. Exact
+defaults for `seed`, `n_permutations`, `n_bootstrap`, and `batch` are in the
+API signatures.

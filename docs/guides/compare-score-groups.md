@@ -17,20 +17,15 @@ remaining 42 are the candidate treatment, Bowl.
 --8<-- "code/compare_score_groups.py:setup"
 ```
 
-`rank_shift` is two-sided by default. It checks whether group labels are
-exchangeable across the pooled scores.
+`rank_shift` is two-sided by default:
 
 ```python
 --8<-- "code/compare_score_groups.py:rank"
 ```
 
 ```text
-rank_shift: p-value=0.25, AUROC=0.4171
+rank_shift: p-value=0.25
 ```
-
-The statistic is AUROC, with `candidate` labeled 1. A value of 0.5 means no
-rank separation. The p-value is 0.25, so the data do not show clear evidence of
-a rank difference.
 
 Relief is a good outcome, so lower scores mean worse outcomes. `adverse_shift`
 requires higher values to mean more harm. Negate both arrays before testing.
@@ -41,12 +36,11 @@ The sign reversal keeps the same groups and changes only the score direction.
 ```
 
 ```text
-adverse_shift: p-value=0.15, statistic=0.1110
+adverse_shift: p-value=0.15
 ```
 
-`adverse_shift` is the D-SOS test. It is one-sided, reports `"greater"`, and
-uses a tail-weighted AUC, not AUROC. The p-value is 0.15, so the data do not
-show clear evidence of movement into the low-relief tail.
+`adverse_shift` is the D-SOS test. It is one-sided and looks for movement into
+the harmful tail.
 
 ## Read the result
 
@@ -55,7 +49,7 @@ enough evidence against either null. The tests answer different questions: a
 group can differ in rank order without moving toward harm. Use out-of-sample
 scores when you test model scores.
 
-For the credit-data version of these two calls, run [tutorial Act 1](../tutorials/prosper-credit-case-study.md#act-1).
-See [Nulls and p-values](../concepts/nulls-and-p-values.md), the
-[`rank_shift`](../reference/api.md#samesame.rank_shift) API entry, and the
-[`adverse_shift`](../reference/api.md#samesame.adverse_shift) API entry.
+For the credit-data version, run [tutorial Act 1](../tutorials/prosper-credit-case-study.md#score-shift).
+See [Nulls and p-values](../concepts/nulls-and-p-values.md) and the
+[`rank_shift`](../reference/api.md#samesame.rank_shift) and
+[`adverse_shift`](../reference/api.md#samesame.adverse_shift) API entries.

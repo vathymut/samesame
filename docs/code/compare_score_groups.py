@@ -27,7 +27,7 @@ rank = ss.rank_shift(
     seed=np.random.default_rng(12345),
     n_permutations=9999,
 )
-print(f"rank_shift: p-value={rank.pvalue:.2f}, AUROC={rank.statistic:.4f}")
+print(f"rank_shift: p-value={rank.pvalue:.2f}")
 # --8<-- [end:rank]
 
 # --8<-- [start:harm]
@@ -37,5 +37,5 @@ harm = ss.adverse_shift(
     seed=np.random.default_rng(12345),
     n_permutations=9999,
 )
-print(f"adverse_shift: p-value={harm.pvalue:.2f}, statistic={harm.statistic:.4f}")
+print(f"adverse_shift: p-value={harm.pvalue:.2f}")
 # --8<-- [end:harm]
