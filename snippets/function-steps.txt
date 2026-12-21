@@ -1,4 +1,0 @@
-1. Prepare the data or weights for your question.
-2. Call the test function for your question, or use `CIF`, `CIF.band`, and `band.gof_test(predicted)` for competing risks.
-3. Pass the test's options, such as `seed` and `n_permutations` or `batch` for permutation tests, or `n_bootstrap` for `CIF.band`.
-4. Read `pvalue` and `statistic` from the result.

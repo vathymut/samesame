@@ -2,90 +2,46 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://vathymut.github.io/samesame/</loc>
-         <lastmod>2026-12-20</lastmod>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://vathymut.github.io/samesame/explanation/benign-vs-harmful-shift/</loc>
-         <lastmod>2026-12-20</lastmod>
+         <loc>https://vathymut.github.io/samesame/concepts/cif-bands/</loc>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://vathymut.github.io/samesame/explanation/confidence-band-monitoring/</loc>
-         <lastmod>2026-12-20</lastmod>
+         <loc>https://vathymut.github.io/samesame/concepts/nulls-and-p-values/</loc>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://vathymut.github.io/samesame/explanation/paired-auroc-vs-shape/</loc>
-         <lastmod>2026-12-20</lastmod>
+         <loc>https://vathymut.github.io/samesame/guides/choose-a-test/</loc>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://vathymut.github.io/samesame/explanation/same-data-different-null/</loc>
-         <lastmod>2026-12-20</lastmod>
+         <loc>https://vathymut.github.io/samesame/guides/compare-models/</loc>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://vathymut.github.io/samesame/explanation/test-choice/</loc>
-         <lastmod>2026-12-20</lastmod>
+         <loc>https://vathymut.github.io/samesame/guides/compare-score-groups/</loc>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://vathymut.github.io/samesame/reference/cif-band/</loc>
-         <lastmod>2026-12-20</lastmod>
+         <loc>https://vathymut.github.io/samesame/guides/monitor-cif/</loc>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://vathymut.github.io/samesame/reference/delong/</loc>
-         <lastmod>2026-12-20</lastmod>
+         <loc>https://vathymut.github.io/samesame/guides/weight-for-overlap/</loc>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://vathymut.github.io/samesame/reference/dsos/</loc>
-         <lastmod>2026-12-20</lastmod>
+         <loc>https://vathymut.github.io/samesame/reference/</loc>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://vathymut.github.io/samesame/reference/rank-shift/</loc>
-         <lastmod>2026-12-20</lastmod>
+         <loc>https://vathymut.github.io/samesame/reference/api/</loc>
+         <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://vathymut.github.io/samesame/reference/testing/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
-         <loc>https://vathymut.github.io/samesame/reference/venkatraman/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
-         <loc>https://vathymut.github.io/samesame/reference/weighting/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
-         <loc>https://vathymut.github.io/samesame/tutorials/check-drug-efficacy/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
-         <loc>https://vathymut.github.io/samesame/tutorials/cif-overprediction/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
-         <loc>https://vathymut.github.io/samesame/tutorials/cif-underprediction/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
-         <loc>https://vathymut.github.io/samesame/tutorials/compare-scorers/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
-         <loc>https://vathymut.github.io/samesame/tutorials/monitor-credit/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
-         <loc>https://vathymut.github.io/samesame/tutorials/monitor-default-cif/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
-         <loc>https://vathymut.github.io/samesame/tutorials/quickstart/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
-         <loc>https://vathymut.github.io/samesame/tutorials/test-with-overlap-weights/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
-         <loc>https://vathymut.github.io/samesame/tutorials/weight-for-common-support/</loc>
-         <lastmod>2026-12-20</lastmod>
+         <loc>https://vathymut.github.io/samesame/tutorials/prosper-credit-case-study/</loc>
+         <lastmod>2026-12-21</lastmod>
     </url>
 </urlset>

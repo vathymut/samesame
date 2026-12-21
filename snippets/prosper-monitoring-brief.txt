@@ -1,1 +1,0 @@
-This case study uses 36-month loans from the [Prosper archive](https://doi.org/10.17632/6r6c3fhxtd.4) (Mendeley Data DOI `10.17632/6r6c3fhxtd.4`, version 4) and the shared forecasting helper. See [the case-study details](../explanation/confidence-band-monitoring.md#the-prosper-case-study) for data fields, model settings, seeds, and reproducibility.
