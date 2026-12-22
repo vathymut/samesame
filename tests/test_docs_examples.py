@@ -2,8 +2,8 @@
 
 The guides include marked sections from scripts in ``docs/code``. This test
 runs each full script and checks its output. It also runs the Python example on
-the docs home, which is also the README. The Prosper tutorial downloads data
-and fits models, so it has a separate dependency group and is not run here.
+the docs home, which is also the README. The Prosper tutorials download data
+and fit models, so they have a separate dependency group and are not run here.
 """
 
 from __future__ import annotations

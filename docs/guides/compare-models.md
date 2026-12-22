@@ -21,6 +21,8 @@ Equal AUROC values do not imply identical curves. Both tests account for the
 pairing because they use the same cases. A test for independent groups does not
 fit this design.
 
-See the [`auroc_difference`](../reference/api.md#samesame.auroc_difference) and
+Run the [Prosper model-comparison tutorial](../tutorials/prosper-model-comparison.md)
+for a worked example. See the
+[`auroc_difference`](../reference/api.md#samesame.auroc_difference) and
 [`roc_curve_difference`](../reference/api.md#samesame.roc_curve_difference) API
 entries for exact options.

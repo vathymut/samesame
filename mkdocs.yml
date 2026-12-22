@@ -8,7 +8,9 @@ copyright: Copyright &copy; Vathy M. Kamulete
 
 nav:
   - Home: index.md
-  - Tutorial: tutorials/prosper-credit-case-study.md
+  - Tutorials:
+    - Monitor a deployed model: tutorials/prosper-credit-case-study.md
+    - Compare two models: tutorials/prosper-model-comparison.md
   - Guides:
     - Choose a test: guides/choose-a-test.md
     - Compare score groups: guides/compare-score-groups.md

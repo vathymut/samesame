@@ -38,9 +38,9 @@ Preview with `uv run mkdocs serve` at `http://localhost:8000`. Push to `main` to
 
 `README.md` is a symlink to `docs/index.md`. That page is the docs home and the PyPI and GitHub README. Keep it short. PyPI does not expand snippets or resolve relative repository links, so use no snippet directives and absolute site URLs in `docs/index.md`. Tests run its Python example.
 
-The docs have four sections: Tutorial, Guides, Concepts, and Reference. Give each page one job. Put the end-to-end story in the tutorial, task recipes in guides, interpretation in concepts, and exact contracts in public docstrings. The API page renders those docstrings. Do not copy signatures, defaults, or result rules into guides. Keep the nav in `mkdocs.yml` in sync with the files.
+The docs have three sections: Tutorials, Guides, and Reference. Give each page one job. Put end-to-end stories in tutorials, task recipes in guides, and exact contracts in public docstrings. The API page renders those docstrings, and the conventions page holds shared naming. Do not copy signatures, defaults, or result rules into guides. Keep the nav in `mkdocs.yml` in sync with the files.
 
-The Prosper tutorial uses the `tutorial` dependency group. Run it with `uv run --group tutorial python docs/code/tutorials/prosper_case_study.py`. It downloads the data and fits models, so it is not part of the fast docs checks. Record its output when its dependencies, seeds, or data change.
+The Prosper tutorials use the `tutorial` dependency group. Run them with `uv run --group tutorial python docs/code/tutorials/prosper_monitoring.py` and `uv run --group tutorial python docs/code/tutorials/prosper_model_comparison.py`. They share setup in `prosper_setup.py`. They download the data and fit models, so they are not part of the fast docs checks. Record their output when dependencies, seeds, or data change.
 
 The drug-relief example is an offline script under `docs/code/`. Pages include marked sections from scripts. `tests/test_docs_examples.py` runs each offline script and checks its output. Do not add shared prose snippets or downloaded datasets to the fast checks. Keep offline examples short and deterministic.
 

@@ -9,8 +9,8 @@ the result.
 |---|---|---|---|
 | Two separate score groups | Do candidate scores tend to rank above or below reference scores? | `rank_shift` | [Guide](compare-score-groups.md), [tutorial](../tutorials/prosper-credit-case-study.md#score-shift) |
 | Two separate score groups | Did candidate scores move toward a high-value range linked to harm? | `adverse_shift` | [Guide](compare-score-groups.md), [tutorial](../tutorials/prosper-credit-case-study.md#score-shift) |
-| Same cases with binary labels | Does one model rank cases better overall? | `auroc_difference` | [Guide](compare-models.md) |
-| Same cases with binary labels | Do the models make different trade-offs across operating points? | `roc_curve_difference` | [Guide](compare-models.md) |
+| Same cases with binary labels | Does one model rank cases better overall? | `auroc_difference` | [Guide](compare-models.md), [tutorial](../tutorials/prosper-model-comparison.md) |
+| Same cases with binary labels | Do the models make different trade-offs across operating points? | `roc_curve_difference` | [Guide](compare-models.md), [tutorial](../tutorials/prosper-model-comparison.md) |
 | Competing-risks times and a predicted CIF | Does the predicted curve match the observed curve over a grid of times? | `CIF.band` and `gof_test` | [Guide](monitor-cif.md), [tutorial](../tutorials/prosper-credit-case-study.md#forecast-band) |
 
 ## Nulls and directions
