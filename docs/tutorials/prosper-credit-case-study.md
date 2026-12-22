@@ -4,15 +4,14 @@ A model is fit on 2009–2010 loans and used to score a 2011 cohort. The scores
 shift. Is the model's default forecast still right for the loans on the book?
 
 This case study monitors one portfolio of 36-month Prosper loans. It checks the
-scores first, then the predicted default curve. `samesame` tests prepared
-arrays; it does not fit the model. The full script at the end prepares the
-inputs.
+scores first, then the predicted default curve. The snippets use `np` for NumPy
+and `ss` for `samesame`; the script at the end prepares the inputs.
 
 The analysis uses 5,741 loans from 2009–2010 to fit a calm model and 1,914
 holdout loans. A 9,651-loan cohort from 2011 is the candidate; a 9,000-loan
-sample from 2007 fits a stress-era model.
-
-The snippets use `np` for NumPy and `ss` for `samesame`.
+sample from 2007 fits a stress-era model. By month 24, about 11% of the
+2009–2010 loans defaulted, compared with 16.4% in 2011 and 28.1% in the 2007
+stress sample.
 
 ## 1. Did the scores move toward harm? {#score-shift}
 
@@ -44,27 +43,24 @@ adverse_shift: p-value=0.3232
 the harmful high-risk tail and shows no evidence of a shift there.
 
 !!! success "Verdict"
-    A score shift, not a harm signal.
-
-See [Choose a test](../guides/choose-a-test.md#nulls-and-directions) and
-[Compare score groups](../guides/compare-score-groups.md).
+    No harm signal. Not a clean bill of health.
 
 ## 2. Did the forecast still match the book? {#forecast-band}
 
-The calm model was fit on 2009–2010. We can check its forecast on the holdout,
-on a calmer book, or on the 2011 cohort. Each check builds an observed default
-CIF band for the monitored rows and compares it with that model's predicted
-default CIF.
+The holdout is the baseline: the calm model is scored on the era it was fit for.
+The other checks move the model away from that era. A stress-era model faces a
+calmer book, and the calm model faces 2011, which sits between the calm and
+stress eras.
 
 `GRID` is quarterly from month 3 to month 24. `predict_default_cif` returns the
-model's marginal predicted curve on that grid; `report_scenario` prints the
-p-value and band coverage.
+model's marginal predicted curve; `report_scenario` prints the p-value and band
+coverage.
 
 ```python
 scenarios = [
-    ("Holdout", model_calm, calm_holdout),
-    ("Overprediction", model_stress, calm_all),
-    ("Underprediction", model_calm, candidate),
+    ("Holdout", model_calm, calm_holdout),  # baseline
+    ("Overprediction", model_stress, calm_all),  # 2007 model, calmer book
+    ("Underprediction", model_calm, candidate),  # 2011 book
 ]
 results = []
 for name, model, rows in scenarios:
@@ -80,39 +76,40 @@ for name, model, rows in scenarios:
     results.append((name, band, predicted, result))
 ```
 
-The loop also collects results for the figure below. Month 3 is omitted because
-the observed estimate is 0, so each check evaluates 7 of 8 grid points. The loop
-produces:
+The loop collects results for the figure. Month 3 is omitted because the observed
+estimate is 0, so 7 of 8 grid points are evaluated.
 
 | Scenario | Fit → monitor | p-value | Inside band | At 24 months observed / predicted | Read |
 |---|---|---:|---:|---|---|
-| Holdout | 2009–2010 development → holdout | 0.2710 | 7/7 | 0.109 / 0.120 | Matches |
-| Overprediction | 2007 stress → 2009–2010 | 0.0010 | 0/7 | 0.110 / 0.295 | Too high |
-| Underprediction | 2009–2010 development → 2011 | 0.0010 | 1/7 | 0.164 / 0.129 | Too low |
+| Holdout | 2009–2010 development → holdout | 0.2710 | 7/7 | 0.109 / 0.120 | Forecast matches |
+| Overprediction | 2007 stress → 2009–2010 | 0.0010 | 0/7 | 0.110 / 0.295 | Forecast too high |
+| Underprediction | 2009–2010 development → 2011 | 0.0010 | 1/7 | 0.164 / 0.129 | Forecast too low |
 
 ![Three CIF monitoring checks: holdout, overprediction, and underprediction](../assets/prosper_cif_monitoring.svg)
 
 <p><em>Left: the forecast behaves. Middle: it runs hot. Right: it runs cold.</em></p>
 
 !!! warning "Verdict"
-    The forecast matched its holdout, then missed in both directions when the
-    book changed.
+    The forecast fit its holdout, then missed the changed book in both directions.
 
-On the holdout, every evaluated point sits inside the band. The stress-era
-model is far too high for the calmer 2009–2010 book, and the calm model is too
-low for 2011. The figure shows the direction; the table gives the size.
+The figure shows the direction; the table gives the size. The 2011 cohort is the
+key case: the adverse-shift test found no harm signal, yet its observed 24-month
+default rate was 16.4% against a 12.9% forecast. The score check looked at the
+harmful tail of scores; it did not compare the forecast with outcomes.
 
-See [Monitor a CIF](../guides/monitor-cif.md) for the band and what the test
-claims.
+## What to remember
 
-## Monitor with the band
+**No adverse shift is not proof of safety. The forecast still has to match the
+book.**
 
-A score check does not settle the default forecast. Use the band as a
-monitoring control by cohort and segment, such as credit-score band or loan
-size. Predefine the alert policy, and investigate or recalibrate when the
-forecast leaves the band.
+Use the band as a monitoring control by cohort and segment, such as credit-score
+band or loan size. Predefine the alert policy, and investigate or recalibrate
+when the forecast leaves the band.
 
-To choose between candidate models before deployment, see the
+See [Choose a test](../guides/choose-a-test.md#nulls-and-directions),
+[Compare score groups](../guides/compare-score-groups.md), and
+[Monitor a CIF](../guides/monitor-cif.md) for the detailed rules. To choose
+between candidate models before deployment, see the
 [model-comparison tutorial](prosper-model-comparison.md).
 
 ## Run it yourself

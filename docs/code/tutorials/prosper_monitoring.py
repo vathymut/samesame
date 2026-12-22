@@ -147,9 +147,9 @@ def main() -> None:
 
     # --8<-- [start:forecast-band]
     scenarios = [
-        ("Holdout", model_calm, calm_holdout),
-        ("Overprediction", model_stress, calm_all),
-        ("Underprediction", model_calm, candidate),
+        ("Holdout", model_calm, calm_holdout),  # baseline
+        ("Overprediction", model_stress, calm_all),  # 2007 model, calmer book
+        ("Underprediction", model_calm, candidate),  # 2011 book
     ]
     results: list[tuple[str, ss.CIFBand, np.ndarray, ss.TestResult]] = []
     for name, model, rows in scenarios:
