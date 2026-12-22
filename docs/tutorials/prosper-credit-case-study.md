@@ -1,17 +1,16 @@
 # Tutorial: Monitor a deployed risk model
 
-A model is fit on 2009–2010 loans and used to score a 2011 cohort. The scores
-shift. Is the model's default forecast still right for the loans on the book?
+A lender fits a model on 2009–2010 loans and applies it to a 2011 cohort. The
+scores shift. Is the model's default forecast still right for the loans on the
+book?
 
-This case study monitors one portfolio of 36-month Prosper loans. It checks the
-scores first, then the predicted default curve. The snippets use `np` for NumPy
-and `ss` for `samesame`; the script at the end prepares the inputs.
-
-The analysis uses 5,741 loans from 2009–2010 to fit a calm model and 1,914
-holdout loans. A 9,651-loan cohort from 2011 is the candidate; a 9,000-loan
-sample from 2007 fits a stress-era model. By month 24, about 11% of the
-2009–2010 loans defaulted, compared with 16.4% in 2011 and 28.1% in the 2007
-stress sample.
+This case study monitors 36-month Prosper loans. It checks scores first, then
+the predicted default curve. The analysis uses 5,741 loans from 2009–2010 to fit
+a calm model and 1,914 holdout loans. A 9,651-loan cohort from 2011 is the
+candidate; a 9,000-loan sample from 2007 fits a stress-era model. By month 24,
+about 11% of the 2009–2010 loans defaulted, compared with 16.4% in 2011 and
+28.1% in the 2007 stress sample. The snippets use `np` for NumPy and `ss` for
+`samesame`; the script at the end prepares the inputs.
 
 ## 1. Did the scores move toward harm? {#score-shift}
 
@@ -76,8 +75,8 @@ for name, model, rows in scenarios:
     results.append((name, band, predicted, result))
 ```
 
-The loop collects results for the figure. Month 3 is omitted because the observed
-estimate is 0, so 7 of 8 grid points are evaluated.
+Month 3 is omitted because the observed estimate is 0, so 7 of 8 grid points are
+evaluated.
 
 | Scenario | Fit → monitor | p-value | Inside band | At 24 months observed / predicted | Read |
 |---|---|---:|---:|---|---|
@@ -90,31 +89,27 @@ estimate is 0, so 7 of 8 grid points are evaluated.
 <p><em>Left: the forecast behaves. Middle: it runs hot. Right: it runs cold.</em></p>
 
 !!! warning "Verdict"
-    The forecast fit its holdout, then missed the changed book in both directions.
+    No harm signal in the scores. Forecast too low in 2011.
 
-The figure shows the direction; the table gives the size. The 2011 cohort is the
-key case: the adverse-shift test found no harm signal, yet its observed 24-month
-default rate was 16.4% against a 12.9% forecast. The score check looked at the
-harmful tail of scores; it did not compare the forecast with outcomes.
+The 2011 cohort observed 16.4% defaults at 24 months against a 12.9% forecast.
+The score check tested the harmful tail of scores; it did not compare the
+forecast with outcomes.
 
-## What to remember
+## The monitoring rule
 
-**No adverse shift is not proof of safety. The forecast still has to match the
+**No harm signal is not proof of safety. The forecast still has to match the
 book.**
 
 Use the band as a monitoring control by cohort and segment, such as credit-score
 band or loan size. Predefine the alert policy, and investigate or recalibrate
 when the forecast leaves the band.
 
-See [Choose a test](../guides/choose-a-test.md#nulls-and-directions),
-[Compare score groups](../guides/compare-score-groups.md), and
-[Monitor a CIF](../guides/monitor-cif.md) for the detailed rules. To choose
-between candidate models before deployment, see the
+To choose between candidate models before deployment, see the
 [model-comparison tutorial](prosper-model-comparison.md).
 
 ## Run it yourself
 
 Run `uv run --group tutorial python docs/code/tutorials/prosper_monitoring.py`.
 The [script](https://github.com/vathymut/samesame/blob/main/docs/code/tutorials/prosper_monitoring.py)
-downloads the [Prosper data](https://doi.org/10.17632/6r6c3fhxtd.4) and fixes
-the splits, seeds, and settings.
+downloads the [Prosper data](https://doi.org/10.17632/6r6c3fhxtd.4) and
+reproduces the results.

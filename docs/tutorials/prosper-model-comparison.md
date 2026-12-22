@@ -36,8 +36,8 @@ curves = ss.roc_curve_difference(
 | `auroc_difference` | p = 0.0025 | Evidence that the AUROC values differ. |
 | `roc_curve_difference` | p = 0.0001 | Evidence that the ROC curves differ. |
 
-Both tests account for pairing because they use the same cases. Equal AUROC
-values would not imply identical curves.
+Both tests use the same cases, so they account for pairing; equal AUROCs would
+not imply identical curves.
 
 !!! success "Verdict"
     Better ranking. Different curve. Deploy the challenger.
@@ -45,13 +45,12 @@ values would not imply identical curves.
 ## Choose on ranking. Monitor on calibration.
 
 A better AUROC is a reason to deploy, not proof of calibration. After
-deployment, use the [monitoring tutorial](prosper-credit-case-study.md) and
-[Monitor a CIF](../guides/monitor-cif.md) to check the forecast by cohort and
-segment.
+deployment, use the [monitoring tutorial](prosper-credit-case-study.md) to check
+the forecast by cohort and segment.
 
 ## Run it yourself
 
 Run `uv run --group tutorial python docs/code/tutorials/prosper_model_comparison.py`.
 The [script](https://github.com/vathymut/samesame/blob/main/docs/code/tutorials/prosper_model_comparison.py)
-downloads the [Prosper data](https://doi.org/10.17632/6r6c3fhxtd.4) and fixes
-the splits, seeds, and settings.
+downloads the [Prosper data](https://doi.org/10.17632/6r6c3fhxtd.4) and
+reproduces the results.
