@@ -7,7 +7,7 @@ thresholds?
 
 Both models are fit on the 2009–2010 development sample and scored out of sample
 on the holdout. `labels` is 1 for default by month 24 and 0 for a known
-non-default. The snippets use `np` for NumPy and `ss` for `samesame`.
+non-default.
 
 ## Compare ranking and curve shape
 
@@ -16,6 +16,9 @@ cases. `auroc_difference` compares overall ranking. `roc_curve_difference`
 compares the full curves.
 
 ```python
+import numpy as np
+import samesame as ss
+
 ranking = ss.auroc_difference(
     labels,
     challenger_risk,
@@ -30,14 +33,14 @@ curves = ss.roc_curve_difference(
 )
 ```
 
+Both tests use the same cases, so they account for pairing; equal AUROCs would
+not imply identical curves.
+
 | Check | Result | Read |
 |---|---|---|
 | AUROC, incumbent → challenger | 0.59 → 0.64 | The challenger ranks cases better overall. |
 | `auroc_difference` | p = 0.0025 | Evidence that the AUROC values differ. |
 | `roc_curve_difference` | p = 0.0001 | Evidence that the ROC curves differ. |
-
-Both tests use the same cases, so they account for pairing; equal AUROCs would
-not imply identical curves.
 
 !!! success "Verdict"
     Better ranking. Different curve. Deploy the challenger.
