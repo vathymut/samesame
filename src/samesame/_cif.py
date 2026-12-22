@@ -57,12 +57,10 @@ class CIFBand:
     """Simultaneous wild-bootstrap band for a competing-risks CIF.
 
     Create a band with ``CIF.band``. Call ``gof_test`` to compare a predicted
-    CIF with the observed curve without a second bootstrap run.
+    CIF with the observed curve without another bootstrap.
 
-    The band is a wild-bootstrap confidence band for the cause-specific
-    Aalen-Johansen cumulative incidence function. It uses ``Poisson(1) - 1``
-    multipliers on the observed event contributions, following Beyersmann,
-    Di Termini, and Pauly (2013).
+    The band uses ``Poisson(1) - 1`` multipliers on the observed event
+    contributions, following Beyersmann, Di Termini, and Pauly (2013).
 
     The class is factory-only: ``CIFBand(...)`` raises ``TypeError``. Public
     arrays are read-only. Equality compares public fields. The class is
@@ -315,13 +313,8 @@ class CIF:
     ...     np.array([1.0, 2.0, 3.0, 4.0]),
     ...     np.array([1, 2, 1, 0]),
     ... )
-    >>> cif.band(
-    ...     grid=np.array([1.0, 2.0, 3.0]),
-    ...     cause=1,
-    ...     seed=12345,
-    ...     n_bootstrap=99,
-    ... ).evaluated.tolist()
-    [True, True, True]
+    >>> cif
+    CIF(n=4)
     """
 
     times: NDArray[np.float64]
@@ -374,12 +367,9 @@ class CIF:
         Parameters
         ----------
         grid :
-            Strictly increasing positive evaluation times with shape
-            ``(m,)``. Every value must not exceed ``max(times)``. Only grid
-            points with positive standard error,
-            ``boundary_margin < estimate < 1 - boundary_margin``, and at least
-            ``min_at_risk`` subjects at risk enter the band critical value
-            and ``gof_test``.
+            Strictly increasing positive times with shape ``(m,)``, each no
+            larger than ``max(times)``. A point enters only with positive
+            standard error, an interior estimate, and enough subjects at risk.
         cause :
             Positive cause code to estimate. Required; it must occur in
             ``events``.
@@ -389,9 +379,8 @@ class CIF:
             of Lin (1997); ``"hall_wellner"`` uses Hall-Wellner weights.
         boundary_margin :
             Interior trimming threshold in ``[0, 0.5)``. Grid points must
-            have ``boundary_margin < estimate < 1 - boundary_margin`` to be
-            evaluated. Defaults to ``0.0``, which requires
-            ``0 < estimate < 1``.
+            have ``boundary_margin < estimate < 1 - boundary_margin``.
+            Defaults to ``0.0``, which requires ``0 < estimate < 1``.
         min_at_risk :
             Minimum number at risk for a grid point to be evaluated. Must be
             an integer at least ``1``. Defaults to ``1``.
@@ -408,10 +397,9 @@ class CIF:
         Returns
         -------
         CIFBand
-            Frozen band with ``grid``, ``estimate``, ``lower``, ``upper``,
-            ``level``, ``weighting``, ``cause``, and ``evaluated``. Public
-            arrays are read-only. Call ``band.gof_test(predicted)`` to test a
-            marginal predicted CIF against the observed curve.
+            Frozen band with the inputs and results. Public arrays are
+            read-only. Call ``band.gof_test(predicted)`` to test a marginal
+            predicted CIF.
 
         Notes
         -----
@@ -431,7 +419,7 @@ class CIF:
         process. Limits are back-transformed from the log-log scale and
         clipped to ``[0, 1]``. Grid points outside the interior set keep
         zero-width limits at the estimate and do not enter the critical value
-        or ``gof_test`` statistic.
+        or the test.
 
         References
         ----------

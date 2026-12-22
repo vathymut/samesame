@@ -17,8 +17,7 @@
 score for adverse shift, comparing two models on the same cases, and checking a
 predicted cumulative incidence curve against observed competing-risks data.
 
-A score change does not, by itself, show that people are worse off. These tests
-help you ask the narrower question behind a decision.
+A score change does not, by itself, show that people are worse off.
 
 ## Install
 
@@ -66,18 +65,13 @@ score outranks every `reference` score.
   <a class="md-button" href="https://vathymut.github.io/samesame/guides/choose-a-test/">Choose a test</a>
 </p>
 
-[Reference](https://vathymut.github.io/samesame/reference/) defines shared terms
-and call conventions. The
-[API reference](https://vathymut.github.io/samesame/reference/api/) holds exact
-inputs and options.
-
 ## Further reading
 
 - [Are you OK? Test for harmful (adverse) shift](https://vathymut.org/posts/2023-01-03-are-you-ok) and [In gentle praise of classifier tests](https://vathymut.org/posts/2022-01-22-in-gentle-praise-of-modern-tests) — two posts by the author.
 - [Equivalence and Noninferiority Testing Using SAS/STAT Software](https://support.sas.com/resources/papers/proceedings15/SAS1911-2015.pdf) — the case study behind the treatment example.
 - Related R package: [`dsos`](https://cran.r-project.org/web/packages/dsos/) and its [10-minute crash course](https://cran.r-project.org/web/packages/dsos/vignettes/motivation.html).
 - Rank tests in other packages: SciPy [`mannwhitneyu`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html) and Julia [`HypothesisTests.jl`](https://juliastats.org/HypothesisTests.jl/stable/nonparametric/#Mann-Whitney-U-test).
-- Paired ROC comparisons: R [`pROC`](https://rdrr.io/cran/pROC/man/roc.test.html) implements the DeLong and Venkatraman tests, and Stata `roccomp` implements DeLong. See [Reference](https://vathymut.github.io/samesame/reference/#terms) for the shared terms.
+- Paired ROC comparisons: R [`pROC`](https://rdrr.io/cran/pROC/man/roc.test.html) implements the DeLong and Venkatraman tests, and Stata `roccomp` implements DeLong.
 
 ## Why “samesame”?
 

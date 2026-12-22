@@ -30,9 +30,7 @@ The risk score is the predicted default probability by month 24.
 !!! success "Verdict"
     A score shift, not a harm signal.
 
-The first test counts a change in either direction; the second looks only at
-the harmful high-risk tail. See
-[Nulls and p-values](../concepts/nulls-and-p-values.md) and
+See [Nulls and p-values](../concepts/nulls-and-p-values.md) and
 [Compare score groups](../guides/compare-score-groups.md).
 
 ## 2. Did the better model forecast the book? {#forecast-band}
@@ -65,19 +63,15 @@ points.
     The forecast matched its holdout, then missed in both directions when the
     book changed.
 
-On the holdout, every evaluated point sits inside the band. The stress-era
-model is far too high for the calmer 2009–2010 book, and the calm model is too
-low for 2011. The figure shows the direction; the table gives the size. See
-[Monitor a CIF](../guides/monitor-cif.md) and
-[CIF bands](../concepts/cif-bands.md).
+See [Monitor a CIF](../guides/monitor-cif.md) for the band and what the test
+claims.
 
 ## Deploy the better model, then watch the band
 
 The challenger wins on ranking. Deploy it. The band does not argue for keeping
-the incumbent; it shows where the better model overpredicts or underpredicts.
-Use it by cohort and segment, such as credit-score band or loan size, with a
-predefined alert policy. Investigate or recalibrate when the forecast leaves
-the band. Do not treat ranking as calibration.
+the incumbent; use it by cohort and segment to find overprediction and
+underprediction, with a predefined alert policy. Investigate or recalibrate
+when the forecast leaves the band. Do not treat ranking as calibration.
 
 ## Run it yourself
 

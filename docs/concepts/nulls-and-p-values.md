@@ -14,9 +14,10 @@ change caused harm. Each test in `samesame` has a different null.
 | `roc_curve_difference` | The two ROC curves are identical at every operating point. The permutation reference assumes scores are exchangeable within each case. | `greater` fixed |
 | `CIF.band(...).gof_test` | The observed cause-specific CIF equals the predicted CIF at every evaluated grid time. | `two-sided` fixed |
 
-The permutation reference describes how resamples are drawn. It can be stronger
-than the stated null. The tests also answer different questions: scores can
-change in rank without a harmful shift.
+The permutation reference describes how resamples are drawn; it can be stronger
+than the stated null. The tests answer different questions: scores can change in
+rank without a harmful shift. A score test does not replace checks against
+outcomes or calibration.
 
 ## What the p-value is counting
 
@@ -28,15 +29,3 @@ boundary p-value. Do not read that value as strong evidence.
 A small p-value is evidence against the null. A large p-value means the data do
 not show enough evidence against it; it is not proof of equality, safety, or
 absence of harm.
-
-## A score change is not harm
-
-Before you run an adverse-shift test:
-
-- Choose a score that reflects the concern you want to catch.
-- Make higher values mean more harm. Reverse the sign when lower values are
-  worse.
-- Use out-of-sample scores. Do not mix in-sample and out-of-sample scores.
-- Pick the direction before you see the result.
-
-A score test does not replace a check against outcomes.

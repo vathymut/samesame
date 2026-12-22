@@ -50,12 +50,9 @@ class OverlapWeights:
     """Overlap weights for each group.
 
     The constructor validates both arrays and normalizes each group to
-    mean one. Build weights from calibrated group-membership probabilities
-    with ``OverlapWeights.from_probs``, then pass them to a two-sample
-    function with ``overlap_weights=``. Check ``weights.ess`` before you
-    interpret a weighted p-value.
-
-    The class is unhashable because it holds arrays.
+    mean one. Build weights from group probabilities with
+    ``OverlapWeights.from_probs``. The class is unhashable because it
+    holds arrays.
 
     Attributes
     ----------

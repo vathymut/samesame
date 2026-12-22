@@ -13,11 +13,6 @@ the result.
 | Same cases with binary labels | Do the models make different trade-offs across operating points? | `roc_curve_difference` | [Guide](compare-models.md) |
 | Competing-risks times and a predicted CIF | Does the predicted curve match the observed curve over a grid of times? | `CIF.band` and `gof_test` | [Guide](monitor-cif.md), [tutorial](../tutorials/prosper-credit-case-study.md#forecast-band) |
 
-## Direction and nulls
-
-`rank_shift` and `auroc_difference` accept `"two-sided"`, `"greater"`, or
-`"less"`. `adverse_shift` and `roc_curve_difference` always report `"greater"`.
-`CIF.band(...).gof_test` always reports `"two-sided"`.
-
-A familiar test name can hide a different null in another package. Check the
+Direction and null rules are in [Nulls and p-values](../concepts/nulls-and-p-values.md).
+A familiar test name can hide a different null in another package; check the
 null and statistic in the [API reference](../reference/api.md).

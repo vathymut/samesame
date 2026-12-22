@@ -115,11 +115,9 @@ def rank_shift(
 ) -> TestResult:
     """Test rank separation between two samples.
 
-    The statistic is AUROC, with ``candidate`` labeled 1: the
-    probability that a ``candidate`` value ranks above a ``reference``
-    value, with ties counting as half. For unweighted samples, it equals
-    the Mann–Whitney U statistic divided by the product of the two group
-    sizes.
+    The statistic is AUROC, with ``candidate`` labeled 1: the probability
+    that a ``candidate`` value ranks above a ``reference`` value, with
+    ties counting as half.
 
     Parameters
     ----------
@@ -133,12 +131,11 @@ def rank_shift(
         lower candidate ranks.
     overlap_weights :
         Mean-normalized overlap weights, or ``None``. Build them with
-        ``OverlapWeights.from_probs`` and check ``weights.ess`` before
-        testing.
+        ``OverlapWeights.from_probs`` and check ``weights.ess``.
     seed :
         Random state: ``None``, ``int``, or NumPy ``Generator`` or
-        ``SeedSequence``. Defaults to ``0`` for a repeatable run; pass
-        ``None`` for a non-repeatable run.
+        ``SeedSequence``. Defaults to ``0``; pass ``None`` for a
+        non-repeatable run.
     n_permutations :
         Maximum number of resamples.
     batch :
@@ -154,7 +151,8 @@ def rank_shift(
     -----
     ``rank_shift`` (formerly ``mann_whitney_u``) is the AUROC form of the
     Mann–Whitney U test, also called the Wilcoxon rank-sum test. It
-    reports AUROC, not ``U``, with ties counting as half.
+    reports AUROC, not ``U``. For unweighted samples, AUROC equals U
+    divided by the product of the group sizes.
 
     The permutation null assumes group labels are exchangeable across the
     pooled scores, with group sizes fixed. This is stronger than a null
@@ -206,9 +204,9 @@ def adverse_shift(
     """Test for adverse tail shift.
 
     The test is the D-SOS test of Kamulete (2022), also written ``dsos``.
-    It is one-sided by design and always reports
-    ``alternative="greater"``. Higher values must mean more harm.
-    Reverse the sign when lower values mark worse outcomes.
+    It is one-sided and always reports ``alternative="greater"``. Higher
+    values must mean more harm; reverse the sign when lower values mark
+    worse outcomes.
 
     Parameters
     ----------
@@ -218,12 +216,11 @@ def adverse_shift(
         Baseline scores with shape ``(n_reference,)``.
     overlap_weights :
         Mean-normalized overlap weights, or ``None``. Build them with
-        ``OverlapWeights.from_probs`` and check ``weights.ess`` before
-        testing.
+        ``OverlapWeights.from_probs`` and check ``weights.ess``.
     seed :
         Random state: ``None``, ``int``, or NumPy ``Generator`` or
-        ``SeedSequence``. Defaults to ``0`` for a repeatable run; pass
-        ``None`` for a non-repeatable run.
+        ``SeedSequence``. Defaults to ``0``; pass ``None`` for a
+        non-repeatable run.
     n_permutations :
         Maximum number of resamples.
     batch :
@@ -238,11 +235,11 @@ def adverse_shift(
     Notes
     -----
     The null is that the ``candidate`` sample is not substantively worse
-    than the ``reference`` sample. The test is one-sided and reports the
-    ``greater`` alternative, so a lower candidate sample is not evidence
-    of adverse shift. The permutation reference assumes exchangeable
-    group labels with group sizes fixed. The observed configuration
-    contributes to the tail count, so the p-value is never zero.
+    than the ``reference`` sample. A lower candidate sample is not
+    evidence of adverse shift. The permutation reference assumes
+    exchangeable group labels with group sizes fixed. The observed
+    configuration contributes to the tail count, so the p-value is never
+    zero.
 
     The statistic is a tail-weighted AUC, not AUROC. It integrates
     ``TPR * (1 - FPR)^2`` over the empirical ROC curve.

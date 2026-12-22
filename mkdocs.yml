@@ -17,7 +17,6 @@ nav:
     - Monitor a CIF: guides/monitor-cif.md
   - Concepts:
     - Nulls and p-values: concepts/nulls-and-p-values.md
-    - CIF bands: concepts/cif-bands.md
   - Reference:
     - Conventions: reference/index.md
     - API: reference/api.md

@@ -120,23 +120,19 @@ def auroc_difference(
 
     Notes
     -----
-    With the asymptotic method, the null is that the two AUROC values are
-    equal. With permutation, the null assumes the two scores are
-    exchangeable within each case. Both methods account for the pairing
-    because they use the same cases.
+    With asymptotic inference, the null is that the two AUROC values are
+    equal. With permutation, the null assumes within-case exchangeability.
+    Both account for pairing by using the same cases.
 
-    The asymptotic approximation is undefined when the variance of the
-    difference is zero, for example when both AUROCs are 1. It then
-    reports a boundary p-value: with ``alternative="two-sided"``, ``1.0``
-    for equal AUROCs and ``0.0`` for unequal AUROCs. With a one-sided
-    alternative, it reports ``0.5`` for equal AUROCs and ``0.0`` or
-    ``1.0`` for an unequal difference. Do not read boundary values as
-    strong evidence. Permutation p-values are never zero.
+    With zero estimated variance (for example, both AUROCs are 1), the
+    asymptotic method reports a boundary p-value: two-sided gives ``1.0``
+    for equal AUROCs and ``0.0`` for unequal ones; one-sided gives ``0.5``
+    for equal and ``0.0`` or ``1.0`` for unequal ones. Do not read boundary
+    values as strong evidence. Permutation p-values are never zero.
 
-    Use the asymptotic method for routine comparisons. Consider
-    ``method="permutation"`` for small samples or AUROCs near 0 or 1. Use
-    ``roc_curve_difference`` when the question is curve shape across
-    cutoffs.
+    Use asymptotic inference for routine comparisons. Consider permutation
+    for small samples or AUROCs near 0 or 1. Use ``roc_curve_difference``
+    for curve shape across cutoffs.
 
     Examples
     --------
