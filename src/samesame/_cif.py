@@ -59,9 +59,6 @@ class CIFBand:
     Create a band with ``CIF.band``. Call ``gof_test`` to compare a predicted
     CIF with the observed curve without another bootstrap.
 
-    The band uses ``Poisson(1) - 1`` multipliers on the observed event
-    contributions, following Beyersmann, Di Termini, and Pauly (2013).
-
     The class is factory-only: ``CIFBand(...)`` raises ``TypeError``. Public
     arrays are read-only. Equality compares public fields. The class is
     unhashable because it holds arrays.
@@ -212,7 +209,6 @@ class CIFBand:
     def gof_test(self, predicted: NDArray) -> TestResult:
         """Compare a predicted marginal CIF with the observed curve.
 
-        Accept a single marginal predicted CIF with shape ``(grid.size,)``.
         The test statistic is the largest absolute weighted gap on the
         log-log transformed scale over grid points marked in ``evaluated``.
         The p-value compares that statistic with the cached wild-bootstrap

@@ -30,7 +30,7 @@ The risk score is the predicted default probability by month 24.
 !!! success "Verdict"
     A score shift, not a harm signal.
 
-See [Nulls and p-values](../concepts/nulls-and-p-values.md) and
+See [Choose a test](../guides/choose-a-test.md#nulls-and-directions) and
 [Compare score groups](../guides/compare-score-groups.md).
 
 ## 2. Did the better model forecast the book? {#forecast-band}

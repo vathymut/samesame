@@ -31,11 +31,12 @@ and 1 at evaluated points. `gof_test` warns when a prediction or estimate is
 non-zero at an excluded point. Use `band.to_polars()` for tidy plotting rows
 when the optional `samesame[frames]` extra is installed.
 
-The band covers the observed CIF, not a predicted curve. A pointwise interval at
-each time gives less than 95% joint coverage when you look at many times at
-once; the simultaneous band covers the whole grid at the requested `level`.
-Compare the prediction with `band.estimate`, `band.lower`, and `band.upper` to
-see the direction of a gap.
+The test treats the prediction as fixed and compares it with the observed
+curve. The band covers the observed CIF, not a predicted curve. A pointwise
+interval at each time gives less than 95% joint coverage when you look at many
+times at once; the simultaneous band covers the whole grid at the requested
+`level`. Compare the prediction with `band.estimate`, `band.lower`, and
+`band.upper` to see the direction of a gap.
 
 ## What the test claims
 
@@ -44,10 +45,9 @@ fixed. The test compares the largest weighted gap between the observed and
 predicted curves with that variation. It is two-sided. The p-value is never
 zero, and `level` changes the band, not the p-value.
 
-The test holds the predicted CIF fixed and compares one marginal curve with the
-observed curve. It does not test individual calibration. One band can test
-several predicted curves without resampling. For repeated monitoring, define
-the grid, comparisons, and alert policy in advance.
+The test does not check individual calibration. One band can test several
+predicted curves without resampling. For repeated monitoring, define the grid,
+comparisons, and alert policy in advance.
 
 Run the three scenarios in the [tutorial forecast check](../tutorials/prosper-credit-case-study.md#forecast-band).
 See the [`CIF`](../reference/api.md#samesame.CIF) API entry for exact inputs and

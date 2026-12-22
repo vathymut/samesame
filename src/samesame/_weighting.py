@@ -130,13 +130,13 @@ class OverlapWeights:
         Parameters
         ----------
         p_candidate :
-            Calibrated ``P(candidate | x)`` for each profile in the
-            `candidate` group. Values must lie in ``[0, 1]``. Values
-            within ``eps`` of a bound are clipped with a warning.
+            Calibrated ``P(candidate | x)`` for candidate rows. Must lie in
+            ``[0, 1]``; values within ``eps`` of a bound are clipped with a
+            warning.
         p_reference :
-            Calibrated ``P(candidate | x)`` for each profile in the
-            `reference` group. Values must lie in ``[0, 1]``. Values
-            within ``eps`` of a bound are clipped with a warning.
+            Calibrated ``P(candidate | x)`` for reference rows. Must lie in
+            ``[0, 1]``; values within ``eps`` of a bound are clipped with a
+            warning.
         shrinkage :
             Blend toward equal weights in ``[0, 1]``. ``0.5`` gives
             symmetric overlap weights. ``0.0`` applies the full density
@@ -154,9 +154,6 @@ class OverlapWeights:
 
         Notes
         -----
-        At ``shrinkage=0.5``, the weights are proportional to the overlap
-        weights of Li, Morgan, and Zaslavsky (2018).
-
         The probabilities must be out-of-fold and calibrated. The test
         keeps the estimated weights fixed, so the p-value does not account
         for uncertainty in the weights.
