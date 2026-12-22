@@ -18,7 +18,7 @@
         <link rel="prev" href="../..">
       
       
-        <link rel="next" href="../../guides/choose-a-test/">
+        <link rel="next" href="../prosper-model-comparison/">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>Tutorial - samesame</title>
+        <title>Monitor a deployed model - samesame</title>
       
     
     
@@ -57,8 +57,6 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
-    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -84,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#tutorial-prosper-credit-case-study" class="md-skip">
+        <a href="#tutorial-monitor-a-deployed-risk-model" class="md-skip">
           Skip to content
         </a>
       
@@ -123,7 +121,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Tutorial
+              Monitor a deployed model
             
           </span>
         </div>
@@ -250,17 +248,20 @@
     
   
   
-    <li class="md-tabs__item md-tabs__item--active">
-      <a href="./" class="md-tabs__link">
-        
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
   
   
     
   
-  Tutorial
+  Tutorials
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -279,28 +280,6 @@
     
   
   Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../concepts/nulls-and-p-values/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Concepts
 
         </a>
       </li>
@@ -417,6 +396,69 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
     <li class="md-nav__item md-nav__item--active">
       
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
@@ -432,7 +474,7 @@
   <span class="md-ellipsis">
     
   
-    Tutorial
+    Monitor a deployed model
   
 
     
@@ -450,7 +492,7 @@
   <span class="md-ellipsis">
     
   
-    Tutorial
+    Monitor a deployed model
   
 
     
@@ -490,7 +532,7 @@
   <a href="#forecast-band" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Did the better model forecast the book?
+        2. Did the forecast still match the book?
       
     </span>
   </a>
@@ -498,10 +540,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#deploy-the-better-model-then-watch-the-band" class="md-nav__link">
+  <a href="#the-monitoring-rule" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Deploy the better model, then watch the band
+        The monitoring rule
       
     </span>
   </a>
@@ -526,17 +568,51 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
   
-    
-    
-      
+    <li class="md-nav__item">
+      <a href="../prosper-model-comparison/" class="md-nav__link">
         
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compare two models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
       
         
       
@@ -682,34 +758,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../guides/weight-for-overlap/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Weight for overlap
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../guides/monitor-cif/" class="md-nav__link">
         
   
@@ -748,6 +796,8 @@
     
       
         
+          
+        
       
         
       
@@ -765,129 +815,6 @@
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Concepts
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Concepts
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/nulls-and-p-values/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Nulls and p-values
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/cif-bands/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CIF bands
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -909,14 +836,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -981,6 +908,46 @@
   
 
 
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Tutorials
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
               
               <article class="md-content__inner md-typeset">
                 
@@ -999,77 +966,78 @@
   
 
 
-<h1 id="tutorial-prosper-credit-case-study">Tutorial: Prosper credit case study<a class="headerlink" href="#tutorial-prosper-credit-case-study" title="Permanent link">&para;</a></h1>
-<p>A new loan cohort arrives and scores move. A challenger model beats the
-incumbent. Neither result answers the lender's question: is the default
-forecast still right for the loans on the book?</p>
-<p>This case study follows the score shift and the default forecast on one
-portfolio of 36-month Prosper loans. The two checks answer different questions.</p>
-<p>The analysis uses 5,741 loans from 2009–2010 to fit a calm model and 1,914
-holdout loans. A 9,651-loan cohort from 2011 is the candidate; a 9,000-loan
-sample from 2007 fits a stress-era model.</p>
+<h1 id="tutorial-monitor-a-deployed-risk-model">Tutorial: Monitor a deployed risk model<a class="headerlink" href="#tutorial-monitor-a-deployed-risk-model" title="Permanent link">&para;</a></h1>
+<p>A lender fits a model on 2009–2010 loans and applies it to a 2011 cohort. The
+scores shift. Is the model's default forecast still right for the loans on the
+book?</p>
+<p>This case study monitors 36-month Prosper loans. It checks scores first, then
+the predicted default curve. The analysis uses 5,741 loans from 2009–2010 to fit
+a calm model and a 1,914-loan holdout from the same 2009–2010 cohort as the
+reference group. A 9,651-loan cohort from 2011 is the candidate, the group under
+review; a 9,000-loan sample from 2007 fits a stress-era model.</p>
 <h2 id="score-shift">1. Did the scores move toward harm?<a class="headerlink" href="#score-shift" title="Permanent link">&para;</a></h2>
 <p>The calm model scores the 2009–2010 holdout and the 2011 cohort out of sample.
-The risk score is the predicted default probability by month 24.</p>
-<details class="example">
-<summary>Peek under the hood</summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">model_calm</span> <span class="o">=</span> <span class="n">fit_survival_model</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">calm_development</span><span class="p">)</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">reference_risk</span> <span class="o">=</span> <span class="n">predict_default_risk</span><span class="p">(</span><span class="n">model_calm</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">calm_holdout</span><span class="p">)</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">candidate_risk</span> <span class="o">=</span> <span class="n">predict_default_risk</span><span class="p">(</span><span class="n">model_calm</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">candidate</span><span class="p">)</span>
+<code>reference_risk</code> and <code>candidate_risk</code> hold the predicted default probability by
+month 24.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">rank</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">rank_shift</span><span class="p">(</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">candidate_risk</span><span class="p">,</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">reference_risk</span><span class="p">,</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">harm</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">adverse_shift</span><span class="p">(</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">candidate_risk</span><span class="p">,</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">reference_risk</span><span class="p">,</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">alternative</span><span class="o">=</span><span class="s2">"greater"</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">harm</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">adverse_shift</span><span class="p">(</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">candidate_risk</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">reference_risk</span><span class="p">,</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">)</span>
 </span></code></pre></div>
-</details>
-<table>
-<thead>
-<tr>
-<th>Check</th>
-<th style="text-align: right;">p-value</th>
-<th>Read</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>rank_shift</code> (any rank difference)</td>
-<td style="text-align: right;">0.0002</td>
-<td>Candidate scores differ from reference.</td>
-</tr>
-<tr>
-<td><code>adverse_shift</code> (harmful high-risk tail)</td>
-<td style="text-align: right;">0.3232</td>
-<td>No evidence of harm.</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition success">
-<p class="admonition-title">Verdict</p>
-<p>A score shift, not a harm signal.</p>
-</div>
-<p>The first test counts a change in either direction; the second looks only at
-the harmful high-risk tail. A p-value above 0.05 is not proof of safety: these
-data do not show enough evidence of an adverse shift. See
-<a href="../../concepts/nulls-and-p-values/">Nulls and p-values</a> and
-<a href="../../guides/compare-score-groups/">Compare score groups</a>.</p>
-<h2 id="forecast-band">2. Did the better model forecast the book?<a class="headerlink" href="#forecast-band" title="Permanent link">&para;</a></h2>
-<p>The challenger beats the incumbent on the 1,914-loan holdout: AUROC rises from
-0.59 to 0.64 (p = 0.0025), and the ROC curves differ (p = 0.0001). That settles
-ranking, not the level of defaults.</p>
-<p><img alt="Three CIF monitoring checks: within band, overprediction, and underprediction" src="../../assets/prosper_cif_monitoring.svg" /></p>
-<p class="ss-caption"><em>Left: the forecast behaves. Middle: it runs hot. Right: it runs cold.</em></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>rank_shift: p-value=0.0001
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>adverse_shift: p-value=0.3232
+</span></code></pre></div>
+<p><img alt="Predicted default probability by month 24 for the 2009–2010 holdout and 2011 candidate" src="../../assets/prosper_score_distributions.svg" /></p>
+<p><em>2009–2010 holdout (n=1,914, blue) and 2011 candidate (n=9,651, amber); common bins, area 1. The candidate is concentrated in the middle of the score range; the reference has more mass in the upper tail.</em></p>
 
-<p>Build an observed default CIF band on quarterly months 3 to 24. Month 3 is
-omitted because the observed estimate is 0, so each check evaluates 7 of 8
-points; the warning is expected.</p>
+<p><code>rank_shift</code> rejects the null of no upward rank shift: 2011 scores tend to rank
+higher, so predicted risk shifted upward across the distribution.
+<code>adverse_shift</code> looks only at the harmful high-risk tail and does not detect a
+tail-specific deterioration. The tests use different parts of the distribution;
+a tail test that does not reject does not cancel the upward shift.</p>
+<h2 id="forecast-band">2. Did the forecast still match the book?<a class="headerlink" href="#forecast-band" title="Permanent link">&para;</a></h2>
+<p>The holdout is the baseline: the calm model is scored on the era it was fit for.
+By month 24, about 11% of the 2009–2010 loans defaulted, compared with 16.4% in
+2011 and 28.1% in the 2007 stress sample. The other checks move the model away
+from its era: a stress-era model faces a calmer book, and the calm model faces
+2011, which sits between the calm and stress eras.</p>
+<p><code>GRID</code> is quarterly from month 3 to month 24. <code>predict_default_cif</code> returns the
+model's marginal predicted curve; <code>report_scenario</code> prints the p-value and band
+coverage.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">scenarios</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="p">(</span><span class="s2">"Holdout"</span><span class="p">,</span> <span class="n">model_calm</span><span class="p">,</span> <span class="n">calm_holdout</span><span class="p">),</span>  <span class="c1"># baseline</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="p">(</span><span class="s2">"Overprediction"</span><span class="p">,</span> <span class="n">model_stress</span><span class="p">,</span> <span class="n">calm_all</span><span class="p">),</span>  <span class="c1"># 2007 model, calmer book</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="p">(</span><span class="s2">"Underprediction"</span><span class="p">,</span> <span class="n">model_calm</span><span class="p">,</span> <span class="n">candidate</span><span class="p">),</span>  <span class="c1"># 2011 book</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">]</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">rows</span> <span class="ow">in</span> <span class="n">scenarios</span><span class="p">:</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">band</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">CIF</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">][</span><span class="n">rows</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">"cause"</span><span class="p">][</span><span class="n">rows</span><span class="p">])</span><span class="o">.</span><span class="n">band</span><span class="p">(</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="n">grid</span><span class="o">=</span><span class="n">GRID</span><span class="p">,</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="n">cause</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="n">seed</span><span class="o">=</span><span class="mi">12345</span><span class="p">,</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="n">n_bootstrap</span><span class="o">=</span><span class="mi">999</span><span class="p">,</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="p">)</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="n">predicted</span> <span class="o">=</span> <span class="n">predict_default_cif</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">GRID</span><span class="p">)</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">band</span><span class="o">.</span><span class="n">gof_test</span><span class="p">(</span><span class="n">predicted</span><span class="p">)</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="n">report_scenario</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">band</span><span class="p">,</span> <span class="n">predicted</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">name</span><span class="p">,</span> <span class="n">band</span><span class="p">,</span> <span class="n">predicted</span><span class="p">,</span> <span class="n">result</span><span class="p">))</span>
+</span></code></pre></div>
+<p>Month 3 is omitted because the observed estimate is 0, so 7 of 8 grid points are
+evaluated.</p>
 <table>
 <thead>
 <tr>
@@ -1088,7 +1056,7 @@ points; the warning is expected.</p>
 <td style="text-align: right;">0.2710</td>
 <td style="text-align: right;">7/7</td>
 <td>0.109 / 0.120</td>
-<td><span class="ss-chip ss-chip--match">Matches</span></td>
+<td>Forecast matches</td>
 </tr>
 <tr>
 <td>Overprediction</td>
@@ -1096,7 +1064,7 @@ points; the warning is expected.</p>
 <td style="text-align: right;">0.0010</td>
 <td style="text-align: right;">0/7</td>
 <td>0.110 / 0.295</td>
-<td><span class="ss-chip ss-chip--high">Too high</span></td>
+<td>Forecast too high</td>
 </tr>
 <tr>
 <td>Underprediction</td>
@@ -1104,59 +1072,28 @@ points; the warning is expected.</p>
 <td style="text-align: right;">0.0010</td>
 <td style="text-align: right;">1/7</td>
 <td>0.164 / 0.129</td>
-<td><span class="ss-chip ss-chip--low">Too low</span></td>
+<td>Forecast too low</td>
 </tr>
 </tbody>
 </table>
-<details class="example">
-<summary>Peek under the hood</summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">within_band</span> <span class="o">=</span> <span class="n">observed_cif_band</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">calm_holdout</span><span class="p">)</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">within_predicted</span> <span class="o">=</span> <span class="n">predict_default_cif</span><span class="p">(</span><span class="n">model_calm</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">calm_holdout</span><span class="p">,</span> <span class="n">GRID</span><span class="p">)</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">within_result</span> <span class="o">=</span> <span class="n">within_band</span><span class="o">.</span><span class="n">gof_test</span><span class="p">(</span><span class="n">within_predicted</span><span class="p">)</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">model_stress</span> <span class="o">=</span> <span class="n">fit_survival_model</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">splits</span><span class="p">[</span><span class="s2">"stress_sample"</span><span class="p">])</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">calm_band</span> <span class="o">=</span> <span class="n">observed_cif_band</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">calm_all</span><span class="p">)</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">calm_predicted</span> <span class="o">=</span> <span class="n">predict_default_cif</span><span class="p">(</span><span class="n">model_stress</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">calm_all</span><span class="p">,</span> <span class="n">GRID</span><span class="p">)</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">over_result</span> <span class="o">=</span> <span class="n">calm_band</span><span class="o">.</span><span class="n">gof_test</span><span class="p">(</span><span class="n">calm_predicted</span><span class="p">)</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">candidate_band</span> <span class="o">=</span> <span class="n">observed_cif_band</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">candidate</span><span class="p">)</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">candidate_predicted</span> <span class="o">=</span> <span class="n">predict_default_cif</span><span class="p">(</span><span class="n">model_calm</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">candidate</span><span class="p">,</span> <span class="n">GRID</span><span class="p">)</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">under_result</span> <span class="o">=</span> <span class="n">candidate_band</span><span class="o">.</span><span class="n">gof_test</span><span class="p">(</span><span class="n">candidate_predicted</span><span class="p">)</span>
-</span></code></pre></div>
-</details>
-<div class="admonition warning">
-<p class="admonition-title">Verdict</p>
-<p>The forecast matched its holdout, then missed in both directions when the
-book changed.</p>
-</div>
-<p>On the holdout, every evaluated point sits inside the band. The stress-era
-model is far too high for the calmer 2009–2010 book, and the calm model is too
-low for 2011. The figure shows the direction; the table gives the size.</p>
-<p>The band covers the observed CIF, not a prediction interval, and treats the
-forecast as fixed. It tests a marginal curve, not individual calibration;
-define repeated-monitoring rules in advance. See <a href="../../guides/monitor-cif/">Monitor a CIF</a>,
-<a href="../../concepts/cif-bands/">CIF bands</a>, and the <a href="../../reference/api/#samesame.CIF"><code>CIF</code></a>
-API entry.</p>
-<h2 id="deploy-the-better-model-then-watch-the-band">Deploy the better model, then watch the band<a class="headerlink" href="#deploy-the-better-model-then-watch-the-band" title="Permanent link">&para;</a></h2>
-<p>The challenger wins on ranking. That is the model to deploy. The band does not
-argue for keeping the incumbent. It shows what the ranking test cannot: where
-the better model's predicted default curve stops matching the book.</p>
-<p>On the calm holdout, the forecast matches. In 2011, the challenger predicts a
-12.9% default CIF at month 24; 16.4% is observed. The adverse-shift test on
-that cohort had shown no harm signal.</p>
-<p>Use the band as a monitoring control. Run it by cohort and by key segment, such
-as credit-score band or loan size. Predefine the alert policy, and investigate
-or recalibrate where the forecast leaves the band.</p>
-<div class="admonition quote">
-<p class="admonition-title">Deploy the better model</p>
-<p>Do not treat ranking as calibration. Monitor the default curve by cohort
-and segment.</p>
-</div>
+<p><img alt="Three CIF monitoring checks: holdout, overprediction, and underprediction" src="../../assets/prosper_cif_monitoring.svg" /></p>
+<p><em>Left: the forecast behaves. Middle: it runs hot. Right: it runs cold.</em></p>
+
+<p>Observed defaults were 16.4% against a 12.9% forecast, so the upward score shift
+showed up in the default curve even though the tail test did not flag it.</p>
+<h2 id="the-monitoring-rule">The monitoring rule<a class="headerlink" href="#the-monitoring-rule" title="Permanent link">&para;</a></h2>
+<p><strong>An upward score shift is a warning. The forecast still has to match the
+book.</strong></p>
+<p>Use the band as a monitoring control by cohort and segment, such as credit-score
+band or loan size. Predefine the alert policy, and investigate or recalibrate
+when the forecast leaves the band.</p>
+<p>To choose between candidate models before deployment, see the
+<a href="../prosper-model-comparison/">model-comparison tutorial</a>.</p>
 <h2 id="run-it-yourself">Run it yourself<a class="headerlink" href="#run-it-yourself" title="Permanent link">&para;</a></h2>
-<p>Run <code>uv run --group tutorial python docs/code/tutorials/prosper_case_study.py</code>.
-The <a href="https://github.com/vathymut/samesame/blob/main/docs/code/tutorials/prosper_case_study.py">script</a>
-downloads the <a href="https://doi.org/10.17632/6r6c3fhxtd.4">Prosper data</a> and fixes
-the splits, seeds, and settings.</p>
+<p>Run <code>uv run --group tutorial python docs/code/tutorials/prosper_monitoring.py</code>.
+The <a href="https://github.com/vathymut/samesame/blob/main/docs/code/tutorials/prosper_monitoring.py">script</a>
+downloads the <a href="https://doi.org/10.17632/6r6c3fhxtd.4">Prosper data</a> and
+reproduces the results.</p>
 
 
 
@@ -1209,13 +1146,13 @@ the splits, seeds, and settings.</p>
         
         
           
-          <a href="../../guides/choose-a-test/" class="md-footer__link md-footer__link--next" aria-label="Next: Choose a test">
+          <a href="../prosper-model-comparison/" class="md-footer__link md-footer__link--next" aria-label="Next: Compare two models">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Choose a test
+                Compare two models
               </div>
             </div>
             <div class="md-footer__button md-icon">

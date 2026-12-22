@@ -12,13 +12,13 @@
         <meta name="author" content="Vathy M. Kamulete">
       
       
-        <link rel="canonical" href="https://vathymut.github.io/samesame/concepts/nulls-and-p-values/">
+        <link rel="canonical" href="https://vathymut.github.io/samesame/tutorials/prosper-model-comparison/">
       
       
-        <link rel="prev" href="../../guides/monitor-cif/">
+        <link rel="prev" href="../prosper-credit-case-study/">
       
       
-        <link rel="next" href="../cif-bands/">
+        <link rel="next" href="../../guides/choose-a-test/">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>Nulls and p-values - samesame</title>
+        <title>Compare two models - samesame</title>
       
     
     
@@ -57,8 +57,6 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
-    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -84,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#nulls-and-p-values" class="md-skip">
+        <a href="#tutorial-compare-two-credit-models-on-the-same-cases" class="md-skip">
           Skip to content
         </a>
       
@@ -123,7 +121,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Nulls and p-values
+              Compare two models
             
           </span>
         </div>
@@ -247,18 +245,23 @@
   
   
   
+    
   
-    <li class="md-tabs__item">
-      <a href="../../tutorials/prosper-credit-case-study/" class="md-tabs__link">
-        
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../prosper-credit-case-study/" class="md-tabs__link">
+          
   
   
     
   
-  Tutorial
+  Tutorials
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -277,30 +280,6 @@
     
   
   Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="./" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Concepts
 
         </a>
       </li>
@@ -413,17 +392,80 @@
       
   
   
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
   
   
     <li class="md-nav__item">
-      <a href="../../tutorials/prosper-credit-case-study/" class="md-nav__link">
+      <a href="../prosper-credit-case-study/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Tutorial
+    Monitor a deployed model
   
 
     
@@ -432,6 +474,122 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compare two models
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compare two models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#compare-ranking-and-curve-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare ranking and curve shape
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-on-ranking-monitor-on-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose on ranking. Monitor on calibration.
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-it-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it yourself
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -444,8 +602,6 @@
   
     
     
-      
-        
       
         
       
@@ -591,34 +747,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../guides/weight-for-overlap/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Weight for overlap
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../guides/monitor-cif/" class="md-nav__link">
         
   
@@ -627,223 +755,6 @@
     
   
     Monitor a CIF
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-    
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    
-      
-        
-        
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Concepts
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Concepts
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Nulls and p-values
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Nulls and p-values
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#what-each-test-asks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What each test asks
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-the-p-value-is-counting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What the p-value is counting
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#a-score-change-is-not-harm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        A score change is not harm
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#see-it-in-action" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        See it in action
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../cif-bands/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CIF bands
   
 
     
@@ -892,7 +803,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -914,14 +825,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1011,10 +922,10 @@
     
     
       <li class="md-path__item">
-        <a href="./" class="md-path__link">
+        <a href="../prosper-credit-case-study/" class="md-path__link">
           
   <span class="md-ellipsis">
-    Concepts
+    Tutorials
   </span>
 
         </a>
@@ -1037,84 +948,82 @@
     
       
     
-    <a href="https://github.com/vathymut/samesame/raw/master/docs/concepts/nulls-and-p-values.md" title="View source of this page" class="md-content__button md-icon">
+    <a href="https://github.com/vathymut/samesame/raw/master/docs/tutorials/prosper-model-comparison.md" title="View source of this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
     </a>
   
 
 
-<h1 id="nulls-and-p-values">Nulls and p-values<a class="headerlink" href="#nulls-and-p-values" title="Permanent link">&para;</a></h1>
-<p>A p-value is a probability under a test's null hypothesis. It is not the
-probability that the null is true, and it is not the probability that a score
-change caused harm. Each test in <code>samesame</code> has a different null.</p>
-<h2 id="what-each-test-asks">What each test asks<a class="headerlink" href="#what-each-test-asks" title="Permanent link">&para;</a></h2>
+<h1 id="tutorial-compare-two-credit-models-on-the-same-cases">Tutorial: Compare two credit models on the same cases<a class="headerlink" href="#tutorial-compare-two-credit-models-on-the-same-cases" title="Permanent link">&para;</a></h1>
+<p>Same 1,914 holdout loans. Same 208 defaults by month 24. Two models. The
+challenger adds loan amount, rate, and debt-to-income to the incumbent's
+<code>cscore</code>. Does it rank cases better? Does it make different trade-offs across
+thresholds?</p>
+<p>Both models are fit on the 2009–2010 development sample and scored out of sample
+on the holdout. <code>labels</code> is 1 for default by month 24 and 0 for a known
+non-default.</p>
+<h2 id="compare-ranking-and-curve-shape">Compare ranking and curve shape<a class="headerlink" href="#compare-ranking-and-curve-shape" title="Permanent link">&para;</a></h2>
+<p><code>incumbent_risk</code> and <code>challenger_risk</code> hold each model's score for the same
+cases. <code>auroc_difference</code> compares overall ranking. <code>roc_curve_difference</code>
+compares the full curves.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">samesame</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">ranking</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">auroc_difference</span><span class="p">(</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">labels</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">challenger_risk</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">incumbent_risk</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">curves</span> <span class="o">=</span> <span class="n">ss</span><span class="o">.</span><span class="n">roc_curve_difference</span><span class="p">(</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">labels</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">challenger_risk</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">incumbent_risk</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">seed</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">12345</span><span class="p">),</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">n_permutations</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Both tests use the same cases, so they account for pairing; equal AUROCs would
+not imply identical curves.</p>
 <table>
 <thead>
 <tr>
-<th>Test</th>
-<th>Null in <code>samesame</code></th>
-<th>Direction</th>
+<th>Check</th>
+<th>Result</th>
+<th>Read</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>rank_shift</code></td>
-<td>Group labels are exchangeable across the pooled scores, with group sizes fixed.</td>
-<td>Caller selects</td>
-</tr>
-<tr>
-<td><code>adverse_shift</code></td>
-<td>The candidate sample is not substantively worse than the reference sample. The permutation reference uses exchangeable group labels.</td>
-<td><code>greater</code> fixed</td>
+<td>AUROC, incumbent → challenger</td>
+<td>0.59 → 0.64</td>
+<td>The challenger ranks cases better overall.</td>
 </tr>
 <tr>
 <td><code>auroc_difference</code></td>
-<td>The two AUROC values are equal.</td>
-<td>Caller selects</td>
+<td>p = 0.0025</td>
+<td>Evidence that the AUROC values differ.</td>
 </tr>
 <tr>
 <td><code>roc_curve_difference</code></td>
-<td>The two ROC curves are identical at every operating point.</td>
-<td><code>greater</code> fixed</td>
-</tr>
-<tr>
-<td><code>CIF.band(...).gof_test</code></td>
-<td>The observed cause-specific CIF equals the predicted CIF at every evaluated grid time.</td>
-<td><code>two-sided</code> fixed</td>
+<td>p = 0.0001</td>
+<td>Evidence that the ROC curves differ.</td>
 </tr>
 </tbody>
 </table>
-<p>These questions agree only under extra assumptions. Group labels can be
-non-exchangeable because the groups differ in rank order, without any movement
-toward harm.</p>
-<h2 id="what-the-p-value-is-counting">What the p-value is counting<a class="headerlink" href="#what-the-p-value-is-counting" title="Permanent link">&para;</a></h2>
-<p>Permutation tests compare the observed statistic with shuffled data; the
-observed configuration contributes to the tail count, so a permutation p-value
-is never zero. <code>auroc_difference</code> uses a normal approximation by default and
-does not resample; a boundary case can report a boundary p-value, which is not
-strong evidence.</p>
-<p><code>CIF.band(...).gof_test</code> uses a wild-bootstrap p-value that is never zero.
-<code>level</code> changes the band, not the p-value.</p>
-<p>A small p-value is evidence against the null. A large p-value means the data do
-not show enough evidence against the null. It does not prove equality, safety,
-or absence of harm.</p>
-<h2 id="a-score-change-is-not-harm">A score change is not harm<a class="headerlink" href="#a-score-change-is-not-harm" title="Permanent link">&para;</a></h2>
-<p>Before you run an adverse-shift test:</p>
-<ul>
-<li>Choose a score that reflects the concern you want to catch.</li>
-<li>Make higher values mean more harm. Reverse the sign when lower values are
-  worse.</li>
-<li>Use out-of-sample scores. Mixing in-sample and out-of-sample scores voids the
-  test.</li>
-<li>Pick the direction before you see the result.</li>
-</ul>
-<p>Scores, calibration, and outcomes are separate checks. A test describes score
-behavior under a stated null. It does not replace a check against outcomes.</p>
-<h2 id="see-it-in-action">See it in action<a class="headerlink" href="#see-it-in-action" title="Permanent link">&para;</a></h2>
-<p>Run both two-sample tests on the <a href="../../guides/compare-score-groups/">drug-relief data</a>,
-or see a rank shift without a harm signal in <a href="../../tutorials/prosper-credit-case-study/#score-shift">tutorial Act 1</a>.
-Exact rules are in the <a href="../../reference/api/">API reference</a>.</p>
+<div class="admonition success">
+<p class="admonition-title">Verdict</p>
+<p>Better ranking. Different curve. Deploy the challenger.</p>
+</div>
+<h2 id="choose-on-ranking-monitor-on-calibration">Choose on ranking. Monitor on calibration.<a class="headerlink" href="#choose-on-ranking-monitor-on-calibration" title="Permanent link">&para;</a></h2>
+<p>A better AUROC is a reason to deploy, not proof of calibration. After
+deployment, use the <a href="../prosper-credit-case-study/">monitoring tutorial</a> to check
+the forecast by cohort and segment.</p>
+<h2 id="run-it-yourself">Run it yourself<a class="headerlink" href="#run-it-yourself" title="Permanent link">&para;</a></h2>
+<p>Run <code>uv run --group tutorial python docs/code/tutorials/prosper_model_comparison.py</code>.
+The <a href="https://github.com/vathymut/samesame/blob/main/docs/code/tutorials/prosper_model_comparison.py">script</a>
+downloads the <a href="https://doi.org/10.17632/6r6c3fhxtd.4">Prosper data</a> and
+reproduces the results.</p>
 
 
 
@@ -1150,7 +1059,7 @@ Exact rules are in the <a href="../../reference/api/">API reference</a>.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../../guides/monitor-cif/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Monitor a CIF">
+          <a href="../prosper-credit-case-study/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Monitor a deployed model">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1160,20 +1069,20 @@ Exact rules are in the <a href="../../reference/api/">API reference</a>.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Monitor a CIF
+                Monitor a deployed model
               </div>
             </div>
           </a>
         
         
           
-          <a href="../cif-bands/" class="md-footer__link md-footer__link--next" aria-label="Next: CIF bands">
+          <a href="../../guides/choose-a-test/" class="md-footer__link md-footer__link--next" aria-label="Next: Choose a test">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                CIF bands
+                Choose a test
               </div>
             </div>
             <div class="md-footer__button md-icon">
