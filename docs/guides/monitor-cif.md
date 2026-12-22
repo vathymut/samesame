@@ -19,10 +19,7 @@ Pass one marginal predicted CIF with shape `(grid.size,)` to
 and 1 at evaluated points. Use `band.to_polars()` for tidy plotting rows when
 the optional `samesame[frames]` extra is installed.
 
-The test treats the forecast as fixed and compares one marginal predicted CIF
-with the observed curve, not individual calibration. Define a
-repeated-monitoring policy in advance.
-
 Run the three scenarios in the [tutorial forecast check](../tutorials/prosper-credit-case-study.md#forecast-band).
-Read [CIF bands](../concepts/cif-bands.md) and see the
-[`CIF`](../reference/api.md#samesame.CIF) API entry.
+Read [CIF bands](../concepts/cif-bands.md) for what the test checks and the
+limits of the band, and see the [`CIF`](../reference/api.md#samesame.CIF) API
+entry.

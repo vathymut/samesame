@@ -5,7 +5,7 @@ incumbent. Neither result answers the lender's question: is the default
 forecast still right for the loans on the book?
 
 This case study follows the score shift and the default forecast on one
-portfolio of 36-month Prosper loans. The two checks answer different questions.
+portfolio of 36-month Prosper loans.
 
 The analysis uses 5,741 loans from 2009–2010 to fit a calm model and 1,914
 holdout loans. A 9,651-loan cohort from 2011 is the candidate; a 9,000-loan
@@ -31,8 +31,7 @@ The risk score is the predicted default probability by month 24.
     A score shift, not a harm signal.
 
 The first test counts a change in either direction; the second looks only at
-the harmful high-risk tail. A p-value above 0.05 is not proof of safety: these
-data do not show enough evidence of an adverse shift. See
+the harmful high-risk tail. See
 [Nulls and p-values](../concepts/nulls-and-p-values.md) and
 [Compare score groups](../guides/compare-score-groups.md).
 
@@ -44,17 +43,17 @@ ranking, not the level of defaults.
 
 ![Three CIF monitoring checks: within band, overprediction, and underprediction](../assets/prosper_cif_monitoring.svg)
 
-<p class="ss-caption"><em>Left: the forecast behaves. Middle: it runs hot. Right: it runs cold.</em></p>
+<p><em>Left: the forecast behaves. Middle: it runs hot. Right: it runs cold.</em></p>
 
 Build an observed default CIF band on quarterly months 3 to 24. Month 3 is
 omitted because the observed estimate is 0, so each check evaluates 7 of 8
-points; the warning is expected.
+points.
 
 | Scenario | Fit → monitor | p-value | Inside band | At 24 months observed / predicted | Read |
 |---|---|---:|---:|---|---|
-| Holdout | 2009–2010 development → holdout | 0.2710 | 7/7 | 0.109 / 0.120 | <span class="ss-chip ss-chip--match">Matches</span> |
-| Overprediction | 2007 stress → 2009–2010 | 0.0010 | 0/7 | 0.110 / 0.295 | <span class="ss-chip ss-chip--high">Too high</span> |
-| Underprediction | 2009–2010 development → 2011 | 0.0010 | 1/7 | 0.164 / 0.129 | <span class="ss-chip ss-chip--low">Too low</span> |
+| Holdout | 2009–2010 development → holdout | 0.2710 | 7/7 | 0.109 / 0.120 | Matches |
+| Overprediction | 2007 stress → 2009–2010 | 0.0010 | 0/7 | 0.110 / 0.295 | Too high |
+| Underprediction | 2009–2010 development → 2011 | 0.0010 | 1/7 | 0.164 / 0.129 | Too low |
 
 ??? example "Peek under the hood"
 
@@ -68,31 +67,17 @@ points; the warning is expected.
 
 On the holdout, every evaluated point sits inside the band. The stress-era
 model is far too high for the calmer 2009–2010 book, and the calm model is too
-low for 2011. The figure shows the direction; the table gives the size.
-
-The band covers the observed CIF, not a prediction interval, and treats the
-forecast as fixed. It tests a marginal curve, not individual calibration;
-define repeated-monitoring rules in advance. See [Monitor a CIF](../guides/monitor-cif.md),
-[CIF bands](../concepts/cif-bands.md), and the [`CIF`](../reference/api.md#samesame.CIF)
-API entry.
+low for 2011. The figure shows the direction; the table gives the size. See
+[Monitor a CIF](../guides/monitor-cif.md) and
+[CIF bands](../concepts/cif-bands.md).
 
 ## Deploy the better model, then watch the band
 
-The challenger wins on ranking. That is the model to deploy. The band does not
-argue for keeping the incumbent. It shows what the ranking test cannot: where
-the better model's predicted default curve stops matching the book.
-
-On the calm holdout, the forecast matches. In 2011, the challenger predicts a
-12.9% default CIF at month 24; 16.4% is observed. The adverse-shift test on
-that cohort had shown no harm signal.
-
-Use the band as a monitoring control. Run it by cohort and by key segment, such
-as credit-score band or loan size. Predefine the alert policy, and investigate
-or recalibrate where the forecast leaves the band.
-
-!!! quote "Deploy the better model"
-    Do not treat ranking as calibration. Monitor the default curve by cohort
-    and segment.
+The challenger wins on ranking. Deploy it. The band does not argue for keeping
+the incumbent; it shows where the better model overpredicts or underpredicts.
+Use it by cohort and segment, such as credit-score band or loan size, with a
+predefined alert policy. Investigate or recalibrate when the forecast leaves
+the band. Do not treat ranking as calibration.
 
 ## Run it yourself
 

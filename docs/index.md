@@ -11,7 +11,7 @@
   <a href="https://arxiv.org/abs/2107.02990"><img src="https://img.shields.io/badge/paper-UAI%202022-yellow" alt="UAI 2022 paper"></a>
 </p>
 
-<p class="ss-hero">Scores shift in production. Most shifts are harmless.</p>
+**Scores shift in production. Most shifts are harmless.**
 
 `samesame` provides statistical tests for comparing score groups, testing a
 score for adverse shift, comparing two models on the same cases, and checking a
@@ -61,15 +61,13 @@ score outranks every `reference` score.
 
 ## Start here
 
-<p class="ss-cta">
+<p>
   <a class="md-button md-button--primary" href="https://vathymut.github.io/samesame/tutorials/prosper-credit-case-study/">Run the tutorial</a>
   <a class="md-button" href="https://vathymut.github.io/samesame/guides/choose-a-test/">Choose a test</a>
 </p>
 
-The tutorial uses the tests on one portfolio, from new loan scores to default
-forecasts. The guide routes from your data and decision to one test.
 [Reference](https://vathymut.github.io/samesame/reference/) defines shared terms
-and result fields. The
+and call conventions. The
 [API reference](https://vathymut.github.io/samesame/reference/api/) holds exact
 inputs and options.
 

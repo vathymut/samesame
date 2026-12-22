@@ -19,17 +19,8 @@ class TestResult:
         P-value in ``[0, 1]``. Under the test's null hypothesis, it is the
         probability of a statistic at least as extreme as the observed
         statistic, using the specified alternative.
-        Two-sample tests and paired permutation tests use permutation
-        distributions, asymptotic ``auroc_difference`` uses a normal
-        approximation, and ``cif_gof`` uses a wild-bootstrap distribution.
     statistic :
-        Observed measure. ``rank_shift`` reports AUROC. ``adverse_shift``
-        reports tail-weighted AUC. ``auroc_difference`` reports the
-        difference ``AUROC(candidate) - AUROC(reference)``.
-        ``roc_curve_difference`` reports the summed gap in total errors
-        across rank thresholds. ``cif_gof`` reports the largest weighted
-        gap on the log-log transformed scale between the observed
-        Aalen-Johansen CIF and the predicted CIF over the evaluation grid.
+        Observed measure. Its meaning depends on the test.
     test_id :
         Test that produced the result: ``"rank_shift"``,
         ``"adverse_shift"``, ``"auroc_difference"``,
@@ -38,15 +29,11 @@ class TestResult:
         Inference method: ``"permutation"``, ``"asymptotic"``, or
         ``"wild_bootstrap"``.
     alternative :
-        Tail or direction used to assess the statistic.
-        ``rank_shift`` and ``auroc_difference`` report the caller-selected
-        direction. ``adverse_shift`` and ``roc_curve_difference`` always
-        report ``"greater"``. ``cif_gof`` always reports ``"two-sided"``.
+        Direction used to assess the statistic.
 
     Notes
     -----
-    Equality compares every field. Compute extra summaries, such as AUROC
-    values, from the input arrays or with another package.
+    Equality compares every field.
     """
 
     pvalue: float

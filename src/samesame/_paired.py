@@ -82,10 +82,10 @@ def auroc_difference(
     n_permutations: int = 9999,
     batch: int | None = None,
 ) -> TestResult:
-    """Compare two scorers on shared labels with the paired DeLong test.
+    """Compare the AUROC of two scorers on shared cases.
 
-    The statistic is ``AUROC(candidate) - AUROC(reference)``. The test is
-    also known as DeLong's test for two correlated ROC curves.
+    The statistic is ``AUROC(candidate) - AUROC(reference)``. The default
+    asymptotic method is DeLong's test for two correlated ROC curves.
 
     Parameters
     ----------
@@ -97,55 +97,46 @@ def auroc_difference(
     reference :
         Baseline scores with shape ``(n_samples,)``.
     method :
-        Inference method. ``"asymptotic"`` runs the DeLong normal
-        approximation and ignores ``seed``, ``n_permutations``, and
-        ``batch``. ``"permutation"`` swaps candidate and reference
-        scores within each case instead.
+        ``"asymptotic"`` uses DeLong's normal approximation and ignores
+        ``seed``, ``n_permutations``, and ``batch``. ``"permutation"``
+        swaps candidate and reference scores within each case.
     alternative :
         Tested direction. ``"two-sided"`` tests any difference.
         ``"greater"`` tests higher candidate AUROC. ``"less"`` tests
         lower candidate AUROC.
     seed :
-        Random state for ``method="permutation"``.
+        Random state for ``method="permutation"``. Defaults to ``0``.
     n_permutations :
-        Requested maximum number of resamples for
-        ``method="permutation"``.
+        Maximum number of resamples for ``method="permutation"``.
     batch :
-        Number of resamples to process in each batch for
-        ``method="permutation"``. ``None`` processes all resamples at
-        once.
+        Resamples per batch for ``method="permutation"``. ``None``
+        processes all at once.
 
     Returns
     -------
     TestResult
-        Frozen result with the p-value, the observed AUROC difference,
-        the test identifier, the method, and the alternative.
+        Frozen result with the p-value, observed AUROC difference, test
+        identifier, method, and alternative.
 
     Notes
     -----
-    The asymptotic null is that the two AUROC values are equal. The
-    permutation null swaps ``candidate`` and ``reference`` predictions
-    within each case and assumes they are exchangeable within each case.
-    Because both AUROCs use the same cases, the test includes their
-    covariance; ignoring the pairing changes the standard error and can
-    change the p-value.
+    With the asymptotic method, the null is that the two AUROC values are
+    equal. With permutation, the null assumes the two scores are
+    exchangeable within each case. Both methods account for the pairing
+    because they use the same cases.
 
-    The asymptotic normal approximation is undefined when the estimated
-    variance of the difference is zero, for example when both AUROCs are
-    1. It then reports a boundary p-value: with ``alternative="two-sided"``,
-    ``1.0`` for equal AUROCs and ``0.0`` for unequal AUROCs. With a
-    one-sided alternative, it reports ``0.5`` for equal AUROCs and
-    ``0.0`` or ``1.0`` for an unequal difference. Do not read these
-    boundary values as strong evidence. The asymptotic p-value comes from
-    a normal tail probability. With ``method="permutation"``, the observed
-    configuration contributes to the tail count, so the p-value is never
-    zero.
+    The asymptotic approximation is undefined when the variance of the
+    difference is zero, for example when both AUROCs are 1. It then
+    reports a boundary p-value: with ``alternative="two-sided"``, ``1.0``
+    for equal AUROCs and ``0.0`` for unequal AUROCs. With a one-sided
+    alternative, it reports ``0.5`` for equal AUROCs and ``0.0`` or
+    ``1.0`` for an unequal difference. Do not read boundary values as
+    strong evidence. Permutation p-values are never zero.
 
-    The result reports the AUROC difference. Use ``roc_curve_difference``
-    when the question is curve shape across cutoffs.
-
-    Use the asymptotic test for routine comparisons. Consider
-    ``method="permutation"`` for small samples or AUROCs near 0 or 1.
+    Use the asymptotic method for routine comparisons. Consider
+    ``method="permutation"`` for small samples or AUROCs near 0 or 1. Use
+    ``roc_curve_difference`` when the question is curve shape across
+    cutoffs.
 
     Examples
     --------
@@ -164,26 +155,6 @@ def auroc_difference(
     0.222
     >>> round(float(result.pvalue), 3)
     0.143
-
-    Permutation inference swaps the two scores within each case:
-
-    >>> presult = ss.auroc_difference(
-    ...     labels=labels,
-    ...     candidate=candidate,
-    ...     reference=reference,
-    ...     method="permutation",
-    ...     seed=42,
-    ...     n_permutations=64,
-    ...     alternative="greater",
-    ... )
-    >>> presult.test_id
-    'auroc_difference'
-    >>> round(float(presult.statistic), 3)
-    0.222
-    >>> round(float(presult.pvalue), 3)
-    0.062
-    >>> presult.alternative
-    'greater'
     """
     y, cand, ref = _validate_paired(labels, candidate, reference)
     checked_method = check_paired_method(method)
@@ -240,32 +211,31 @@ def roc_curve_difference(
     reference :
         Baseline scores with shape ``(n_samples,)``.
     seed :
-        Random state: ``None``, ``int``, ``numpy.random.Generator``, or
-        ``numpy.random.SeedSequence``. Defaults to ``0`` for a repeatable
-        run. Pass ``None`` for a non-repeatable run.
+        Random state: ``None``, ``int``, or NumPy ``Generator`` or
+        ``SeedSequence``. Defaults to ``0`` for a repeatable run; pass
+        ``None`` for a non-repeatable run.
     n_permutations :
-        Requested maximum number of resamples.
+        Maximum number of resamples.
     batch :
-        Number of resamples to process in each batch. ``None``
-        processes all resamples at once.
+        Resamples per batch. ``None`` processes all at once.
 
     Returns
     -------
     TestResult
-        Frozen result with the p-value, the observed curve gap, the test
-        identifier, the method, and the alternative.
+        Frozen result with the p-value, observed curve gap, test
+        identifier, method, and alternative.
 
     Notes
     -----
     The null is that the two ROC curves are identical at every operating
     point. The permutation reference swaps candidate and reference scores
-    within each case and assumes that the two scores are exchangeable
-    within each case. The observed configuration contributes to the tail
-    count, so the p-value is never zero.
+    within each case and assumes they are exchangeable within each case.
+    The observed configuration contributes to the tail count, so the
+    p-value is never zero.
 
     The statistic is the sum of absolute gaps in total errors across rank
     thresholds. It is not an integral, and it is zero for identical
-    curves. Ties receive average midranks without jitter.
+    curves. Ties use average midranks without jitter.
 
     Examples
     --------

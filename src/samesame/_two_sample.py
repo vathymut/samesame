@@ -132,43 +132,39 @@ def rank_shift(
         ``"greater"`` tests higher candidate ranks. ``"less"`` tests
         lower candidate ranks.
     overlap_weights :
-        Mean-normalized overlap weights, or ``None`` when unweighted.
-        Use ``OverlapWeights.from_probs`` to build weights and check
-        ``weights.ess`` before testing.
+        Mean-normalized overlap weights, or ``None``. Build them with
+        ``OverlapWeights.from_probs`` and check ``weights.ess`` before
+        testing.
     seed :
-        Random state: ``None``, ``int``, ``numpy.random.Generator``, or
-        ``numpy.random.SeedSequence``. Defaults to ``0`` for a repeatable
-        run. Pass ``None`` for a non-repeatable run.
+        Random state: ``None``, ``int``, or NumPy ``Generator`` or
+        ``SeedSequence``. Defaults to ``0`` for a repeatable run; pass
+        ``None`` for a non-repeatable run.
     n_permutations :
-        Requested maximum number of resamples.
+        Maximum number of resamples.
     batch :
-        Number of resamples to process in each batch. ``None``
-        processes all resamples at once.
+        Resamples per batch. ``None`` processes all at once.
 
     Returns
     -------
     TestResult
-        Frozen result with the p-value, the observed AUROC, the test
-        identifier, the method, and the alternative.
+        Frozen result with the p-value, observed AUROC, test identifier,
+        method, and alternative.
 
     Notes
     -----
-    ``rank_shift`` is the renamed ``mann_whitney_u`` function and the
-    AUROC form of the Mann–Whitney U test, also called the Wilcoxon
-    rank-sum test. It reports AUROC, not ``U``. Ties use tie-group
-    masses with 0.5 weight, the same convention as average ranks
-    (midranks) in other packages. No jitter is needed.
+    ``rank_shift`` (formerly ``mann_whitney_u``) is the AUROC form of the
+    Mann–Whitney U test, also called the Wilcoxon rank-sum test. It
+    reports AUROC, not ``U``, with ties counting as half.
 
-    The permutation null assumes group labels are exchangeable across
-    the pooled scores, with group sizes fixed. This is stronger than a
-    null that only says the probability that a ``candidate`` value ranks
-    above a ``reference`` value is ``0.5``. The observed configuration
-    contributes to the permutation tail count, so the p-value is never
-    zero.
+    The permutation null assumes group labels are exchangeable across the
+    pooled scores, with group sizes fixed. This is stronger than a null
+    that only sets the probability of a higher candidate rank to ``0.5``.
+    The observed configuration contributes to the tail count, so the
+    p-value is never zero.
 
-    This function runs permutation inference only. For asymptotic inference,
-    use ``scipy.stats.mannwhitneyu(..., method="asymptotic")``, which
-    reports ``U``, not AUROC.
+    This function runs permutation inference only. For asymptotic
+    inference, use ``scipy.stats.mannwhitneyu(..., method="asymptotic")``,
+    which reports ``U``, not AUROC.
 
     Examples
     --------
@@ -221,42 +217,39 @@ def adverse_shift(
     reference :
         Baseline scores with shape ``(n_reference,)``.
     overlap_weights :
-        Mean-normalized overlap weights, or ``None`` when unweighted.
-        Use ``OverlapWeights.from_probs`` to build weights and check
-        ``weights.ess`` before testing.
+        Mean-normalized overlap weights, or ``None``. Build them with
+        ``OverlapWeights.from_probs`` and check ``weights.ess`` before
+        testing.
     seed :
-        Random state: ``None``, ``int``, ``numpy.random.Generator``, or
-        ``numpy.random.SeedSequence``. Defaults to ``0`` for a repeatable
-        run. Pass ``None`` for a non-repeatable run.
+        Random state: ``None``, ``int``, or NumPy ``Generator`` or
+        ``SeedSequence``. Defaults to ``0`` for a repeatable run; pass
+        ``None`` for a non-repeatable run.
     n_permutations :
-        Requested maximum number of resamples.
+        Maximum number of resamples.
     batch :
-        Number of resamples to process in each batch. ``None``
-        processes all resamples at once.
+        Resamples per batch. ``None`` processes all at once.
 
     Returns
     -------
     TestResult
-        Frozen result with the p-value, the observed tail-weighted AUC,
-        the test identifier, the method, and the alternative.
+        Frozen result with the p-value, observed tail-weighted AUC, test
+        identifier, method, and alternative.
 
     Notes
     -----
     The null is that the ``candidate`` sample is not substantively worse
     than the ``reference`` sample. The test is one-sided and reports the
     ``greater`` alternative, so a lower candidate sample is not evidence
-    of adverse shift. The permutation reference assumes group labels are
-    exchangeable across the pooled scores, with group sizes fixed. The
-    observed configuration contributes to the tail count, so the p-value
-    is never zero.
+    of adverse shift. The permutation reference assumes exchangeable
+    group labels with group sizes fixed. The observed configuration
+    contributes to the tail count, so the p-value is never zero.
 
     The statistic is a tail-weighted AUC, not AUROC. It integrates
     ``TPR * (1 - FPR)^2`` over the empirical ROC curve.
 
-    The p-value is valid only when the scores reflect out-of-sample
-    predictions. In-sample scores are overfitted, and mixing in-sample
-    and out-of-sample scores voids the test. A fresh validation set is
-    the simplest fix.
+    The p-value is valid only for out-of-sample scores. Do not mix
+    in-sample and out-of-sample scores; use a fresh validation set
+    instead.
 
     Examples
     --------

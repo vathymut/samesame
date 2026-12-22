@@ -20,5 +20,4 @@ the result.
 `CIF.band(...).gof_test` always reports `"two-sided"`.
 
 A familiar test name can hide a different null in another package. Check the
-null and the statistic in the [API reference](../reference/api.md). A
-non-significant result is not proof of equality or safety.
+null and statistic in the [API reference](../reference/api.md).

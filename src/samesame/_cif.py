@@ -64,9 +64,9 @@ class CIFBand:
     multipliers on the observed event contributions, following Beyersmann,
     Di Termini, and Pauly (2013).
 
-    The class is factory-only: ``CIFBand(...)`` raises
-    ``TypeError``. All public arrays are read-only. Equality compares public
-    fields. The class is intentionally unhashable because it holds arrays.
+    The class is factory-only: ``CIFBand(...)`` raises ``TypeError``. Public
+    arrays are read-only. Equality compares public fields. The class is
+    unhashable because it holds arrays.
 
     Attributes
     ----------
@@ -244,12 +244,10 @@ class CIFBand:
         ``statistic``. It is never zero, and its smallest possible value is
         ``1 / (n_bootstrap + 1)``.
 
-        The test holds ``predicted`` fixed and compares one portfolio-level
-        predicted curve with the observed curve. The band's cached bootstrap
-        suprema depend on the data and ``CIF.band`` options, not on
-        ``predicted``, so you can reuse one band to test several predicted
-        marginal curves. ``level`` sets the simultaneous band level and does
-        not change the p-value.
+        The test holds ``predicted`` fixed and compares one marginal curve
+        with the observed curve. The cached suprema depend on the data and
+        ``CIF.band`` options, not on ``predicted``, so one band can test
+        several curves. ``level`` sets the band level, not the p-value.
         """
         values = validated_predicted(
             predicted,
@@ -400,9 +398,9 @@ class CIF:
         level :
             Simultaneous confidence level in ``(0, 1)``. Defaults to ``0.95``.
         seed :
-            Random state: ``None``, ``int``, ``numpy.random.Generator``, or
-            ``numpy.random.SeedSequence``. Defaults to ``0`` for a repeatable
-            run. Pass ``None`` for a non-repeatable run.
+            Random state: ``None``, ``int``, or NumPy ``Generator`` or
+            ``SeedSequence``. Defaults to ``0`` for a repeatable run; pass
+            ``None`` for a non-repeatable run.
         n_bootstrap :
             Number of wild-bootstrap replicates. Must be an integer at least
             ``1``. Defaults to ``1999``.
@@ -411,7 +409,7 @@ class CIF:
         -------
         CIFBand
             Frozen band with ``grid``, ``estimate``, ``lower``, ``upper``,
-            ``level``, ``weighting``, ``cause``, and ``evaluated``. All public
+            ``level``, ``weighting``, ``cause``, and ``evaluated``. Public
             arrays are read-only. Call ``band.gof_test(predicted)`` to test a
             marginal predicted CIF against the observed curve.
 
@@ -423,19 +421,17 @@ class CIF:
         ``g2(t) = -log(1 - F(t)) / (1 + rho^2(t))``. Here ``se(t)`` is the
         plug-in standard error from the Lin (1997) and Beyersmann et al.
         (2013) event-contribution representation, not a finite-sample-corrected
-        Aalen variance estimator. Other software can therefore report
-        different small-sample standard errors and pointwise intervals; the
-        standard errors agree asymptotically. Each bootstrap replicate
-        draws one multiplier per subject and applies it to the event-by-grid
-        coefficients. The band critical value is the empirical ``level``
-        quantile of the supremum of the corresponding weighted bootstrap
-        process. Band limits are back-transformed from the log-log scale and
-        clipped to ``[0, 1]``. Grid points outside the interior set keep
-        zero-width limits at the estimate and do not enter the band critical
-        value or the ``gof_test`` statistic.
+        Aalen variance estimator. Other software can report different
+        small-sample standard errors and pointwise intervals; they agree
+        asymptotically.
 
-        The band covers the observed CIF; ``gof_test`` compares a predicted
-        marginal curve with that observed curve over the evaluated grid.
+        Each bootstrap replicate draws one multiplier per subject and applies
+        it to the event-by-grid coefficients. The band critical value is the
+        empirical ``level`` quantile of the supremum of the weighted bootstrap
+        process. Limits are back-transformed from the log-log scale and
+        clipped to ``[0, 1]``. Grid points outside the interior set keep
+        zero-width limits at the estimate and do not enter the critical value
+        or ``gof_test`` statistic.
 
         References
         ----------
@@ -447,24 +443,6 @@ class CIF:
         Lin, D. Y. (1997). Non-parametric inference for cumulative incidence
         functions in competing risks studies. *Statistics in Medicine*,
         16(8), 901-910.
-
-        Examples
-        --------
-        >>> import numpy as np
-        >>> import samesame as ss
-        >>> cif = ss.CIF(
-        ...     np.array([1.0, 2.0, 3.0, 4.0]),
-        ...     np.array([1, 2, 1, 0]),
-        ... )
-        >>> band = cif.band(
-        ...     grid=np.array([1.0, 2.0, 3.0]),
-        ...     cause=1,
-        ...     seed=12345,
-        ...     n_bootstrap=99,
-        ... )
-        >>> result = band.gof_test(np.array([0.25, 0.4, 0.55]))
-        >>> result.test_id
-        'cif_gof'
         """
         checked_cause = validated_cause(cause, self.events)
         checked_grid = validated_grid(grid, self.times)

@@ -9,9 +9,10 @@ binary outcome. Put the outcomes in `labels`, the model under review in
 | `auroc_difference` | Do the models rank cases differently overall? |
 | `roc_curve_difference` | Do the models make different trade-offs across operating points? |
 
-`auroc_difference` is DeLong's test. Use its default asymptotic method for
-routine comparisons. Use `method="permutation"` for small samples or AUROCs
-near 0 or 1. Pick `alternative` before you see the result.
+`auroc_difference` reports the difference in AUROC. Its default asymptotic
+method uses DeLong's normal approximation; use it for routine comparisons. Use
+`method="permutation"` for small samples or AUROCs near 0 or 1. Pick
+`alternative` before you see the result.
 
 `roc_curve_difference` is the Venkatraman-Begg test. It asks whether the two
 ROC curves are identical at every operating point. It is one-sided and always
